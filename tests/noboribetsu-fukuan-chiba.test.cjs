@@ -12,13 +12,13 @@ const photo=data(food,'const USER_RESTAURANT_PHOTOS=');
 const direct=data(food,'const TABELOG_DIRECT=');
 test('closed Fukuan removed; same-neighborhood udon shop replaces it',()=>{
  assert.equal(catalog.catalog.noboFukuan,undefined);
- assert.ok(!catalog.roster['5A'].lunch.includes('noboFukuan'));
- assert.ok(catalog.roster['5A'].lunch.includes('noboKitaUdon'));
+ assert.ok(!catalog.roster['6A'].lunch.includes('noboFukuan'));
+ assert.ok(catalog.roster['6A'].lunch.includes('noboKitaUdon'));
  assert.equal(catalog.catalog.noboKitaUdon.address,'北海道登別市登別温泉町30');
  assert.equal(direct.noboKitaUdon,'https://tabelog.com/hokkaido/A0108/A010803/1081478/');
 });
-test('Day 6 A retains five practical lunch candidates without uncertain Chiba',()=>{
- const keys=catalog.roster['5A'].lunch;
+test('Day 7 (6/17) A retains five practical lunch candidates without uncertain Chiba',()=>{
+ const keys=catalog.roster['6A'].lunch;
  assert.ok(keys.length>=6);
  assert.equal(new Set(keys).size,keys.length);
  assert.equal(keys.filter(k=>k!=='noboChiba').length,5);

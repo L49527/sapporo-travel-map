@@ -4,14 +4,16 @@ const PHOTOS={"bluepond":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/
  festival:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Yosakoi_Soran_Festival_2026%2C_Sapporo%3B_June_2026_%2813%29.jpg/960px-Yosakoi_Soran_Festival_2026%2C_Sapporo%3B_June_2026_%2813%29.jpg",
  shrine:"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/%E5%8C%97%E6%B5%B7%E9%81%93%E7%A5%9E%E5%AE%AE_Hokkaido_Shrine_-_panoramio.jpg/960px-%E5%8C%97%E6%B5%B7%E9%81%93%E7%A5%9E%E5%AE%AE_Hokkaido_Shrine_-_panoramio.jpg"
 };
-const dates=['6/12 六','6/13 日','6/14 一','6/15 二','6/16 三','6/17 四','6/18 五'];
+const dates=['6/11 五','6/12 六','6/13 日','6/14 一','6/15 二','6/16 三','6/17 四','6/18 五','6/19 六'];
 const baseDays=[
- {title:'抵達札幌・薄野美食',desc:'從機場到城市，把第一天留給舒適的節奏。',image:'city',transport:'JR＋地鐵',geo:'札幌車站',stops:[['13:00–15:00','抵達新千歲機場','入境、領取行李；時段依實際航班調整'],['15:00–16:00','JR 快速列車到札幌','最快約 33 分鐘，依車種而異'],['16:00–17:30','飯店入住及休息','推薦連住札幌車站或大通周邊'],['18:00–21:00','薄野晚餐、狸小路散步','味噌拉麵、成吉思汗烤肉或海鮮；湯咖哩留到隔天午餐']],note:'第一天不安排郊外景點，避免航班或入境時間延誤。6/12 是 YOSAKOI 週六，大通與薄野晚上人潮多，熱門餐廳請先訂位。'},
+ {title:'抵達札幌・薄野美食',desc:'從機場到城市，把第一天留給舒適的節奏。',image:'city',transport:'JR＋地鐵',geo:'札幌車站',stops:[['13:00–15:00','抵達新千歲機場','入境、領取行李；時段依實際航班調整'],['15:00–16:00','JR 快速列車到札幌','最快約 33 分鐘，依車種而異'],['16:00–17:30','飯店入住及休息','推薦連住札幌車站或大通周邊'],['18:00–21:00','薄野晚餐、狸小路散步','味噌拉麵、成吉思汗烤肉或海鮮；湯咖哩留到隔天午餐']],note:'第一天不安排郊外景點，避免航班或入境時間延誤。6/11 週五晚上薄野熱門餐廳建議先訂位。'},
+ {title:'札幌市區・YOSAKOI 週六預熱',desc:'走訪札幌綠意與紅磚啤酒廠，下午回大通感受 YOSAKOI 週六熱潮。',image:'sapporoLilac',transport:'地鐵＋步行',geo:'札幌啤酒博物館 札幌',stops:[['09:00–11:00','北海道大學・銀杏並木散步','初夏校園綠蔭與歷史建築，節奏輕鬆'],['11:30–13:00','札幌站或大通周邊午餐','可選海鮮丼、拉麵或提前避開祭典尖峰'],['13:30–16:00','札幌啤酒博物館或莫埃來沼公園','依體力二選一；啤酒博物館搭公車最方便，莫埃來沼適合晴天散步'],['16:30–20:30','大通公園 YOSAKOI 週六演出與晚餐','提前感受週末祭典氣氛；週六薄野熱門餐廳建議先訂位']],note:'6/12 為 YOSAKOI 索朗祭週六場，大通與薄野晚間人潮多。若想留體力給隔天最終日，下午可輕鬆在咖啡館或地下街休息。'},
  {title:'YOSAKOI 索朗祭',desc:'全日本最有活力的街頭舞蹈之一，在初夏札幌熱鬧上演。',image:'festival',transport:'步行＋地鐵',geo:'大通公園 札幌',stops:[['09:00–11:00','札幌鐘樓、北海道廳舊本廳舍','沿札幌市區慢慢散步'],['11:00–12:30','午餐：湯咖哩','提前避開祭典熱門用餐時段'],['13:00–18:00','大通公園 YOSAKOI 演出','2027/6/13 為最後一天；場次及地點待公告'],['18:00–21:00','祭典延伸、晚餐與薄野','預留彈性，視演出時刻調整']],note:'2027 年節日日期已公布；實際舞台及遊行時刻需臨行確認。雨天備案：演出多半照常，可改看室內會場，或去札幌站地下街與大通地下街。'},
  {title:'小樽・余市海岸小旅行',desc:'運河、海鮮、音樂盒與余市蒸餾所，JR 可串成一日旅程。',image:'otaru',transport:'JR＋步行',geo:'小樽運河',stops:[['08:45–10:15','札幌 → 小樽轉車 → 余市','先查 JR 函館本線班次；小樽以西不能直接刷常用 IC 卡'],['10:15–12:00','余市蒸餾所／小鎮散步','導覽須預約且以日文進行；也可不預約參觀開放區'],['12:00–13:30','前往小樽、海鮮午餐','余市→小樽約 25 分鐘但班距長，以當日車次調整午餐時間'],['13:30–17:30','小樽運河・堺町通・LeTAO','玻璃工藝、音樂盒和運河散步'],['17:30–19:00','JR 返回札幌','晚餐自行選擇']],note:'余市導覽須提前預約，若交通轉乘不順，刪除余市、將小樽玩深度即可。雨天備案：小樽音樂盒堂、玻璃館等室內景點集中在堺町通。'},
  {title:'富良野・美瑛・青池',desc:'初夏丘陵、白樺綠意與青池；全程開車最多的一日。',image:'bluepond',transport:'租車第 1 天',geo:'白金青い池 美瑛',stops:[['08:00–10:40','札幌取車 → 富田農場','取車須配合實際營業時間；途中休息'],['10:40–11:35','富田農場','初夏花卉、甜點；6 月中薰衣草通常尚未盛開'],['11:35–13:20','四季彩之丘・午餐','丘陵風景，依實際開花及入園時間調整'],['13:20–14:45','白金青池','步行拍照、欣賞池水顏色'],['14:45–15:35','白鬚瀑布','白金溫泉周邊步道'],['15:35–19:30','返回札幌、加油還車','路程長，預留塞車、休息與還車時間']],note:'約 10–12 小時長途自駕日；全程路線約 350 公里，實際依導航。單人駕駛建議降低停靠點或改一日團。雨天備案：青池雨後顏色較混濁，可改為富良野起司工房、美瑛選果等室內停靠點。白鬚瀑布周邊步道有熊出沒可能，請走觀景台、勿深入林道。'},
  {title:'北海道神宮祭・神轎遊行',desc:'6 月 16 日的札幌傳統祭典，從神宮到市區都很熱鬧。',image:'shrine',transport:'地鐵＋步行',geo:'北海道神宮 札幌',stops:[['08:30–10:15','北海道神宮、圓山公園','晨間參拜與森林步行'],['10:15–12:30','咖啡、午餐及移動','避開人潮並提前找觀賞位置'],['12:30–16:30','神轎遊行與祭典','依 2027 年公布的實際遊行路線和時間調整'],['17:00–20:30','中島公園祭典攤販','人潮較多，依當日狀況選擇']],note:'2027/6/14–16 活動已列於札幌官方觀光網站；神轎遊行安排於 6/16。雨天備案：神轎遊行通常照常舉行，下午可改北海道博物館或札幌啤酒博物館。'},
- null
+ null,
+ {title:'札幌彈性採買・備案日',desc:'留一天給市場早午餐、未竟景點與最後伴手禮採買，回程前從容打包。',image:'city',transport:'地鐵＋步行',geo:'狸小路 札幌',stops:[['09:00–11:00','二條市場或札幌場外市場晨逛','品嚐海鮮早餐，順便挑選常溫海產乾貨'],['11:00–13:30','市區補遺景點或咖啡慢遊','可依天候補去圓山、中島公園、白色戀人公園或前幾天錯過的景點'],['13:30–17:30','札幌站・大通・狸小路集中採買','一次買齊伴手禮與藥妝；退稅商品保留完整包裝與收據'],['18:00–20:30','告別晚餐與回飯店整理行李','安排螃蟹、成吉思汗或湯咖哩，並確認隔天退房與機場交通']],note:'預留這一天作為彈性緩衝（例如 6/17 若因強風無法走神威岬，可依天氣對調或補排近郊）。免稅品不可在日本境內拆封消耗，方便 6/19 機場海關確認。'}
 ];
 const FLIGHT_OPTIONS={
  early:{label:'早班｜11:00 前',title:'早班機返台',desc:'提前準備行李與伴手禮，直接前往機場。'},
@@ -40,7 +42,7 @@ function departureDay(preset,time){
   const clock=(target+1440)%1440;
   const hh=String(Math.floor(clock/60)).padStart(2,'0');
   const mm=String(clock%60).padStart(2,'0');
-  return (target<0?'6/17 ':'')+hh+':'+mm+' 前';
+  return (target<0?'6/18 ':'')+hh+':'+mm+' 前';
  }
  const stops=[];
  if(flight==='late'){
@@ -86,7 +88,7 @@ const hotels=[
  {name:"札幌索拉利亞西鐵飯店",en:"Solaria Nishitetsu Hotel Sapporo",area:"札幌站",rating:"4 星級左右",description:"兼顧舒適客房與大浴場，早上搭 JR、晚上泡湯很適合。",for:["A"],url:"https://solaria-sapporo.nnr-h.com/",photo:"https://www.agoda.com/wp-content/uploads/2024/10/Exterior_View_of_Solaria_Nishitetsu_Hotel_Sapporo_1200x799.jpg",photoAlt:"https://storage.googleapis.com/studio-cms-assets/projects/rROnGyjdqA/s-2400x1600_v-frms_webp_9a46cbb9-85f4-4c79-8dd8-5b7250fd6184.jpg",photoSource:"https://www.agoda.com/ms-my/travel-guides/japan/sapporo/sapporos-finest-a-guide-to-the-top-recommended-hotels-for-your-stay/",photoAltSource:"https://solaria-sapporo.nnr-h.com/stay/deluxe-triple",roomType:"Deluxe Triple｜3 張單人床",roomSizes:[{"area":43}],roomSizeSource:"https://solaria-sapporo.nnr-h.com/stay/deluxe-triple",facilities:"浴室、廁所、洗面台分離；Wi‑Fi、電視、冰箱、電熱水壺；洗衣：付費外包送洗；館內大浴場",ico:"🛀"},
  {name:"札幌 Cross Hotel",en:"Cross Hotel Sapporo",area:"札幌站與大通之間",rating:"4 星級左右",description:"札幌站與大通兩邊都好走，吃飯逛街與小樽交通均方便。",for:["B","A"],url:"https://cross-sapporo.orixhotelsandresorts.com/",photo:"https://aw-d.tripcdn.com/images/1mc6z12000egl5hlr00B9.jpg",photoAlt:"https://cross-sapporo.orixhotelsandresorts.com/uploads/2023/06/9dcc6254a3c6e2bf65970cfbd829f26b-1.jpg",photoSource:"https://kr.trip.com/hotels/sapporo-hotel-detail-703370/cross-hotel-sapporo/review.html",photoAltSource:"https://cross-sapporo.orixhotelsandresorts.com/contents/cross-triple/",photoFallback:"https://aw-d.tripcdn.com/images/1mc6z12000egl5hlr00B9.jpg",roomType:"Cross Floor Triple｜3 張單人床",roomSizes:[{"label":"Luxury","area":28},{"label":"Grande","area":35}],roomSizeSource:"https://cross-sapporo.orixhotelsandresorts.com/contents/cross-triple/",facilities:"景觀浴缸、洗面台與廁所分離；Wi‑Fi、電視、睡衣、NU THERAPY 備品、咖啡與茶；洗衣：付費送洗／乾洗服務",ico:"🌆"},
  {name:"札幌大通 La’gent Stay",en:"La’gent Stay Sapporo Odori",area:"大通／狸小路",rating:"4 星級左右",description:"餐廳、商店密集，住客天然溫泉大浴場很適合晚上放鬆。",for:["B","C"],url:"https://lagent.jp/sapporo-odori/en/",photo:"https://storage.googleapis.com/hafh-prod-travel_story_stay_image/4pcwt866h43stf2eulu9t23ti0em",photoAlt:"https://lagent.jp/sapporo-odori/wp-content/uploads/sites/13/2025/08/FLT3_01.jpg",photoSource:"https://www.hafh.com/en/travel-stories/548",photoAltSource:"https://lagent.jp/sapporo-odori/room/",roomType:"Family & Leisure 3 為 3 張床；Quadruple Room B 為雙床＋加床或沙發床",roomSizes:[{"label":"Quadruple Room B","area":29},{"label":"Family & Leisure 3","area":40}],roomSizeSource:"https://lagent.jp/sapporo-odori/room/",facilities:"Wi‑Fi、電視、冰箱；Family & Leisure 3 有廚房和房內洗衣機；館內另有投幣洗衣、大浴場與便利商店",ico:"🍣"},
- {name:"東急 Stay 札幌大通",en:"Tokyu Stay Sapporo Odori",area:"大通／狸小路",rating:"3 星級以上",description:"部分房型備有洗脫烘設備，連住六晚、行李輕量化很方便。",for:["C","B"],url:"https://www.tokyustay.co.jp/en/hotel/sapporo-odori/",photo:"https://dom.jtb.co.jp/yado/photo2/XL/1/1529159/15291594000000096.jpg",photoAlt:"https://www.tokyustay.co.jp/hotel/SPO/img/room/top_pic_roomtype06_01.jpg?20220603=",photoSource:"https://www.jtb.co.jp/kokunai-hotel/htl/1529159/",photoAltSource:"https://www.tokyustay.co.jp/hotel/SPO/room/",roomType:"Stay Premier｜3 人入住可加床",roomSizes:[{"area":49}],roomSizeSource:"https://www.tokyustay.co.jp/en/hotel/sapporo-odori/",facilities:"洗衣：每房洗衣乾衣機；小廚房、微波爐、Wi‑Fi、獨立浴室與廁所；適合連住",ico:"🧺"},
+ {name:"東急 Stay 札幌大通",en:"Tokyu Stay Sapporo Odori",area:"大通／狸小路",rating:"3 星級以上",description:"部分房型備有洗脫烘設備，連住八晚、行李輕量化很方便。",for:["C","B"],url:"https://www.tokyustay.co.jp/en/hotel/sapporo-odori/",photo:"https://dom.jtb.co.jp/yado/photo2/XL/1/1529159/15291594000000096.jpg",photoAlt:"https://www.tokyustay.co.jp/hotel/SPO/img/room/top_pic_roomtype06_01.jpg?20220603=",photoSource:"https://www.jtb.co.jp/kokunai-hotel/htl/1529159/",photoAltSource:"https://www.tokyustay.co.jp/hotel/SPO/room/",roomType:"Stay Premier｜3 人入住可加床",roomSizes:[{"area":49}],roomSizeSource:"https://www.tokyustay.co.jp/en/hotel/sapporo-odori/",facilities:"洗衣：每房洗衣乾衣機；小廚房、微波爐、Wi‑Fi、獨立浴室與廁所；適合連住",ico:"🧺"},
  {name:"札幌 RESOL Trinity 飯店",en:"Hotel Resol Trinity Sapporo",area:"大通公園",rating:"3 星級以上",description:"緊鄰大通公園，對 YOSAKOI 祭典與市區散步非常方便。",for:["C"],url:"https://en.www.resol-hotel.jp/trinity-sapporo/",photo:"https://www.resol-hotel.jp/assets/hotels/images/trinity-sapporo/top/mainvisual_pht_01_pc.jpg",photoAlt:"https://www.resol-hotel.jp/assets/hotels/images/trinity-sapporo/rooms/japanese_pht_pc.jpg",photoSource:"https://www.resol-hotel.jp/trinity-sapporo/",photoAltSource:"https://www.resol-hotel.jp/trinity-sapporo/rooms/",roomType:"和洋室（3 人入住）｜2 張床＋日式被褥",roomSizes:[{"area":46}],roomSizeSource:"https://www.resol-hotel.jp/trinity-sapporo/rooms/",facilities:"Wi‑Fi、迷你冰箱、空調、書桌；洗衣：14 樓投幣洗衣；14 樓景觀大浴場、餐廳",ico:"🌿"},
  {name:"札幌 Emion 飯店",en:"Hotel Emion Sapporo",area:"札幌站北口",rating:"4 星級左右",description:"札幌站北口步行約 4 分鐘，客房有兩個洗面台，方便三人輪流梳洗。",for:["A","B"],url:"https://www.hotelemion-sapporo.jp/",photo:"https://www.st-t.co.jp/assets/image/emion_sapporo-appear.jpg",photoSource:"https://www.st-t.co.jp/plan/sapporo_base/",photoAlt:"https://www.hotelemion-sapporo.jp/assets/image/standard-fourth1.webp",photoAltSource:"https://www.hotelemion-sapporo.jp/rooms/standard-fourth/",roomType:"Standard Fourth（3 人入住）｜3 張標準床",roomSizes:[{"area":43}],roomSizeSource:"https://www.hotelemion-sapporo.jp/rooms/standard-fourth/",facilities:"獨立浴室及兩個洗面台；館內大浴場；洗衣：投幣洗衣",ico:"♨️"},
  {name:"札幌格蘭飯店",en:"Sapporo Grand Hotel",area:"札幌站與大通之間",rating:"4 星級以上",description:"位於札幌站與大通之間，別館的三人房配置三張標準床。",for:["A","B","C"],url:"https://grand1934.com/",photo:"https://grand1934.com/img/top/pc-hotel.jpg",photoSource:"https://grand1934.com/",photoAlt:"https://grand1934.com/img/room/standard/sty-standard-triple-room-ma.jpg",photoAltSource:"https://grand1934.com/accommodation/standard/standard-triple-room/",roomType:"別館 Standard Triple｜3 張單人床",roomSizes:[{"area":41}],roomSizeSource:"https://grand1934.com/accommodation/standard/standard-triple-room/",facilities:"Wi‑Fi、冰箱、加濕空氣清淨機；洗衣：付費送洗",ico:"🏙️"},
@@ -136,7 +138,7 @@ const noCarNotice={
  B:'全程不租車。6/15 美瑛／富良野搭一日巴士；6/17 參加積丹神威岬季節性巴士。2027 年班次與開團狀態都需確認。',
  C:'全程不租車。6/15 留在札幌近郊慢遊、下午留白；6/17 定山溪搭河童 Liner 或一般巴士。'
 };
-const railEstimate={0:{A:5500,B:4400,C:3700},1:{A:2900,B:2800,C:2500},2:{A:1800,B:1800,C:1800}};
+const railEstimate={0:{A:5800,B:4700,C:4000},1:{A:3200,B:3100,C:2800},2:{A:2100,B:2100,C:2100}};
 const cityTransitSources=[
  ['札幌市地鐵時刻','https://www.city.sapporo.jp/st/s110/113189.html'],
  ['藻岩山纜車交通','https://www.sapporo.travel/spot/facility/mount_moiwayama/']
@@ -173,10 +175,10 @@ function readTripUrl(){
  const flight=params.get('flight');
  state.plan=['A','B','C'].includes(plan)?plan:'A';
  state.car=/^[0-2]$/.test(car)?Number(car):0;
- state.day=/^[1-7]$/.test(day)?Number(day)-1:0;
+ state.day=/^[1-9]$/.test(day)?Number(day)-1:0;
  const linkedTime=params.get('flightTime');
  // Older shared links include the route, rental days and day but omit the default (late) flight.
- const legacyLink=!params.has('flight') && ['A','B','C'].includes(plan) && /^[0-2]$/.test(car) && /^[1-7]$/.test(day);
+ const legacyLink=!params.has('flight') && ['A','B','C'].includes(plan) && /^[0-2]$/.test(car) && /^[1-9]$/.test(day);
  let preset=flight;
  let time=linkedTime;
  if(!validFlightTime(linkedTime) && !Object.hasOwn(FLIGHT_OPTIONS,flight) && !legacyLink){
@@ -190,7 +192,7 @@ function readTripUrl(){
  fitCarToPlan();
  // During the trip, open on today's page unless the link names a day.
  const today=tripDayIndex();
- if(today>=0&&!/^[1-7]$/.test(day))state.day=today;
+ if(today>=0&&!/^[1-9]$/.test(day))state.day=today;
 }
 // Plan C only needs one rental day, so "rent 2 days" falls back to 1.
 function fitCarToPlan(){if(state.plan==='C'&&state.car===2)state.car=1;}
@@ -200,8 +202,8 @@ function tripDayIndex(){
  const override=new URLSearchParams(location.search).get('today');
  const now=/^\d{4}-\d{2}-\d{2}$/.test(override||'')?new Date(override+'T12:00:00+09:00'):new Date(Date.now());
  const ymd=new Date(now.getTime()+9*3600000).toISOString().slice(0,10);
- const i=Math.round((Date.parse(ymd)-Date.parse('2027-06-12'))/86400000);
- return i>=0&&i<7?i:-1;
+ const i=Math.round((Date.parse(ymd)-Date.parse('2027-06-11'))/86400000);
+ return i>=0&&i<9?i:-1;
 }
 function setFlight(preset,time=''){
  state.flightTime=validFlightTime(time)?time:'';
@@ -289,10 +291,10 @@ const DAY_PHOTO_LABELS={
  jozankei:'定山溪溫泉與豐平川'
 };
 function getDay(i){
- if(i===6)return departureDay(state.flight,state.flightTime);
- if(i===3&&state.plan==='C')return slowDayC;
- if(state.car===0)return i===3?noCarDayFour:i===5?noCarDaySix[state.plan]:baseDays[i];
- if(i===5){
+ if(i===8)return departureDay(state.flight,state.flightTime);
+ if(i===4&&state.plan==='C')return slowDayC;
+ if(state.car===0)return i===4?noCarDayFour:i===6?noCarDaySix[state.plan]:baseDays[i];
+ if(i===6){
   if(state.plan==='B'&&state.car===1)return noCarDaySix.B;
   if(state.plan==='C')return variations.C.day6[2];
   return variations[state.plan].day6[state.car];
@@ -333,7 +335,7 @@ function renderControls(){
  renderHotels();
  renderBudget();
 }
-function renderMap(){let v=variations[state.plan];$('#mapTitle').textContent='PLAN '+state.plan+'｜'+v.label;$('#mapDesc').textContent=v.intro;let r=state.car===0?noCarRoutes[state.plan]:state.car===1?v.route1:v.route2;$('#mapLines').innerHTML=r.map((x,i)=>`<div class="map-route"><strong>${i===0?'6/15｜'+getDay(3).title:'6/17｜'+getDay(5).title}</strong><p>${clean(x)}</p></div>`).join('');$('#mapLink').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(getDay(5).geo);
+function renderMap(){let v=variations[state.plan];$('#mapTitle').textContent='PLAN '+state.plan+'｜'+v.label;$('#mapDesc').textContent=v.intro;let r=state.car===0?noCarRoutes[state.plan]:state.car===1?v.route1:v.route2;$('#mapLines').innerHTML=r.map((x,i)=>`<div class="map-route"><strong>${i===0?'6/15｜'+getDay(4).title:'6/17｜'+getDay(6).title}</strong><p>${clean(x)}</p></div>`).join('');$('#mapLink').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(getDay(6).geo);
  const map={sapporo:[318,300,'札幌'],furano:[486,207,'富良野'],biei:[487,158,'美瑛'],blue:[539,177,'青池'],otaru:[251,279,'小樽'],yoichi:[201,265,'余市'],shakotan:[144,205,'積丹'],shikotsu:[323,355,'支笏湖'],noboribetsu:[236,388,'登別'],jozankei:[258,336,'定山溪']};
  let names=state.plan==='C'?['sapporo','otaru']:['sapporo','furano','biei','blue','otaru'];if(state.plan==='A')names.push('noboribetsu',...(state.car===2?['shikotsu']:[]));if(state.plan==='B')names.push('yoichi','shakotan');if(state.plan==='C')names.push('jozankei',...(state.car>=1?['shikotsu']:[]));names=[...new Set(names)];$('#mapPoints').innerHTML=names.map((n,i)=>{const [x,y,t]=map[n];return `<g><circle cx="${x}" cy="${y}" r="${n==='sapporo'?12:8}" fill="${n==='sapporo'?'#d97249':'#176b88'}" stroke="#fff" stroke-width="3"/><text x="${x+13}" y="${y-8}" font-family="sans-serif" font-size="14" font-weight="700" fill="#213b4a" paint-order="stroke" stroke="#e7efee" stroke-width="4">${t}</text></g>`}).join('');const path=state.plan==='C'?[map.sapporo]:[map.sapporo,map.furano,map.biei,map.blue,map.sapporo];$('#mapRoutes').setAttribute('stroke-dasharray',state.car===0?'8 10':'none');if(state.plan==='C'){path.push(map.jozankei,...(state.car>=1?[map.shikotsu]:[]),map.sapporo)}else if(state.car===2){let more=state.plan==='A'?['shikotsu','noboribetsu']:['yoichi','shakotan'];path.push(...more.map(n=>map[n]),map.sapporo)}$('#mapRoutes').setAttribute('d','M'+path.map(([x,y])=>x+' '+y).join(' L'));window.dispatchEvent(new CustomEvent('hokkaido:routechange',{detail:{plan:state.plan,car:state.car}}));}
 function selectDay(day){
@@ -352,7 +354,7 @@ function renderDays(){
   };
  }
  const day=getDay(state.day);
- $('#dayDate').textContent='DAY '+String(state.day+1).padStart(2,'0')+' / 2027.06.'+(12+state.day);
+ $('#dayDate').textContent='DAY '+String(state.day+1).padStart(2,'0')+' / 2027.06.'+(11+state.day);
  $('#dayTransport').textContent=day.transport;
  $('#dayTitle').textContent=day.title;
  $('#dayDesc').textContent=day.desc;
@@ -376,7 +378,7 @@ function renderDayPhoto(key){
  image.src=src;
 }
 function renderFlightSwitch(){
- $('#flightSwitch').hidden=state.day!==6;
+ $('#flightSwitch').hidden=state.day!==8;
  for(const button of $$('[data-flight]')){
   const selected=button.dataset.flight===state.flight;
   button.classList.toggle('active',selected);
@@ -427,12 +429,12 @@ function updateRoomFields(threePeople){
 }
 function lodgingCost(people){
  const firstRoom=value('room');
- if(people!==3)return Math.ceil(people/2)*6*firstRoom;
+ if(people!==3)return Math.ceil(people/2)*8*firstRoom;
 
  const secondRoom=$('#roomSecond').value===''?firstRoom:value('roomSecond');
- const twoRooms=6*(firstRoom+secondRoom);
- const triple=$('#roomTriple').value===''?null:6*value('roomTriple');
- $('#roomComparison').textContent='六晚住宿｜一間三人房 '+(triple===null?'待輸入房價':money(triple))+'｜兩間房 '+money(twoRooms);
+ const twoRooms=8*(firstRoom+secondRoom);
+ const triple=$('#roomTriple').value===''?null:8*value('roomTriple');
+ $('#roomComparison').textContent='八晚住宿｜一間三人房 '+(triple===null?'待輸入房價':money(triple))+'｜兩間房 '+money(twoRooms);
  return $('#roomMode').value==='triple'?triple:twoRooms;
 }
 
@@ -451,7 +453,7 @@ function renderBudget(){
   $('#budgetParts').replaceChildren();
   return;
  }
- const flight=value('flight'), food=value('food')*7, rail=value('rail');
+ const flight=value('flight'), food=value('food')*9, rail=value('rail');
  const rental=value('car')*state.car, activity=value('activity'), other=value('other');
  const lodging=lodgingCost(people);
  const total=people*(flight+food+rail+activity+other)+(lodging??0)+rental;
@@ -459,12 +461,12 @@ function renderBudget(){
 
  $('#perCost').textContent=lodging===null?'—':money(total/people);
  $('#allCost').textContent=lodging===null?'輸入三人房每晚房價後顯示全團預算':`${people} 人全團總預算　${money(total)}`;
- const parts=[['機票',flight],['六晚住宿分攤',lodgingPerPerson],['7 天餐飲',food],['大眾運輸',rail],['租車分攤',rental/people],['景點體驗',activity],['其他預備費',other]];
+ const parts=[['機票',flight],['八晚住宿分攤',lodgingPerPerson],['9 天餐飲',food],['大眾運輸',rail],['租車分攤',rental/people],['景點體驗',activity],['其他預備費',other]];
  $('#budgetParts').innerHTML=parts.map(([label,amount])=>`<div><span>${label}</span><b>${amount===null?'待輸入房價':money(amount)}</b></div>`).join('');
  saveBudget();
 }
-function copyDay(){let d=getDay(state.day),t=`2027/6/${12+state.day} ${d.title}\n交通：${d.transport}\n`+d.stops.map(a=>a.join('｜')).join('\n')+'\n注意：'+d.note;const cb=()=>{let btn=$('#copyDay');btn.textContent='已複製 ✓';setTimeout(()=>btn.textContent='複製當日行程　⧉',1500)};if(navigator.clipboard?.writeText){navigator.clipboard.writeText(t).then(cb).catch(()=>fallback(t,cb))}else fallback(t,cb)}function fallback(t,cb){let inp=document.createElement('textarea');document.body.appendChild(inp);inp.value=t;inp.select();document.execCommand('copy');inp.remove();cb()}
-function exportJson(){const ds=dates.map((date,i)=>({day:i+1,date,...getDay(i)}));let content=JSON.stringify({destination:'札幌・北海道',dates:'2027/06/12 - 2027/06/18',plan:state.plan,carRentalDays:state.car,days:ds,hotels,notice:'規劃參考，非即時房價、班次或活動預約資訊'},null,2);let url=URL.createObjectURL(new Blob([content],{type:'application/json;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='Sapporo-2027-7D6N-'+state.plan+'-'+state.car+'day.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
+function copyDay(){let d=getDay(state.day),t=`2027/6/${11+state.day} ${d.title}\n交通：${d.transport}\n`+d.stops.map(a=>a.join('｜')).join('\n')+'\n注意：'+d.note;const cb=()=>{let btn=$('#copyDay');btn.textContent='已複製 ✓';setTimeout(()=>btn.textContent='複製當日行程　⧉',1500)};if(navigator.clipboard?.writeText){navigator.clipboard.writeText(t).then(cb).catch(()=>fallback(t,cb))}else fallback(t,cb)}function fallback(t,cb){let inp=document.createElement('textarea');document.body.appendChild(inp);inp.value=t;inp.select();document.execCommand('copy');inp.remove();cb()}
+function exportJson(){const ds=dates.map((date,i)=>({day:i+1,date,...getDay(i)}));let content=JSON.stringify({destination:'札幌・北海道',dates:'2027/06/11 - 2027/06/19',plan:state.plan,carRentalDays:state.car,days:ds,hotels,notice:'規劃參考，非即時房價、班次或活動預約資訊'},null,2);let url=URL.createObjectURL(new Blob([content],{type:'application/json;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='Sapporo-2027-9D8N-'+state.plan+'-'+state.car+'day.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
 function init(){
  readTripUrl();
  for(const [id,photo] of [['tourA','bluepond'],['tourB','otaru'],['tourC','flowers'],['storyImg','bluepond']]){

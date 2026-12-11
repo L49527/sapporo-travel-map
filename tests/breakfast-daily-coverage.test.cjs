@@ -21,7 +21,7 @@ const zones=readLiteral(guide,'const MEAL_ZONE=');
 const breakfasts=[...meals,...extra].filter(p=>p.meal==='breakfast');
 const byId=new Map(breakfasts.map(p=>[p.id,p]));
 
-for(const key of ['0','1','2','3','4','5','5A','5B','5C','6']){
+for(const key of ['0','1','2','3','4','5','6','6A','6B','6C','7','8']){
  test('Day '+key+' offers at least three distinct breakfast candidates',()=>{
   const ids=roster[key];
   assert.ok(Array.isArray(ids),'missing breakfast roster for '+key);
@@ -37,7 +37,7 @@ for(const key of ['0','1','2','3','4','5','5A','5B','5C','6']){
 }
 
 test('breakfast rotation avoids back-to-back repeats',()=>{
- const days=['1','2','3','4','5','6'];
+ const days=['1','2','3','4','5','6','7','8'];
  for(let i=1;i<days.length;i++){
   const previous=new Set(roster[days[i-1]]);
   const current=roster[days[i]];
@@ -45,13 +45,13 @@ test('breakfast rotation avoids back-to-back repeats',()=>{
  }
 });
 
-test('each breakfast venue appears at most twice across the six mornings',()=>{
+test('each breakfast venue appears at most three times across the eight mornings',()=>{
  const appearances=new Map();
- for(const day of ['1','2','3','4','5','6']){
+ for(const day of ['1','2','3','4','5','6','7','8']){
   for(const id of roster[day])appearances.set(id,(appearances.get(id)||0)+1);
  }
  for(const [id,count] of appearances){
-  assert.ok(count<=2,id+' appears '+count+' times');
+  assert.ok(count<=3,id+' appears '+count+' times');
  }
 });
 

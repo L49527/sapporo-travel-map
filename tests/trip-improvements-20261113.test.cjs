@@ -8,10 +8,10 @@ const root=path.resolve(__dirname,'..');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const {closedStatus,tripWeekday}=require('../js/closed-day.js');
 
-test('trip weekdays start on Saturday 2027-06-12',()=>{
- assert.equal(tripWeekday(0),6);
- assert.equal(tripWeekday(3),2);
- assert.equal(tripWeekday(5),4);
+test('trip weekdays start on Friday 2027-06-11',()=>{
+ assert.equal(tripWeekday(0),5);
+ assert.equal(tripWeekday(4),2);
+ assert.equal(tripWeekday(6),4);
 });
 
 test('closedStatus reads single days, lists, ranges and nth-week closures',()=>{
@@ -30,7 +30,7 @@ test('Plan B lunch on Thursday 6/17 flags the three closed Shakotan shops',()=>{
  const sandbox={window:{}};
  vm.runInNewContext(read('js/dining-catalog.js'),sandbox);
  const {catalog,roster}=sandbox.window.HOKKAIDO_DINING;
- const closed=Array.from(roster['5B'].lunch).filter(id=>closedStatus(catalog[id]?.hours,tripWeekday(5))==='closed');
+ const closed=Array.from(roster['6B'].lunch).filter(id=>closedStatus(catalog[id]?.hours,tripWeekday(6))==='closed');
  assert.deepEqual(closed.sort(),['shakotanFuji','shakotanNakamuraya','shakotanSugino']);
 });
 
@@ -46,10 +46,10 @@ function loadItinerary(url='/',saved={}){
  return ctx;
 }
 
-test('6/18 has four departure periods and keeps city shopping for late flights',()=>{
+test('6/19 has four departure periods and keeps city shopping for late flights',()=>{
  const ctx=loadItinerary();
  const titles={};
- for(const f of ['early','noon','afternoon','late']){ctx.state.flight=f;titles[f]=ctx.getDay(6);}
+ for(const f of ['early','noon','afternoon','late']){ctx.state.flight=f;titles[f]=ctx.getDay(8);}
  assert.equal(titles.early.flight,'early');
  assert.equal(titles.noon.flight,'noon');
  assert.equal(titles.afternoon.flight,'afternoon');
@@ -66,22 +66,22 @@ test('departure time determines local airport targets, including previous-day tr
   ['11:00','noon','08:00 前','07:00 前'],
   ['14:00','afternoon','11:00 前','10:00 前'],
   ['16:00','late','13:00 前','12:00 前'],
-  ['01:10','early','6/17 22:10 前','6/17 21:10 前']
+  ['01:10','early','6/18 22:10 前','6/18 21:10 前']
  ];
  for(const [time,preset,arrival,transfer] of cases){
   ctx.state.flightTime=time;
-  const day=ctx.getDay(6);
+  const day=ctx.getDay(8);
   assert.equal(day.flight,preset);
   assert.equal(day.stops.find(s=>s[1]==='抵達國際線航廈')[0],arrival);
   assert.equal(day.stops.find(s=>s[1]==='離開札幌、前往新千歲機場')[0],transfer);
  }
  ctx.state.flightTime='';
- assert.equal(ctx.getDay(6).stops.find(s=>s[1]==='抵達國際線航廈')[0],'起飛前至少 3 小時');
+ assert.equal(ctx.getDay(8).stops.find(s=>s[1]==='抵達國際線航廈')[0],'起飛前至少 3 小時');
 });
 
 test('shared flight choices override the recipient’s previously saved time',()=>{
  const sender=loadItinerary();
- Object.assign(sender.state,{day:6,flight:'late'});
+ Object.assign(sender.state,{day:8,flight:'late'});
  const saved={sapporo2027_flight_v1:'early',sapporo2027_flight_time:'10:00'};
  const late=loadItinerary(sender.tripShareUrl(),saved);
  late.readTripUrl();
@@ -93,12 +93,12 @@ test('shared flight choices override the recipient’s previously saved time',()
  exact.readTripUrl();
  assert.equal(exact.state.flight,'afternoon');
  assert.equal(exact.state.flightTime,'15:20');
- assert.equal(exact.state.day,6);
+ assert.equal(exact.state.day,8);
 
- const legacy=loadItinerary('?plan=C&car=0&day=7',saved);
+ const legacy=loadItinerary('?plan=C&car=0&day=9',saved);
  legacy.readTripUrl();
  assert.equal(legacy.state.flight,'late');
- const unshared=loadItinerary('?day=7',saved);
+ const unshared=loadItinerary('?day=9',saved);
  unshared.readTripUrl();
  assert.equal(unshared.state.flightTime,'10:00');
 });
@@ -108,12 +108,12 @@ test('Plan C keeps 6/15 in Sapporo in every transport mode; A and B still go to 
  for(const car of [0,1,2]){
   ctx.state.car=car;
   ctx.state.plan='C';
-  const day=ctx.getDay(3);
+  const day=ctx.getDay(4);
   assert.doesNotMatch(JSON.stringify([day.title,day.stops]),/美瑛|富良野|青池/);
   assert.deepEqual(Array.from(day.landmarks,([name])=>name),['白色戀人公園','大通公園','藻岩山纜車山麓站']);
   for(const plan of ['A','B']){
    ctx.state.plan=plan;
-   assert.match(JSON.stringify(ctx.getDay(3)),/美瑛|青池/);
+   assert.match(JSON.stringify(ctx.getDay(4)),/美瑛|青池/);
   }
  }
 });
@@ -121,8 +121,8 @@ test('Plan C keeps 6/15 in Sapporo in every transport mode; A and B still go to 
 test('Plan B with one rental day uses the same Shakotan bus route as no-car',()=>{
  const ctx=loadItinerary();
  ctx.state.plan='B';
- ctx.state.car=0;const noCar=ctx.getDay(5);
- ctx.state.car=1;const rental1=ctx.getDay(5);
+ ctx.state.car=0;const noCar=ctx.getDay(6);
+ ctx.state.car=1;const rental1=ctx.getDay(6);
  assert.equal(rental1,noCar);
  assert.doesNotMatch(JSON.stringify(rental1),/尚未確認 2027 年 6\/17/);
 });
@@ -139,5 +139,5 @@ test('page wires the flight switch, today button and closed-day helper',()=>{
  assert.match(html,/id="todayBtn"/);
  assert.ok(html.indexOf('./js/closed-day.js')<html.indexOf('./js/food-guide.js'),'closed-day.js must load before food-guide.js');
  assert.doesNotMatch(html,/點選左側日期/);
- assert.match(read('sw.js'),/"\.\/js\/closed-day\.js"/);
+ assert.match(read('sw.js'),/"\.\/js\/closed-day\.js(?:\?v=[^"]+)?"/);
 });

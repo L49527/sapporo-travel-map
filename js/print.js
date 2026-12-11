@@ -36,7 +36,7 @@
   removePrintDocument();
   const content=document.createElement('section');
   content.id='printDocument';
-  const scope=allDays?'完整七天':'當日行程';
+  const scope=allDays?'完整九天':'當日行程';
   const indexes=allDays?dates.map((_,index)=>index):[state.day];
   const rental=state.car===0?'全程大眾運輸':`租車 ${state.car} 天`;
   content.innerHTML=`<header class="print-cover">

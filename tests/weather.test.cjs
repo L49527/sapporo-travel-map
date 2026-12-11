@@ -16,14 +16,15 @@ test('forecast uses each actual destination, Celsius, metres per second, and Jap
  assert.equal(w.japanDate(Date.parse('2027-06-11T16:00:00Z')),'2027-06-12');
 });
 test('destinations follow slow C and one/two-day car variants',()=>{
- assert.deepEqual(w.locationsFor({day:3,plan:'C',car:0}),['sapporo']);
- assert.deepEqual(w.locationsFor({day:3,plan:'A',car:0}),['furano','biei']);
- assert.deepEqual(w.locationsFor({day:5,plan:'A',car:1}),['noboribetsu']);
- assert.deepEqual(w.locationsFor({day:5,plan:'A',car:2}),['shikotsu','noboribetsu']);
- assert.deepEqual(w.locationsFor({day:5,plan:'C',car:0}),['jozankei']);
- assert.deepEqual(w.locationsFor({day:5,plan:'C',car:1}),['jozankei','shikotsu']);
- assert.deepEqual(w.locationsFor({day:5,plan:'B',car:0}),['shakotan','otaru']);
- assert.equal(w.tripDate(6),'2027-06-18');
+ assert.deepEqual(w.locationsFor({day:4,plan:'C',car:0}),['sapporo']);
+ assert.deepEqual(w.locationsFor({day:4,plan:'A',car:0}),['furano','biei']);
+ assert.deepEqual(w.locationsFor({day:6,plan:'A',car:1}),['noboribetsu']);
+ assert.deepEqual(w.locationsFor({day:6,plan:'A',car:2}),['shikotsu','noboribetsu']);
+ assert.deepEqual(w.locationsFor({day:6,plan:'C',car:0}),['jozankei']);
+ assert.deepEqual(w.locationsFor({day:6,plan:'C',car:1}),['jozankei','shikotsu']);
+ assert.deepEqual(w.locationsFor({day:6,plan:'B',car:0}),['shakotan','otaru']);
+ assert.equal(w.tripDate(0),'2027-06-11');
+ assert.equal(w.tripDate(8),'2027-06-19');
 });
 test('matches exact date, never reuses recent weather for a distant trip',()=>{
  assert.equal(w.selectForecast(entry(),'2027-06-12',now).kind,'forecast');

@@ -115,7 +115,11 @@
    if(touchStart===null)return;
    const distance=event.changedTouches[0].clientX-touchStart;
    touchStart=null;
-   if(Math.abs(distance)>55)select(current+(distance<0?1:-1));
+   if(Math.abs(distance)>55){
+     const base=current>=photos.length?0:current;
+     const step=distance<0?1:-1;
+     select((base+step+photos.length)%photos.length);
+   }
  },{passive:true});
  const onMotionChange=()=>{updateProgress();scheduleNext();};
  if(reduced.addEventListener)reduced.addEventListener('change',onMotionChange);

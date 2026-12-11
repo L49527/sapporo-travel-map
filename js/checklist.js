@@ -3,8 +3,8 @@
 const STORE='sapporo2027_checklist_v1';
 const categories=[
 {id:'booking',icon:'✈',name:'預訂與確認',en:'Reservations',tasks:[
- ['flight','確認 2027/6/12–18 來回航班與行李額度','記下新千歲抵達與回程時間；確認托運行李與座位。','出發前 1～3 個月'],
- ['hotel','確認札幌住宿 6 晚與入住資訊','保存飯店地址、訂房確認信和取消期限。','出發前 1～3 個月'],
+ ['flight','確認 2027/6/11–19 來回航班與行李額度','記下新千歲抵達與回程時間；確認托運行李與座位。','出發前 1～3 個月'],
+ ['hotel','確認札幌住宿 8 晚與入住資訊','保存飯店地址、訂房確認信和取消期限。','出發前 1～3 個月'],
  ['festival','確認 6/13 與 6/16 祭典活動時段','再次查 YOSAKOI 與北海道神宮祭最新公布資訊。','出發前 2～4 週'],
  ['spots','檢查景點營業、花況及溫泉日歸入浴時間','6 月中旬不是傳統薰衣草田盛開期；景點與季節性設施可能調整。','出發前 1～2 週'],
  ['weather','下載備用雨天路線、查看官方天氣預報','尤其積丹神威岬可能受強風影響；山區與札幌市區溫差明顯。','出發前 3 天'],
@@ -58,8 +58,8 @@ const categories=[
  ['taxrefundmethod','在店家完成退款方式登記','每家店或受託退稅業者的收款方式與時間可能不同。','購物當天'],
  ['taxgoods','完整保存所有欲退稅商品與交易憑證','不要在日本境內消耗欲退稅的食品、飲料、化妝品；同筆交易漏帶商品可能整筆無法退稅。','出境前 1 天'],
  ['tax90days','確認購買後 90 天內完成日本海關確認','要在購買日起 90 天內離境驗證並攜商品出境。','返台前 1 天'],
- ['taxbeforecheckin','新千歲機場先做免稅海關確認，再托運行李','國際線出發大廳辦理；可用免稅終端或指定 Wi-Fi 區域的 Visit Japan Web，依現場要求出示商品。','6/18 回程當天','https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html'],
- ['taxbuffertime','返台當日額外預留退稅查驗時間','退稅查驗若要求開箱或檢查，不可因趕時間直接跳過；避開最後一刻。','6/18 回程當天']
+ ['taxbeforecheckin','新千歲機場先做免稅海關確認，再托運行李','國際線出發大廳辦理；可用免稅終端或指定 Wi-Fi 區域的 Visit Japan Web，依現場要求出示商品。','6/19 回程當天','https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html'],
+ ['taxbuffertime','返台當日額外預留退稅查驗時間','退稅查驗若要求開箱或檢查，不可因趕時間直接跳過；避開最後一刻。','6/19 回程當天']
 ]},
 {id:'return',icon:'↺',name:'返台注意事項',en:'Returning to Taiwan',tasks:[
  ['ban','確認農畜產品、鮮果與食品入境限制','豬肉及部分動物產品、鮮果等可能禁止攜入；有疑慮先詢問檢疫人員。','返台前 1 天','https://www.aphia.gov.tw/ws.php?id=10719'],
@@ -100,11 +100,11 @@ function render(){const root=$('checklistCategories');const focusId=document.act
  card.append(body);root.append(card);}
  summarize();if(focusId){const input=Array.from(root.querySelectorAll('[data-task-id]')).find(e=>e.dataset.taskId===focusId);if(input)input.focus({preventScroll:true});}
 }
-function countdown(){const diff=new Date('2027-06-12T00:00:00+09:00')-Date.now();const days=Math.ceil(diff/86400000);$('checklistCountdown').textContent=days>0?String(days).padStart(3,'0'):days===0?'TODAY':'✓';$('checklistCountdownText').textContent=days>0?'天後出發 · DAYS TO GO':days===0?'今天出發！':'旅行日期已過';}
+function countdown(){const diff=new Date('2027-06-11T00:00:00+09:00')-Date.now();const days=Math.ceil(diff/86400000);$('checklistCountdown').textContent=days>0?String(days).padStart(3,'0'):days===0?'TODAY':'✓';$('checklistCountdownText').textContent=days>0?'天後出發 · DAYS TO GO':days===0?'今天出發！':'旅行日期已過';}
 $('checklistIncomplete').addEventListener('click',()=>{onlyPending=!onlyPending;$('checklistIncomplete').setAttribute('aria-pressed',onlyPending?'true':'false');if(onlyPending)categories.forEach(c=>expanded.add(c.id));render();});
 $('checklistCustomForm').addEventListener('submit',ev=>{ev.preventDefault();const i=$('checklistCustomInput'),v=i.value.trim();if(!v)return;const id='u_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,9);saved.custom.push({id,text:v.slice(0,90)});i.value='';expanded.add('custom');persist();render();i.focus();});
 $('checklistReset').addEventListener('click',()=>{if(!confirm('要清除所有已勾選的完成紀錄嗎？自訂待辦文字會保留。'))return;saved.done={};persist();render();});
-$('checklistExport').addEventListener('click',()=>{const payload={format:'sapporo-checklist',version:1,trip:'2027-06-12',created:new Date().toISOString(),done:saved.done,custom:saved.custom};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='札幌2027_行前準備清單.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('checklistExport').addEventListener('click',()=>{const payload={format:'sapporo-checklist',version:1,trip:'2027-06-11',created:new Date().toISOString(),done:saved.done,custom:saved.custom};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='札幌2027_行前準備清單.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 $('checklistImportBtn').addEventListener('click',()=>$('checklistImport').click());
 $('checklistImport').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>1000000)throw new Error('檔案過大');const obj=JSON.parse(await f.text());if(obj.format!=='sapporo-checklist'||obj.version!==1||!obj.done||typeof obj.done!=='object'||!Array.isArray(obj.custom))throw new Error('不是此網站的清單檔案');if(!confirm('要用匯入紀錄覆蓋目前清單勾選與自訂事項嗎？'))return;const allowed=new Set(categories.flatMap(c=>c.tasks.map(t=>t[0])));saved.custom=obj.custom.filter(x=>x&&typeof x.id==='string'&&x.id.startsWith('u_')&&typeof x.text==='string').slice(0,100).map(x=>({id:x.id.slice(0,80),text:x.text.slice(0,90)}));saved.custom.forEach(x=>allowed.add(x.id));saved.done={};Object.entries(obj.done).forEach(([id,v])=>{if(allowed.has(id)&&v===true)saved.done[id]=true;});persist();render();alert('行前準備清單已匯入。');}catch(err){alert('無法匯入：'+err.message);}finally{e.target.value='';}});
 window.addEventListener('hokkaido:routechange',event=>{

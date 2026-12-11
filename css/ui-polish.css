@@ -1,0 +1,281 @@
+/* UI/UX Pro Max polish & 60fps editorial animations for HOKKAIDO 2027.
+   Loaded after site/feature styles and before print.css.
+   Does not alter interaction-effects.css contracts. */
+
+/* 1. Top reading progress bar & elevated sticky header */
+.read-progress {
+  position: fixed;
+  top: var(--cover-nav-height, 64px);
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 101;
+  pointer-events: none;
+  background: transparent;
+}
+.read-progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #a1503c;
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+body > .topnav {
+  transition: background 220ms ease, box-shadow 220ms ease;
+}
+body > .topnav.is-scrolled {
+  background: rgba(247, 246, 241, .98);
+  box-shadow: 0 4px 18px rgba(18, 45, 42, .11);
+}
+
+.main-links a {
+  position: relative;
+  padding-block: 4px;
+}
+.main-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #a1503c;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(.22, 1, .36, 1);
+}
+.main-links a:hover,
+.main-links a.is-active {
+  color: #a1503c;
+}
+.main-links a:hover::after,
+.main-links a.is-active::after {
+  transform: scaleX(1);
+}
+@media (hover: hover) {
+  .main-links a:hover {
+    border-bottom: 0 !important;
+  }
+}
+@media (max-width: 1250px) {
+  .main-links a::after {
+    display: none;
+  }
+  .main-links a.is-active {
+    color: #a1503c;
+    font-weight: 700;
+  }
+}
+
+/* 2. Cover subtle Ken Burns & scroll cue */
+html.motion-on .hero-sapporo .cover-photo.is-current {
+  animation: ui-ken-burns 6500ms ease-out forwards;
+}
+html.motion-on .hero-sapporo.is-paused .cover-photo.is-current {
+  animation-play-state: paused;
+}
+@keyframes ui-ken-burns {
+  from { transform: scale(1.01); }
+  to { transform: scale(1.06); }
+}
+
+html.motion-on .hero-scroll span {
+  display: inline-block;
+  animation: ui-scroll-cue 2200ms ease-in-out infinite;
+}
+@keyframes ui-scroll-cue {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* 3. Day switch transition & staggered timeline entry */
+html.motion-on .day-content.is-switching .day-info h3,
+html.motion-on .day-content.is-switching .day-info .desc {
+  animation: ui-day-head 280ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes ui-day-head {
+  from { opacity: .25; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html.motion-on .time-step.is-day-enter {
+  animation: ui-step-enter 320ms cubic-bezier(.22, 1, .36, 1) backwards;
+  animation-delay: calc(var(--step-index, 0) * 35ms);
+}
+@keyframes ui-step-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html.motion-on .day-img img.is-photo-swap {
+  animation: ui-photo-swap 380ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes ui-photo-swap {
+  from { opacity: .45; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* 4. Smooth details accordion & checklist micro-feedback */
+@supports (interpolate-size: allow-keywords) {
+  .weather-panel,
+  .weather-sub,
+  .refund-extra {
+    interpolate-size: allow-keywords;
+  }
+  .weather-panel::details-content,
+  .weather-sub::details-content,
+  .refund-extra::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    transition: block-size 260ms cubic-bezier(.22, 1, .36, 1),
+      opacity 220ms ease,
+      content-visibility 260ms allow-discrete;
+  }
+  .weather-panel[open]::details-content,
+  .weather-sub[open]::details-content,
+  .refund-extra[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
+html.motion-on .checklist-task input:checked {
+  animation: ui-check-pop 240ms cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes ui-check-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* 5. Card media gentle zoom & offline SVG route dash flow */
+@media (hover: hover) and (pointer: fine) {
+  .tour-card > img,
+  .highlight-card > img,
+  .dd-pick .dd-photo img {
+    transition: transform 340ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .tour-card:hover > img,
+  .highlight-card:hover > img,
+  .dd-pick:hover .dd-photo img {
+    transform: scale(1.04);
+  }
+}
+
+html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
+  animation: ui-route-flow 24s linear infinite;
+}
+@keyframes ui-route-flow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -180; }
+}
+
+/* 6. WCAG AA contrast refinement, tabular numerals, mobile day-nav & Back-to-Top */
+.hotel .en,
+.dd-summary,
+.dd-eyebrow,
+.checklist-task-help,
+.budget-field small,
+.checklist-save,
+.dd-collection-heading > span {
+  color: #55645c !important;
+}
+
+#perCost,
+#allCost,
+.budget-breakdown b,
+#checklistCountdown,
+#checklistPct,
+#checklistCount {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 840px) {
+  .day-sidebar {
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .day-nav {
+    scroll-snap-align: center;
+  }
+}
+
+.back-to-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9997;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .24);
+  background: #253f35;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 6px 18px rgba(15, 35, 31, .24);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 220ms ease,
+    transform 220ms cubic-bezier(.22, 1, .36, 1),
+    background 180ms ease,
+    bottom 200ms ease;
+}
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.back-to-top.has-today-btn {
+  bottom: 70px;
+}
+.back-to-top:hover {
+  background: #a1503c;
+}
+.back-to-top:focus-visible {
+  outline: 3px solid #c87e51 !important;
+  outline-offset: 3px !important;
+}
+
+/* Reduced motion & print safeguards */
+@media (prefers-reduced-motion: reduce) {
+  .read-progress > span,
+  body > .topnav,
+  .main-links a::after,
+  .tour-card > img,
+  .highlight-card > img,
+  .dd-pick .dd-photo img,
+  .back-to-top,
+  .weather-panel::details-content,
+  .weather-sub::details-content,
+  .refund-extra::details-content {
+    transition: none !important;
+  }
+  html.motion-on .hero-sapporo .cover-photo.is-current,
+  html.motion-on .hero-scroll span,
+  html.motion-on .day-content.is-switching .day-info h3,
+  html.motion-on .day-content.is-switching .day-info .desc,
+  html.motion-on .time-step.is-day-enter,
+  html.motion-on .day-img img.is-photo-swap,
+  html.motion-on .checklist-task input:checked,
+  html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+@media print {
+  .read-progress,
+  .back-to-top {
+    display: none !important;
+  }
+}
