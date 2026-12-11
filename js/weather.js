@@ -15,16 +15,16 @@
  };
  function locationsFor({day=0,plan='A',car=0}){
   if(day===0)return ['sapporo','chitose'];
-  if(day===2)return ['otaru','yoichi'];
-  if(day===3)return plan==='C'?['sapporo']:['furano','biei'];
-  if(day===5){
+  if(day===3)return ['otaru','yoichi'];
+  if(day===4)return plan==='C'?['sapporo']:['furano','biei'];
+  if(day===6){
    if(plan==='B')return ['shakotan','otaru'];
    if(plan==='C')return car===0?['jozankei']:['jozankei','shikotsu'];
    return car===2?['shikotsu','noboribetsu']:['noboribetsu'];
   }
-  return day===6?['chitose','sapporo']:['sapporo'];
+  return day===8?['chitose','sapporo']:['sapporo'];
  }
- function tripDate(day){return '2027-06-'+String(12+day).padStart(2,'0');}
+ function tripDate(day){return '2027-06-'+String(11+day).padStart(2,'0');}
  function japanDate(now=Date.now()){return new Date(now+9*HOUR).toISOString().slice(0,10);}
  function validDate(value){
   return typeof value==='string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
@@ -192,7 +192,7 @@
  function packing(row,seasonal=false){
   const a=advice(row,LOCATIONS[place],seasonal);
   // Night views use a city forecast; mountain conditions can differ.
-  if(selection.day===3&&selection.plan==='C')a.gear.push('藻岩山夜景用防風外套；山頂天氣另查現場公告');
+  if(selection.day===4&&selection.plan==='C')a.gear.push('藻岩山夜景用防風外套；山頂天氣另查現場公告');
   return `<div class="weather-packing"><div><h5>👕 穿什麼</h5>${a.clothes.map(x=>`<p>${escape(x)}</p>`).join('')}</div><div><h5>🎒 帶什麼</h5><ul>${a.gear.map(x=>`<li>${escape(x)}</li>`).join('')}</ul></div></div>${a.alerts.map(x=>`<p class="weather-alert">${escape(x)}</p>`).join('')}`;
  }
  function render(entry){

@@ -5,7 +5,7 @@
 (function(root){
  'use strict';
  const DAYS='日一二三四五六';
- const TRIP_START_WEEKDAY=6; // 2027-06-12 is a Saturday.
+ const TRIP_START_WEEKDAY=5; // 2027-06-11 is a Friday.
  function expand(spec){
   const out=new Set();
   for(const part of spec.split(/[・、]/)){

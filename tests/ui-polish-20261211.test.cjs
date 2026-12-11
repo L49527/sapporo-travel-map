@@ -1,0 +1,69 @@
+// Run: node --test tests/ui-polish-20261211.test.cjs
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+
+test('9-day itinerary runs 6/11 Fri through 6/19 Sat and calculates 8-night / 9-day budget', () => {
+  const ctx = {
+    document: { addEventListener() {} },
+    location: new URL('https://l49527.github.io/sapporo-travel-map/'),
+    localStorage: { getItem: () => null },
+    URL,
+    URLSearchParams
+  };
+  vm.runInNewContext(read('js/app.js') + '\nObject.assign(this,{dates,getDay,state,tripDayIndex});', ctx);
+
+  assert.equal(ctx.dates.length, 9);
+  assert.equal(ctx.dates[0], '6/11 五');
+  assert.equal(ctx.dates[8], '6/19 六');
+  assert.match(ctx.getDay(1).title, /YOSAKOI/);
+  assert.match(ctx.getDay(7).title, /採買|備案/);
+  assert.equal(ctx.getDay(8).geo, '新千歳空港');
+
+  const appSource = read('js/app.js');
+  assert.match(appSource, /Math\.ceil\(people\/2\)\*8\*firstRoom/);
+  assert.match(appSource, /value\('food'\)\*9/);
+  assert.match(appSource, /八晚住宿分攤/);
+  assert.match(appSource, /9 天餐飲/);
+});
+
+test('cover-carousel wraps touch swipes safely inside photo bounds', () => {
+  const carousel = read('js/cover-carousel.js');
+  assert.match(carousel, /\(base\+step\+photos\.length\)%photos\.length/);
+  assert.doesNotMatch(carousel, /select\(current\+\(distance<0\?1:-1\)\)/);
+});
+
+test('index.html aligns default static copy, tax-refund webp download, and polish assets', () => {
+  const html = read('index.html');
+  assert.match(html, /2027\.06\.11 — 06\.19 · 九天八夜/);
+  assert.match(html, /id="dayDate">DAY 01 \/ 2027\.06\.11</);
+  assert.match(html, /id="budgetLabel">PLAN A \/ 100% PUBLIC TRANSIT</);
+  assert.match(html, /download="日本免稅新制_2026\.webp"/);
+  assert.doesNotMatch(html, /download="日本免稅新制_2026\.png"/);
+  assert.match(html, /class="read-progress"/);
+  assert.match(html, /id="backToTop"/);
+  assert.match(html, /href="\.\/css\/ui-polish\.css\?v=20261211"/);
+  assert.match(html, /src="\.\/js\/ui-polish\.js\?v=20261211"/);
+  assert.ok(html.indexOf('./css/ui-polish.css') < html.indexOf('./css/print.css'));
+});
+
+test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches v58', () => {
+  const css = read('css/ui-polish.css');
+  const js = read('js/ui-polish.js');
+  const sw = read('sw.js');
+
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(css, /@media print/);
+  assert.match(css, /\.back-to-top\.has-today-btn/);
+  assert.match(js, /prefers-reduced-motion: reduce/);
+  assert.match(js, /beforeprint/);
+  assert.match(js, /hokkaido:daychange/);
+  assert.match(sw, /sapporo-travel-shell-v58/);
+  assert.match(sw, /"\.\/css\/ui-polish\.css\?v=20261211"/);
+  assert.match(sw, /"\.\/js\/ui-polish\.js\?v=20261211"/);
+});
