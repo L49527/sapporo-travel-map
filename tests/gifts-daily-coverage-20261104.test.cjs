@@ -18,17 +18,11 @@ const HOURS=val('const SHOP_HOURS=');
 const dayPlanZones={
  '0':['station','susukino','odori'],
  '1A':['station','odori','nijo','susukino'],
- '1B':['otaru','sakaimachi','yoichi','station','susukino','odori'],
  '2A':['asahikawa','biei','furano'],
- '2B':['asahikawa','biei','furano'],
- '3A':['tomita','furano','shikotsu'],
- '3B':['biei','tomita','furano'],
+ '3A':['tomita','furano'],
  '4A':['shikotsu','noboribetsu','toyako','station'],
- '4B':['asahikawa','station','odori','toyako'],
  '5A':['toyako','niseko','otaru','sakaimachi','yoichi'],
- '5B':['toyako','noboribetsu','station'],
  '6A':['otaru','sakaimachi','yoichi','shakotan','station','susukino'],
- '6B':['toyako','station','odori','susukino'],
  '7':['station','odori','nijo','susukino'],
  '8':['station','airport']
 };
@@ -43,8 +37,8 @@ function giftsFor(day,plan){
  ].filter(g=>g.zone&&zones.includes(g.zone));
 }
 
-test('Source lists include at least three gift candidates per day across Plan A and Plan B',()=>{
- for(const plan of ['A','B']){
+test('Source lists include at least three gift candidates per day for Plan A',()=>{
+ for(const plan of ['A']){
   for(let day=0;day<=8;day++){
    const list=giftsFor(day,plan);
    assert.ok(list.length>=3,`Plan ${plan} Day ${day} only has ${list.length} gifts`);
@@ -81,12 +75,12 @@ test('wine cheddar photo is not assigned to lavender products',()=>{
  assert.equal(specialties.s12,'farmTomitaSouvenirs.webp');
 });
 
-test('Day 3 (6/14) combines lavender gifts and retains both purchase locations across Plan A and Plan B',()=>{
+test('Day 3 (6/14) combines lavender gifts and retains both purchase locations for Plan A',()=>{
  const vm=require('node:vm');
  const start=food.indexOf('function allFor(ctx){');
  const end=food.indexOf('\n}\n\n/* Images',start)+2;
  assert.ok(start>=0&&end>start);
- for(const plan of ['A','B']){
+ for(const plan of ['A']){
   const zones=dayPlanZones['3'+plan];
   const environment={
    window:{HOKKAIDO_DINING:{roster:{}}},
@@ -102,7 +96,6 @@ test('Day 3 (6/14) combines lavender gifts and retains both purchase locations a
   assert.equal(gifts.some(g=>g.id==='gx-furano'),false);
   assert.deepEqual(Array.from(lavender[0].locations,p=>p.id),['gx-furano','s11']);
   assert.ok(gifts.some(g=>g.id==='s12'));
-  assert.equal(gifts.some(g=>g.id==='gx-shik'),plan==='A');
-  assert.equal(gifts.some(g=>g.id==='gx-biei'),plan==='B');
+  assert.equal(gifts.some(g=>g.id==='gx-shik'),false);
  }
 });

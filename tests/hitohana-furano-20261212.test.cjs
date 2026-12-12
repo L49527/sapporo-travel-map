@@ -5,11 +5,11 @@ const path=require('path');
 const root=path.join(__dirname,'..');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 
-test('HITOHANA is booked for 6/13–15 in both plans and counted in budget',()=>{
+test('HITOHANA is booked for 6/13–15 and counted in budget',()=>{
  const app=read('js/app.js');
  const html=read('index.html');
  const stays=app.slice(app.indexOf('const STAY_SCHEDULES'),app.indexOf('const FLIGHT_OPTIONS'));
- assert.equal((stays.match(/dates:'6\/13–6\/15',nights:'2 晚',city:'富良野',hotel:'Winery Hotel and Condominium HITOHANA',selected:true/g)||[]).length,2);
+ assert.equal((stays.match(/dates:'6\/13–6\/15',nights:'2 晚',city:'富良野',hotel:'Winery Hotel and Condominium HITOHANA',selected:true/g)||[]).length,1);
  assert.doesNotMatch(stays,/支笏湖溫泉畔旅館|旭川站前飯店/);
  assert.match(app,/name:"Winery Hotel and Condominium HITOHANA"/);
  assert.match(html,/id="roomBooked2"[^>]*value="15940"/);
@@ -35,4 +35,16 @@ test('OMO5 Otaru is booked for 6/16–17 in plan A and counted in budget',()=>{
  assert.match(app,/value\('roomBooked'\)\+value\('roomBooked2'\)\+value\('roomBooked3'\)/);
  assert.match(app,/小樽 OMO5 1 晚分攤/);
  assert.match(read('js/checklist.js'),/hotelOtaru/);
+});
+
+test('plan B is archived and no longer offered',()=>{
+ const app=read('js/app.js');
+ const html=read('index.html');
+ assert.doesNotMatch(html,/data-plan="B"/);
+ assert.doesNotMatch(app,/\n B:\[/);
+ assert.match(app,/state\.plan='A';/);
+ const archive=read('archive/2026-12-12-plan-b.md');
+ assert.match(archive,/減少自駕版/);
+ assert.match(archive,/STAY_SCHEDULES\.B/);
+ assert.match(read('archive/README.md'),/2026-12-12-plan-b\.md/);
 });

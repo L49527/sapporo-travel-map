@@ -482,49 +482,25 @@
         hint: '白天順逛飯店步行 5 分鐘內的札幌站核心百貨，傍晚看索朗祭；點選任一卡片即可在下方地圖定位。',
         ids: ['daimaru', 'stellar', 'tokyu', 'apia', 'tanukikoji']
       },
-      '1B': {
-        hint: '白天逛小樽堺町通玻璃與甜點（注意 18:00 打烊），傍晚搭 JR 回札幌站可順逛營業至 21:00 的 Stellar Place。',
-        ids: ['sakaimachi', 'stellar', 'tokyu', 'cocono']
-      },
       '2A': {
         hint: '自駕首日以美瑛農產選物與富良野市集補給為主，車廂空間優先留給行李。',
         ids: ['bieiSenka', 'furanoMarche']
       },
-      '2B': {
-        hint: '白天逛美瑛選果，傍晚回旭川站前可在直結的 AEON Mall 輕鬆買水果、零食與隔天車上補給。',
-        ids: ['bieiSenka', 'asahikawaAeon']
-      },
       '3A': {
-        hint: '上午逛富田農場薰衣草小物與精靈露台木屋手作，下午前往支笏湖（湖畔幾乎無商店，請先在千歲／超商買齊飲料零食）。',
-        ids: ['ningle', 'furanoMarche']
-      },
-      '3B': {
-        hint: '午後在富良野慢逛森林精靈露台手作木屋與 Furano Marche 農產市集。',
+        hint: '富良野連住日：上午逛富田農場小物，下午 Furano Marche 農產市集，傍晚精靈露台木屋手作。',
         ids: ['ningle', 'furanoMarche']
       },
       '4A': {
         hint: '溫泉移動日以登別、洞爺湖在地溫泉土產散步為主，輕巧好帶即可。',
         ids: ['onsenStreet']
       },
-      '4B': {
-        hint: '旭川還車與札幌轉乘空檔可在車站快速補給，傍晚抵達洞爺湖逛溫泉街老舖。',
-        ids: ['asahikawaAeon', 'stellar', 'onsenStreet']
-      },
       '5A': {
         hint: '途經二世谷牧場選物，下午進駐小樽：堺町通商店多在 18:00 關門，請趁入住後先逛老街、晚上再看運河夜景。',
         ids: ['nisekoMilk', 'sakaimachi']
       },
-      '5B': {
-        hint: '洞爺湖連住慢遊日，悠閒逛湖畔雕刻公園與溫泉街老舖名菓。',
-        ids: ['onsenStreet']
-      },
       '6A': {
         hint: '回程經余市可順逛威士忌賣店；傍晚札幌還車後，晚上可先去薄野 COCONO 或狸小路暖身。',
         ids: ['yoichiShop', 'cocono', 'tanukikoji']
-      },
-      '6B': {
-        hint: '下午回到札幌即可開逛飯店旁 3 大百貨暖身，先把電器或服飾看好，明天 6/18 一次集中採買打包。',
-        ids: ['daimaru', 'stellar', 'tokyu', 'parco']
       },
       '7': {
         hint: '完整購物日核心策略：上午先掃「札幌站 3 大主力」買完走 5 分鐘提回飯店放；下午輕裝南下大通，晚餐後再掃狸小路藥妝！（點選卡片可跳轉地圖）',

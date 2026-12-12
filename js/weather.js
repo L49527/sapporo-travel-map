@@ -18,12 +18,12 @@
  };
  function locationsFor({day=0,plan='A'}){
   if(day===0)return ['sapporo','chitose'];
-  if(day===1)return plan==='B'?['otaru','sapporo']:['sapporo'];
-  if(day===2)return plan==='B'?['asahikawa','biei']:['biei','asahikawa','furano'];
-  if(day===3)return plan==='B'?['biei','furano']:['furano','shikotsu'];
-  if(day===4)return plan==='B'?['asahikawa','toyako']:['shikotsu','noboribetsu','toyako'];
-  if(day===5)return plan==='B'?['toyako']:['toyako','niseko','otaru'];
-  if(day===6)return plan==='B'?['toyako','sapporo']:['shakotan','otaru','sapporo'];
+  if(day===1)return ['sapporo'];
+  if(day===2)return ['biei','asahikawa','furano'];
+  if(day===3)return ['furano'];
+  if(day===4)return ['shikotsu','noboribetsu','toyako'];
+  if(day===5)return ['toyako','niseko','otaru'];
+  if(day===6)return ['shakotan','otaru','sapporo'];
   return day===8?['chitose','sapporo']:['sapporo'];
  }
  function tripDate(day){return '2027-06-'+String(11+day).padStart(2,'0');}
@@ -194,7 +194,6 @@
  function packing(row,seasonal=false){
   const a=advice(row,LOCATIONS[place],seasonal);
   if(selection.day===6&&selection.plan==='A')a.gear.push('神威岬海岬風大，建議帶防風外層並出發前確認步道是否開放');
-  if(selection.day===5&&selection.plan==='B')a.gear.push('有珠山山頂與湖畔較涼，可備薄防風外套');
   return `<div class="weather-packing"><div><h5>👕 穿什麼</h5>${a.clothes.map(x=>`<p>${escape(x)}</p>`).join('')}</div><div><h5>🎒 帶什麼</h5><ul>${a.gear.map(x=>`<li>${escape(x)}</li>`).join('')}</ul></div></div>${a.alerts.map(x=>`<p class="weather-alert">${escape(x)}</p>`).join('')}`;
  }
  function render(entry){

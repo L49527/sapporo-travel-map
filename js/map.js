@@ -15,14 +15,14 @@ const timeout=setTimeout(()=>{if(!ready){host.classList.remove('is-live-loading'
 host.classList.add('is-live-loading');
 const PLACES={
   sapporo:{name:'札幌',point:[141.3508,43.0618],tag:'6/11–13 已選定 THE GATE HOTEL 札幌・6/17–19 札幌'},
-  asahikawa:{name:'旭川',point:[142.3650,43.7632],tag:'6/13 取車起點（方案 B 於 6/15 原站還車）'},
+  asahikawa:{name:'旭川',point:[142.3650,43.7632],tag:'6/13 JR 抵達旭川取車（5 天自駕起點）'},
   biei:{name:'美瑛・白金青池',point:[142.6141,43.4939],tag:'美瑛丘陵、白金青池與白鬚瀑布'},
   furano:{name:'富良野・富田農場',point:[142.4400,43.4144],tag:'6/13–15 已選定 HITOHANA 連住 2 晚・富田農場與精靈露台'},
   shikotsu:{name:'支笏湖',point:[141.3141,42.7586],tag:'方案 A 6/15 富良野南下途中短暫停留'},
   noboribetsu:{name:'登別地獄谷',point:[141.1649,42.4911],tag:'方案 A 6/15 火山地熱步道與溫泉街午餐'},
-  toyako:{name:'洞爺湖・有珠山',point:[140.8220,42.5653],tag:'方案 A 住 1 晚（6/15）｜方案 B 連住 2 晚（6/15–17）'},
+  toyako:{name:'洞爺湖・有珠山',point:[140.8220,42.5653],tag:'6/15 住 1 晚・6 月湖上煙火'},
   niseko:{name:'羊蹄山・二世谷',point:[140.6874,42.8048],tag:'方案 A 6/16 洞爺湖往小樽沿線山景'},
-  otaru:{name:'小樽',point:[140.9954,43.1907],tag:'方案 A 6/16 已選定 OMO5 小樽 1 晚｜方案 B 6/12 JR 一日遊'},
+  otaru:{name:'小樽',point:[140.9954,43.1907],tag:'6/16 已選定 OMO5 小樽 1 晚'},
   shakotan:{name:'積丹神威岬',point:[140.3440,43.3281],tag:'方案 A 6/17 積丹藍海岸（強風時步道可能關閉）'}
 };
 const params={plan:'A',car:5};
@@ -30,14 +30,6 @@ let map=null,markers=[],focus='all';
 const routeFeatures=(plan)=>{
   // Straight connections indicate visit order only, NOT navigable street or public-transit routes.
   const key=(arr)=>arr.map(k=>PLACES[k].point);
-  if(plan==='B'){
-    const paths=[
-      {names:['sapporo','otaru','sapporo'],id:'coast',color:'#718f96',type:'6/12 JR 一日遊'},
-      {names:['sapporo','asahikawa','biei','furano','asahikawa'],id:'biei',color:'#be8054',type:'6/13–15 旭川租還 3 天自駕・富良野 2 晚'},
-      {names:['asahikawa','sapporo','toyako','sapporo'],id:'onsen',color:'#357d72',type:'6/15–17 JR 洞爺湖 2 晚'}
-    ];
-    return paths.map(x=>({type:'Feature',properties:{id:x.id,color:x.color,transport:x.type},geometry:{type:'LineString',coordinates:key(x.names)}}));
-  }
   const paths=[
     {names:['sapporo','asahikawa','biei','furano'],id:'biei',color:'#be8054',type:'6/13–14 JR＋美瑛・富良野 2 晚'},
     {names:['furano','shikotsu','noboribetsu','toyako'],id:'onsen',color:'#357d72',type:'6/15 支笏湖・登別・洞爺湖'},
@@ -47,9 +39,7 @@ const routeFeatures=(plan)=>{
 };
 const routeData=(p)=>({type:'FeatureCollection',features:routeFeatures(p)});
 function placesFor(p){
-  return p==='A'
-    ?['sapporo','asahikawa','biei','furano','shikotsu','noboribetsu','toyako','niseko','otaru','shakotan']
-    :['sapporo','otaru','asahikawa','biei','furano','toyako'];
+  return ['sapporo','asahikawa','biei','furano','shikotsu','noboribetsu','toyako','niseko','otaru','shakotan'];
 }
 function redrawMarkers(){
  markers.forEach(m=>m.remove());markers=[];
@@ -72,8 +62,8 @@ function boundsFor(keys){
 function view(){
  if(!ready || !map)return;
  const ids=focus==='biei'?['asahikawa','biei','furano']
-  :focus==='onsen'?(params.plan==='A'?['shikotsu','noboribetsu','toyako']:['sapporo','toyako'])
-  :focus==='coast'?(params.plan==='A'?['niseko','otaru','shakotan','sapporo']:['sapporo','otaru'])
+  :focus==='onsen'?['shikotsu','noboribetsu','toyako']
+  :focus==='coast'?['niseko','otaru','shakotan','sapporo']
   :placesFor(params.plan);
  map.fitBounds(boundsFor(ids),{padding:{left:42,right:92,top:78,bottom:48},maxZoom:focus==='all'?7.8:9.8,duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:650});
 }
@@ -82,7 +72,7 @@ function highlightRoutes(){
  map.setPaintProperty('trip-lines','line-opacity',focus==='all'?0.88:['case',['==',['get','id'],focus],0.95,0.16]);
 }
 function applyChoice(plan,car){
- params.plan=plan==='B'?'B':'A';params.car=Number(car)||5;
+ params.plan='A';params.car=Number(car)||5;
  if(!ready)return;
  map.getSource('trip-paths').setData(routeData(params.plan));
  redrawMarkers();view();highlightRoutes();

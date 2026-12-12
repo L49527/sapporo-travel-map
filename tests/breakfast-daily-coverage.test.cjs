@@ -21,7 +21,7 @@ const zones=readLiteral(guide,'const MEAL_ZONE=');
 const breakfasts=[...meals,...extra].filter(p=>p.meal==='breakfast');
 const byId=new Map(breakfasts.map(p=>[p.id,p]));
 
-for(const key of ['0','1','2','3','4','5','6','6A','6B','6C','7','8']){
+for(const key of ['0','1','2','3','4','5','6','6A','6C','7','8']){
  test('Day '+key+' offers at least three distinct breakfast candidates',()=>{
   const ids=roster[key];
   assert.ok(Array.isArray(ids),'missing breakfast roster for '+key);

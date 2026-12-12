@@ -12,12 +12,6 @@ const STAY_SCHEDULES={
   {dates:'6/15–6/16',nights:'1 晚',city:'洞爺湖',hotel:'洞爺湖溫泉湖景飯店',selected:false,tip:'6 月每晚有洞爺湖長期煙火大會，優先選湖側房；6/15 由富良野長途南下，建議訂一泊二食'},
   {dates:'6/16–6/17',nights:'1 晚',city:'小樽',hotel:'OMO5 Otaru by Hoshino Resorts',selected:true,tip:'NT$5,470（已計入預算・未含稅）・三人房 30 m²・3 單人床・不含早餐（5/4 前免費取消）；停車請向飯店確認'},
   {dates:'6/17–6/19',nights:'2 晚',city:'札幌',hotel:'札幌站或大通周邊（可續訂或參考下方 12 間）',selected:false,tip:'6/17 還車後免再開車，方便 6/18 完整購物與 6/19 搭 JR 去機場'}
- ],
- B:[
-  {dates:'6/11–6/13',nights:'2 晚',city:'札幌',hotel:'THE GATE HOTEL 札幌 by HULIC',selected:true,tip:'NT$22,896（已計入預算）・豪華三人房 34 m²・3 單人床・含貴賓廳（6/10 前免費取消）'},
-  {dates:'6/13–6/15',nights:'2 晚',city:'富良野',hotel:'Winery Hotel and Condominium HITOHANA',selected:true,tip:'NT$15,940（已計入預算・未含稅）・高級雙床房 36 m²・2 單人床＋沙發床・不含早餐（6/5 前免費取消）'},
-  {dates:'6/15–6/17',nights:'2 晚',city:'洞爺湖',hotel:'洞爺湖溫泉湖景飯店（連住 2 晚）',selected:false,tip:'免每日收拾行李；優先挑選提供札幌免費或付費接駁巴士的旅館'},
-  {dates:'6/17–6/19',nights:'2 晚',city:'札幌',hotel:'札幌站或大通周邊（可續訂或參考下方 12 間）',selected:false,tip:'6/17 下午回到市區即可開逛，6/18 全日購物、6/19 輕鬆前往機場'}
  ]
 };
 
@@ -147,54 +141,6 @@ const PLAN_DAYS={
    ],note:'重要：今日為週四（6/17），積丹多數海膽名店（中村屋、ふじ鮨、すぎ乃）週四休，建議鎖定「お食事処 みさき」或「食堂 鱗晃」並提早抵達！神威岬遇強風可能關閉步道。'},
   shoppingDay,
   null
- ],
- B:[
-  arrivalDay,
-  {title:'小樽一日遊・晚上札幌購物',desc:'不搬行李輕鬆搭 JR 遊小樽運河與堺町通，傍晚回札幌逛街吃美食。',image:'otaru',transport:'JR＋步行',stay:'札幌｜THE GATE HOTEL 札幌 by HULIC（已選定）',geo:'小樽運河 北海道',
-   stops:[
-    ['08:45–09:30','JR 札幌 → 小樽（快速約 35 分）','從 THE GATE HOTEL 步行到札幌站直接搭車，不用開車找車位'],
-    ['09:45–12:00','三角市場或小樽運河倉庫散步','感受港口老街氛圍，午餐安排海鮮丼、迴轉壽司或若雞炸雞'],
-    ['12:00–16:30','堺町通・LeTAO・音樂盒堂・北一硝子','甜點下午茶、玻璃工藝與運河攝影一次收集'],
-    ['17:00–21:00','JR 返回札幌・札幌站百貨與薄野晚餐','順逛 Stellar Place（至 21:00）或東急 BicCamera／UNIQLO，再沿地下街散步至薄野用餐']
-   ],note:'小樽安排一日遊、晚上續住 THE GATE HOTEL 札幌，減少換宿次數；回程預留體力給隔天前往旭川與富良野。'},
-  {title:'旭川租車・美瑛丘陵・青池',desc:'搭 JR 到旭川同站取車，串聯美瑛丘陵、青池與白鬚瀑布，傍晚入住富良野 HITOHANA 連住 2 晚。',image:'bluepond',transport:'JR＋自駕第 1 天',stay:'富良野｜Winery Hotel and Condominium HITOHANA（已選定）',drive:'約 100 km · 約 2 小時',geo:'白金青い池 美瑛',
-   stops:[
-    ['08:00–09:40','札幌退房 → JR 特急往旭川','從札幌站搭特急至旭川（約 1 小時 25 分），免開長途高速'],
-    ['09:45–10:30','旭川站取車（3 天同站取還）','6/15 旭川原站還車，省下異地還車費且路程好掌握'],
-    ['11:00–14:00','美瑛拼布之路・四季彩之丘與午餐','慢遊丘陵景觀道路與農產市集'],
-    ['14:30–16:15','白金青池・白鬚瀑布','青池步行拍照後順遊白鬚瀑布觀景橋；注意步道熊出沒告示'],
-    ['17:00–20:00','開往富良野・HITOHANA 入住與晚餐','入住時間 15:00–22:00；飯店不含早餐，可順路買隔天早餐']
-   ],note:'不再住旭川，第一天直接把美瑛與青池走完，晚上入住富良野連住 2 晚少搬一次行李。'},
-  {title:'富良野慢遊・富田農場・精靈露台',desc:'連住 HITOHANA 不用搬行李，整天留在富良野看花田、逛起司與葡萄酒工房，傍晚散步森林精靈露台。',image:'farm',transport:'自駕第 2 天',stay:'富良野｜Winery Hotel and Condominium HITOHANA（已選定）',drive:'約 40 km · 約 1 小時',geo:'ファーム富田 北海道',
-   stops:[
-    ['09:00–11:30','富田農場・哈密瓜甜點','6 月中旬以初夏花卉與花田散步為主，薰衣草通常要到 7 月盛開'],
-    ['11:45–13:15','富良野市區午餐（咖哩蛋包飯／蕎麥麵）','富良野站周邊與富良野 Marche 順遊採買'],
-    ['13:30–16:00','富良野起司工房・葡萄酒工廠','試吃起司與冰淇淋、參觀釀酒廠；駕駛勿試飲酒類'],
-    ['16:30–19:30','森林精靈露台（ニングルテラス）黃昏與晚餐','木屋小店傍晚點燈最有氣氛；回 HITOHANA 休息']
-   ],note:'3 天自駕最悠閒的一日，全程僅約 40 km。隔天上午開回旭川還車，再轉 JR 往洞爺湖。'},
-  {title:'旭川還車・搭 JR 經札幌至洞爺湖',desc:'上午回旭川還車結束自駕段，轉搭 JR 特急輕鬆南下洞爺湖，展開兩晚溫泉假期。',image:'shikotsu',transport:'自駕第 3 天＋JR＋巴士',stay:'洞爺湖',drive:'約 60 km（上午還車）',geo:'洞爺湖温泉 北海道',
-   stops:[
-    ['08:30–10:00','富良野退房 → 開回旭川站加油還車','約 60 km（1 小時 15 分），預留加油與還車檢驗時間'],
-    ['10:30–12:00','JR 特急 旭川 → 札幌','在札幌站轉乘並可於站內用餐或買鐵路便當'],
-    ['13:00–15:30','JR 特急北斗 札幌 → 洞爺站 → 道南巴士','特急約 2 小時，出站轉道南巴士約 20 分鐘直達洞爺湖溫泉街'],
-    ['16:00–21:00','洞爺湖溫泉飯店入住（連住 2 晚）','卸下大行李享受露天湖景湯與晚間湖上煙火']
-   ],note:'本日為轉乘移動日，請事先核對 JR 旭川→札幌→洞爺特急銜接時刻與指定席劃位，也可考慮宅配大件行李直接寄往 6/17 札幌飯店。'},
-  {title:'洞爺湖・有珠山・湖畔散步',desc:'整天留在洞爺湖不換飯店：搭有珠山纜車看火山地貌、乘船或湖畔慢走泡湯。',image:'noboribetsu',transport:'巴士或計程車',stay:'洞爺湖',geo:'有珠山ロープウェイ 北海道',
-   stops:[
-    ['09:30–12:00','昭和新山・有珠山纜車眺望火口','從溫泉街搭巴士或計程車約 15 分鐘，登高遠眺火山口與洞爺湖全景'],
-    ['12:30–14:30','洞爺湖畔午餐與湖景咖啡','不趕行程，悠閒欣賞湖光山色'],
-    ['14:30–17:00','洞爺湖遊覽船或湖畔雕刻公園散步','可搭觀光船登中島，或在湖畔免費足湯歇腳'],
-    ['18:00–21:00','溫泉飯店第 2 晚與湖上煙火','連住兩晚不用收行李，徹底感受北海道溫泉慢旅']
-   ],note:'若想順訪登別地獄谷，也可視體力改搭 JR 洞爺↔登別往返，或單純把整天留給洞爺湖慢遊。'},
-  {title:'返回札幌・下午購物',desc:'睡飽退房後搭 JR 或飯店接駁車回到札幌，下午起直接銜接市區購物模式。',image:'sapporoLilac',transport:'JR',stay:'札幌',geo:'札幌車站 北海道',
-   stops:[
-    ['09:00–10:30','洞爺湖晨間泡湯與退房','退房後搭道南巴士往 JR 洞爺站（若入住飯店有札幌免費接駁車更省事）'],
-    ['10:45–13:15','JR 特急北斗 洞爺 → 札幌','約 2 小時回到札幌市區，抵達後先至飯店寄放行李或入住'],
-    ['14:00–18:00','札幌站核心百貨暖身（大丸・Stellar Place・東急）','飯店步行 5 分鐘內先採買電器、日系服飾與伴手禮，免稅大宗留到 6/18 集中打包'],
-    ['18:30–21:00','薄野・大通晚餐','回到熟悉的札幌市區大啖湯咖哩、拉麵或烤羊肉']
-   ],note:'部分洞爺湖溫泉飯店提供預約制「洞爺湖 → 札幌站」直達接駁巴士，訂房時可先查詢是否能省下一段 JR 與巴士轉乘。'},
-  shoppingDay,
-  null
  ]
 };
 
@@ -215,21 +161,6 @@ const variations={
    ['6/17（174 km · 3h27m）','小樽 → 積丹半島・神威岬 → 札幌還車（住札幌）']
   ],
   mapQuery:'神威岬 北海道'
- },
- B:{
-  label:'減少自駕版（大眾運輸為主）',
-  shortLabel:'自駕 3 天＋JR',
-  carDays:3,
-  intro:'旭川同站取還 3 天自駕專攻美瑛與富良野，富良野與洞爺湖各連住 2 晚，其餘由 JR 與巴士銜接。',
-  short:'美瑛 · 富良野 2 晚 · 洞爺湖 2 晚 · 小樽一日',
-  notice:'自駕縮減為 3 天（6/13 旭川取車 → 6/15 旭川還車，同站免異地還車費），不走積丹半島；6/12 小樽改一日遊、富良野與洞爺湖各連住 2 晚少換宿。建議核對 JR 北海道特急指定席或飯店接駁巴士。',
-  modeExplainer:'6/11–12 札幌與小樽搭 JR；6/13–15 旭川同站租車 3 天遊美瑛、青池與富良野（住 HITOHANA 2 晚）；6/15 還車後搭 JR 經札幌至洞爺湖連住 2 晚；6/17–19 搭 JR 與地鐵。',
-  routes:[
-   ['6/12（JR 一日遊）','札幌 ↔ 小樽運河・堺町通（晚上回札幌購物）'],
-   ['6/13–15（自駕 3 天）','JR 旭川取車 → 美瑛丘陵・青池・白鬚瀑布 → 富良野 HITOHANA 連住 2 晚（富田農場・精靈露台）→ 旭川還車'],
-   ['6/15–17（JR＋巴士）','旭川 → 札幌轉特急北斗 → 洞爺湖連住 2 晚（有珠山・湖畔）→ 返回札幌']
-  ],
-  mapQuery:'洞爺湖温泉 北海道'
  }
 };
 
@@ -251,21 +182,15 @@ const hotels=[
  {name:"VIA INN PRIME 札幌大通",en:"VIA INN PRIME Sapporo Odori",area:"大通／狸小路",region:"odori",rating:"3 星級左右",description:"大通站步行約 3 分鐘，緊鄰狸小路商店街，館內頂樓設有大浴場。",for:["A","B"],url:"https://www.viainn.com/sapporo-o/",photo:"https://s3-ap-northeast-1.amazonaws.com/l-ey-images/1541/154137/1023271_20240322163019722.jpg",photoSource:"https://yado.knt.co.jp/photo/S010979/",photoAlt:"https://s3-ap-northeast-1.amazonaws.com/l-ey-images/1541/154137/993906_20230711142652238.jpg",photoAltSource:"https://yado.knt.co.jp/photo/S010979/",roomType:"Family（3 人入住）｜可配置 3 張床",roomSizes:[{"area":31}],roomSizeSource:"https://www.viainn.com/sapporo-o/room/",facilities:"浴室、廁所、洗面台分開；頂樓大浴場；洗衣：投幣洗衣",ico:"♨️"}
 ];
 
-const railEstimate={A:2600,B:5400};
+const railEstimate={A:2600};
 function updateTransitLinks(){
  const sources=[
   ['JR 北海道：新千歲機場交通','https://www.jrhokkaido.co.jp/global/english/travel/airport.html'],
   ['JR 北海道：札幌－旭川・特急列車','https://www.jrhokkaido.co.jp/global/english/travel/furanobiei/course/3a.html'],
   ['北海道高速公路周遊券（HEP）','https://www.driveplaza.com/en/trip/drawari/hokkaido_expass/']
  ];
- if(state.plan==='B'){
-  sources.push(['JR 北海道：洞爺・登別特急列車','https://www.jrhokkaido.co.jp/global/english/travel/']);
- }else{
-  sources.push(['日本自駕駕照譯本規定（JAF）','https://english.jaf.or.jp/driving-in-japan/drive-in-japan/switch-to-japanese-license']);
- }
- $('#transitNote').textContent=state.plan==='A'
-  ?'方案 A 為 6/13 旭川取車、6/17 札幌還車（5 天自駕 約 666 km），請事先確認異地還車費與 HEP 高速公路周遊券。'
-  :'方案 B 為 6/13–15 旭川同站租車 3 天（免異地還車費），其餘搭 JR 特急與道南巴士，請提前確認洞爺特急班次與飯店接駁車。';
+ sources.push(['日本自駕駕照譯本規定（JAF）','https://english.jaf.or.jp/driving-in-japan/drive-in-japan/switch-to-japanese-license']);
+ $('#transitNote').textContent='6/13 旭川取車、6/17 札幌還車（5 天自駕約 666 km），請事先確認異地還車費與 HEP 高速公路周遊券。';
  $('#transitResources').innerHTML=sources.map(([label,url])=>
   `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('');
 }
@@ -280,7 +205,8 @@ function readTripUrl(){
  const plan=params.get('plan');
  const day=params.get('day');
  const flight=params.get('flight');
- state.plan=plan==='B'||plan==='C'?'B':'A';
+ // Plan B was archived on 2026-12-12; old ?plan=B or ?plan=C links open plan A.
+ state.plan='A';
  state.car=variations[state.plan].carDays;
  state.day=/^[1-9]$/.test(day)?Number(day)-1:0;
  const linkedTime=params.get('flightTime');
@@ -442,9 +368,7 @@ function renderMap(){
   otaru:[256,252,'小樽'],
   shakotan:[144,218,'神威岬']
  };
- const names=state.plan==='A'
-  ?['sapporo','asahikawa','biei','furano','shikotsu','noboribetsu','toyako','niseko','otaru','shakotan']
-  :['sapporo','otaru','asahikawa','biei','furano','toyako'];
+ const names=['sapporo','asahikawa','biei','furano','shikotsu','noboribetsu','toyako','niseko','otaru','shakotan'];
  $('#mapPoints').innerHTML=names.map(n=>{
   const [x,y,t]=map[n];
   const isMain=n==='sapporo';
@@ -452,10 +376,8 @@ function renderMap(){
   const anchor=n==='shakotan'||n==='toyako'||n==='niseko'?'end':'start';
   return `<g><circle cx="${x}" cy="${y}" r="${isMain?11:7.5}" fill="${isMain?'#d97249':'#176b88'}" stroke="#fff" stroke-width="3"/><text x="${lx}" y="${y-8}" text-anchor="${anchor}" font-family="sans-serif" font-size="13" font-weight="700" fill="#213b4a" paint-order="stroke" stroke="#e7efee" stroke-width="4">${t}</text></g>`;
  }).join('');
- const path=state.plan==='A'
-  ?[map.sapporo,map.asahikawa,map.biei,map.furano,map.shikotsu,map.noboribetsu,map.toyako,map.niseko,map.otaru,map.shakotan,map.sapporo]
-  :[map.otaru,map.sapporo,map.asahikawa,map.biei,map.furano,map.asahikawa,map.sapporo,map.toyako,map.sapporo];
- $('#mapRoutes').setAttribute('stroke-dasharray',state.plan==='B'?'8 10':'none');
+ const path=[map.sapporo,map.asahikawa,map.biei,map.furano,map.shikotsu,map.noboribetsu,map.toyako,map.niseko,map.otaru,map.shakotan,map.sapporo];
+ $('#mapRoutes').setAttribute('stroke-dasharray','none');
  $('#mapRoutes').setAttribute('d','M'+path.map(([x,y])=>x+' '+y).join(' L'));
  window.dispatchEvent(new CustomEvent('hokkaido:routechange',{detail:{plan:state.plan,car:state.car}}));
 }
@@ -635,7 +557,7 @@ function copyDay(){let d=getDay(state.day),t=`2027/6/${11+state.day} ${d.title}\
 function exportJson(){const ds=dates.map((date,i)=>({day:i+1,date,...getDay(i)}));let content=JSON.stringify({destination:'札幌・北海道',dates:'2027/06/11 - 2027/06/19',plan:state.plan,planName:variations[state.plan].label,carRentalDays:state.car,stays:STAY_SCHEDULES[state.plan],days:ds,hotels,notice:'規劃參考，非即時房價、班次或活動預約資訊'},null,2);let url=URL.createObjectURL(new Blob([content],{type:'application/json;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='Sapporo-2027-9D8N-'+state.plan+'-'+state.car+'day.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
 function init(){
  readTripUrl();
- for(const [id,photo] of [['tourA','shakotan'],['tourB','bluepond'],['storyImg','shikotsu']]){
+ for(const [id,photo] of [['tourA','shakotan'],['storyImg','shikotsu']]){
   const el=$('#'+id);
   if(el)el.src=PHOTOS[photo];
  }
