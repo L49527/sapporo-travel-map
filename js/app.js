@@ -557,7 +557,7 @@ function copyDay(){let d=getDay(state.day),t=`2027/6/${11+state.day} ${d.title}\
 function exportJson(){const ds=dates.map((date,i)=>({day:i+1,date,...getDay(i)}));let content=JSON.stringify({destination:'札幌・北海道',dates:'2027/06/11 - 2027/06/19',plan:state.plan,planName:variations[state.plan].label,carRentalDays:state.car,stays:STAY_SCHEDULES[state.plan],days:ds,hotels,notice:'規劃參考，非即時房價、班次或活動預約資訊'},null,2);let url=URL.createObjectURL(new Blob([content],{type:'application/json;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='Sapporo-2027-9D8N-'+state.plan+'-'+state.car+'day.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
 function init(){
  readTripUrl();
- for(const [id,photo] of [['tourA','shakotan'],['storyImg','shikotsu']]){
+ for(const [id,photo] of [['storyImg','shikotsu']]){
   const el=$('#'+id);
   if(el)el.src=PHOTOS[photo];
  }
