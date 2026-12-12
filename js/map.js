@@ -18,12 +18,12 @@ const PLACES={
   asahikawa:{name:'旭川',point:[142.3650,43.7632],tag:'6/13 JR 抵達旭川取車（5 天自駕起點）'},
   biei:{name:'美瑛・白金青池',point:[142.6141,43.4939],tag:'美瑛丘陵、白金青池與白鬚瀑布'},
   furano:{name:'富良野・富田農場',point:[142.4400,43.4144],tag:'6/13–15 已選定 HITOHANA 連住 2 晚・富田農場與精靈露台'},
-  shikotsu:{name:'支笏湖',point:[141.3141,42.7586],tag:'方案 A 6/15 富良野南下途中短暫停留'},
-  noboribetsu:{name:'登別地獄谷',point:[141.1649,42.4911],tag:'方案 A 6/15 火山地熱步道與溫泉街午餐'},
+  shikotsu:{name:'支笏湖',point:[141.3141,42.7586],tag:'6/15 富良野南下途中短暫停留'},
+  noboribetsu:{name:'登別地獄谷',point:[141.1649,42.4911],tag:'6/15 火山地熱步道與溫泉街午餐'},
   toyako:{name:'洞爺湖・有珠山',point:[140.8220,42.5653],tag:'6/15 住 1 晚・6 月湖上煙火'},
-  niseko:{name:'羊蹄山・二世谷',point:[140.6874,42.8048],tag:'方案 A 6/16 洞爺湖往小樽沿線山景'},
+  niseko:{name:'羊蹄山・二世谷',point:[140.6874,42.8048],tag:'6/16 洞爺湖往小樽沿線山景'},
   otaru:{name:'小樽',point:[140.9954,43.1907],tag:'6/16 已選定 OMO5 小樽 1 晚'},
-  shakotan:{name:'積丹神威岬',point:[140.3440,43.3281],tag:'方案 A 6/17 積丹藍海岸（強風時步道可能關閉）'}
+  shakotan:{name:'積丹神威岬',point:[140.3440,43.3281],tag:'6/17 積丹藍海岸（強風時步道可能關閉）'}
 };
 const params={plan:'A',car:5};
 let map=null,markers=[],focus='all';

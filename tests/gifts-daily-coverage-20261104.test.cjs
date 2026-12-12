@@ -62,7 +62,7 @@ test('Every gift candidate has concrete opening hours and a source',()=>{
 test('Gift shop photos referenced by users are precached',()=>{
  const mappings=val('const USER_RESTAURANT_PHOTOS=');
  const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
- for(const id of ['s7','x-joz','gx-joz','gx-shik']){
+ for(const id of ['s7','gx-shik']){
   assert.ok(mappings[id],'photo mapping for '+id);
   assert.ok(sw.includes('./assets/photos/restaurants/'+mappings[id]),mappings[id]+' not precached');
  }

@@ -710,3 +710,5 @@ button,input,select,textarea { font-family:var(--font)!important; }
 .dd-photo-verified figcaption span{font-size:9px;color:white}
 @media(max-width:720px){.dd-photo-authentic-pending{margin:-17px -17px 17px;padding:22px!important;min-height:150px!important}}
 @media(prefers-reduced-motion:reduce){.hotel-photo.is-rotating::after{animation:none;transform:scaleX(1)}}
+
+.hotel .hotel-tips ul{margin:5px 0 0;padding-left:1.1em}.hotel .hotel-tips li{margin:2px 0}

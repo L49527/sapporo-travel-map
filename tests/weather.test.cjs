@@ -7,7 +7,7 @@ function payload(date='2027-06-12',overrides={}){
 }
 const entry=(date='2027-06-12',age=0)=>({fetchedAt:now-age,days:w.normalize(payload(date))});
 test('forecast uses each actual destination, Celsius, metres per second, and Japan dates',()=>{
- const a=new URL(w.forecastURL('biei')),b=new URL(w.forecastURL('jozankei'));
+ const a=new URL(w.forecastURL('biei')),b=new URL(w.forecastURL('shakotan'));
  assert.notEqual(a.searchParams.get('latitude'),b.searchParams.get('latitude'));
  assert.equal(a.searchParams.get('timezone'),'Asia/Tokyo');
  assert.equal(a.searchParams.get('wind_speed_unit'),'ms');
