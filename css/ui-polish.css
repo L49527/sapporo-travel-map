@@ -352,9 +352,22 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
   flex-wrap: wrap;
 }
 
-/* 8. Sapporo Shopping Strategy (Kyushu Decision UX × Backroads Editorial) */
+/* 8. Sapporo Shopping Strategy (UI/UX Pro Max × Kyushu Decision UX × Backroads Editorial) */
+:root {
+  --br-forest: #253f35;
+  --br-ink: #183630;
+  --br-terracotta: #a1503c;
+  --br-paper: #f6f4ee;
+  --br-card: #ffffff;
+  --br-surface: #faf9f5;
+  --br-muted: #485850;
+  --br-border: #d8dfd9;
+  --br-gold: #7c6745;
+  --br-slate: #485b54;
+}
+
 .discover-hub {
-  background: #f6f4ee;
+  background: var(--br-paper);
   border-top: 1px solid #e3e1d6;
   border-bottom: 1px solid #e3e1d6;
 }
@@ -372,6 +385,15 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
 .dd-meal-group[hidden] {
   display: none !important;
 }
+html.motion-on .hub-panel:not([hidden]),
+html.motion-on .dd-tab-panel:not([hidden]),
+html.motion-on .dd-meal-group:not([hidden]) {
+  animation: ui-tab-reveal 190ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes ui-tab-reveal {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 .hub-tabs {
   display: grid;
@@ -384,31 +406,34 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
   flex-direction: column;
   align-items: flex-start;
   gap: 3px;
+  min-block-size: 64px;
   padding: 15px 20px;
-  background: #fff;
-  border: 1px solid #d7dfd9;
+  background: var(--br-card);
+  border: 1px solid var(--br-border);
   border-bottom: 3px solid transparent;
   text-align: left;
   color: #3a4f47;
+  cursor: pointer;
+  touch-action: manipulation;
   transition: border-color 180ms ease, background 180ms ease, color 180ms ease, box-shadow 180ms ease;
 }
 .hub-tab span {
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 800;
-  letter-spacing: .16em;
-  color: #7c6745;
+  letter-spacing: .14em;
+  color: var(--br-gold);
 }
 .hub-tab strong {
   font-size: 18px;
-  color: #183630;
+  color: var(--br-ink);
 }
 .hub-tab:hover {
   border-color: #9fb3a8;
 }
 .hub-tab.is-active {
-  background: #253f35;
-  border-color: #253f35;
-  border-bottom-color: #a1503c;
+  background: var(--br-forest);
+  border-color: var(--br-forest);
+  border-bottom-color: var(--br-terracotta);
   box-shadow: 0 8px 22px rgba(24, 54, 48, .14);
 }
 .hub-tab.is-active span {
@@ -425,51 +450,55 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
   margin: 18px 0 20px;
 }
 .dd-primary-tab {
-  min-block-size: 44px;
+  min-block-size: 46px;
   padding: 10px 16px;
   background: #f5f4ef;
   border: 1px solid #d5ddd8;
   border-bottom: 3px solid transparent;
   color: #364e45;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 800;
   letter-spacing: .04em;
+  cursor: pointer;
+  touch-action: manipulation;
   transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 .dd-primary-tab:hover {
   border-color: #8ea49a;
 }
 .dd-primary-tab.is-active {
-  background: #253f35;
-  border-color: #253f35;
-  border-bottom-color: #a1503c;
+  background: var(--br-forest);
+  border-color: var(--br-forest);
+  border-bottom-color: var(--br-terracotta);
   color: #fff;
 }
 
 .dd-meal-tabs {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
   margin: 0 0 18px;
 }
 .dd-meal-tab {
-  min-block-size: 36px;
+  min-block-size: 38px;
   padding: 6px 16px;
   border-radius: 999px;
   border: 1px solid #cfd8d3;
-  background: #fff;
+  background: var(--br-card);
   color: #385047;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  touch-action: manipulation;
   transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 .dd-meal-tab:hover {
-  border-color: #253f35;
+  border-color: var(--br-forest);
 }
 .dd-meal-tab.is-active {
-  background: #a1503c;
-  border-color: #a1503c;
+  background: var(--br-terracotta);
+  border-color: var(--br-terracotta);
   color: #fff;
 }
 
@@ -528,27 +557,30 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
 }
 .dept-map-legend i {
   display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  margin-right: 2px;
+  width: 11px;
+  height: 11px;
+  margin-right: 3px;
+  vertical-align: -1px;
 }
-.dept-map-legend .lg-hotel { background: #c88d32; }
-.dept-map-legend .lg-must { background: #253f35; }
-.dept-map-legend .lg-target { background: #a1503c; }
-.dept-map-legend .lg-opt { background: #5a6b64; }
+.dept-map-legend .lg-hotel { background: #c88d32; transform: rotate(45deg); border-radius: 2px; }
+.dept-map-legend .lg-must { background: var(--br-forest); border-radius: 50%; }
+.dept-map-legend .lg-target { background: var(--br-terracotta); border-radius: 2px; }
+.dept-map-legend .lg-opt { background: var(--br-slate); border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--br-slate); }
 .dept-map-reset {
-  min-block-size: 30px;
-  padding: 4px 12px;
+  min-block-size: 36px;
+  padding: 5px 14px;
   border: 1px solid #c6d2cc;
   background: #f6f8f6;
-  color: #183630;
-  font-size: 12px;
+  color: var(--br-ink);
+  font-size: 12.5px;
   font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 .dept-map-reset:hover {
-  background: #253f35;
-  border-color: #253f35;
+  background: var(--br-forest);
+  border-color: var(--br-forest);
   color: #fff;
 }
 .dept-walk-map {
@@ -558,11 +590,11 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
 }
 .dept-map-status {
   margin: 0;
-  padding: 10px 24px;
-  background: #faf9f5;
+  padding: 11px 24px;
+  background: var(--br-surface);
   border-top: 1px solid #e6ebe8;
-  font-size: 12.5px;
-  color: #485850;
+  font-size: 13px;
+  color: var(--br-muted);
 }
 .dept-pin-wrap,
 .dd-map-shop-wrap {
@@ -586,11 +618,12 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
   width: 32px;
   height: 32px;
   background: #c88d32;
-  font-size: 14px;
+  border-radius: 8px;
+  font-size: 15px;
 }
-.dept-pin.is-must { background: #253f35; }
-.dept-pin.is-target { background: #a1503c; }
-.dept-pin.is-optional { background: #5a6b64; }
+.dept-pin.is-must { background: var(--br-forest); border-radius: 50%; }
+.dept-pin.is-target { background: var(--br-terracotta); border-radius: 6px; }
+.dept-pin.is-optional { background: var(--br-slate); border-radius: 50%; border-style: dashed; }
 .dd-map-shop-pin {
   display: grid;
   place-items: center;
@@ -750,36 +783,36 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
 
 .dept-walk-badge {
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  color: #253f35;
+  color: var(--br-forest);
   background: #eaf1ed;
   border: 1px solid #cddbd3;
-  padding: 2px 8px;
+  padding: 2px 9px;
   letter-spacing: .02em;
   font-variant-numeric: tabular-nums;
 }
 
 .dept-shop-hours {
   margin-top: 4px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
-  color: #7c6745;
+  color: var(--br-gold);
   font-variant-numeric: tabular-nums;
 }
 
 .dept-shop-item p {
   margin: 7px 0 8px;
-  font-size: 12.8px;
+  font-size: 13.5px;
   line-height: 1.65;
-  color: #485850;
+  color: var(--br-muted);
 }
 
 .dept-fit {
   display: block;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
-  color: #a1503c;
+  color: var(--br-terracotta);
   line-height: 1.5;
 }
 
@@ -796,29 +829,32 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
 .dd-shop-locate {
   display: inline-flex;
   align-items: center;
-  min-block-size: 26px;
-  padding: 2px 10px;
-  background: #253f35;
-  border: 1px solid #253f35;
+  min-block-size: 32px;
+  padding: 4px 12px;
+  background: var(--br-forest);
+  border: 1px solid var(--br-forest);
   color: #fff;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .02em;
+  cursor: pointer;
+  touch-action: manipulation;
   transition: background 180ms ease, border-color 180ms ease;
 }
 .dept-map-btn:hover,
 .dd-shop-locate:hover {
-  background: #a1503c;
-  border-color: #a1503c;
+  background: var(--br-terracotta);
+  border-color: var(--br-terracotta);
 }
 .dept-shop-links a {
   display: inline-flex;
   align-items: center;
-  min-block-size: 26px;
-  font-size: 12px;
+  min-block-size: 32px;
+  font-size: 12.5px;
   font-weight: 700;
-  color: #253f35;
+  color: var(--br-forest);
   border-bottom: 1px solid #b5c3bc;
+  touch-action: manipulation;
   transition: color 180ms ease, border-color 180ms ease;
 }
 .dept-shop-links a:hover {
@@ -862,14 +898,16 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
   display: none;
 }
 .dd-shop-tag {
-  min-block-size: 32px;
-  padding: 5px 13px;
+  min-block-size: 36px;
+  padding: 6px 14px;
   border: 1px solid #cfd8d3;
   border-radius: 999px;
-  background: #fff;
+  background: var(--br-card);
   color: #385047;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
   transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 .dd-shop-tag:hover {
@@ -952,9 +990,9 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
 }
 .dd-shop-desc {
   margin: 0;
-  font-size: 12.8px;
-  line-height: 1.62;
-  color: #4b5b53;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--br-muted);
   flex: 1;
 }
 .dd-shop-foot {
@@ -1015,6 +1053,19 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
   }
 }
 
+@media (pointer: coarse) {
+  .dd-primary-tab,
+  .dd-meal-tab,
+  .dd-shop-tag,
+  .dept-map-btn,
+  .dd-shop-locate,
+  .dept-map-reset,
+  .dept-shop-links a,
+  .dd-shop-actions a {
+    min-block-size: 44px;
+  }
+}
+
 /* Reduced motion & print safeguards */
 @media (prefers-reduced-motion: reduce) {
   .read-progress > span,
@@ -1043,7 +1094,10 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
   html.motion-on .time-step.is-day-enter,
   html.motion-on .day-img img.is-photo-swap,
   html.motion-on .checklist-task input:checked,
-  html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
+  html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"],
+  html.motion-on .hub-panel:not([hidden]),
+  html.motion-on .dd-tab-panel:not([hidden]),
+  html.motion-on .dd-meal-group:not([hidden]) {
     animation: none !important;
     transform: none !important;
     opacity: 1 !important;

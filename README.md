@@ -58,6 +58,11 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-12（八）｜依 `ui-ux-pro-max-skill` 規範逐項健檢與微調
+- **地圖標記非純色區分（Map Symbology Not Color Alone）**：將 `#dept-walk-map` 與圖例依層級加入形狀差異（飯店起點：金色圓角菱形 `★`；必逛：深松綠圓形；目標買：赤陶紅圓角方形；取捨：岩灰虛線圓形），色覺辨識更清晰。
+- **行動觸控與延遲優化（Touch Target Size & Tap Delay）**：於 `@media (pointer: coarse)` 將分頁、篩選標籤、地圖定位與連結觸控高度全面拉升至 `44px`，並加上 `touch-action: manipulation` 與 `cursor: pointer`。
+- **語意色票、字級與分頁微動態**：於 `css/ui-polish.css` 抽離 Backroads 語意變數（`--br-forest`、`--br-terracotta`、`--br-paper` 等）、將卡片內文由 `12.8px` 提升至 `13.5px`（徽章 `12px`），並加入 `190ms` 分頁平滑進場動畫（支援 `prefers-reduced-motion` 關閉）。
+
 ### 2026-12-12（七）｜實作「美食 ⇄ 購物」雙層無障礙切換頁（縮短頁面長度）
 - **每日行程雙層切換頁（`index.html`、`css/ui-polish.css`、`js/ui-polish.js`）**：於 `#day-discover` 新增主分頁（`當日美食` ⇄ `購物・百貨與特產`）與美食子分頁（`早餐`｜`午餐`｜`晚餐`，動態顯示各餐筆數），每次僅展開單一分頁並共用正下方「當日探索地圖（`#fg-local-map`）」，大幅縮減捲動距離。
 - **中段合併雙分頁專區（`#discover-hub`）**：將「北海道特產總覽（`#food-guide`）」與「札幌市區百貨攻略（`#sapporo-shopping`）」合併為單一雙分頁區塊；支援頂部導覽列連結自動切換對應分頁、鍵盤 `ArrowLeft`/`ArrowRight`/`Home`/`End` 無障礙導覽，並於切至百貨分頁時自動重繪 `#dept-walk-map`（`invalidateSize`）。
