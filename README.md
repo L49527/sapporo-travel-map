@@ -59,7 +59,7 @@ python3 -m http.server 8000
 ## 修改紀錄
 
 ### 2026-12-12（十三）｜封面第 5 張改為洞爺湖湖上煙火（自攝）
-- **封面輪播（`js/cover-carousel.js`）**：原第 5 張支笏湖照片換成網站作者自攝的洞爺湖湖上煙火（`assets/photos/toya-fireworks-cover.webp`，1280×850），攝影與授權清單改標「網站作者自攝」。支笏湖原設定移至 `archive/2026-12-12-cover-shikotsu.md`。
+- **封面輪播（`js/cover-carousel.js`）**：原第 5 張支笏湖照片換成網站作者自攝的洞爺湖湖上煙火（`assets/photos/toya-fireworks-cover.webp`，1280×850），攝影與授權清單只標「洞爺湖・湖上煙火」。支笏湖原設定移至 `archive/2026-12-12-cover-shikotsu.md`。
 - `cover-carousel.js` 版本更新，`sw.js` 預先快取新照片並升級 `v65`。
 - 封面下方資訊列「2 ROUTE VERSIONS」改為「666 KM LOOP」，網頁描述（description／og／twitter）移除方案 B 字樣並列出三間已訂飯店。
 
