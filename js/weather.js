@@ -11,7 +11,6 @@
   noboribetsu:{name:'登別溫泉・地獄谷',lat:42.4975,lon:141.1455,exposed:true,onsen:true},
   shikotsu:{name:'支笏湖',lat:42.772,lon:141.403,exposed:true,onsen:true},
   shakotan:{name:'積丹・神威岬',lat:43.333,lon:140.351,exposed:true},
-  jozankei:{name:'定山溪',lat:42.968,lon:141.163,exposed:true,onsen:true},
   asahikawa:{name:'旭川',lat:43.7706,lon:142.3649},
   toyako:{name:'洞爺湖・有珠山',lat:42.5653,lon:140.822,exposed:true,onsen:true},
   niseko:{name:'羊蹄山・二世谷',lat:42.8048,lon:140.6874,exposed:true}

@@ -13,11 +13,6 @@ const expected={
  shakotanFuji:'fujizushiShakotan.webp',
  shakotanRinkou:'rinkouShokudo.webp',
  shakotanSugino:'suginoUnizenShakotan.webp',
- jozanIchi:'shokudoIchiJozan.webp',
- jozanKonno:'食堂こんの.webp',
- jozanShiumai:'shiumaiHayama.webp',
- jozanFranse:'franseJozan.webp',
- jozanHakken:'hakkenzanKitchenMarche.webp',
  noboKitaUdon:'kitaNoboruUdon.webp',
  noboEnmaken:'enmakenNoboribetsu.webp'
 };

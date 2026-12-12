@@ -21,7 +21,7 @@ function parseHotels(){
 
 test('every hotel recommendation has photos and room data for 3 adults at 27 m² or larger',()=>{
   const hotels=parseHotels();
-  assert.equal(hotels.length,15);
+  assert.equal(hotels.length,16);
   const gate=hotels.find(h=>h.name==='THE GATE HOTEL 札幌 by HULIC');
   assert.ok(gate,'THE GATE HOTEL 札幌 by HULIC is present');
   assert.equal(gate.selected,true);
@@ -62,7 +62,7 @@ test('hotel cards render the photo and visible source link',()=>{
 test('hotel filters render only qualifying rooms and keep the active filter in sync',()=>{
   const vm=require('node:vm');
   const grid={innerHTML:''};
-  const filters=['all','selected','station','odori'];
+  const filters=['all','selected','toya','station','odori'];
   const buttons=filters.map(filter=>({
     dataset:{filter},
     classList:{toggle(){}},
@@ -81,7 +81,7 @@ test('hotel filters render only qualifying rooms and keep the active filter in s
   const end=app.indexOf('function value(',start);
   vm.runInContext(app.slice(start,end),context);
 
-  for(const [filter,expectedCount] of Object.entries({all:15,selected:3,station:7,odori:5})){
+  for(const [filter,expectedCount] of Object.entries({all:16,selected:3,toya:1,station:7,odori:5})){
     context.state.filter=filter;
     vm.runInContext('renderHotels()',context);
     const areas=[...grid.innerHTML.matchAll(/<strong>([\d.]+) m²<\/strong>/g)];
@@ -89,5 +89,5 @@ test('hotel filters render only qualifying rooms and keep the active filter in s
     assert.ok(areas.length>=expectedCount && areas.every(match=>Number(match[1])>=27));
     assert.deepEqual(buttons.filter(button=>button['aria-pressed']==='true').map(button=>button.dataset.filter),[filter]);
   }
-  assert.equal(buttons[0].textContent,'全部 15 間');
+  assert.equal(buttons[0].textContent,'全部 16 間');
 });

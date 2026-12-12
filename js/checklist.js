@@ -6,7 +6,7 @@ const categories=[
   ['hotelSapporo1','確認 6/11–13 札幌住宿：THE GATE HOTEL 札幌 by HULIC','豪華三人房 34 m²・3 單人床・可使用貴賓廳；留意 6/8 付款與 6/10 免費取消期限。','已選定 · 出發前複核'],
   ['hotelFurano','確認 6/13–15 富良野住宿：Winery Hotel and Condominium HITOHANA','高級雙床房 36 m²・2 單人床＋沙發床・不含早餐；TWD 15,940 未含稅，6/5 23:59（當地）前免費取消，之後取消收 50%。','已選定 · 出發前複核'],
  ['hotelOtaru','確認 6/16–17 小樽住宿：OMO5 Otaru by Hoshino Resorts','三人房 30 m²・3 單人床・不含早餐；TWD 5,470 未含稅，5/4 23:59（當地）前免費取消，之後取消收 50%；確認停車方式。','已選定 · 出發前複核',null,null,'A'],
- ['hotelLoopA','預訂方案 A 6/15 洞爺湖 1 晚＋ 6/17–19 札幌 2 晚','洞爺湖優先訂一泊二食。','出發前 1～3 個月',null,null,'A'],
+ ['hotelLoopA','預訂 6/15 洞爺湖 1 晚＋ 6/17–19 札幌 2 晚','洞爺湖首選乃之風渡假飯店・禁煙湖景客房（設榻榻米區）一泊二食（參考 ¥92,821），目前尚無法預訂，請定期回查開放日。','出發前 1～3 個月',null,null,'A'],
  ['festival','確認 6/11–12 札幌 YOSAKOI 索朗祭與洞爺湖煙火時段','核對 YOSAKOI 舞台時刻與洞爺湖夜間湖上煙火施放時間。','出發前 2～4 週'],
  ['spots','檢查景點營業、花況及溫泉設施時間','6 月中旬非薰衣草盛開期；確認有珠山纜車與神威岬開放資訊。','出發前 1～2 週'],
  ['weather','下載備用雨天路線、查看官方天氣預報','尤其 6/17 積丹神威岬受強風影響可能封閉；山區湖畔溫差明顯。','出發前 3 天'],
@@ -27,9 +27,9 @@ const categories=[
 {id:'transport',icon:'▥',name:'交通與租車',en:'Transport & rental',tasks:[
  ['airport','確認新千歲機場至札幌的 JR 快速 Airport 班次','核對 6/11 抵達與 6/19 回程航班銜接。','出發前 1～2 週'],
  ['jrAsahikawa','預訂 6/13 JR 特急 札幌 → 旭川車票','建議劃指定席並配合旭川取車時間。','出發前 2～4 週','https://www.jrhokkaido.co.jp/global/english/travel/furanobiei/course/3a.html'],
- ['rentA','預訂方案 A 租車：6/13 旭川取車 → 6/17 札幌還車（5 天）','確認異地還車費（乗り捨て料金）、ETC 卡、HEP 高速公路周遊券、NOC 補償與 3 人行李後車廂空間。','出發前 1～3 個月','https://www.driveplaza.com/en/trip/drawari/hokkaido_expass/',null,'A'],
+ ['rentA','預訂租車：6/13 旭川取車 → 6/17 札幌還車（5 天）','確認異地還車費（乗り捨て料金）、ETC 卡、HEP 高速公路周遊券、NOC 補償與 3 人行李後車廂空間。','出發前 1～3 個月','https://www.driveplaza.com/en/trip/drawari/hokkaido_expass/',null,'A'],
  ['license','備妥有效台灣駕照正本＋指定日文譯本＋護照','在日本開車必帶上述三項文件，若多人輪流駕駛須全員備齊。','出發前 2～4 週','https://english.jaf.or.jp/driving-in-japan/drive-in-japan/switch-to-japanese-license'],
- ['routeA','核對方案 A 約 666 km 路線、加油站與小樽停車場','特別確認 6/17 積丹回札幌還車前的滿油加油站與門市截止時間；確認 6/17 週四有營業的海膽店。','出發前 1～2 週',null,null,'A'],
+ ['routeA','核對約 666 km 路線、加油站與小樽停車場','特別確認 6/17 積丹回札幌還車前的滿油加油站與門市截止時間；確認 6/17 週四有營業的海膽店。','出發前 1～2 週',null,null,'A'],
 ]},
 {id:'packing',icon:'▤',name:'行李打包清單',en:'Packing checklist',tasks:[
  ['coat','輕薄防風外套或保暖外搭','北海道 6 月早晚、湖畔與積丹海岸偏涼風大。','出發前 3 天'],
@@ -86,8 +86,7 @@ function summarize(){
  $('checklistPct').textContent=percent+'%';
  $('checklistProgressFill').style.width=percent+'%';
  $('checklistProgress').setAttribute('aria-valuenow',String(percent));
- const planText='山湖海環狀路線（自駕 5 天）';
- $('checklistModeNote').textContent='目前：'+planText+'。';
+ $('checklistModeNote').textContent='勾選不會影響旅遊行程。';
 }
 function render(){const root=$('checklistCategories');const focusId=document.activeElement?.getAttribute?.('data-task-id');root.replaceChildren();for(const cat of categories){const tasks=tasksFor(cat),done=tasks.filter(t=>saved.done[t[0]]).length,items=onlyPending?tasks.filter(t=>!saved.done[t[0]]):tasks;const card=elt('article','checklist-card');const toggle=elt('button','checklist-card-toggle');toggle.type='button';toggle.setAttribute('aria-expanded',expanded.has(cat.id)?'true':'false');toggle.setAttribute('aria-controls','prep-group-'+cat.id);toggle.append(elt('span','checklist-card-icon',cat.icon));const title=elt('span','checklist-card-head');title.append(elt('strong','',cat.name),elt('small','',cat.en));toggle.append(title,elt('span','checklist-card-count',done+' / '+tasks.length),elt('span','checklist-card-arrow','›'));
  toggle.addEventListener('click',()=>{expanded.has(cat.id)?expanded.delete(cat.id):expanded.add(cat.id);render();});card.append(toggle);const bar=elt('div','checklist-card-bar');bar.append(elt('span'));bar.firstChild.style.width=(tasks.length?done/tasks.length*100:0)+'%';card.append(bar);const body=elt('div','checklist-card-body');body.id='prep-group-'+cat.id;body.hidden=!expanded.has(cat.id);if(items.length===0){body.append(elt('p','checklist-empty',tasks.length?'此分類目前都已完成。':'還沒有自己的待辦事項。'));}
