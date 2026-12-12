@@ -22,7 +22,7 @@ const PLACES={
   noboribetsu:{name:'登別地獄谷',point:[141.1649,42.4911],tag:'方案 A 6/15 火山地熱步道與溫泉街午餐'},
   toyako:{name:'洞爺湖・有珠山',point:[140.8220,42.5653],tag:'方案 A 住 1 晚（6/15）｜方案 B 連住 2 晚（6/15–17）'},
   niseko:{name:'羊蹄山・二世谷',point:[140.6874,42.8048],tag:'方案 A 6/16 洞爺湖往小樽沿線山景'},
-  otaru:{name:'小樽',point:[140.9954,43.1907],tag:'方案 A 6/16 住 1 晚｜方案 B 6/12 JR 一日遊'},
+  otaru:{name:'小樽',point:[140.9954,43.1907],tag:'方案 A 6/16 已選定 OMO5 小樽 1 晚｜方案 B 6/12 JR 一日遊'},
   shakotan:{name:'積丹神威岬',point:[140.3440,43.3281],tag:'方案 A 6/17 積丹藍海岸（強風時步道可能關閉）'}
 };
 const params={plan:'A',car:5};

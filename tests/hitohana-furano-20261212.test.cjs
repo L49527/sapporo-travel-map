@@ -14,7 +14,7 @@ test('HITOHANA is booked for 6/13–15 in both plans and counted in budget',()=>
  assert.match(app,/name:"Winery Hotel and Condominium HITOHANA"/);
  assert.match(html,/id="roomBooked2"[^>]*value="15940"/);
  assert.match(app,/'roomBooked2'/);
- assert.match(app,/booked\+4\*value\('roomTriple'\)/);
+ assert.match(app,/booked\+3\*value\('roomTriple'\)/);
  assert.match(app,/富良野 HITOHANA 2 晚分攤/);
 });
 
@@ -24,4 +24,15 @@ test('replaced route data is archived',()=>{
  assert.match(archive,/旭川租車・美瑛丘陵/);
  assert.match(archive,/支笏湖溫泉畔旅館/);
  assert.match(read('archive/README.md'),/2026-12-12-pre-hitohana-routes\.md/);
+});
+
+test('OMO5 Otaru is booked for 6/16–17 in plan A and counted in budget',()=>{
+ const app=read('js/app.js');
+ const html=read('index.html');
+ assert.match(app,/dates:'6\/16–6\/17',nights:'1 晚',city:'小樽',hotel:'OMO5 Otaru by Hoshino Resorts',selected:true/);
+ assert.match(app,/name:"OMO5 Otaru by Hoshino Resorts"/);
+ assert.match(html,/id="roomBooked3"[^>]*value="5470"/);
+ assert.match(app,/value\('roomBooked'\)\+value\('roomBooked2'\)\+value\('roomBooked3'\)/);
+ assert.match(app,/小樽 OMO5 1 晚分攤/);
+ assert.match(read('js/checklist.js'),/hotelOtaru/);
 });
