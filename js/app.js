@@ -8,16 +8,14 @@ const dates=['6/11 五','6/12 六','6/13 日','6/14 一','6/15 二','6/16 三','
 const STAY_SCHEDULES={
  A:[
   {dates:'6/11–6/13',nights:'2 晚',city:'札幌',hotel:'THE GATE HOTEL 札幌 by HULIC',selected:true,tip:'NT$22,896（已計入預算）・豪華三人房 34 m²・3 單人床・含貴賓廳（6/10 前免費取消）'},
-  {dates:'6/13–6/14',nights:'1 晚',city:'富良野',hotel:'富良野市區／新富良野周邊',selected:false,tip:'附免費停車較佳，隔天早上順遊富田農場與精靈露台'},
-  {dates:'6/14–6/15',nights:'1 晚',city:'支笏湖',hotel:'支笏湖溫泉畔旅館',selected:false,tip:'建議訂一泊二食，晚上湖畔幾乎無外食店'},
-  {dates:'6/15–6/16',nights:'1 晚',city:'洞爺湖',hotel:'洞爺湖溫泉湖景飯店',selected:false,tip:'6 月每晚有洞爺湖長期煙火大會，優先選湖側房'},
+  {dates:'6/13–6/15',nights:'2 晚',city:'富良野',hotel:'Winery Hotel and Condominium HITOHANA',selected:true,tip:'NT$15,940（已計入預算・未含稅）・高級雙床房 36 m²・2 單人床＋沙發床・不含早餐（6/5 前免費取消）'},
+  {dates:'6/15–6/16',nights:'1 晚',city:'洞爺湖',hotel:'洞爺湖溫泉湖景飯店',selected:false,tip:'6 月每晚有洞爺湖長期煙火大會，優先選湖側房；6/15 由富良野長途南下，建議訂一泊二食'},
   {dates:'6/16–6/17',nights:'1 晚',city:'小樽',hotel:'小樽運河周邊飯店',selected:false,tip:'確認附設或特約停車場，方便隔日一早出發積丹半島'},
   {dates:'6/17–6/19',nights:'2 晚',city:'札幌',hotel:'札幌站或大通周邊（可續訂或參考下方 12 間）',selected:false,tip:'6/17 還車後免再開車，方便 6/18 完整購物與 6/19 搭 JR 去機場'}
  ],
  B:[
   {dates:'6/11–6/13',nights:'2 晚',city:'札幌',hotel:'THE GATE HOTEL 札幌 by HULIC',selected:true,tip:'NT$22,896（已計入預算）・豪華三人房 34 m²・3 單人床・含貴賓廳（6/10 前免費取消）'},
-  {dates:'6/13–6/14',nights:'1 晚',city:'旭川',hotel:'旭川站前飯店',selected:false,tip:'鄰近租車門市與買物公園，確認飯店停車場高度與費用'},
-  {dates:'6/14–6/15',nights:'1 晚',city:'富良野',hotel:'富良野市區／中富良野周邊',selected:false,tip:'隔天上午開回旭川站還車，再轉搭 JR 往洞爺湖'},
+  {dates:'6/13–6/15',nights:'2 晚',city:'富良野',hotel:'Winery Hotel and Condominium HITOHANA',selected:true,tip:'NT$15,940（已計入預算・未含稅）・高級雙床房 36 m²・2 單人床＋沙發床・不含早餐（6/5 前免費取消）'},
   {dates:'6/15–6/17',nights:'2 晚',city:'洞爺湖',hotel:'洞爺湖溫泉湖景飯店（連住 2 晚）',selected:false,tip:'免每日收拾行李；優先挑選提供札幌免費或付費接駁巴士的旅館'},
   {dates:'6/17–6/19',nights:'2 晚',city:'札幌',hotel:'札幌站或大通周邊（可續訂或參考下方 12 間）',selected:false,tip:'6/17 下午回到市區即可開逛，6/18 全日購物、6/19 輕鬆前往機場'}
  ]
@@ -109,29 +107,29 @@ const PLAN_DAYS={
     ['14:00–18:00','大通公園 YOSAKOI 索朗祭週六主場','欣賞全日最熱鬧的街舞演出，中間可回飯店貴賓廳小憩'],
     ['18:30–21:00','薄野晚餐・狸小路夜逛','週六晚間人潮多，建議先預約座位並早點休息準備隔天啟程']
    ],note:'隔天一早退房出發旭川並展開 5 天環狀自駕；可先把過夜精簡行李與台灣駕照＋日文譯本整理好。'},
-  {title:'旭川租車・美瑛・青池・白鬚瀑布',desc:'搭 JR 進旭川取車正式開啟山湖海環狀線，直奔美瑛丘陵、青池與白鬚瀑布。',image:'bluepond',transport:'JR＋自駕第 1 天',stay:'富良野',drive:'76 km · 約 1 小時 39 分',geo:'白金青い池 美瑛',
+  {title:'旭川租車・美瑛・青池・白鬚瀑布',desc:'搭 JR 進旭川取車正式開啟山湖海環狀線，直奔美瑛丘陵、青池與白鬚瀑布。',image:'bluepond',transport:'JR＋自駕第 1 天',stay:'富良野｜Winery Hotel and Condominium HITOHANA（已選定）',drive:'76 km · 約 1 小時 39 分',geo:'白金青い池 美瑛',
    stops:[
     ['08:00–09:40','札幌退房 → JR 特急往旭川','從 THE GATE HOTEL 步行至札幌站搭特急（約 1 小時 25 分）'],
     ['09:45–10:30','旭川站周邊取車（5 天自駕起點）','確認 6/17 札幌異地還車方案、ETC 卡、HEP 與備齊駕照譯本'],
     ['10:45–13:30','美瑛拼布之路・四季彩之丘與午餐','行駛美瑛丘陵景觀道路，欣賞初夏田園與花卉'],
     ['14:00–16:00','白金青池・白鬚瀑布','青池步行拍照後順遊白鬚瀑布觀景橋；注意步道熊出沒告示'],
-    ['16:30–18:00','開車前往富良野入住與晚餐','當日總行車約 76 km（1 小時 39 分），晚上入住富良野']
+    ['16:30–18:00','開車前往富良野・HITOHANA 入住與晚餐','當日總行車約 76 km（1 小時 39 分）；入住 15:00–22:00，連住 2 晚']
    ],note:'今日為 5 天自駕第 1 天，行車距離最輕鬆（約 76 km）。白鬚瀑布周邊自然步道請走主要觀景區，勿深入林道。'},
-  {title:'富田農場・精靈露台・前往支笏湖',desc:'上午在富良野看花田與森林木屋，午後南下進入透明度極高的支笏湖溫泉區。',image:'farm',transport:'自駕第 2 天',stay:'支笏湖',drive:'152 km · 約 2 小時 22 分',geo:'支笏湖 北海道',
+  {title:'富良野慢遊・富田農場・精靈露台',desc:'連住 HITOHANA 不用搬行李，整天留在富良野看花田、逛起司與葡萄酒工房，傍晚散步森林精靈露台。',image:'farm',transport:'自駕第 2 天',stay:'富良野｜Winery Hotel and Condominium HITOHANA（已選定）',drive:'約 40 km · 約 1 小時',geo:'ファーム富田 北海道',
    stops:[
-    ['09:00–11:00','富田農場・哈密瓜甜點','6 月中旬以初夏花卉與花田散步為主，薰衣草通常要到 7 月盛開'],
-    ['11:15–12:45','森林精靈露台（ニングルテラス）與午餐','穿梭森林木屋手作小店，於富良野市區或周邊用餐'],
-    ['13:30–16:15','自駕南下前往支笏湖（約 152 km）','車程約 2 小時 22 分，中途於道央道休息站或千歲周邊小憩'],
-    ['16:30–19:30','支笏湖畔散步與溫泉旅館入住','傍晚湖面平靜清澈，建議直接於溫泉旅館享用一泊二食']
-   ],note:'支笏湖溫泉街晚間餐廳選擇極少，建議住宿預訂一泊二食；行車時間不含景點繞行與中途休息。'},
-  {title:'支笏湖・登別地獄谷・洞爺湖',desc:'串聯支笏湖清澈湖景、登別火山地獄谷與洞爺湖溫泉，感受北海道火山與湖泊的震撼。',image:'noboribetsu',transport:'自駕第 3 天',stay:'洞爺湖',drive:'125 km · 約 1 小時 48 分',geo:'登別地獄谷 北海道',
+    ['09:00–11:30','富田農場・哈密瓜甜點','6 月中旬以初夏花卉與花田散步為主，薰衣草通常要到 7 月盛開'],
+    ['11:45–13:15','富良野市區午餐（咖哩蛋包飯／蕎麥麵）','富良野站周邊與富良野 Marche 順遊採買'],
+    ['13:30–16:00','富良野起司工房・葡萄酒工廠','試吃起司與冰淇淋、參觀釀酒廠；駕駛勿試飲酒類'],
+    ['16:30–19:30','森林精靈露台（ニングルテラス）黃昏與晚餐','木屋小店傍晚點燈最有氣氛；回 HITOHANA 休息（飯店不含早餐，可前一晚先買）']
+   ],note:'今日行車短、節奏最輕鬆。明天 6/15 要長途南下洞爺湖，晚上早點休息並先加滿油。'},
+  {title:'富良野南下・支笏湖・登別地獄谷・洞爺湖',desc:'一早離開富良野走道東道南下，途經支笏湖短暫停留、登別地獄谷午餐，傍晚抵達洞爺湖溫泉。',image:'noboribetsu',transport:'自駕第 3 天',stay:'洞爺湖',drive:'約 255 km · 約 4 小時',geo:'登別地獄谷 北海道',
    stops:[
-    ['08:30–10:00','支笏湖晨間湖畔與遊客中心','欣賞清晨透亮湖色與山線鐵橋，視時間走訪湖畔步道'],
-    ['10:00–11:30','自駕前往登別地獄谷','沿國道與高速南下進入登別溫泉區'],
-    ['11:30–14:30','登別地獄谷步道與溫泉街午餐','欣賞硫磺噴氣谷地與大湯沼，在溫泉街品嚐拉麵或海鮮'],
-    ['14:30–16:30','自駕前往洞爺湖溫泉（累計 125 km）','沿太平洋海岸與山道進入洞爺湖畔辦理入住'],
+    ['07:30–10:00','HITOHANA 退房 → 道東道南下（占冠 IC）','全程最長車程日，出發前加滿油；中途於休息站小憩'],
+    ['10:00–10:45','支笏湖畔短暫停留','湖畔遊客中心與山線鐵橋拍照，不住宿只順路看湖'],
+    ['11:45–14:30','登別地獄谷步道與溫泉街午餐','欣賞硫磺噴氣谷地與大湯沼，在溫泉街品嚐拉麵或海鮮'],
+    ['14:30–16:00','自駕前往洞爺湖溫泉','沿太平洋海岸與山道進入洞爺湖畔辦理入住'],
     ['19:30–21:00','洞爺湖畔泡湯與夜間湖上煙火','6 月適逢洞爺湖長期煙火大會期間（天候許可每日施放）']
-   ],note:'今日為週二（6/15），登別溫泉街部分店家（如北登のおうどん）週二公休，下方餐廳卡片會自動標示公休提醒。'},
+   ],note:'今日為週二（6/15），登別溫泉街部分店家（如北登のおうどん）週二公休，下方餐廳卡片會自動標示公休提醒。車程約 4 小時不含休息，兩位駕駛可輪流開車。'},
   {title:'洞爺湖・羊蹄山・二世谷・小樽',desc:'沿著「蝦夷富士」羊蹄山與二世谷高原一路向北，傍晚抵達浪漫的小樽運河住一晚。',image:'otaru',transport:'自駕第 4 天',stay:'小樽',drive:'121 km · 約 2 小時 23 分',geo:'小樽運河 北海道',
    stops:[
     ['08:30–10:00','洞爺湖畔散步・筒倉展望台','從高處俯瞰洞爺湖中島與羊蹄山輪廓'],
@@ -139,7 +137,7 @@ const PLAN_DAYS={
     ['13:30–16:00','自駕前往小樽（累計 121 km）','山路轉入港町，先至飯店停車與辦理入住'],
     ['16:00–20:30','小樽運河黃昏夜景・堺町通晚餐','難得入住小樽一晚，悠閒欣賞點燈後的小樽運河與壽司晚餐']
    ],note:'小樽市區單行道多、運河周邊停車位緊湊，訂房時請優先確認附設或特約停車場。今日週三（6/16），政壽司本店與伊勢鮨駅中店公休，請留意下方營業標記。'},
-  {title:'積丹半島・神威岬・返回札幌還車',desc:'壓軸探訪夢幻「積丹藍」神威岬與海膽名店，傍晚開回札幌還車，完成 648 km 環狀壯遊。',image:'shakotan',transport:'自駕第 5 天',stay:'札幌',drive:'174 km · 約 3 小時 27 分',geo:'神威岬 北海道',
+  {title:'積丹半島・神威岬・返回札幌還車',desc:'壓軸探訪夢幻「積丹藍」神威岬與海膽名店，傍晚開回札幌還車，完成 約 666 km 環狀壯遊。',image:'shakotan',transport:'自駕第 5 天',stay:'札幌',drive:'174 km · 約 3 小時 27 分',geo:'神威岬 北海道',
    stops:[
     ['08:30–10:30','小樽出發經余市海岸 → 神威岬','沿積丹半島海岸線行駛，視風勢走訪神威岬女人禁制之門步道'],
     ['11:30–13:30','積丹海膽丼午餐（6 月正值海膽季）','留意 6/17 週四為多家積丹店公休日，務必事先核對營業店家'],
@@ -158,21 +156,22 @@ const PLAN_DAYS={
     ['09:45–12:00','三角市場或小樽運河倉庫散步','感受港口老街氛圍，午餐安排海鮮丼、迴轉壽司或若雞炸雞'],
     ['12:00–16:30','堺町通・LeTAO・音樂盒堂・北一硝子','甜點下午茶、玻璃工藝與運河攝影一次收集'],
     ['17:00–21:00','JR 返回札幌・札幌站百貨與薄野晚餐','順逛 Stellar Place（至 21:00）或東急 BicCamera／UNIQLO，再沿地下街散步至薄野用餐']
-   ],note:'小樽安排一日遊、晚上續住 THE GATE HOTEL 札幌，減少換宿次數；回程預留體力給隔天前往旭川。'},
-  {title:'旭川租車・美瑛丘陵',desc:'搭 JR 到旭川同站取車，輕鬆開進美瑛丘陵，晚上住旭川市區免趕夜路。',image:'flowers',transport:'JR＋自駕第 1 天',stay:'旭川',drive:'約 75 km · 約 1 小時 40 分',geo:'四季彩之丘 美瑛',
+   ],note:'小樽安排一日遊、晚上續住 THE GATE HOTEL 札幌，減少換宿次數；回程預留體力給隔天前往旭川與富良野。'},
+  {title:'旭川租車・美瑛丘陵・青池',desc:'搭 JR 到旭川同站取車，串聯美瑛丘陵、青池與白鬚瀑布，傍晚入住富良野 HITOHANA 連住 2 晚。',image:'bluepond',transport:'JR＋自駕第 1 天',stay:'富良野｜Winery Hotel and Condominium HITOHANA（已選定）',drive:'約 100 km · 約 2 小時',geo:'白金青い池 美瑛',
    stops:[
     ['08:00–09:40','札幌退房 → JR 特急往旭川','從札幌站搭特急至旭川（約 1 小時 25 分），免開長途高速'],
     ['09:45–10:30','旭川站取車（3 天同站取還）','6/15 旭川原站還車，省下異地還車費且路程好掌握'],
-    ['11:00–16:00','美瑛拼布之路・四季彩之丘・美瑛選果','慢遊丘陵景觀道路與農產市集，節奏比單日衝刺從容許多'],
-    ['17:00–20:30','返回旭川站前飯店入住與晚餐','步行逛買物公園，品嚐旭川醬油拉麵或在地居酒屋']
-   ],note:'減少自駕版第 1 天住旭川，不急著衝青池與富良野，把花田與青池留到隔天最順路。'},
-  {title:'青池・白鬚瀑布・富田農場',desc:'從旭川出發串聯青池、白鬚瀑布與富田農場，傍晚入住富良野享受山谷夜色。',image:'bluepond',transport:'自駕第 2 天',stay:'富良野',drive:'約 85 km · 約 1 小時 50 分',geo:'白金青い池 美瑛',
+    ['11:00–14:00','美瑛拼布之路・四季彩之丘與午餐','慢遊丘陵景觀道路與農產市集'],
+    ['14:30–16:15','白金青池・白鬚瀑布','青池步行拍照後順遊白鬚瀑布觀景橋；注意步道熊出沒告示'],
+    ['17:00–20:00','開往富良野・HITOHANA 入住與晚餐','入住時間 15:00–22:00；飯店不含早餐，可順路買隔天早餐']
+   ],note:'不再住旭川，第一天直接把美瑛與青池走完，晚上入住富良野連住 2 晚少搬一次行李。'},
+  {title:'富良野慢遊・富田農場・精靈露台',desc:'連住 HITOHANA 不用搬行李，整天留在富良野看花田、逛起司與葡萄酒工房，傍晚散步森林精靈露台。',image:'farm',transport:'自駕第 2 天',stay:'富良野｜Winery Hotel and Condominium HITOHANA（已選定）',drive:'約 40 km · 約 1 小時',geo:'ファーム富田 北海道',
    stops:[
-    ['08:30–10:30','美瑛白金青池（趁早光線最清澈）','避開中午觀光團人潮，散步欣賞藍色水面與枯木倒影'],
-    ['10:45–11:45','白鬚瀑布與白金溫泉周邊','觀景橋欣賞藍色美瑛川；注意步道熊出沒提醒'],
-    ['12:30–15:30','富田農場・哈密瓜甜點與午餐','初夏花卉與富良野市區特色咖哩／蕎麥麵／起司工房'],
-    ['16:00–19:30','森林精靈露台與富良野飯店入住','晚上留在富良野放鬆休息，不趕長途夜車']
-   ],note:'3 天自駕最精華的一日，全程僅約 85 km，拍照與用餐時間非常充裕。'},
+    ['09:00–11:30','富田農場・哈密瓜甜點','6 月中旬以初夏花卉與花田散步為主，薰衣草通常要到 7 月盛開'],
+    ['11:45–13:15','富良野市區午餐（咖哩蛋包飯／蕎麥麵）','富良野站周邊與富良野 Marche 順遊採買'],
+    ['13:30–16:00','富良野起司工房・葡萄酒工廠','試吃起司與冰淇淋、參觀釀酒廠；駕駛勿試飲酒類'],
+    ['16:30–19:30','森林精靈露台（ニングルテラス）黃昏與晚餐','木屋小店傍晚點燈最有氣氛；回 HITOHANA 休息']
+   ],note:'3 天自駕最悠閒的一日，全程僅約 40 km。隔天上午開回旭川還車，再轉 JR 往洞爺湖。'},
   {title:'旭川還車・搭 JR 經札幌至洞爺湖',desc:'上午回旭川還車結束自駕段，轉搭 JR 特急輕鬆南下洞爺湖，展開兩晚溫泉假期。',image:'shikotsu',transport:'自駕第 3 天＋JR＋巴士',stay:'洞爺湖',drive:'約 60 km（上午還車）',geo:'洞爺湖温泉 北海道',
    stops:[
     ['08:30–10:00','富良野退房 → 開回旭川站加油還車','約 60 km（1 小時 15 分），預留加油與還車檢驗時間'],
@@ -202,16 +201,16 @@ const PLAN_DAYS={
 const variations={
  A:{
   label:'山湖海環狀路線',
-  shortLabel:'自駕 5 天 · 648 km',
+  shortLabel:'自駕 5 天 · 約 666 km',
   carDays:5,
-  intro:'一次欣賞丘陵、森林、湖泊、火山與海岸五種自然景觀，含積丹半島與小樽住宿 1 晚。',
+  intro:'一次欣賞丘陵、森林、湖泊、火山與海岸五種自然景觀，富良野連住 2 晚，含積丹半島與小樽住宿 1 晚。',
   short:'丘陵 · 森林 · 湖泊 · 火山 · 海岸',
-  notice:'自駕 5 天共約 648 km（純行車 11 小時 39 分，不含繞行、用餐與休息）。6/13 旭川取車、6/17 札幌還車需注意異地還車費，6/17 週四積丹多家海膽名店公休請先確認營業。',
-  modeExplainer:'6/11–12 札幌搭 JR／地鐵；6/13 搭 JR 到旭川取車連開 5 天走環狀線（美瑛→富良野→支笏湖→登別→洞爺湖→二世谷→小樽→積丹），6/17 札幌還車；6/18–19 搭地鐵與 JR。',
+  notice:'自駕 5 天共約 666 km（純行車約 12 小時半，不含繞行、用餐與休息）；6/15 富良野→洞爺湖約 255 km 為最長車程日。6/13 旭川取車、6/17 札幌還車需注意異地還車費，6/17 週四積丹多家海膽名店公休請先確認營業。',
+  modeExplainer:'6/11–12 札幌搭 JR／地鐵；6/13 搭 JR 到旭川取車連開 5 天走環狀線（美瑛→富良野連住 2 晚→支笏湖→登別→洞爺湖→二世谷→小樽→積丹），6/17 札幌還車；6/18–19 搭地鐵與 JR。',
   routes:[
-   ['6/13（76 km · 1h39m）','JR 札幌 → 旭川取車 → 美瑛・青池・白鬚瀑布 → 住富良野'],
-   ['6/14（152 km · 2h22m）','富田農場・精靈露台 → 支笏湖（住支笏湖）'],
-   ['6/15（125 km · 1h48m）','支笏湖 → 登別地獄谷 → 洞爺湖（住洞爺湖）'],
+   ['6/13（76 km · 1h39m）','JR 札幌 → 旭川取車 → 美瑛・青池・白鬚瀑布 → 住富良野 HITOHANA'],
+   ['6/14（約 40 km）','富田農場・起司／葡萄酒工房・精靈露台（續住 HITOHANA）'],
+   ['6/15（約 255 km · 約 4h）','富良野 → 支笏湖 → 登別地獄谷 → 洞爺湖（住洞爺湖）'],
    ['6/16（121 km · 2h23m）','洞爺湖 → 羊蹄山・二世谷 → 小樽（住小樽）'],
    ['6/17（174 km · 3h27m）','小樽 → 積丹半島・神威岬 → 札幌還車（住札幌）']
   ],
@@ -221,13 +220,13 @@ const variations={
   label:'減少自駕版（大眾運輸為主）',
   shortLabel:'自駕 3 天＋JR',
   carDays:3,
-  intro:'旭川同站取還 3 天自駕專攻美瑛與富良野，其餘由 JR 與巴士銜接；洞爺湖連住 2 晚更輕鬆。',
-  short:'美瑛 · 富良野 · 洞爺湖 2 晚 · 小樽一日',
-  notice:'自駕縮減為 3 天（6/13 旭川取車 → 6/15 旭川還車，同站免異地還車費），不走積丹半島；6/12 小樽改一日遊、洞爺湖連住 2 晚少換宿。建議核對 JR 北海道特急指定席或飯店接駁巴士。',
-  modeExplainer:'6/11–12 札幌與小樽搭 JR；6/13–15 旭川同站租車 3 天遊美瑛、青池與富良野；6/15 還車後搭 JR 經札幌至洞爺湖連住 2 晚；6/17–19 搭 JR 與地鐵。',
+  intro:'旭川同站取還 3 天自駕專攻美瑛與富良野，富良野與洞爺湖各連住 2 晚，其餘由 JR 與巴士銜接。',
+  short:'美瑛 · 富良野 2 晚 · 洞爺湖 2 晚 · 小樽一日',
+  notice:'自駕縮減為 3 天（6/13 旭川取車 → 6/15 旭川還車，同站免異地還車費），不走積丹半島；6/12 小樽改一日遊、富良野與洞爺湖各連住 2 晚少換宿。建議核對 JR 北海道特急指定席或飯店接駁巴士。',
+  modeExplainer:'6/11–12 札幌與小樽搭 JR；6/13–15 旭川同站租車 3 天遊美瑛、青池與富良野（住 HITOHANA 2 晚）；6/15 還車後搭 JR 經札幌至洞爺湖連住 2 晚；6/17–19 搭 JR 與地鐵。',
   routes:[
    ['6/12（JR 一日遊）','札幌 ↔ 小樽運河・堺町通（晚上回札幌購物）'],
-   ['6/13–15（自駕 3 天）','JR 旭川取車 → 美瑛丘陵（住旭川）→ 青池・白鬚・富田農場（住富良野）→ 旭川還車'],
+   ['6/13–15（自駕 3 天）','JR 旭川取車 → 美瑛丘陵・青池・白鬚瀑布 → 富良野 HITOHANA 連住 2 晚（富田農場・精靈露台）→ 旭川還車'],
    ['6/15–17（JR＋巴士）','旭川 → 札幌轉特急北斗 → 洞爺湖連住 2 晚（有珠山・湖畔）→ 返回札幌']
   ],
   mapQuery:'洞爺湖温泉 北海道'
@@ -235,7 +234,8 @@ const variations={
 };
 
 const hotels=[
- {name:"THE GATE HOTEL 札幌 by HULIC",en:"THE GATE HOTEL SAPPORO by HULIC",area:"札幌站南口・北3條西3丁目",region:"selected",rating:"4 星級 · Booking 9.3",selected:true,stayBadge:"6/11–6/13（2 晚）· 已選定",description:"6/11–6/13 已選定札幌前段住宿（Booking 參考 2 晚 NT$22,896，6/10 前免費取消）。位於北3條西3丁目 1-44，緊鄰札幌站南口與地下步行空間，搭 JR 往旭川與散步去大通看 YOSAKOI 都超方便。",for:["A","B"],url:"https://www.gate-hotel.jp/sapporo/",bookingUrl:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",photo:"./assets/photos/gate-hotel-sapporo-exterior.webp",photoAlt:"./assets/photos/gate-hotel-sapporo-room.webp",photoSource:"https://www.gate-hotel.jp/sapporo/",photoAltSource:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",roomType:"豪華三人房（可使用貴賓廳・禁菸）｜3 張單人床",roomSizes:[{"area":34}],roomSizeSource:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",facilities:"住客專用大浴場、貴賓廳（Premium Lounge）、健身中心、免費 Wi‑Fi、咖啡機、電熱水壺、冰箱；早餐可於入住時加購；洗衣：館內無投幣洗衣公告，請於入住前確認送洗服務",ico:"⭐"},
+ {name:"THE GATE HOTEL 札幌 by HULIC",en:"THE GATE HOTEL SAPPORO by HULIC",area:"札幌站南口・北3條西3丁目",region:"selected",rating:"4 星級 · Booking 9.3",selected:true,stayBadge:"6/11–6/13（2 晚）· 已選定",description:"6/11–6/13 已選定札幌前段住宿（Booking 參考 2 晚 NT$22,896，6/10 前免費取消）。位於北3條西3丁目 1-44，緊鄰札幌站南口與地下步行空間，搭 JR 往旭川與散步去大通看 YOSAKOI 都超方便。",stayNote:"6/11–6/13 已選定（A・B 皆適用）",for:["A","B"],url:"https://www.gate-hotel.jp/sapporo/",bookingUrl:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",photo:"./assets/photos/gate-hotel-sapporo-exterior.webp",photoAlt:"./assets/photos/gate-hotel-sapporo-room.webp",photoSource:"https://www.gate-hotel.jp/sapporo/",photoAltSource:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",roomType:"豪華三人房（可使用貴賓廳・禁菸）｜3 張單人床",roomSizes:[{"area":34}],roomSizeSource:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",facilities:"住客專用大浴場、貴賓廳（Premium Lounge）、健身中心、免費 Wi‑Fi、咖啡機、電熱水壺、冰箱；早餐可於入住時加購；洗衣：館內無投幣洗衣公告，請於入住前確認送洗服務",ico:"⭐"},
+ {name:"Winery Hotel and Condominium HITOHANA",en:"Winery Hotel and Condominium HITOHANA",area:"富良野・北之峰町 23-10",region:"selected",rating:"4 星級",selected:true,stayBadge:"6/13–6/15（2 晚）· 已選定",stayNote:"6/13–6/15 富良野已選定（A・B 皆適用）",description:"6/13–6/15 已選定富良野中段住宿（Booking 2 晚 TWD 15,940，房價未含稅與其他費用，已計入 15% Genius 折扣）。位於北之峰町，靠近富良野滑雪場與森林精靈露台，連住 2 晚不必每天搬行李。6/5 23:59（當地時間）前可免費取消；入住日前 7 天內取消收 50%，未入住收全額。電話 +81 167-23-8800。照片為富良野周邊示意，非飯店實景。",for:["A","B"],url:"https://www.google.com/maps/search/?api=1&query=Winery+Hotel+and+Condominium+HITOHANA+Furano",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Farm_Tomita_2.jpg/960px-Farm_Tomita_2.jpg",photoSource:"https://commons.wikimedia.org/wiki/File:Farm_Tomita_2.jpg",photoAlt:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Shikisai-no-oka.jpg/960px-Shikisai-no-oka.jpg",photoAltSource:"https://commons.wikimedia.org/wiki/File:Shikisai-no-oka.jpg",roomType:"高級雙床房｜2 張單人床＋1 張沙發床（3 位成人）",roomSizes:[{"area":36}],roomSizeSource:"https://www.booking.com/",facilities:"免費 Wi‑Fi、空調、景觀、平面電視、加長床（>2 m）；早餐不含，可於入住時加購（TWD 657）；入住 15:00–22:00、退房 11:00 前；洗衣：訂單未列，請於入住前向飯店確認",ico:"🍷"},
  {name:"京王廣場飯店札幌",en:"Keio Plaza Hotel Sapporo",area:"札幌站西側",region:"station",rating:"4 星級以上",description:"全服務型飯店，鄰近札幌站西側與租車據點，適合作為 6/17–6/19 還車後或搭 JR 往機場的後段兩晚住宿。",for:["A","B"],url:"https://www.keioplaza-sapporo.co.jp/english/",photo:"https://www.keioplaza-sapporo.co.jp/post/list_1118_10.jpg",photoAlt:"https://www.keioplaza-sapporo.co.jp/hotels/room/images/standard_triple/ph01.jpg",photoSource:"https://www.keioplaza-sapporo.co.jp/event/detail_1118.html",photoAltSource:"https://www.keioplaza-sapporo.co.jp/hotels/room/standard_triple.html",roomType:"Standard Triple｜3 張單人床",roomSizes:[{"area":31.4}],roomSizeSource:"https://www.keioplaza-sapporo.co.jp/hotels/room/standard_triple.html",facilities:"房內 Wi‑Fi、電視、冰箱、電熱水壺、加濕空氣清淨機、保險箱；洗衣：提供付費送洗／熨燙服務",ico:"🏙️"},
  {name:"三井花園飯店札幌西",en:"Mitsui Garden Hotel Sapporo West",area:"札幌站",region:"station",rating:"4 星級左右",description:"頂樓轉角套房可供 3 人入住，館內有住客大浴場，適合 6/17–6/19 後段採買兼泡湯。",for:["A","B"],url:"https://www.gardenhotels.co.jp/sapporo-west/eng/",photo:"https://www.gardenhotels.co.jp/assets/images/sapporo-west/photogallery/exterior_day_2_.jpg",photoAlt:"https://www.gardenhotels.co.jp/assets/images/sapporo-west/home-2025/mv2.jpg",photoSource:"https://www.gardenhotels.co.jp/sapporo-west/eng/photogallery/",photoAltSource:"https://www.gardenhotels.co.jp/sapporo-west/eng/",photoFallback:"https://lifebank.tw/wp-content/uploads/2023/02/%E5%85%AD%E8%8A%B1%E4%BA%AD%E7%B8%BD%E5%BA%97-2.jpg",roomType:"Junior Suite Twin｜雙床，3 人入住加床",roomSizes:[{"area":60.7}],roomSizeSource:"https://www.gardenhotels.co.jp/brochure/eng/sapporo-west/sapporo-west.pdf#page=2",facilities:"浴室、廁所、洗面台分開；Wi‑Fi、冰箱；洗衣：2 樓投幣洗衣（洗脫／烘乾）；館內有住客大浴場",ico:"♨️"},
  {name:"札幌索拉利亞西鐵飯店",en:"Solaria Nishitetsu Hotel Sapporo",area:"札幌站",region:"station",rating:"4 星級左右",description:"兼顧舒適客房與大浴場，緊鄰札幌站與舊道廳，適合 6/17–6/19 購物與回程搭 JR。",for:["A","B"],url:"https://solaria-sapporo.nnr-h.com/",photo:"https://www.agoda.com/wp-content/uploads/2024/10/Exterior_View_of_Solaria_Nishitetsu_Hotel_Sapporo_1200x799.jpg",photoAlt:"https://storage.googleapis.com/studio-cms-assets/projects/rROnGyjdqA/s-2400x1600_v-frms_webp_9a46cbb9-85f4-4c79-8dd8-5b7250fd6184.jpg",photoSource:"https://www.agoda.com/ms-my/travel-guides/japan/sapporo/sapporos-finest-a-guide-to-the-top-recommended-hotels-for-your-stay/",photoAltSource:"https://solaria-sapporo.nnr-h.com/stay/deluxe-triple",roomType:"Deluxe Triple｜3 張單人床",roomSizes:[{"area":43}],roomSizeSource:"https://solaria-sapporo.nnr-h.com/stay/deluxe-triple",facilities:"浴室、廁所、洗面台分離；Wi‑Fi、電視、冰箱、電熱水壺；洗衣：付費外包送洗；館內大浴場",ico:"🛀"},
@@ -263,7 +263,7 @@ function updateTransitLinks(){
   sources.push(['日本自駕駕照譯本規定（JAF）','https://english.jaf.or.jp/driving-in-japan/drive-in-japan/switch-to-japanese-license']);
  }
  $('#transitNote').textContent=state.plan==='A'
-  ?'方案 A 為 6/13 旭川取車、6/17 札幌還車（5 天自駕 648 km），請事先確認異地還車費與 HEP 高速公路周遊券。'
+  ?'方案 A 為 6/13 旭川取車、6/17 札幌還車（5 天自駕 約 666 km），請事先確認異地還車費與 HEP 高速公路周遊券。'
   :'方案 B 為 6/13–15 旭川同站租車 3 天（免異地還車費），其餘搭 JR 特急與道南巴士，請提前確認洞爺特急班次與飯店接駁車。';
  $('#transitResources').innerHTML=sources.map(([label,url])=>
   `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('');
@@ -358,8 +358,8 @@ async function shareDay(){
  }
 }
 
-const BUDGET_STORE='sapporo2027_budget_v3';
-const BUDGET_FIELDS=['people','flight','roomBooked','room','roomMode','roomSecond','roomTriple','food','rail','car','activity','other'];
+const BUDGET_STORE='sapporo2027_budget_v4';
+const BUDGET_FIELDS=['people','flight','roomBooked','roomBooked2','room','roomMode','roomSecond','roomTriple','food','rail','car','activity','other'];
 function saveBudget(){try{const data={};for(const id of BUDGET_FIELDS)data[id]=$('#'+id)?.value??'';data.railEdited=$('#rail')?.dataset.manuallyEdited==='yes';localStorage.setItem(BUDGET_STORE,JSON.stringify(data));}catch(_){}}
 function restoreBudget(){
  let raw;
@@ -553,7 +553,7 @@ function renderHotels(){
   const slides=[h.photo,h.photoAlt].filter((src,i,a)=>src&&a.indexOf(src)===i);
   const bookingLink=h.bookingUrl?`<a href="${clean(h.bookingUrl)}" target="_blank" rel="noopener noreferrer">Booking ↗</a>`:'';
   const badge=h.stayBadge?`<span class="hotel-booked-chip">${clean(h.stayBadge)}</span>`:'';
-  return `<article class="hotel${h.selected?' is-selected-hotel':''}"><figure class="hotel-photo${slides.length>1?' is-rotating':''}" data-slides="${clean(JSON.stringify(slides))}"><img loading="lazy" src="${clean(slides[0])}" data-fallback="${clean(h.photoFallback||'')}" alt="${clean(h.name)}外觀與客房照片"><figcaption><a href="${clean(h.photoSource)}" target="_blank" rel="noopener noreferrer">外觀來源 ↗</a>${h.photoAltSource?`<a href="${clean(h.photoAltSource)}" target="_blank" rel="noopener noreferrer">客房照片來源 ↗</a>`:''}</figcaption></figure><div class="area">${clean(h.area)} · ${clean(h.rating)} ${badge}</div><h3>${clean(h.name)}</h3><div class="en">${clean(h.en)}</div><div class="room-type"><b>3 人入住房型</b>　${clean(h.roomType||'請依訂房頁確認')}</div>${renderRoomSizes(h)}<div class="facilities"><b>設施</b>　${clean(h.facilities||'請依飯店公告確認')}</div><p>${clean(h.description)}</p><footer><span>${h.selected?'6/11–6/13 已選定（A・B 皆適用）':'6/17–6/19 札幌後段候選'}</span><div class="hotel-footer-links">${bookingLink}<a href="${h.url}" target="_blank" rel="noopener noreferrer">飯店官網 ↗</a></div></footer></article>`;
+  return `<article class="hotel${h.selected?' is-selected-hotel':''}"><figure class="hotel-photo${slides.length>1?' is-rotating':''}" data-slides="${clean(JSON.stringify(slides))}"><img loading="lazy" src="${clean(slides[0])}" data-fallback="${clean(h.photoFallback||'')}" alt="${clean(h.name)}外觀與客房照片"><figcaption><a href="${clean(h.photoSource)}" target="_blank" rel="noopener noreferrer">外觀來源 ↗</a>${h.photoAltSource?`<a href="${clean(h.photoAltSource)}" target="_blank" rel="noopener noreferrer">客房照片來源 ↗</a>`:''}</figcaption></figure><div class="area">${clean(h.area)} · ${clean(h.rating)} ${badge}</div><h3>${clean(h.name)}</h3><div class="en">${clean(h.en)}</div><div class="room-type"><b>3 人入住房型</b>　${clean(h.roomType||'請依訂房頁確認')}</div>${renderRoomSizes(h)}<div class="facilities"><b>設施</b>　${clean(h.facilities||'請依飯店公告確認')}</div><p>${clean(h.description)}</p><footer><span>${h.selected?clean(h.stayNote||'已選定'):'6/17–6/19 札幌後段候選'}</span><div class="hotel-footer-links">${bookingLink}<a href="${h.url}" target="_blank" rel="noopener noreferrer">飯店官網 ↗</a></div></footer></article>`;
  }).join('');
  $$('.hotel-photo img').forEach(img=>img.addEventListener('error',()=>{const fallback=img.dataset.fallback;if(fallback&&img.src!==fallback){img.src=fallback;return}img.closest('.hotel-photo')?.classList.add('photo-missing')}));
  $$('.hotel-photo.is-rotating').forEach(figure=>{const img=figure.querySelector('img'),slides=JSON.parse(figure.dataset.slides||'[]');if(slides.length<2)return;const reduced=(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);if(reduced)return;let index=0,visible=false;const tick=()=>{if(document.hidden||!visible)return;index=(index+1)%slides.length;img.classList.add('is-fading');window.setTimeout(()=>{img.src=slides[index];img.classList.remove('is-fading')},240)};const timer=setInterval(tick,8000);hotelPhotoTimers.push(timer);if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting},{threshold:0.1});io.observe(figure);if(typeof window!=='undefined'){if(!window.__hotelIos)window.__hotelIos=[];window.__hotelIos.push(io);}}else{visible=true;}});
@@ -566,20 +566,20 @@ function renderHotels(){
 function value(id){return Math.max(0,Number($('#'+id).value)||0)}
 
 function updateRoomFields(threePeople){
- for(const id of ['roomBookedField','roomModeField','roomSecondField','roomTripleField','roomComparison']){
+ for(const id of ['roomBookedField','roomBooked2Field','roomModeField','roomSecondField','roomTripleField','roomComparison']){
   $('#'+id).hidden=!threePeople;
  }
- $('#roomLabel').textContent=threePeople?'其餘 6 晚｜兩間房第 1 間每晚 NT$':'雙人房每晚 NT$';
+ $('#roomLabel').textContent=threePeople?'其餘 4 晚｜兩間房第 1 間每晚 NT$':'雙人房每晚 NT$';
 }
 function lodgingCost(people){
  const firstRoom=value('room');
  if(people!==3)return Math.ceil(people/2)*8*firstRoom;
 
- const booked=value('roomBooked');
+ const booked=value('roomBooked')+value('roomBooked2');
  const secondRoom=$('#roomSecond').value===''?firstRoom:value('roomSecond');
- const twoRooms=booked+6*(firstRoom+secondRoom);
- const triple=$('#roomTriple').value===''?null:booked+6*value('roomTriple');
- $('#roomComparison').textContent='八晚住宿總計（含已訂 2 晚 '+money(booked)+'）｜一間三人房 '+(triple===null?'待輸入房價':money(triple))+'｜兩間房 '+money(twoRooms);
+ const twoRooms=booked+4*(firstRoom+secondRoom);
+ const triple=$('#roomTriple').value===''?null:booked+4*value('roomTriple');
+ $('#roomComparison').textContent='八晚住宿總計（含已訂 4 晚 '+money(booked)+'）｜一間三人房 '+(triple===null?'待輸入房價':money(triple))+'｜兩間房 '+money(twoRooms);
  return $('#roomMode').value==='triple'?triple:twoRooms;
 }
 
@@ -602,7 +602,9 @@ function renderBudget(){
  const flight=value('flight'), food=value('food')*9, rail=value('rail');
  const rental=value('car')*state.car, activity=value('activity'), other=value('other');
  const lodging=lodgingCost(people);
- const booked=people===3?value('roomBooked'):0;
+ const bookedGate=people===3?value('roomBooked'):0;
+ const bookedFurano=people===3?value('roomBooked2'):0;
+ const booked=bookedGate+bookedFurano;
  const remainingLodging=lodging===null?null:Math.max(0,lodging-booked);
  const total=people*(flight+food+rail+activity+other)+(lodging??0)+rental;
  const lodgingPerPerson=lodging===null?null:lodging/people;
@@ -612,8 +614,9 @@ function renderBudget(){
  const parts=people===3
   ?[
    ['機票',flight],
-   ['已訂飯店（Gate Hotel 2 晚分攤）',booked/people],
-   ['其餘 6 晚住宿分攤',remainingLodging===null?null:remainingLodging/people],
+   ['已訂飯店（Gate Hotel 2 晚分攤）',bookedGate/people],
+   ['已訂飯店（富良野 HITOHANA 2 晚分攤）',bookedFurano/people],
+   ['其餘 4 晚住宿分攤',remainingLodging===null?null:remainingLodging/people],
    ['八晚住宿分攤小計',lodgingPerPerson],
    ['9 天餐飲',food],
    ['JR／巴士／地鐵',rail],
