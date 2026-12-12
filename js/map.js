@@ -15,10 +15,10 @@ const timeout=setTimeout(()=>{if(!ready){host.classList.remove('is-live-loading'
 host.classList.add('is-live-loading');
 const PLACES={
   sapporo:{name:'札幌',point:[141.3508,43.0618],tag:'6/11–13 已選定 THE GATE HOTEL 札幌・6/17–19 札幌'},
-  asahikawa:{name:'旭川',point:[142.3650,43.7632],tag:'6/13 取車起點（方案 B 亦住 1 晚並於 6/15 原站還車）'},
+  asahikawa:{name:'旭川',point:[142.3650,43.7632],tag:'6/13 取車起點（方案 B 於 6/15 原站還車）'},
   biei:{name:'美瑛・白金青池',point:[142.6141,43.4939],tag:'美瑛丘陵、白金青池與白鬚瀑布'},
-  furano:{name:'富良野・富田農場',point:[142.4400,43.4144],tag:'富田農場、精靈露台與富良野住宿 1 晚'},
-  shikotsu:{name:'支笏湖',point:[141.3141,42.7586],tag:'方案 A 6/14 湖畔溫泉住宿 1 晚'},
+  furano:{name:'富良野・富田農場',point:[142.4400,43.4144],tag:'6/13–15 已選定 HITOHANA 連住 2 晚・富田農場與精靈露台'},
+  shikotsu:{name:'支笏湖',point:[141.3141,42.7586],tag:'方案 A 6/15 富良野南下途中短暫停留'},
   noboribetsu:{name:'登別地獄谷',point:[141.1649,42.4911],tag:'方案 A 6/15 火山地熱步道與溫泉街午餐'},
   toyako:{name:'洞爺湖・有珠山',point:[140.8220,42.5653],tag:'方案 A 住 1 晚（6/15）｜方案 B 連住 2 晚（6/15–17）'},
   niseko:{name:'羊蹄山・二世谷',point:[140.6874,42.8048],tag:'方案 A 6/16 洞爺湖往小樽沿線山景'},
@@ -33,14 +33,14 @@ const routeFeatures=(plan)=>{
   if(plan==='B'){
     const paths=[
       {names:['sapporo','otaru','sapporo'],id:'coast',color:'#718f96',type:'6/12 JR 一日遊'},
-      {names:['sapporo','asahikawa','biei','furano','asahikawa'],id:'biei',color:'#be8054',type:'6/13–15 旭川租還 3 天自駕'},
+      {names:['sapporo','asahikawa','biei','furano','asahikawa'],id:'biei',color:'#be8054',type:'6/13–15 旭川租還 3 天自駕・富良野 2 晚'},
       {names:['asahikawa','sapporo','toyako','sapporo'],id:'onsen',color:'#357d72',type:'6/15–17 JR 洞爺湖 2 晚'}
     ];
     return paths.map(x=>({type:'Feature',properties:{id:x.id,color:x.color,transport:x.type},geometry:{type:'LineString',coordinates:key(x.names)}}));
   }
   const paths=[
-    {names:['sapporo','asahikawa','biei','furano'],id:'biei',color:'#be8054',type:'6/13 JR＋美瑛富良野'},
-    {names:['furano','shikotsu','noboribetsu','toyako'],id:'onsen',color:'#357d72',type:'6/14–15 支笏湖・登別・洞爺湖'},
+    {names:['sapporo','asahikawa','biei','furano'],id:'biei',color:'#be8054',type:'6/13–14 JR＋美瑛・富良野 2 晚'},
+    {names:['furano','shikotsu','noboribetsu','toyako'],id:'onsen',color:'#357d72',type:'6/15 支笏湖・登別・洞爺湖'},
     {names:['toyako','niseko','otaru','shakotan','sapporo'],id:'coast',color:'#718f96',type:'6/16–17 二世谷・小樽・積丹神威岬'}
   ];
   return paths.map(x=>({type:'Feature',properties:{id:x.id,color:x.color,transport:x.type},geometry:{type:'LineString',coordinates:key(x.names)}}));
