@@ -103,7 +103,7 @@ test('shared flight choices override the recipient’s previously saved time',()
  assert.equal(unshared.state.flightTime,'10:00');
 });
 
-test('Plan A covers the 5-day 666 km loop and Plan B reduces driving to 3 days with Toyako 2N & Otaru day trip',()=>{
+test('Plan A covers the 5-day 666 km loop and archived plan B links fall back to A',()=>{
  const ctx=loadItinerary();
  ctx.state.plan='A';
  assert.match(ctx.getDay(2).title,/美瑛|青池/);
@@ -112,16 +112,10 @@ test('Plan A covers the 5-day 666 km loop and Plan B reduces driving to 3 days w
  assert.match(ctx.getDay(5).title,/二世谷|小樽/);
  assert.match(ctx.getDay(6).title,/積丹|神威岬/);
 
- ctx.state.plan='B';
- assert.match(ctx.getDay(1).title,/小樽/);
- assert.match(ctx.getDay(4).title,/旭川還車|洞爺湖/);
- assert.match(ctx.getDay(5).title,/有珠山|洞爺湖/);
- assert.doesNotMatch(JSON.stringify(ctx.getDay(6)),/積丹|神威岬/);
-
  const legacy=loadItinerary('?plan=C&day=2');
  legacy.readTripUrl();
- assert.equal(legacy.state.plan,'B');
- assert.equal(legacy.state.car,3);
+ assert.equal(legacy.state.plan,'A');
+ assert.equal(legacy.state.car,5);
 });
 
 test('Driving distances use realistic 666 km loop totals',()=>{
