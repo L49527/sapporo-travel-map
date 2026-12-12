@@ -48,3 +48,12 @@ test('plan B is archived and no longer offered',()=>{
  assert.match(archive,/STAY_SCHEDULES\.B/);
  assert.match(read('archive/README.md'),/2026-12-12-plan-b\.md/);
 });
+
+test('cover slide 5 is the self-taken Lake Toya fireworks photo',()=>{
+ const fs2=require('fs');
+ const cover=read('js/cover-carousel.js');
+ assert.match(cover,/"title":"洞爺湖・湖上煙火","url":"\.\/assets\/photos\/toya-fireworks-cover\.webp"/);
+ assert.doesNotMatch(cover,/支笏湖・山湖景觀/);
+ assert.ok(fs2.statSync(path.join(root,'assets/photos/toya-fireworks-cover.webp')).size>10000);
+ assert.match(read('sw.js'),/toya-fireworks-cover\.webp/);
+});
