@@ -7,7 +7,7 @@ const PHOTOS={"bluepond":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/
 const dates=['6/11 五','6/12 六','6/13 日','6/14 一','6/15 二','6/16 三','6/17 四','6/18 五','6/19 六'];
 const STAY_SCHEDULES={
  A:[
-  {dates:'6/11–6/13',nights:'2 晚',city:'札幌',hotel:'THE GATE HOTEL 札幌 by HULIC',selected:true,tip:'豪華三人房 34 m²・3 單人床・可使用貴賓廳（6/10 前免費取消）'},
+  {dates:'6/11–6/13',nights:'2 晚',city:'札幌',hotel:'THE GATE HOTEL 札幌 by HULIC',selected:true,tip:'NT$22,896（已計入預算）・豪華三人房 34 m²・3 單人床・含貴賓廳（6/10 前免費取消）'},
   {dates:'6/13–6/14',nights:'1 晚',city:'富良野',hotel:'富良野市區／新富良野周邊',selected:false,tip:'附免費停車較佳，隔天早上順遊富田農場與精靈露台'},
   {dates:'6/14–6/15',nights:'1 晚',city:'支笏湖',hotel:'支笏湖溫泉畔旅館',selected:false,tip:'建議訂一泊二食，晚上湖畔幾乎無外食店'},
   {dates:'6/15–6/16',nights:'1 晚',city:'洞爺湖',hotel:'洞爺湖溫泉湖景飯店',selected:false,tip:'6 月每晚有洞爺湖長期煙火大會，優先選湖側房'},
@@ -15,7 +15,7 @@ const STAY_SCHEDULES={
   {dates:'6/17–6/19',nights:'2 晚',city:'札幌',hotel:'札幌站或大通周邊（可續訂或參考下方 12 間）',selected:false,tip:'6/17 還車後免再開車，方便 6/18 完整購物與 6/19 搭 JR 去機場'}
  ],
  B:[
-  {dates:'6/11–6/13',nights:'2 晚',city:'札幌',hotel:'THE GATE HOTEL 札幌 by HULIC',selected:true,tip:'豪華三人房 34 m²・3 單人床・可使用貴賓廳（6/10 前免費取消）'},
+  {dates:'6/11–6/13',nights:'2 晚',city:'札幌',hotel:'THE GATE HOTEL 札幌 by HULIC',selected:true,tip:'NT$22,896（已計入預算）・豪華三人房 34 m²・3 單人床・含貴賓廳（6/10 前免費取消）'},
   {dates:'6/13–6/14',nights:'1 晚',city:'旭川',hotel:'旭川站前飯店',selected:false,tip:'鄰近租車門市與買物公園，確認飯店停車場高度與費用'},
   {dates:'6/14–6/15',nights:'1 晚',city:'富良野',hotel:'富良野市區／中富良野周邊',selected:false,tip:'隔天上午開回旭川站還車，再轉搭 JR 往洞爺湖'},
   {dates:'6/15–6/17',nights:'2 晚',city:'洞爺湖',hotel:'洞爺湖溫泉湖景飯店（連住 2 晚）',selected:false,tip:'免每日收拾行李；優先挑選提供札幌免費或付費接駁巴士的旅館'},
@@ -358,8 +358,8 @@ async function shareDay(){
  }
 }
 
-const BUDGET_STORE='sapporo2027_budget_v2';
-const BUDGET_FIELDS=['people','flight','room','roomMode','roomSecond','roomTriple','food','rail','car','activity','other'];
+const BUDGET_STORE='sapporo2027_budget_v3';
+const BUDGET_FIELDS=['people','flight','roomBooked','room','roomMode','roomSecond','roomTriple','food','rail','car','activity','other'];
 function saveBudget(){try{const data={};for(const id of BUDGET_FIELDS)data[id]=$('#'+id)?.value??'';data.railEdited=$('#rail')?.dataset.manuallyEdited==='yes';localStorage.setItem(BUDGET_STORE,JSON.stringify(data));}catch(_){}}
 function restoreBudget(){
  let raw;
@@ -566,19 +566,20 @@ function renderHotels(){
 function value(id){return Math.max(0,Number($('#'+id).value)||0)}
 
 function updateRoomFields(threePeople){
- for(const id of ['roomModeField','roomSecondField','roomTripleField','roomComparison']){
+ for(const id of ['roomBookedField','roomModeField','roomSecondField','roomTripleField','roomComparison']){
   $('#'+id).hidden=!threePeople;
  }
- $('#roomLabel').textContent=threePeople?'兩間房｜第 1 間每晚 NT$':'雙人房每晚 NT$';
+ $('#roomLabel').textContent=threePeople?'其餘 6 晚｜兩間房第 1 間每晚 NT$':'雙人房每晚 NT$';
 }
 function lodgingCost(people){
  const firstRoom=value('room');
  if(people!==3)return Math.ceil(people/2)*8*firstRoom;
 
+ const booked=value('roomBooked');
  const secondRoom=$('#roomSecond').value===''?firstRoom:value('roomSecond');
- const twoRooms=8*(firstRoom+secondRoom);
- const triple=$('#roomTriple').value===''?null:8*value('roomTriple');
- $('#roomComparison').textContent='八晚住宿｜一間三人房 '+(triple===null?'待輸入房價':money(triple))+'｜兩間房 '+money(twoRooms);
+ const twoRooms=booked+6*(firstRoom+secondRoom);
+ const triple=$('#roomTriple').value===''?null:booked+6*value('roomTriple');
+ $('#roomComparison').textContent='八晚住宿總計（含已訂 2 晚 '+money(booked)+'）｜一間三人房 '+(triple===null?'待輸入房價':money(triple))+'｜兩間房 '+money(twoRooms);
  return $('#roomMode').value==='triple'?triple:twoRooms;
 }
 
@@ -601,12 +602,26 @@ function renderBudget(){
  const flight=value('flight'), food=value('food')*9, rail=value('rail');
  const rental=value('car')*state.car, activity=value('activity'), other=value('other');
  const lodging=lodgingCost(people);
+ const booked=people===3?value('roomBooked'):0;
+ const remainingLodging=lodging===null?null:Math.max(0,lodging-booked);
  const total=people*(flight+food+rail+activity+other)+(lodging??0)+rental;
  const lodgingPerPerson=lodging===null?null:lodging/people;
 
  $('#perCost').textContent=lodging===null?'—':money(total/people);
  $('#allCost').textContent=lodging===null?'輸入三人房每晚房價後顯示全團預算':`${people} 人全團總預算　${money(total)}`;
- const parts=[['機票',flight],['八晚住宿分攤',lodgingPerPerson],['9 天餐飲',food],['JR／巴士／地鐵',rail],[`租車分攤（${state.car} 天）`,rental/people],['景點與溫泉體驗',activity],['其他預備費',other]];
+ const parts=people===3
+  ?[
+   ['機票',flight],
+   ['已訂飯店（Gate Hotel 2 晚分攤）',booked/people],
+   ['其餘 6 晚住宿分攤',remainingLodging===null?null:remainingLodging/people],
+   ['八晚住宿分攤小計',lodgingPerPerson],
+   ['9 天餐飲',food],
+   ['JR／巴士／地鐵',rail],
+   [`租車分攤（${state.car} 天）`,rental/people],
+   ['景點與溫泉體驗',activity],
+   ['其他預備費',other]
+  ]
+  :[['機票',flight],['八晚住宿分攤',lodgingPerPerson],['9 天餐飲',food],['JR／巴士／地鐵',rail],[`租車分攤（${state.car} 天）`,rental/people],['景點與溫泉體驗',activity],['其他預備費',other]];
  $('#budgetParts').innerHTML=parts.map(([label,amount])=>`<div><span>${label}</span><b>${amount===null?'待輸入房價':money(amount)}</b></div>`).join('');
  saveBudget();
 }

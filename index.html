@@ -317,24 +317,29 @@
 <div aria-label="札幌住宿篩選" class="hotel-filters" role="group"><button class="hotel-filter active" data-filter="all" type="button">全部</button><button class="hotel-filter" data-filter="selected" type="button">已選定 6/11–13</button><button class="hotel-filter" data-filter="station" type="button">札幌站周邊（6/17–19）</button><button class="hotel-filter" data-filter="odori" type="button">大通・薄野（6/17–19）</button></div><details class="mobile-fold" id="hotelFold" open><summary>展開全部札幌飯店（手機版預設收合）</summary><div class="hotel-grid" id="hotelGrid" style="margin-top:22px"></div></details></div></section>
 <section class="section" id="budget" style="background:#eef4f2"><div class="wrap"><div class="section-head"><div><div class="eyebrow">PLAN WITH CLARITY</div><h2>旅費預算試算</h2><p>預設以 <strong>3 位成人・一間三人房・8 晚</strong>估算，租車天數（5 天／3 天）與大眾運輸費會隨上方方案自動同步。所有金額為新台幣估算，非即時報價。</p></div></div><div class="budget-layout"><div><div class="budget-form"><div class="budget-field"><label for="people">同行人數</label><input id="people" min="1" max="15" step="1" required type="number" value="3" aria-describedby="peopleHint peopleError"/>
 <small id="peopleHint">成人同行人數（預設 3 位成人）</small>
-<small id="peopleError" role="status" hidden>請輸入 1～15 的整數。</small></div><div class="budget-field"><label for="flight">每人來回機票 NT$</label><input id="flight" min="0" step="500" type="number" value="14000"/><small>依出發地與行李方案調整</small></div><div class="budget-field" id="roomModeField">
-  <label for="roomMode">三人住宿方式</label>
+<small id="peopleError" role="status" hidden>請輸入 1～15 的整數。</small></div><div class="budget-field"><label for="flight">每人來回機票 NT$</label><input id="flight" min="0" step="500" type="number" value="14000"/><small>依出發地與行李方案調整</small></div><div class="budget-field" id="roomBookedField">
+  <label for="roomBooked">已訂飯店｜THE GATE HOTEL（2 晚）NT$</label>
+  <input id="roomBooked" min="0" step="100" type="number" value="22896"/>
+  <small>6/11–6/13 札幌前 2 晚實付參考（3 人分攤約 NT$7,632／人）</small>
+</div>
+<div class="budget-field" id="roomModeField">
+  <label for="roomMode">其餘 6 晚｜三人住宿方式</label>
   <select id="roomMode">
     <option value="two">兩間房</option>
     <option value="triple" selected>一間三人房</option>
   </select>
-  <small>選擇要計入全團預算的方案</small>
+  <small>選擇其餘 6 晚要計入全團預算的房型</small>
 </div>
-<div class="budget-field"><label id="roomLabel" for="room">兩間房｜第 1 間每晚 NT$</label><input id="room" min="0" step="200" type="number" value="4500"/><small>共住 8 晚，輸入整間房費用</small></div>
+<div class="budget-field"><label id="roomLabel" for="room">其餘 6 晚｜兩間房第 1 間每晚 NT$</label><input id="room" min="0" step="200" type="number" value="4500"/><small>預設算其餘 6 晚整間房費（非 3 人則算 8 晚）</small></div>
 <div class="budget-field" id="roomSecondField">
-  <label for="roomSecond">兩間房｜第 2 間每晚 NT$</label>
+  <label for="roomSecond">其餘 6 晚｜兩間房第 2 間每晚 NT$</label>
   <input id="roomSecond" min="0" step="1" type="number"/>
   <small>留空時以第 1 間房價估算</small>
 </div>
 <div class="budget-field" id="roomTripleField">
-  <label for="roomTriple">三人房每晚平均 NT$</label>
+  <label for="roomTriple">其餘 6 晚｜三人房每晚平均 NT$</label>
   <input id="roomTriple" min="0" step="100" type="number" value="11448"/>
-  <small>參考 THE GATE HOTEL 札幌 2 晚 NT$22,896（約 NT$11,448／晚）</small>
+  <small>6/13–6/19 其餘 6 晚平均每晚房價（溫泉一泊二食可調高）</small>
 </div><div class="budget-field"><label for="food">每人每日餐飲 NT$</label><input id="food" min="0" step="100" type="number" value="1000"/><small>以 9 天估算（溫泉區一泊二食可併入房價）</small></div><div class="budget-field"><label for="rail">每人 JR／巴士／地鐵 NT$</label><input id="rail" min="0" step="100" type="number" value="2600"/><small>按所選版本自動估算（A 約 NT$2,600／B 約 NT$5,400）</small></div><div class="budget-field"><label for="car">每輛租車每天總成本 NT$</label><input id="car" min="0" step="200" type="number" value="4800"/><small>含租金、油資、HEP／過路費、停車（方案 A 另預留異地還車費）</small></div><div class="budget-field"><label for="activity">每人景點與溫泉體驗 NT$</label><input id="activity" min="0" step="100" type="number" value="1400"/><small>纜車、遊覽船、日歸溫泉與門票</small></div><div class="budget-field"><label for="other">每人其他預備費 NT$</label><input id="other" min="0" step="100" type="number" value="1500"/><small>預留誤差與臨時開銷</small></div></div><p class="small-note" id="roomComparison"></p>
 <p class="small-note">三位成人可選一間三人房或兩間房。其他人數以每兩人一間房估算，奇數人再加一間。租車按整車計算，並自動乘上方案 A（5 天）或方案 B（3 天）天數。</p></div><aside class="budget-summary"><div class="sub" id="budgetLabel">PLAN A / 山湖海環狀路線 · 自駕 5 天 · 648 km</div><div class="total" id="perCost">NT$0</div><p>每人平均估算旅費</p><div class="budget-breakdown" id="budgetParts"></div><div id="allCost" style="margin-top:22px;border-top:1px solid #ffffff45;padding-top:17px;font-weight:800">全團總預算 NT$0</div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:22px"><button class="btn light" id="downloadJson" type="button">匯出行程 JSON ↓</button><button class="btn" id="printPage" style="border:1px solid #adcbcf" type="button">列印當日 ↗</button>
 <button class="btn" id="printAllPage" style="border:1px solid #adcbcf" type="button">列印完整九天 ↗</button></div></aside></div></div></section>

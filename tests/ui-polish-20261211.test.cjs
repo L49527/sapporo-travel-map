@@ -59,6 +59,8 @@ test('index.html aligns default static copy, dual-route comparison, Gate Hotel, 
   assert.match(html, /看時間與體力再決定/);
   assert.match(html, /大丸札幌店/);
   assert.match(html, /COCONO SUSUKINO/);
+  assert.match(html, /id="roomBooked"/);
+  assert.match(html, /value="22896"/);
   assert.match(html, /THE GATE HOTEL 札幌 by HULIC/);
   assert.match(html, /download="日本免稅新制_2026\.webp"/);
   assert.doesNotMatch(html, /download="日本免稅新制_2026\.png"/);
@@ -69,7 +71,7 @@ test('index.html aligns default static copy, dual-route comparison, Gate Hotel, 
   assert.ok(html.indexOf('./css/ui-polish.css') < html.indexOf('./css/print.css'));
 });
 
-test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches v59', () => {
+test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches v60', () => {
   const css = read('css/ui-polish.css');
   const js = read('js/ui-polish.js');
   const sw = read('sw.js');
@@ -80,7 +82,7 @@ test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches 
   assert.match(js, /prefers-reduced-motion: reduce/);
   assert.match(js, /beforeprint/);
   assert.match(js, /hokkaido:daychange/);
-  assert.match(sw, /sapporo-travel-shell-v59/);
+  assert.match(sw, /sapporo-travel-shell-v60/);
   assert.match(sw, /"\.\/css\/ui-polish\.css\?v=20261212"/);
   assert.match(sw, /"\.\/js\/ui-polish\.js\?v=20261212"/);
   assert.match(sw, /gate-hotel-sapporo-exterior\.webp/);

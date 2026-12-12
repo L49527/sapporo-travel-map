@@ -58,6 +58,11 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-12（九）｜預算試算獨立計入已訂飯店（THE GATE HOTEL 札幌 2 晚 NT$22,896）
+- **獨立已訂飯店欄位（`index.html`、`js/app.js`）**：新增 `#roomBooked`（預設 `NT$22,896`）對應 6/11–6/13 已選定的 THE GATE HOTEL 札幌 2 晚實付參考，並將三人房／兩間房欄位改為估算其餘 6 晚（6/13–6/19），避免調整後段房價時覆蓋已訂飯店金額。
+- **預算明細清楚拆帳**：右側 `#budgetParts` 分別顯示「已訂飯店（Gate Hotel 2 晚分攤）」、「其餘 6 晚住宿分攤」與「八晚住宿分攤小計」，並升級 `BUDGET_STORE` 至 `v3` 避免舊快取蓋掉預設房價；同步於住宿時間軸標示 `NT$22,896（已計入預算）` 並更新測試。
+- **第一天飯店照片升級高畫質（`assets/photos/gate-hotel-sapporo-*.webp`、`sw.js`）**：由原本縮圖（262×206、172×140）替換為 THE GATE HOTEL 札幌官網原始高畫質照片並轉存為 **1200×800 WebP**（95 KB／105 KB），同時將 `sw.js` 圖片快取升級至 `sapporo-travel-photos-v60` 強制刷新舊圖。
+
 ### 2026-12-12（八）｜依 `ui-ux-pro-max-skill` 規範逐項健檢與微調
 - **地圖標記非純色區分（Map Symbology Not Color Alone）**：將 `#dept-walk-map` 與圖例依層級加入形狀差異（飯店起點：金色圓角菱形 `★`；必逛：深松綠圓形；目標買：赤陶紅圓角方形；取捨：岩灰虛線圓形），色覺辨識更清晰。
 - **行動觸控與延遲優化（Touch Target Size & Tap Delay）**：於 `@media (pointer: coarse)` 將分頁、篩選標籤、地圖定位與連結觸控高度全面拉升至 `44px`，並加上 `touch-action: manipulation` 與 `cursor: pointer`。
