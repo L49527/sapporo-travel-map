@@ -13,7 +13,7 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const parseArray=name=>{const prefix='const '+name+'=';const start=guide.indexOf(prefix);assert.ok(start>=0,'missing '+name);const end=guide.indexOf(';',start);return JSON.parse(guide.slice(start+prefix.length,end));};
 const existing=[...parseArray('MEALS'),...parseArray('EXTRA_MEALS')];
 function mealPlace(id){return catalog[id]||existing.find(p=>p.id===id);}
-for(const day of ['0','1','2','3','4','5','6A','6B','6C','7','8']){
+for(const day of ['0','1A','1B','2A','2B','3A','3B','4A','4B','5A','5B','6A','6B','7','8']){
  test('Day '+day+' has at least five distinct lunch and dinner choices',()=>{
   for(const kind of ['lunch','dinner']){
    const ids=roster[day][kind];

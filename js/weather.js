@@ -9,19 +9,21 @@
   furano:{name:'富良野・富田農場',lat:43.4186,lon:142.4272,exposed:true},
   biei:{name:'美瑛・青池',lat:43.4935,lon:142.614,exposed:true},
   noboribetsu:{name:'登別溫泉・地獄谷',lat:42.4975,lon:141.1455,exposed:true,onsen:true},
-  shikotsu:{name:'支笏湖',lat:42.772,lon:141.403,exposed:true},
+  shikotsu:{name:'支笏湖',lat:42.772,lon:141.403,exposed:true,onsen:true},
   shakotan:{name:'積丹・神威岬',lat:43.333,lon:140.351,exposed:true},
-  jozankei:{name:'定山溪',lat:42.968,lon:141.163,exposed:true,onsen:true}
+  jozankei:{name:'定山溪',lat:42.968,lon:141.163,exposed:true,onsen:true},
+  asahikawa:{name:'旭川',lat:43.7706,lon:142.3649},
+  toyako:{name:'洞爺湖・有珠山',lat:42.5653,lon:140.822,exposed:true,onsen:true},
+  niseko:{name:'羊蹄山・二世谷',lat:42.8048,lon:140.6874,exposed:true}
  };
- function locationsFor({day=0,plan='A',car=0}){
+ function locationsFor({day=0,plan='A'}){
   if(day===0)return ['sapporo','chitose'];
-  if(day===3)return ['otaru','yoichi'];
-  if(day===4)return plan==='C'?['sapporo']:['furano','biei'];
-  if(day===6){
-   if(plan==='B')return ['shakotan','otaru'];
-   if(plan==='C')return car===0?['jozankei']:['jozankei','shikotsu'];
-   return car===2?['shikotsu','noboribetsu']:['noboribetsu'];
-  }
+  if(day===1)return plan==='B'?['otaru','sapporo']:['sapporo'];
+  if(day===2)return plan==='B'?['asahikawa','biei']:['biei','asahikawa','furano'];
+  if(day===3)return plan==='B'?['biei','furano']:['furano','shikotsu'];
+  if(day===4)return plan==='B'?['asahikawa','toyako']:['shikotsu','noboribetsu','toyako'];
+  if(day===5)return plan==='B'?['toyako']:['toyako','niseko','otaru'];
+  if(day===6)return plan==='B'?['toyako','sapporo']:['shakotan','otaru','sapporo'];
   return day===8?['chitose','sapporo']:['sapporo'];
  }
  function tripDate(day){return '2027-06-'+String(11+day).padStart(2,'0');}
@@ -191,8 +193,8 @@
  }
  function packing(row,seasonal=false){
   const a=advice(row,LOCATIONS[place],seasonal);
-  // Night views use a city forecast; mountain conditions can differ.
-  if(selection.day===4&&selection.plan==='C')a.gear.push('藻岩山夜景用防風外套；山頂天氣另查現場公告');
+  if(selection.day===6&&selection.plan==='A')a.gear.push('神威岬海岬風大，建議帶防風外層並出發前確認步道是否開放');
+  if(selection.day===5&&selection.plan==='B')a.gear.push('有珠山山頂與湖畔較涼，可備薄防風外套');
   return `<div class="weather-packing"><div><h5>👕 穿什麼</h5>${a.clothes.map(x=>`<p>${escape(x)}</p>`).join('')}</div><div><h5>🎒 帶什麼</h5><ul>${a.gear.map(x=>`<li>${escape(x)}</li>`).join('')}</ul></div></div>${a.alerts.map(x=>`<p class="weather-alert">${escape(x)}</p>`).join('')}`;
  }
  function render(entry){
@@ -251,7 +253,7 @@
   if(!$('weatherPanel'))return;
   $('weatherPlace').addEventListener('change',event=>{place=event.target.value;update();});
   $('weatherRefresh').addEventListener('click',()=>update(true));
-  if(!selection)change({day:0,plan:'A',car:0});
+  if(!selection)change({day:0,plan:'A',car:5});
  });
  root.addEventListener('online',()=>update());
  root.addEventListener('offline',()=>{if(selection){notice='目前離線；以下為已儲存資料。';render(cached(place));}});

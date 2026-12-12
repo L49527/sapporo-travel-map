@@ -6,7 +6,7 @@
   const stops=day.stops.map(([time,title,detail])=>
    `<li><time>${clean(time)}</time><div><strong>${clean(title)}</strong><p>${clean(detail)}</p></div></li>`).join('');
   return `<article class="print-day">
-   <header><span>DAY ${index+1} · ${clean(dates[index])}</span><span>${clean(day.transport)}</span></header>
+   <header><span>DAY ${index+1} · ${clean(dates[index])}${day.stay?' · 住 '+clean(day.stay):''}</span><span>${clean(day.transport)}${day.drive?' · '+clean(day.drive):''}</span></header>
    <h2>${clean(day.title)}</h2>
    <p class="print-desc">${clean(day.desc)}</p>
    <ol>${stops}</ol>
@@ -38,10 +38,10 @@
   content.id='printDocument';
   const scope=allDays?'完整九天':'當日行程';
   const indexes=allDays?dates.map((_,index)=>index):[state.day];
-  const rental=state.car===0?'全程大眾運輸':`租車 ${state.car} 天`;
+  const rental=clean(variations[state.plan].shortLabel);
   content.innerHTML=`<header class="print-cover">
    <h1>札幌・北海道旅行手帖</h1>
-   <p>2027 · ${scope} · ${clean(variations[state.plan].label)} · ${rental}</p>
+   <p>2027/06/11–06/19 · ${scope} · ${clean(variations[state.plan].label)} · ${rental}</p>
    <p class="print-cover-note">行程與金額為規劃參考，請於出發前確認營業時間、交通與訂房。</p>
   </header>${indexes.map(dayMarkup).join('')}${allDays?budgetMarkup():''}`;
   document.body.append(content);

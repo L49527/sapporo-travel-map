@@ -15,14 +15,19 @@ test('forecast uses each actual destination, Celsius, metres per second, and Jap
  assert.equal(a.searchParams.has('apikey'),false);
  assert.equal(w.japanDate(Date.parse('2027-06-11T16:00:00Z')),'2027-06-12');
 });
-test('destinations follow slow C and one/two-day car variants',()=>{
- assert.deepEqual(w.locationsFor({day:4,plan:'C',car:0}),['sapporo']);
- assert.deepEqual(w.locationsFor({day:4,plan:'A',car:0}),['furano','biei']);
- assert.deepEqual(w.locationsFor({day:6,plan:'A',car:1}),['noboribetsu']);
- assert.deepEqual(w.locationsFor({day:6,plan:'A',car:2}),['shikotsu','noboribetsu']);
- assert.deepEqual(w.locationsFor({day:6,plan:'C',car:0}),['jozankei']);
- assert.deepEqual(w.locationsFor({day:6,plan:'C',car:1}),['jozankei','shikotsu']);
- assert.deepEqual(w.locationsFor({day:6,plan:'B',car:0}),['shakotan','otaru']);
+test('destinations follow Plan A 5-day loop and Plan B 3-day rental + JR routes',()=>{
+ assert.deepEqual(w.locationsFor({day:1,plan:'A'}),['sapporo']);
+ assert.deepEqual(w.locationsFor({day:1,plan:'B'}),['otaru','sapporo']);
+ assert.deepEqual(w.locationsFor({day:2,plan:'A'}),['biei','asahikawa','furano']);
+ assert.deepEqual(w.locationsFor({day:2,plan:'B'}),['asahikawa','biei']);
+ assert.deepEqual(w.locationsFor({day:3,plan:'A'}),['furano','shikotsu']);
+ assert.deepEqual(w.locationsFor({day:3,plan:'B'}),['biei','furano']);
+ assert.deepEqual(w.locationsFor({day:4,plan:'A'}),['shikotsu','noboribetsu','toyako']);
+ assert.deepEqual(w.locationsFor({day:4,plan:'B'}),['asahikawa','toyako']);
+ assert.deepEqual(w.locationsFor({day:5,plan:'A'}),['toyako','niseko','otaru']);
+ assert.deepEqual(w.locationsFor({day:5,plan:'B'}),['toyako']);
+ assert.deepEqual(w.locationsFor({day:6,plan:'A'}),['shakotan','otaru','sapporo']);
+ assert.deepEqual(w.locationsFor({day:6,plan:'B'}),['toyako','sapporo']);
  assert.equal(w.tripDate(0),'2027-06-11');
  assert.equal(w.tripDate(8),'2027-06-19');
 });

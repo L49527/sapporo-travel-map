@@ -245,6 +245,776 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
   outline-offset: 3px !important;
 }
 
+/* 7. Dual-route cards, comparison & driving tables, stay timeline & booked hotel */
+.tour-grid.is-dual {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 820px) {
+  .tour-grid.is-dual {
+    grid-template-columns: 1fr;
+  }
+}
+
+.day-stay-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 6px;
+  padding: 5px 12px;
+  background: #eef4f1;
+  border-left: 3px solid #253f35;
+  color: #1d3c33;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stay-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 14px;
+  margin: 20px 0 14px;
+}
+.stay-pill {
+  background: #fff;
+  border: 1px solid #d7e0dc;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stay-pill.is-booked {
+  background: #f2f8f5;
+  border-color: #253f35;
+  box-shadow: 0 6px 18px rgba(37, 63, 53, .1);
+}
+.stay-pill-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.stay-pill-top b {
+  font-size: 16px;
+  color: #16342c;
+}
+.stay-pill-top span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #a1503c;
+}
+.stay-pill-dates {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #55645c;
+  font-weight: 600;
+}
+.stay-pill-hotel {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1c322c;
+  line-height: 1.4;
+}
+.stay-pill p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #55645c;
+}
+.booked-badge,
+.hotel-booked-chip {
+  display: inline-block;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  background: #253f35;
+  color: #fff;
+  letter-spacing: .04em;
+  vertical-align: middle;
+}
+.stay-alt-note {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #4a5d54;
+  background: #f6f5f0;
+  border-left: 3px solid #9aa99e;
+  padding: 10px 14px;
+  margin: 0 0 18px;
+}
+.hotel.is-selected-hotel {
+  border: 2px solid #253f35;
+  box-shadow: 0 10px 26px rgba(24, 54, 48, .12);
+}
+.hotel-footer-links {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* 8. Sapporo Shopping Strategy (Kyushu Decision UX × Backroads Editorial) */
+.discover-hub {
+  background: #f6f4ee;
+  border-top: 1px solid #e3e1d6;
+  border-bottom: 1px solid #e3e1d6;
+}
+.discover-hub .hub-panel.dd-overview {
+  background: transparent !important;
+  padding: 0 !important;
+}
+.discover-hub .hub-panel.dept-walk {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.hub-panel[hidden],
+.dd-tab-panel[hidden],
+.dd-meal-group[hidden] {
+  display: none !important;
+}
+
+.hub-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.hub-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 15px 20px;
+  background: #fff;
+  border: 1px solid #d7dfd9;
+  border-bottom: 3px solid transparent;
+  text-align: left;
+  color: #3a4f47;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+.hub-tab span {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  color: #7c6745;
+}
+.hub-tab strong {
+  font-size: 18px;
+  color: #183630;
+}
+.hub-tab:hover {
+  border-color: #9fb3a8;
+}
+.hub-tab.is-active {
+  background: #253f35;
+  border-color: #253f35;
+  border-bottom-color: #a1503c;
+  box-shadow: 0 8px 22px rgba(24, 54, 48, .14);
+}
+.hub-tab.is-active span {
+  color: #e9d1a7;
+}
+.hub-tab.is-active strong {
+  color: #fff;
+}
+
+.dd-primary-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 20px;
+}
+.dd-primary-tab {
+  min-block-size: 44px;
+  padding: 10px 16px;
+  background: #f5f4ef;
+  border: 1px solid #d5ddd8;
+  border-bottom: 3px solid transparent;
+  color: #364e45;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.dd-primary-tab:hover {
+  border-color: #8ea49a;
+}
+.dd-primary-tab.is-active {
+  background: #253f35;
+  border-color: #253f35;
+  border-bottom-color: #a1503c;
+  color: #fff;
+}
+
+.dd-meal-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+.dd-meal-tab {
+  min-block-size: 36px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid #cfd8d3;
+  background: #fff;
+  color: #385047;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.dd-meal-tab:hover {
+  border-color: #253f35;
+}
+.dd-meal-tab.is-active {
+  background: #a1503c;
+  border-color: #a1503c;
+  color: #fff;
+}
+
+.dept-walk {
+  background: #f6f4ee;
+  border-top: 1px solid #e3e1d6;
+  border-bottom: 1px solid #e3e1d6;
+}
+
+.dept-route-card,
+.dept-map-card,
+.dept-choice-card,
+.dept-plan-tip {
+  background: #fff;
+  border: 1px solid #d8dfd9;
+  box-shadow: 0 8px 24px rgba(18, 45, 42, .05);
+}
+
+.dept-map-card {
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.dept-map-bar {
+  padding: 18px 24px;
+  border-bottom: 1px solid #e6ebe8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.dept-map-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.dept-map-title h3 {
+  margin: 0;
+  font-size: 17px;
+  color: #183630;
+}
+.dept-map-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.dept-map-legend {
+  font-size: 12px;
+  color: #4d5d55;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.dept-map-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 2px;
+}
+.dept-map-legend .lg-hotel { background: #c88d32; }
+.dept-map-legend .lg-must { background: #253f35; }
+.dept-map-legend .lg-target { background: #a1503c; }
+.dept-map-legend .lg-opt { background: #5a6b64; }
+.dept-map-reset {
+  min-block-size: 30px;
+  padding: 4px 12px;
+  border: 1px solid #c6d2cc;
+  background: #f6f8f6;
+  color: #183630;
+  font-size: 12px;
+  font-weight: 700;
+}
+.dept-map-reset:hover {
+  background: #253f35;
+  border-color: #253f35;
+  color: #fff;
+}
+.dept-walk-map {
+  width: 100%;
+  height: 360px;
+  background: #e8eeeb;
+}
+.dept-map-status {
+  margin: 0;
+  padding: 10px 24px;
+  background: #faf9f5;
+  border-top: 1px solid #e6ebe8;
+  font-size: 12.5px;
+  color: #485850;
+}
+.dept-pin-wrap,
+.dd-map-shop-wrap {
+  background: none;
+  border: 0;
+}
+.dept-pin {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(15, 35, 31, .32);
+  font-variant-numeric: tabular-nums;
+}
+.dept-pin.is-hotel {
+  width: 32px;
+  height: 32px;
+  background: #c88d32;
+  font-size: 14px;
+}
+.dept-pin.is-must { background: #253f35; }
+.dept-pin.is-target { background: #a1503c; }
+.dept-pin.is-optional { background: #5a6b64; }
+.dd-map-shop-pin {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #a1503c;
+  border: 2px solid #fff;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(15, 35, 31, .3);
+}
+
+.dept-route-card {
+  padding: 26px 28px;
+  margin-bottom: 24px;
+}
+
+.dept-route-header,
+.dept-choice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 15px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #e6ebe8;
+}
+
+.dept-route-header h3 {
+  font-size: 19px;
+  color: #183630;
+  margin: 0;
+  text-align: right;
+}
+
+.dept-choice-head h3 {
+  font-size: 16px;
+  color: #183630;
+  margin: 0;
+  text-align: right;
+}
+
+.dept-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 30px;
+  padding: 4px 13px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  color: #fff;
+  background: #253f35;
+  white-space: nowrap;
+}
+.dept-pill-badge.is-main,
+.dept-pill-badge.is-must {
+  background: #253f35;
+}
+.dept-pill-badge.is-target {
+  background: #a1503c;
+}
+.dept-pill-badge.is-optional {
+  background: #485b54;
+}
+
+.dept-timeline-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dept-time-cell {
+  background: #faf9f5;
+  border: 1px solid #e6e5dc;
+  padding: 16px 18px;
+}
+.dept-time-cell strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: #a1503c;
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 6px;
+}
+.dept-time-cell p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.68;
+  color: #46574f;
+}
+.dept-time-cell p b {
+  color: #183630;
+}
+.dept-time-cell p em {
+  font-style: normal;
+  display: inline-block;
+  margin-top: 4px;
+  color: #8c4331;
+  font-weight: 600;
+}
+
+.dept-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.dept-choice-card {
+  padding: 24px 22px;
+  container-type: inline-size;
+}
+
+.dept-shop-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.dept-shop-item {
+  background: #faf9f5;
+  border: 1px solid #e6e5dc;
+  padding: 15px 16px;
+  cursor: pointer;
+  transition: border-color 180ms ease, transform 180ms cubic-bezier(.22, 1, .36, 1), box-shadow 180ms ease;
+}
+.dept-shop-item:hover {
+  border-color: #9eb2a8;
+  transform: translateY(-2px);
+}
+.dept-shop-item.is-map-focused {
+  background: #f2f7f4;
+  border-color: #253f35;
+  box-shadow: 0 0 0 1px #253f35, 0 8px 20px rgba(24, 54, 48, .1);
+}
+
+.dept-shop-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.dept-shop-top h4 {
+  margin: 0;
+  font-size: 15px;
+  color: #183630;
+  line-height: 1.4;
+}
+
+.dept-walk-badge {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: #253f35;
+  background: #eaf1ed;
+  border: 1px solid #cddbd3;
+  padding: 2px 8px;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dept-shop-hours {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #7c6745;
+  font-variant-numeric: tabular-nums;
+}
+
+.dept-shop-item p {
+  margin: 7px 0 8px;
+  font-size: 12.8px;
+  line-height: 1.65;
+  color: #485850;
+}
+
+.dept-fit {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #a1503c;
+  line-height: 1.5;
+}
+
+.dept-shop-links {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid #e7e8e1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.dept-map-btn,
+.dd-shop-locate {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 26px;
+  padding: 2px 10px;
+  background: #253f35;
+  border: 1px solid #253f35;
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+.dept-map-btn:hover,
+.dd-shop-locate:hover {
+  background: #a1503c;
+  border-color: #a1503c;
+}
+.dept-shop-links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 26px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #253f35;
+  border-bottom: 1px solid #b5c3bc;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+.dept-shop-links a:hover {
+  color: #a1503c;
+  border-color: #a1503c;
+}
+
+.dept-plan-tip {
+  margin-top: 22px;
+  padding: 20px 24px;
+  border-left: 5px solid #253f35;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #2c3e37;
+}
+.dept-plan-tip > div:first-child {
+  max-width: 720px;
+}
+.dept-plan-tip strong {
+  color: #a1503c;
+}
+.dept-foot-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Daily itinerary numbered shopping cards (#dd-shopping-collection) */
+.dd-shop-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.dd-shop-tags[hidden] {
+  display: none;
+}
+.dd-shop-tag {
+  min-block-size: 32px;
+  padding: 5px 13px;
+  border: 1px solid #cfd8d3;
+  border-radius: 999px;
+  background: #fff;
+  color: #385047;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.dd-shop-tag:hover {
+  border-color: #253f35;
+}
+.dd-shop-tag.active {
+  background: #253f35;
+  border-color: #253f35;
+  color: #fff;
+}
+.dd-shop-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 12px;
+}
+.dd-shop-card {
+  background: #fff;
+  border: 1px solid #dce3df;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 180ms ease, transform 180ms cubic-bezier(.22, 1, .36, 1), box-shadow 180ms ease;
+}
+.dd-shop-card:hover {
+  border-color: #8fa69b;
+  transform: translateY(-2px);
+}
+.dd-shop-card.is-map-focused {
+  background: #f2f7f4;
+  border-color: #253f35;
+  box-shadow: 0 0 0 1px #253f35, 0 6px 16px rgba(24, 54, 48, .09);
+}
+.dd-shop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.dd-shop-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #183630;
+  line-height: 1.4;
+}
+.dd-shop-num {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #253f35;
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.dd-shop-pill {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  background: #f3efe6;
+  color: #6b5839;
+  border: 1px solid #e2dac9;
+}
+.dd-shop-hours {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7c6745;
+  font-variant-numeric: tabular-nums;
+}
+.dd-shop-desc {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.62;
+  color: #4b5b53;
+  flex: 1;
+}
+.dd-shop-foot {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid #edf0ee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.dd-shop-foot span {
+  color: #a1503c;
+  font-weight: 700;
+}
+.dd-shop-actions {
+  display: flex;
+  gap: 12px;
+}
+.dd-shop-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
+  color: #253f35;
+  font-weight: 700;
+  border-bottom: 1px solid #b5c3bc;
+}
+.dd-shop-actions a:hover {
+  color: #a1503c;
+  border-color: #a1503c;
+}
+
+@media (max-width: 980px) {
+  .dept-timeline-grid,
+  .dept-choice-grid {
+    grid-template-columns: 1fr;
+  }
+  .dept-route-header,
+  .dept-choice-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .dept-route-header h3,
+  .dept-choice-head h3 {
+    text-align: left;
+  }
+}
+@media (max-width: 560px) {
+  .hub-tabs {
+    grid-template-columns: 1fr;
+  }
+  .dept-route-card,
+  .dept-choice-card,
+  .dept-plan-tip {
+    padding: 18px 16px;
+  }
+}
+
 /* Reduced motion & print safeguards */
 @media (prefers-reduced-motion: reduce) {
   .read-progress > span,
@@ -256,7 +1026,14 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
   .back-to-top,
   .weather-panel::details-content,
   .weather-sub::details-content,
-  .refund-extra::details-content {
+  .refund-extra::details-content,
+  .dept-shop-item,
+  .dept-shop-links a,
+  .dd-shop-tag,
+  .dd-shop-card,
+  .hub-tab,
+  .dd-primary-tab,
+  .dd-meal-tab {
     transition: none !important;
   }
   html.motion-on .hero-sapporo .cover-photo.is-current,
@@ -275,7 +1052,15 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
 
 @media print {
   .read-progress,
-  .back-to-top {
+  .back-to-top,
+  .dd-shop-tags,
+  .dd-primary-tabs,
+  .dd-meal-tabs,
+  .hub-tabs,
+  .dept-foot-actions,
+  .dept-map-card,
+  .dept-map-btn,
+  .dd-shop-locate {
     display: none !important;
   }
 }

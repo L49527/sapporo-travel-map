@@ -21,8 +21,8 @@ test('9-day itinerary runs 6/11 Fri through 6/19 Sat and calculates 8-night / 9-
   assert.equal(ctx.dates.length, 9);
   assert.equal(ctx.dates[0], '6/11 五');
   assert.equal(ctx.dates[8], '6/19 六');
-  assert.match(ctx.getDay(1).title, /YOSAKOI/);
-  assert.match(ctx.getDay(7).title, /採買|備案/);
+  assert.match(ctx.getDay(0).title, /YOSAKOI|索朗祭/);
+  assert.match(ctx.getDay(7).title, /購物/);
   assert.equal(ctx.getDay(8).geo, '新千歳空港');
 
   const appSource = read('js/app.js');
@@ -38,21 +38,38 @@ test('cover-carousel wraps touch swipes safely inside photo bounds', () => {
   assert.doesNotMatch(carousel, /select\(current\+\(distance<0\?1:-1\)\)/);
 });
 
-test('index.html aligns default static copy, tax-refund webp download, and polish assets', () => {
+test('index.html aligns default static copy, dual-route comparison, Gate Hotel, and polish assets', () => {
   const html = read('index.html');
   assert.match(html, /2027\.06\.11 — 06\.19 · 九天八夜/);
   assert.match(html, /id="dayDate">DAY 01 \/ 2027\.06\.11</);
-  assert.match(html, /id="budgetLabel">PLAN A \/ 100% PUBLIC TRANSIT</);
+  assert.match(html, /id="budgetLabel">PLAN A \/ 山湖海環狀路線 · 自駕 5 天 · 648 km</);
+  assert.doesNotMatch(html, /id="planComparison"/);
+  assert.doesNotMatch(html, /id="driveTableWrap"/);
+  assert.match(html, /id="stayTimeline"/);
+  assert.match(html, /id="dd-primary-tabs"/);
+  assert.match(html, /id="dd-meal-tabs"/);
+  assert.match(html, /id="discover-hub"/);
+  assert.match(html, /id="hub-tabs"/);
+  assert.match(html, /id="sapporo-shopping"/);
+  assert.match(html, /id="dept-walk-map"/);
+  assert.match(html, /data-dept-focus="daimaru"/);
+  assert.match(html, /id="dd-shopping-list"/);
+  assert.match(html, /不用猶豫的主力/);
+  assert.match(html, /按想買品項直衝/);
+  assert.match(html, /看時間與體力再決定/);
+  assert.match(html, /大丸札幌店/);
+  assert.match(html, /COCONO SUSUKINO/);
+  assert.match(html, /THE GATE HOTEL 札幌 by HULIC/);
   assert.match(html, /download="日本免稅新制_2026\.webp"/);
   assert.doesNotMatch(html, /download="日本免稅新制_2026\.png"/);
   assert.match(html, /class="read-progress"/);
   assert.match(html, /id="backToTop"/);
-  assert.match(html, /href="\.\/css\/ui-polish\.css\?v=20261211"/);
-  assert.match(html, /src="\.\/js\/ui-polish\.js\?v=20261211"/);
+  assert.match(html, /href="\.\/css\/ui-polish\.css\?v=20261212"/);
+  assert.match(html, /src="\.\/js\/ui-polish\.js\?v=20261212"/);
   assert.ok(html.indexOf('./css/ui-polish.css') < html.indexOf('./css/print.css'));
 });
 
-test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches v58', () => {
+test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches v59', () => {
   const css = read('css/ui-polish.css');
   const js = read('js/ui-polish.js');
   const sw = read('sw.js');
@@ -63,7 +80,9 @@ test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches 
   assert.match(js, /prefers-reduced-motion: reduce/);
   assert.match(js, /beforeprint/);
   assert.match(js, /hokkaido:daychange/);
-  assert.match(sw, /sapporo-travel-shell-v58/);
-  assert.match(sw, /"\.\/css\/ui-polish\.css\?v=20261211"/);
-  assert.match(sw, /"\.\/js\/ui-polish\.js\?v=20261211"/);
+  assert.match(sw, /sapporo-travel-shell-v59/);
+  assert.match(sw, /"\.\/css\/ui-polish\.css\?v=20261212"/);
+  assert.match(sw, /"\.\/js\/ui-polish\.js\?v=20261212"/);
+  assert.match(sw, /gate-hotel-sapporo-exterior\.webp/);
+  assert.match(sw, /gate-hotel-sapporo-room\.webp/);
 });

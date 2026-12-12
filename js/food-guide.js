@@ -20,18 +20,32 @@ const BREAKFAST_ROSTER={
 };
 const GIFTS=[{"id":"s1","name":"白色戀人","en":"SHIROI KOIBITO / ISHIYA","pick":"薄脆貓舌餅夾白巧克力，是北海道最具代表性的盒裝甜點之一。","area":"札幌","buyAt":"ISHIYA 札幌大通本店","address":"北海道札幌市中央区大通西4丁目6-1 札幌大通西4ビル 1F","carry":"常溫攜帶；適合分送","tip":"6/13 大通公園周邊順買。","source":"https://shop.ishiya.co.jp/collections/shiroi-koibito"},{"id":"s2","name":"MARUSEI 奶油葡萄夾心餅","en":"MARUSEI BUTTER SAND / ROKKATEI","pick":"餅乾夾入白巧克力、奶油與葡萄乾調製的內餡，是六花亭的經典商品。","area":"札幌","buyAt":"六花亭 札幌本店","address":"北海道札幌市中央区北4条西6丁目3-3","carry":"留意保存溫度與期限","tip":"札幌站周邊散步可順買。","source":"https://www.rokkatei.co.jp/"},{"id":"s3","name":"北海道開拓米菓","en":"HOKKAIDO KAITAKU OKAKI / KITAKARO","pick":"使用北海道糯米與道產海味製作的米菓，鹹味系伴手禮可和甜點錯開。","area":"札幌","buyAt":"北菓樓 札幌本館","address":"北海道札幌市中央区北1条西5丁目1-2","carry":"常溫禮盒，方便攜帶","tip":"6/16 市區散步時購買。","source":"https://www.kitakaro.com/"},{"id":"s4","name":"ROYCE' 生巧克力","en":"NAMA CHOCOLATE / ROYCE'","pick":"口感柔滑的生巧克力有多種風味；也可選較好攜帶的洋芋片巧克力。","area":"札幌","buyAt":"ROYCE' 大丸札幌店","address":"北海道札幌市中央区北5条西4丁目7 大丸札幌店 B1F","carry":"生巧克力須保冷","tip":"返台前再買，較易控制保冷時間。","source":"https://www.royce.com/goods/list/?in_category=C010"},{"id":"s5","name":"KINOTOYA 現烤起司塔","en":"BAKE CHEESE TART / KINOTOYA","pick":"酥脆塔皮搭配濃郁起司內餡，適合作為札幌散步途中現吃甜點。","area":"札幌","buyAt":"KINOTOYA BAKE 地下街店","address":"北海道札幌市中央区南2条西3丁目 さっぽろ地下街ポールタウン","carry":"現吃最佳，不適合長途攜帶","tip":"逛狸小路、大通時品嚐。","source":"https://www.kinotoya.com/"},{"id":"s6","name":"Double Fromage 雙層起司蛋糕","en":"DOUBLE FROMAGE / LeTAO","pick":"上層為柔滑生乳酪、下層為濃郁烤乳酪，是小樽代表性甜點。","area":"小樽","buyAt":"LeTAO 本店","address":"北海道小樽市堺町7-16","carry":"需留意冷藏／冷凍","tip":"6/14 走訪小樽堺町通時品嚐或購買。","source":"https://www.letao.jp/"},{"id":"s7","name":"かま栄 蒲鉾魚板","en":"KAMABOKO / KAMAEI","pick":"小樽老字號魚漿製品；可現吃炸魚板，也有適合送禮的盒裝蒲鉾。","area":"小樽","buyAt":"かま栄 工場直売店","address":"北海道小樽市堺町3-7","carry":"部分商品需冷藏","tip":"6/14 堺町散步途中品嚐。","source":"https://kamaei.co.jp/"},{"id":"s8","name":"美瑛玉米麵包","en":"CORN BREAD / BIEI SENKA","pick":"以北海道美瑛玉米為主角的高人氣麵包，玉米香甜、數量有限。","area":"機場","buyAt":"美瑛選果 新千歲機場店","address":"北海道千歳市美々 新千歳空港国内線ターミナル 2F","carry":"適合購買當日食用","tip":"分批出爐且可能售完，不為購買而壓縮登機時間。","source":"https://bieisenka.jp/about/"},{"id":"s9","name":"薯條三兄弟","en":"JAGA POKKURU / CALBEE","pick":"酥脆薯條造型點心，鹹香易分裝，是機場常見的北海道定番伴手禮。","area":"機場","buyAt":"北海道本舗等機場土產店","address":"北海道千歳市美々 新千歳空港 国内線ターミナル 2F","carry":"常溫盒裝，方便分送","tip":"6/19 返回機場時集中採購。","source":"https://www.hokkaido-airports.com/en/new-chitose/"},{"id":"s10","name":"小樽手工音樂盒","en":"OTARU MUSIC BOX","pick":"從木製、玻璃到蒸氣鐘造型皆有，是小樽具代表性的非食品紀念品。","area":"小樽","buyAt":"小樽オルゴール堂 本館","address":"北海道小樽市住吉町4-1","carry":"易碎品需妥善包裝","tip":"不想只買食品，可挑一件小樽紀念品。","source":"https://www.otaru-orgel.co.jp/"},{"id":"s11","name":"富良野薰衣草香氛與花草製品","en":"FURANO LAVENDER GOODS","pick":"薰衣草精油、香氛袋與花草小物，最能帶回富良野花田的氣味記憶。","area":"富良野","buyAt":"フラノマルシェ 1 & 2","address":"北海道富良野市幸町13-1","carry":"非食品最方便攜帶","tip":"6/15 行程有停靠富良野市區時再購買。","source":"https://marche.furano.jp/"},{"id":"s12","name":"富良野葡萄酒切達起司","en":"WINE CHEDDAR CHEESE / FURANO","pick":"加入富良野葡萄酒製成的特色切達起司，色澤與風味都很有辨識度。","area":"富良野","buyAt":"富良野チーズ工房","address":"北海道富良野市中五区","carry":"起司需冷藏","tip":"6/15 自駕較順；參觀與試吃約需 30 分鐘。","source":"https://www.furano-cheese.jp/"},{"id":"s13","name":"北海道哈密瓜果凍","en":"HOKKAIDO MELON JELLY","pick":"以北海道哈密瓜風味製成的常溫甜點，包裝穩定、比鮮果更適合帶回台灣。","area":"札幌","buyAt":"北海道どさんこプラザ 札幌店","address":"北海道札幌市北区北6条西4丁目 JR札幌駅西通北口 1F","carry":"常溫攜帶；避免選購生鮮水果","tip":"6/17–18 在札幌站北口順買即可。","source":"https://dousanhin.jp/store-information/sapporo"}];
 const EXTRA_MEALS=[{"id":"x-yoi","meal":"lunch","name":"柿崎商店 海鮮工房","en":"KAKIZAKI / YOICHI","dish":"余市海鮮丼、現撈海產定食","area":"余市","place":"余市站前","address":"北海道余市郡余市町黒川町7丁目25","hours":"09:00–18:00（週日 –17:00）；週四休","day":"6/14","note":"余市站前名店；如果 6/14 預定在小樽吃壽司，兩者擇一，不要連排兩餐。","source":"https://yoichi-kankoukyoukai.com/spot_food/%E6%B5%B7%E9%AE%AE%E3%83%BB%E5%AF%BF%E5%8F%B8/","tag":"余市必吃","zone":"yoichi","index":3},{"id":"x-biei","meal":"lunch","name":"RESTAURANT ASPERGES","en":"ASPERGES / BIEI","dish":"美瑛當季蔬菜法式料理","area":"美瑛","place":"美瑛選果","address":"北海道上川郡美瑛町大町2丁目","hours":"11:00–20:00（週一）；11:00–19:00（其他營業日）；週三休；7–8 月至 20:00","day":"6/15","note":"需預留較長用餐時間；6/15 長途一日巴士團不適合另外安排此餐，僅供自駕自由調整。","source":"https://biei-asperges.com/","tag":"美瑛特色","zone":"biei","index":4,"carOnly":true},{"id":"x-tomita","meal":"lunch","name":"とみたメロンハウス","en":"FURANO MELON HOUSE","dish":"富良野哈密瓜與哈密瓜霜淇淋","area":"富良野","place":"中富良野・富田農場附近","address":"北海道空知郡中富良野町宮町3-32","hours":"09:00–17:00；5–10 月中旬無休（天候影響可能變更）","day":"6/15","note":"適合在富田農場附近短暫休息；如果參加一日巴士團，只有時間許可才順買。","source":"https://www.tomita-m.co.jp/","tag":"季節甜點","zone":"tomita","index":4},{"id":"x-nobo","meal":"lunch","name":"登別温泉市場","en":"ONSEN ICHIBA / NOBORIBETSU","dish":"海鮮丼、烤貝類、溫泉蛋","area":"登別","place":"登別溫泉街","address":"北海道登別市登別温泉町50","hours":"11:30–19:30（冬季至 21:00）；全年無休","day":"6/17","note":"登別溫泉街海鮮餐廳兼特產店；餐飲與名產共用同一張店面實拍。營業時間可能調整。","source":"https://noboribetsu-spa.jp/spot/spot0169/","tag":"溫泉街","zone":"noboribetsu","index":6},{"id":"x-shik","meal":"lunch","name":"支笏湖 レークサイドキッチン トントン","en":"LAKESIDE KITCHEN TONTON","dish":"支笏湖姬鱒（チップ）料理","area":"支笏湖","place":"支笏湖遊客中心附近","address":"北海道千歳市支笏湖温泉番外地","hours":"6–9月 10:00–16:00（L.O. 15:30）；其他月份 10:00–15:00（L.O. 14:30）；天候不佳不定休","day":"6/17","note":"支笏湖漁協列出的姬鱒餐廳；只有 6/17 方案實際到支笏湖才顯示。Tabelog 頁面曾標示休業中，出發前請向店家電話確認。","source":"https://lakeshikotsu-tonton.com/","tag":"湖畔名物","zone":"shikotsu","index":6},{"id":"x-shako","meal":"lunch","name":"お食事処 みさき","en":"MISAKI / SHAKOTAN UNI","dish":"積丹天然海膽丼（6–8 月為產季）","area":"積丹","place":"積丹・日司町","address":"北海道積丹郡積丹町日司町236","hours":"09:00–15:00；週三休","day":"6/17","note":"積丹天然海膽丼，熱門時段可能售完；每年休息日與漁況請查官方公告。參團不保證可自行停靠用餐。","source":"https://osyokujidokoromisaki.com/about","tag":"積丹名店","zone":"shakotan","index":6},{"id":"x-joz","meal":"lunch","name":"Furukawa Fruit J・glacée","en":"J-GLACEE / JOZANKEI","dish":"北海道蘋果派、季節水果甜點","area":"定山溪","place":"定山溪溫泉街","address":"北海道札幌市南区定山渓温泉西4丁目356","hours":"09:30–17:00；週二休（可能因進貨或活動臨時休）","day":"6/17","note":"定山溪散步時的甜點休息點，官方觀光協會收錄；下午較適合。","source":"https://jozankei.jp/tw/store/j-glacee/","tag":"溪谷甜點","zone":"jozankei","index":6}];
-const EXTRA_GIFTS=[{"id":"gx-yoi","name":"余市海產加工品","en":"YOICHI SEAFOOD PRODUCTS","pick":"以余市漁獲製作的燻製、昆布卷與罐裝海味，比生鮮更適合旅行攜帶。","area":"余市","buyAt":"柿崎商店","address":"北海道余市郡余市町黒川町7丁目25","carry":"優先選常溫密封包裝，並核對入台規定","tip":"6/14 余市站前順買。","source":"https://yoichi-kankoukyoukai.com/kaisanbutsu_special/","zone":"yoichi","index":3},{"id":"gx-furano","name":"富良野薰衣草精油與香氛袋","en":"FURANO LAVENDER GOODS","pick":"把富良野花田香氣帶回家的非食品特產，體積小且容易放入行李。","area":"富良野","buyAt":"富田農場園內商店","address":"北海道空知郡中富良野町基線北15号","carry":"非食品，方便攜帶","tip":"6/15 真正有停靠富田農場時再購買，勿延誤巴士。","source":"https://www.farm-tomita.co.jp/","zone":"tomita","index":4},{"id":"gx-biei","name":"美瑛小麥餅乾與農產點心","en":"BIEI WHEAT SWEETS","pick":"以美瑛小麥及當地農產品製作的餅乾、烘焙點心，適合常溫帶回。","area":"美瑛","buyAt":"美瑛選果・美瑛町店","address":"北海道上川郡美瑛町大町2丁目","carry":"常溫加工點心較好攜帶","tip":"6/15 自駕順路較適合；觀光巴士未必停靠。","source":"https://www.biei-hokkaido.jp/ja/facility/biei-vegetable-market","zone":"biei","index":4,"carOnly":true},{"id":"gx-nobo","name":"登別溫泉饅頭與地獄谷限定點心","en":"NOBORIBETSU ONSEN SWEETS","pick":"以溫泉街與地獄谷為主題的甜點與包裝零食，比一般綜合土產更有地方辨識度。","area":"登別","buyAt":"登別温泉市場周邊","address":"北海道登別市登別温泉町50","carry":"優先選常溫包裝；蛋類食品先核對檢疫","tip":"6/17 走訪登別溫泉街時選購。","source":"https://noboribetsu-spa.jp/spot/spot0169/","zone":"noboribetsu","index":6},{"id":"gx-shako","name":"積丹昆布與海產加工品","en":"SHAKOTAN KELP & SEAFOOD","pick":"積丹沿岸昆布、海味罐頭與常溫加工品，能帶回半島的海洋風味。","area":"積丹","buyAt":"神威岬周邊地方物產販售處","address":"北海道積丹郡積丹町神威岬周邊","carry":"確認個別商品保存條件及入台規定","tip":"若當天經過神威岬再選購，景觀與巴士班次優先。","source":"https://www.kanko-shakotan.jp/food/","zone":"shakotan","index":6},{"id":"gx-joz","name":"定山溪手工蘋果派","en":"JOZANKEI APPLE PIE / J・GLACÉE","pick":"酥皮包入北海道蘋果餡，適合在定山溪散步時現吃。","area":"定山溪","buyAt":"J・glacée","address":"北海道札幌市南区定山渓温泉西4丁目356","carry":"現吃或當日享用較適合","tip":"6/17 定山溪散步時順道購買。","source":"https://jozankei.jp/tw/store/j-glacee/","zone":"jozankei","index":6},{"id":"gx-shik","name":"メメール・支笏湖義式冰淇淋","en":"LAKE SHIKOTSU GELATO / MEMERE","pick":"以北海道乳品與水果製作的湖畔義式冰淇淋，是到支笏湖才適合品嚐的當地甜點。","area":"支笏湖","buyAt":"メメール 湖畔店","address":"北海道千歳市支笏湖温泉","carry":"當地現吃，不適合長途攜帶","tip":"6/17 支笏湖湖畔短暫停留時品嚐。","source":"https://shikotsuko-gyokyo.org/shop/","zone":"shikotsu","index":6}];
+const EXTRA_GIFTS=[{"id":"gx-yoi","name":"余市海產加工品","en":"YOICHI SEAFOOD PRODUCTS","pick":"以余市漁獲製作的燻製、昆布卷與罐裝海味，比生鮮更適合旅行攜帶。","area":"余市","buyAt":"柿崎商店","address":"北海道余市郡余市町黒川町7丁目25","carry":"優先選常溫密封包裝，並核對入台規定","tip":"6/17 往返積丹經余市順買。","source":"https://yoichi-kankoukyoukai.com/kaisanbutsu_special/","zone":"yoichi","index":6,"days":[1,5,6]},{"id":"gx-furano","name":"富良野薰衣草精油與香氛袋","en":"FURANO LAVENDER GOODS","pick":"把富良野花田香氣帶回家的非食品特產，體積小且容易放入行李。","area":"富良野","buyAt":"富田農場園內商店","address":"北海道空知郡中富良野町基線北15号","carry":"非食品，方便攜帶","tip":"6/14 造訪富田農場時順買。","source":"https://www.farm-tomita.co.jp/","zone":"tomita","index":3,"days":[3]},{"id":"gx-biei","name":"美瑛小麥餅乾與農產點心","en":"BIEI WHEAT SWEETS","pick":"以美瑛小麥及當地農產品製作的餅乾、烘焙點心，適合常溫帶回。","area":"美瑛","buyAt":"美瑛選果・美瑛町店","address":"北海道上川郡美瑛町大町2丁目","carry":"常溫加工點心較好攜帶","tip":"6/13–14 自駕行經美瑛市區順買。","source":"https://www.biei-hokkaido.jp/ja/facility/biei-vegetable-market","zone":"biei","index":2,"days":[2,3]},{"id":"gx-nobo","name":"登別溫泉饅頭與地獄谷限定點心","en":"NOBORIBETSU ONSEN SWEETS","pick":"以溫泉街與地獄谷為主題的甜點與包裝零食，比一般綜合土產更有地方辨識度。","area":"登別","buyAt":"登別温泉市場周邊","address":"北海道登別市登別温泉町50","carry":"優先選常溫包裝；蛋類食品先核對檢疫","tip":"6/15 走訪登別溫泉街時選購。","source":"https://noboribetsu-spa.jp/spot/spot0169/","zone":"noboribetsu","index":4,"days":[4,5]},{"id":"gx-shako","name":"積丹昆布與海產加工品","en":"SHAKOTAN KELP & SEAFOOD","pick":"積丹沿岸昆布、海味罐頭與常溫加工品，能帶回半島的海洋風味。","area":"積丹","buyAt":"神威岬周邊地方物產販售處","address":"北海道積丹郡積丹町神威岬周邊","carry":"確認個別商品保存條件及入台規定","tip":"6/17 走訪神威岬順買。","source":"https://www.kanko-shakotan.jp/food/","zone":"shakotan","index":6,"days":[6]},{"id":"gx-joz","name":"定山溪手工蘋果派","en":"JOZANKEI APPLE PIE / J・GLACÉE","pick":"酥皮包入北海道蘋果餡，適合若繞道定山溪泡湯時現吃。","area":"定山溪","buyAt":"J・glacée","address":"北海道札幌市南区定山渓温泉西4丁目356","carry":"現吃或當日享用較適合","tip":"若改走定山溪備案時順道購買。","source":"https://jozankei.jp/tw/store/j-glacee/","zone":"jozankei","index":5,"days":[5]},{"id":"gx-shik","name":"メメール・支笏湖義式冰淇淋","en":"LAKE SHIKOTSU GELATO / MEMERE","pick":"以北海道乳品與水果製作的湖畔義式冰淇淋，是到支笏湖才適合品嚐的當地甜點。","area":"支笏湖","buyAt":"メメール 湖畔店","address":"北海道千歳市支笏湖温泉","carry":"當地現吃，不適合長途攜帶","tip":"6/14–15 支笏湖畔散步時品嚐。","source":"https://shikotsuko-gyokyo.org/shop/","zone":"shikotsu","index":3,"days":[3,4]}];
 
 const ZONES={
 susukino:{name:'薄野',lat:43.0538,lng:141.3535},odori:{name:'大通公園',lat:43.0604,lng:141.3542},station:{name:'札幌站',lat:43.0687,lng:141.3508},nijo:{name:'二條市場',lat:43.0582,lng:141.3602},
 otaru:{name:'小樽站周邊',lat:43.1973,lng:141.0011},sakaimachi:{name:'小樽堺町通',lat:43.1908,lng:141.0082},yoichi:{name:'余市站周邊',lat:43.1953,lng:140.7942},
-furano:{name:'富良野站周邊',lat:43.3479,lng:142.392},tomita:{name:'中富良野・富田農場',lat:43.4170,lng:142.4257},biei:{name:'美瑛站周邊',lat:43.5910,lng:142.4620},
-noboribetsu:{name:'登別溫泉街',lat:42.4914,lng:141.1444},shikotsu:{name:'支笏湖畔',lat:42.7712,lng:141.4030},shakotan:{name:'積丹・日司町',lat:43.3270,lng:140.4810},jozankei:{name:'定山溪溫泉街',lat:42.9650,lng:141.1666},airport:{name:'新千歲機場',lat:42.7746,lng:141.6926},jogai:{name:'札幌場外市場',lat:43.0714,lng:141.3235}
+asahikawa:{name:'旭川站周邊',lat:43.7632,lng:142.3650},furano:{name:'富良野站周邊',lat:43.3479,lng:142.392},tomita:{name:'中富良野・富田農場',lat:43.4170,lng:142.4257},biei:{name:'美瑛站周邊',lat:43.5910,lng:142.4620},
+noboribetsu:{name:'登別溫泉街',lat:42.4914,lng:141.1444},shikotsu:{name:'支笏湖畔',lat:42.7712,lng:141.4030},toyako:{name:'洞爺湖溫泉',lat:42.5653,lng:140.8220},niseko:{name:'羊蹄山・二世谷',lat:42.8048,lng:140.6874},shakotan:{name:'積丹・日司町',lat:43.3270,lng:140.4810},jozankei:{name:'定山溪溫泉街',lat:42.9650,lng:141.1666},airport:{name:'新千歲機場',lat:42.7746,lng:141.6926},jogai:{name:'札幌場外市場',lat:43.0714,lng:141.3235}
 };
 const MEAL_ZONE={b1:'susukino',b2:'nijo',b3:'station',b4:'station',b5:'jogai',b6:'nijo',b7:'jogai',b8:'susukino',b9:'station',l1:'nijo',l2:'station',l3:'susukino',l4:'otaru',l5:'otaru',l6:'furano',l7:'odori',d1:'susukino',d2:'susukino',d3:'station',d4:'susukino',d5:'station',d6:'nijo',d7:'odori'};
 const GIFT_ZONE={s1:'odori',s2:'station',s3:'odori',s4:'station',s5:'susukino',s6:'sakaimachi',s7:'sakaimachi',s8:'airport',s9:'airport',s10:'sakaimachi',s11:'furano',s12:'furano',s13:'station'};
-const GIFT_DAYS={0:['s13','s4','s5'],1:['s1','s2','s3','s5'],2:['s1','s2','s3','s5'],3:['s6','s7','s10'],4:['s11','s12'],5:['s1','s2','s3','s4','s5'],6:['s13','s4'],7:['s1','s2','s3','s4','s13'],8:['s2','s4','s8','s9']};
-const LABELS=['札幌・薄野','札幌・YOSAKOI 預熱','札幌祭典','小樽・余市','富良野・美瑛','札幌神宮祭','郊外方案','札幌採買・備案','札幌・機場'];
+const GIFT_DAYS={
+ '0':['s13','s4','s5'],
+ '1A':['s1','s2','s3','s5'],
+ '1B':['s6','s7','s10','s1','s5'],
+ '2':['s11','s12'],
+ '3':['s11','s12'],
+ '4A':['s13','s4'],
+ '4B':['s1','s2','s3','s13'],
+ '5A':['s6','s7','s10'],
+ '5B':['s13','s4'],
+ '6A':['s6','s7','s13','s4'],
+ '6B':['s1','s2','s3','s4','s13'],
+ '7':['s1','s2','s3','s4','s13'],
+ '8':['s2','s4','s8','s9']
+};
+const LABELS=['抵達札幌・索朗祭','市區祭典／小樽','旭川・美瑛','富良野／支笏湖','登別・洞爺湖','二世谷小樽／有珠山','積丹神威岬／回札幌','札幌完整購物日','新千歲機場返台'];
 
 const dayRoot=document.getElementById('day-discover');
 const overview=document.getElementById('food-guide');
@@ -49,64 +63,64 @@ const FEATURED={breakfast:3,lunch:3,dinner:3,gifts:3};
 let expanded={breakfast:false,lunch:false,dinner:false,gifts:false};
 let localMap=null,markerLayer=null,markers={},currentPlaces=[],pendingFocus=null;
 const scenicStops={
- 0:[['札幌站',43.0687,141.3508],['薄野・狸小路',43.0538,141.3535]],
- 1:[['札幌啤酒博物館',43.0715,141.3690],['大通公園・YOSAKOI',43.0604,141.3542]],
- 2:[['大通公園・YOSAKOI',43.0604,141.3542]],
- 3:[['余市',43.1953,140.7942],['小樽運河',43.1992,141.0033],['小樽堺町通',43.1908,141.0082]],
- 4:[['富田農場',43.4170,142.4257],['四季彩之丘',43.5479,142.4668],['白金青池',43.4939,142.6141]],
- 5:[['北海道神宮',43.0547,141.3074],['大通公園',43.0604,141.3542]],
- 7:[['二條市場',43.0582,141.3602],['大通・狸小路',43.0572,141.3535],['札幌站',43.0687,141.3508]],
- 8:[['札幌站',43.0687,141.3508],['新千歲機場',42.7746,141.6926]]
+ '0':[['THE GATE HOTEL 札幌',43.0653,141.3510],['大通公園・YOSAKOI',43.0604,141.3542],['薄野',43.0538,141.3535]],
+ '1A':[['THE GATE HOTEL 札幌',43.0653,141.3510],['大通公園・YOSAKOI',43.0604,141.3542],['薄野・狸小路',43.0538,141.3535]],
+ '1B':[['小樽運河',43.1992,141.0033],['小樽堺町通',43.1908,141.0082],['札幌站',43.0687,141.3508]],
+ '2A':[['旭川站',43.7632,142.3650],['四季彩之丘',43.5479,142.4668],['白金青池',43.4939,142.6141],['富良野',43.3479,142.392]],
+ '2B':[['旭川站',43.7632,142.3650],['美瑛丘陵・四季彩之丘',43.5479,142.4668]],
+ '3A':[['富田農場',43.4170,142.4257],['森林精靈露台',43.3189,142.3578],['支笏湖',42.7586,141.3141]],
+ '3B':[['白金青池',43.4939,142.6141],['白鬚瀑布',43.4754,142.6426],['富田農場',43.4170,142.4257]],
+ '4A':[['支笏湖',42.7586,141.3141],['登別地獄谷',42.4911,141.1649],['洞爺湖溫泉',42.5653,140.8220]],
+ '4B':[['旭川站還車',43.7632,142.3650],['札幌站轉乘',43.0687,141.3508],['洞爺湖溫泉',42.5653,140.8220]],
+ '5A':[['洞爺湖',42.5653,140.8220],['羊蹄山・二世谷',42.8048,140.6874],['小樽運河',43.1992,141.0033]],
+ '5B':[['有珠山纜車',42.5403,140.8588],['洞爺湖溫泉',42.5653,140.8220]],
+ '6A':[['小樽出發',43.1992,141.0033],['神威岬',43.3281,140.3440],['札幌站還車',43.0687,141.3508]],
+ '6B':[['洞爺湖溫泉',42.5653,140.8220],['札幌站',43.0687,141.3508],['大通商圈',43.0604,141.3542]],
+ '7':[['二條市場',43.0582,141.3602],['札幌站百貨',43.0687,141.3508],['大通・狸小路',43.0572,141.3535]],
+ '8':[['札幌站',43.0687,141.3508],['新千歲機場',42.7746,141.6926]]
 };
 function dayLandmarks(ctx){
- if(ctx.day===4&&typeof getDay==='function')return getDay(4).landmarks||scenicStops[4];
- if(ctx.day!==6)return scenicStops[ctx.day]||[];
- const landmarks=[];
- if(ctx.zones.includes('noboribetsu'))landmarks.push(['登別地獄谷',42.4911,141.1649]);
- if(ctx.zones.includes('shikotsu'))landmarks.push(['支笏湖',42.7586,141.3141]);
- if(ctx.zones.includes('shakotan'))landmarks.push(['積丹・神威岬',43.3281,140.3440]);
- if(ctx.zones.includes('jozankei'))landmarks.push(['定山溪溫泉',42.9625,141.1556]);
- if(ctx.zones.includes('yoichi'))landmarks.push(['余市',43.1953,140.7942]);
- if(ctx.zones.includes('otaru'))landmarks.push(['小樽運河',43.1992,141.0033]);
- return landmarks;
+ const p=(typeof state!=='undefined'&&state.plan==='B')?'B':'A';
+ return scenicStops[ctx.day+p]||scenicStops[String(ctx.day)]||[];
 }
 function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function indexToday(){return (typeof state!=='undefined'&&Number.isInteger(state.day))?state.day:0;}
 function dayContext(){
  const day=indexToday();
- const zones=day===0?['station','susukino','odori']:
- day===1||day===2||day===5||day===7?['station','odori','nijo','susukino']:
- day===3?['yoichi','otaru','sakaimachi']:
- day===4?(typeof state!=='undefined'&&state.plan==='C'?['station','odori','susukino']:['furano','tomita','biei','station']):
- day===8?(state.flight==='late'?['station','airport']:['airport']):[];
- let label=LABELS[day];
- let detail='';
- if(day===6&&typeof getDay==='function'){
-   const itinerary=getDay(6);
-   const words=[itinerary.title,...itinerary.stops.map(s=>s[1])].join(' ');
-   if(/登別/.test(words))zones.push('noboribetsu');
-   if(/支笏湖/.test(words))zones.push('shikotsu');
-   if(/積丹|神威岬/.test(words))zones.push('shakotan');
-   if(/定山溪|定山渓/.test(words))zones.push('jozankei');
-   if(/余市/.test(words))zones.push('yoichi');
-   if(/小樽/.test(words))zones.push('otaru','sakaimachi');
-   if(!zones.length)zones.push('station');
-   if(!zones.includes('station'))zones.push('station');
-   label=itinerary.title;
-   detail='目前為 '+state.plan+' 方案／'+(state.car===0?'不租車':state.car+' 天租車')+'。當天的美食與名產會依此更換。';
- }else if(day===4&&state.plan==='C'){
-   label=typeof getDay==='function'?getDay(4).title:label;
-   detail='C 方案的 6/15 留在札幌近郊慢遊，午晚餐以市區為主。';
- }else if(day===4){
-   detail=state.car===0?'觀光巴士行程停留時間有限；美瑛市區餐廳僅自駕時顯示。':'自駕可視停留時間決定是否加進美瑛餐廳。';
- }else if(day===8){
-   const itinerary=getDay(8);
-   label=itinerary.title;
-   detail=itinerary.flight==='early'
-    ?'伴手禮可前一晚買齊，當天以抵達機場為優先。'
-    :'有足夠時間辦完報到與退稅手續，再考慮安檢前的用餐與採買。';
- }else detail='與九日旅行時間軸連動；點一下名店就能在下方地圖查看所在區域。';
- return {day,zones:[...new Set(zones)],label,detail};
+ const plan=(typeof state!=='undefined'&&state.plan==='B')?'B':'A';
+ const key=day+plan;
+ const zoneMap={
+  '0':['station','susukino','odori'],
+  '1A':['station','odori','nijo','susukino'],
+  '1B':['otaru','sakaimachi','yoichi','station','susukino','odori'],
+  '2A':['asahikawa','biei','furano'],
+  '2B':['asahikawa','biei','furano'],
+  '3A':['tomita','furano','shikotsu'],
+  '3B':['biei','tomita','furano'],
+  '4A':['shikotsu','noboribetsu','toyako','station'],
+  '4B':['asahikawa','station','odori','toyako'],
+  '5A':['toyako','niseko','otaru','sakaimachi','yoichi'],
+  '5B':['toyako','noboribetsu','station'],
+  '6A':['otaru','sakaimachi','yoichi','shakotan','station','susukino'],
+  '6B':['toyako','station','odori','susukino'],
+  '7':['station','odori','nijo','susukino'],
+  '8':(typeof state!=='undefined'&&state.flight==='late'?['station','airport']:['airport'])
+ };
+ const zones=zoneMap[key]||zoneMap[String(day)]||['station'];
+ const itinerary=typeof getDay==='function'?getDay(day):null;
+ const label=itinerary?.title||LABELS[day];
+ let detail='與九日旅行時間軸連動；點一下名店就能在下方地圖查看所在區域。';
+ if(day===3&&plan==='A')detail='支笏湖溫泉街晚間外食選擇少，建議飯店訂一泊二食；下方提供富良野午餐與湖畔甜點。';
+ else if(day===4&&plan==='A')detail='6/15 為週二，登別部分餐廳公休已自動標示；洞爺湖晚餐可優先安排溫泉飯店一泊二食。';
+ else if(day===5&&plan==='A')detail='6/16 為週三，小樽政壽司本店與伊勢鮨駅中店公休已標示，建議挑其他營業店家。';
+ else if(day===6&&plan==='A')detail='6/17 為週四，積丹多家海膽名店公休已自動標示！建議鎖定週四營業的みさき或鱗晃並提早抵達。';
+ else if((day===4||day===5)&&plan==='B')detail='方案 B 連住洞爺湖 2 晚，早晚餐優先以溫泉飯店一泊二食為主，下方另提供札幌轉乘與沿線候選。';
+ else if(day===8&&itinerary){
+  detail=itinerary.flight==='early'
+   ?'伴手禮可前一晚買齊，當天以抵達機場為優先。'
+   :'有足夠時間辦完報到與退稅手續，再考慮安檢前的用餐與採買。';
+ }
+ return {day,plan,zones:[...new Set(zones)],label,detail};
 }
 function allFor(ctx){
  // Helpers live inside allFor so the function stays self-contained.
@@ -118,53 +132,41 @@ function allFor(ctx){
   return candidate;
  }
  const dining=window.HOKKAIDO_DINING;
- const key=ctx.day===6?'6'+state.plan:(ctx.day===4&&state.plan==='C')?'4C':String(ctx.day);
- // Breakfast is always eaten before leaving Sapporo, so it has its own
- // per-day roster instead of being filtered by the day-trip zones.
- const earlyDeparture=ctx.day===8&&state.flight==='early';
- const breakfasts=(earlyDeparture?[]:BREAKFAST_ROSTER[key]||BREAKFAST_ROSTER[ctx.day]||[])
+ const plan=ctx.plan||(typeof state!=='undefined'&&state.plan==='B'?'B':'A');
+ const planKey=String(ctx.day)+plan;
+ const key=(dining?.roster?.[planKey])?planKey:String(ctx.day);
+ const earlyDeparture=ctx.day===8&&typeof state!=='undefined'&&state.flight==='early';
+ const breakfasts=(earlyDeparture?[]:BREAKFAST_ROSTER[planKey]||BREAKFAST_ROSTER[ctx.day]||[])
    .map(id=>BREAKFAST_VENUES.find(p=>p.id===id))
    .filter(Boolean)
    .map(p=>{
     const candidate=Object.assign({},p,{zone:MEAL_ZONE[p.id]});
     if(!candidate.zone||!ZONES[candidate.zone])return null;
-    if(ctx.day===0)candidate.note='隔日早晨候選；'+candidate.note;
-    else if(!ctx.zones.includes(candidate.zone))candidate.note='出發前於札幌市區用餐；'+candidate.note;
+    if(ctx.day===0)candidate.note='隔日早晨候選（或於 THE GATE HOTEL 加購早餐）；'+candidate.note;
+    else if(!ctx.zones.includes(candidate.zone))candidate.note='行程外宿當日建議以飯店早餐為主；此為札幌市區參考。'+candidate.note;
     return markClosed(candidate,ctx.day===0?1:ctx.day);
    })
    .filter(Boolean);
  const choices=[];
- const schedule=dining?.roster?.[key]||(key==='4C'?dining?.roster?.['2']:null);
+ const schedule=dining?.roster?.[key]||null;
  function pick(id,meal){
   const base=MEALS.find(p=>p.id===id)||EXTRA_MEALS.find(p=>p.id===id)||dining?.catalog?.[id];
   if(!base)return null;
   const candidate=Object.assign({},base,{meal,zone:base.zone||MEAL_ZONE[id]});
   if(!candidate.zone||!ZONES[candidate.zone])return null;
-  if(ctx.day===4&&state.plan!=='C'&&state.car!==0&&meal==='lunch'&&(candidate.zone==='furano'||id==='l6')){
-    candidate.detour=true;
-    candidate.note='位於富良野市區，與美瑛方向相反，需繞路約 20–30 分鐘。 '+candidate.note;
-  }
-  if(ctx.day===4&&state.plan!=='C'&&state.car===0){
-    candidate.note='觀光巴士常已含午餐且未必自由停靠；以下為更換行程／自駕候選。 '+candidate.note;
-  }
-  if(ctx.day===6&&(state.car===0||(state.plan==='B'&&state.car===1))&&meal==='lunch'){
-    candidate.note='依預約團停靠點與自由用餐時間決定是否能去。 '+candidate.note;
-  }
   if(ctx.day===8){
     candidate.note='返程前安檢區外餐飲候選；請先依航空公司與海關指示完成報到、免稅確認與托運。 '+candidate.note;
   }
   return markClosed(candidate,ctx.day);
  }
- const departureHour=state.flightTime?Number(state.flightTime.slice(0,2)):null;
+ const departureHour=(typeof state!=='undefined'&&state.flightTime)?Number(state.flightTime.slice(0,2)):null;
  for(const meal of ['lunch','dinner']){
   if(ctx.day===8){
    // Restaurant cards are for the pre-security terminal. Leave time for airport procedures.
    if(earlyDeparture || (meal==='lunch' && departureHour!==null && departureHour<15))continue;
-   if(meal==='dinner' && (state.flight!=='late' || (departureHour!==null && departureHour<21)))continue;
+   if(meal==='dinner' && ((typeof state!=='undefined'&&state.flight!=='late') || (departureHour!==null && departureHour<21)))continue;
   }
   const keys=[...(schedule?.[meal]||[])];
-  if(ctx.day===6&&meal==='lunch'&&state.car===2&&state.plan==='A')keys.push('x-shik');
-  if(ctx.day===6&&meal==='lunch'&&state.car>=1&&state.plan==='C')keys.push('jozanHakken');
   const names=new Set();
   for(const id of keys){
    const p=pick(id,meal);if(!p)continue;
@@ -173,9 +175,10 @@ function allFor(ctx){
    names.add(unique);choices.push(p);
   }
  }
+ const giftIds=GIFT_DAYS[planKey]||GIFT_DAYS[String(ctx.day)]||[];
  const gifts=[
-  ...EXTRA_GIFTS.filter(p=>p.index===ctx.day&&!(ctx.day===4&&state.plan==='C')&&(!p.carOnly||state.car!==0)),
-  ...GIFTS.filter(p=>(GIFT_DAYS[ctx.day===4&&state.plan==='C'?2:ctx.day]||[]).includes(p.id)).map(p=>Object.assign({},p,{zone:GIFT_ZONE[p.id]}))
+  ...EXTRA_GIFTS.filter(p=>(p.index===ctx.day||(Array.isArray(p.days)&&p.days.includes(ctx.day)))),
+  ...GIFTS.filter(p=>giftIds.includes(p.id)).map(p=>Object.assign({},p,{zone:GIFT_ZONE[p.id]}))
  ].filter(p=>p.zone&&ctx.zones.includes(p.zone));
  const farm=gifts.find(p=>p.id==='gx-furano');
  const marche=gifts.find(p=>p.id==='s11');
@@ -511,9 +514,36 @@ if(lastDay)lastDay.addEventListener('click',()=>{
  selectDay(8);
  document.getElementById('days').scrollIntoView({behavior:'smooth',block:'start'});
 });
+let customSpotMarker=null,pendingCustomSpot=null,localMapStarting=false;
+function applyCustomSpot(spot,scroll){
+ if(!spot||!Number.isFinite(spot.lat)||!Number.isFinite(spot.lng))return;
+ dayRoot.querySelectorAll('[data-dd-card]').forEach(el=>el.classList.remove('is-selected'));
+ if(!localMap){
+  pendingCustomSpot=spot;
+  mapStatus.textContent='已選取 '+spot.name+'｜地圖載入中…';
+  if(!localMapStarting){localMapStarting=true;initLocalMap();}
+ }else{
+  localMap.invalidateSize();
+  if(customSpotMarker){customSpotMarker.remove();customSpotMarker=null;}
+  const latlng=[spot.lat,spot.lng];
+  customSpotMarker=window.L.marker(latlng,{icon:window.L.divIcon({className:'dd-map-shop-wrap',html:'<span class="dd-map-shop-pin">購</span>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(localMap);
+  customSpotMarker.bindPopup('<strong>'+safe(spot.name)+'</strong><p>'+safe(spot.walk||'')+(spot.hours?' · '+safe(spot.hours):'')+'<br>'+safe(spot.desc||'')+'</p>');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)localMap.setView(latlng,15,{animate:false});
+  else localMap.flyTo(latlng,15,{duration:.65});
+  customSpotMarker.openPopup();
+  mapStatus.textContent='已聚焦購物點：'+spot.name+(spot.walk?'（'+spot.walk+'）':'')+'。';
+ }
+ if(scroll&&mapPanel){
+  mapPanel.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+ }
+}
+window.hokkaidoFocusDayMap=function(spot){applyCustomSpot(spot,true);};
+
 window.addEventListener('hokkaido:daychange',()=>{
  expanded={breakfast:false,lunch:false,dinner:false,gifts:false};
  pendingFocus=null;
+ pendingCustomSpot=null;
+ if(customSpotMarker){customSpotMarker.remove();customSpotMarker=null;}
  draw();
 });
 showOverview();
@@ -522,17 +552,16 @@ draw();
 // main MapLibre map does not compete with it on initial page load.
 (function lazyLocalMap(){
  const panel=document.getElementById('fg-local-map');
- if(!panel){initLocalMap();return;}
- if(!('IntersectionObserver' in window)){initLocalMap();return;}
- let started=false;
+ if(!panel){localMapStarting=true;initLocalMap();return;}
+ if(!('IntersectionObserver' in window)){localMapStarting=true;initLocalMap();return;}
  const observer=new IntersectionObserver(entries=>{
-  if(started)return;
-  if(entries.some(e=>e.isIntersecting)){started=true;observer.disconnect();initLocalMap();}
+  if(localMapStarting)return;
+  if(entries.some(e=>e.isIntersecting)){localMapStarting=true;observer.disconnect();initLocalMap().then(()=>{if(pendingCustomSpot){const s=pendingCustomSpot;pendingCustomSpot=null;applyCustomSpot(s,false);}});}
  },{rootMargin:'400px 0px'});
  observer.observe(panel);
  // Fallback: focusPlace before map loads already queues pendingFocus; also load
  // on first card interaction so clicking a place never waits for scroll.
- dayRoot.addEventListener('click',()=>{if(!started){started=true;observer.disconnect();initLocalMap();}},{once:false});
+ dayRoot.addEventListener('click',()=>{if(!localMapStarting){localMapStarting=true;observer.disconnect();initLocalMap().then(()=>{if(pendingCustomSpot){const s=pendingCustomSpot;pendingCustomSpot=null;applyCustomSpot(s,false);}});}},{once:false});
 })();
 
 })();

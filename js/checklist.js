@@ -1,56 +1,53 @@
-
 (()=>{'use strict';
 const STORE='sapporo2027_checklist_v1';
 const categories=[
 {id:'booking',icon:'✈',name:'預訂與確認',en:'Reservations',tasks:[
- ['flight','確認 2027/6/11–19 來回航班與行李額度','記下新千歲抵達與回程時間；確認托運行李與座位。','出發前 1～3 個月'],
- ['hotel','確認札幌住宿 8 晚與入住資訊','保存飯店地址、訂房確認信和取消期限。','出發前 1～3 個月'],
- ['festival','確認 6/13 與 6/16 祭典活動時段','再次查 YOSAKOI 與北海道神宮祭最新公布資訊。','出發前 2～4 週'],
- ['spots','檢查景點營業、花況及溫泉日歸入浴時間','6 月中旬不是傳統薰衣草田盛開期；景點與季節性設施可能調整。','出發前 1～2 週'],
- ['weather','下載備用雨天路線、查看官方天氣預報','尤其積丹神威岬可能受強風影響；山區與札幌市區溫差明顯。','出發前 3 天'],
- ['offlinePlan','儲存每日行程、飯店地址及緊急聯絡方式','可將網頁和行程 JSON 存到手機，另備離線地圖。','出發前 3 天']
+ ['flight','確認 2027/6/11–19 來回航班與行李額度','記下新千歲抵達與回程時間；確認 3 人托運行李與座位。','出發前 1～3 個月'],
+ ['hotelSapporo1','確認 6/11–13 札幌住宿：THE GATE HOTEL 札幌 by HULIC','豪華三人房 34 m²・3 單人床・可使用貴賓廳；留意 6/8 付款與 6/10 免費取消期限。','已選定 · 出發前複核'],
+ ['hotelLoopA','預訂方案 A 中段 4 晚（富良野・支笏湖・洞爺湖・小樽）＋ 6/17–19 札幌 2 晚','支笏湖與洞爺湖優先訂一泊二食；小樽與富良野確認附設停車位。','出發前 1～3 個月',null,null,'A'],
+ ['hotelLoopB','預訂方案 B 中段 4 晚（旭川 1 晚・富良野 1 晚・洞爺湖 2 晚）＋ 6/17–19 札幌 2 晚','洞爺湖連住兩晚可優先查詢提供札幌站接駁巴士的溫泉飯店。','出發前 1～3 個月',null,null,'B'],
+ ['festival','確認 6/11–12 札幌 YOSAKOI 索朗祭與洞爺湖煙火時段','核對 YOSAKOI 舞台時刻與洞爺湖夜間湖上煙火施放時間。','出發前 2～4 週'],
+ ['spots','檢查景點營業、花況及溫泉設施時間','6 月中旬非薰衣草盛開期；確認有珠山纜車、支笏湖與神威岬開放資訊。','出發前 1～2 週'],
+ ['weather','下載備用雨天路線、查看官方天氣預報','尤其 6/17 積丹神威岬受強風影響可能封閉；山區湖畔溫差明顯。','出發前 3 天'],
+ ['offlinePlan','儲存每日行程、飯店地址（含 MapCode）及緊急聯絡方式','可將網頁和行程 JSON 存到手機，另備離線地圖與租車車機用 MapCode。','出發前 3 天']
 ]},
 {id:'immigration',icon:'▣',name:'護照與日本入境',en:'Entry & documents',tasks:[
  ['passport','確認護照效期與姓名拼音','須符合日本及航空公司規範；勿一律以「必須六個月」替代實際規定。','出發前 1～3 個月','https://www.immigration.gov.tw/5382/5385/12162/12191/52087/'],
  ['vjw','準備 Visit Japan Web 入境及海關資料','日本官方提供線上申報，建議預先登錄；須有能出示的 QR Code 或依現場規定使用其他方式。','出發前 1～2 週','https://www.vjw.digital.go.jp/'],
- ['docs','準備來回機票、住宿確認資料與護照','建議於手機及離線備份留存，必要時出示。','出發前 3 天'],
+ ['docs','準備來回機票、各晚住宿確認資料與護照','建議於手機及離線備份留存，必要時出示。','出發前 3 天'],
  ['contacts','記下旅行緊急聯絡人與保險資訊','手機中保存聯絡方式及報案／理賠流程。','出發前 3 天']
 ]},
 {id:'insurance',icon:'✚',name:'保險與健康',en:'Insurance & health',tasks:[
  ['insure','確認旅平險與海外醫療保障','留意海外突發疾病、醫療費用與緊急支援等承保範圍。','出發前 2～4 週'],
  ['delay','比較旅遊不便險條款','班機延誤、行李遺失、旅程取消等有等待時間與除外責任，依保單認定。','出發前 2～4 週'],
  ['meds','準備個人藥品與處方證明（如適用）','處方藥若涉及輸入限制，出發前確認日本規定。','出發前 1～2 週'],
- ['health','確認旅伴需求與戶外活動安全','青池、瀑布及地獄谷步道視體力與天候調整。','出發前 1～2 週']
+ ['health','確認旅伴需求與戶外活動安全','青池、白鬚瀑布、地獄谷與神威岬步道視體力與天候調整。','出發前 1～2 週']
 ]},
 {id:'transport',icon:'▥',name:'交通與租車',en:'Transport & rental',tasks:[
- ['airport','確認新千歲機場至札幌的 JR 路線','核對第一天及回程的航班銜接，並確認末班車。','出發前 1～2 週'],
- ['jr','確認小樽／余市 JR 時刻及轉乘','部分車次、地區巴士班次有限，勿以地圖距離取代實際轉乘時間。','出發前 1～2 週'],
- ['publictour','預訂富良野・美瑛觀光巴士或一日團','全程不開車時必須確認實際開團與集合地點。','出發前 1～2 個月',null,'public','AB'],
- ['publicwest','確認登別／積丹的巴士或一日團','依所選路線確認季節班次與搭乘條件。','出發前 2～4 週',null,'public','AB'],
- ['oneextra','確認未租車的另一個郊區日如何搭車','租 1 天者另一天可能使用 JR、巴士或季節性觀光團。','出發前 2～4 週',null,'one','AB'],
- ['cCityTransit','確認 6/15 札幌地鐵、市電與藻岩山纜車','核對前往白色戀人公園與藻岩山的班次，以及纜車營運與天候。','出發前 1～2 週','https://www.sapporo.travel/spot/facility/mount_moiwayama/',null,'C'],
- ['cJozankeiBus','確認 6/17 定山溪來回巴士','使用河童 Liner 時確認預約與回程班次，也可查一般巴士。','出發前 2～4 週','https://www.jotetsu.co.jp/bus/kappa_liner/','public','C'],
- ['rent','確認租車公司、取還車門市與保險','按所選行程確認取車日、車款、ETC、NOC 補償及最後還車時間。','出發前 1～3 個月',null,'drive'],
- ['license','備妥有效台灣駕照正本＋指定日文譯本＋護照','在日本開車須攜帶上述文件，另檢查租車公司附加規定。','出發前 2～4 週','https://english.jaf.or.jp/driving-in-japan/drive-in-japan/switch-to-japanese-license','drive'],
- ['route','確認美瑛／富良野路線、停車場與加油站','提前下載導航，預留山區與高速公路行車時間。','出發前 1～2 週',null,'drive','AB'],
- ['cJozankeiDrive','確認 6/17 定山溪與支笏湖自駕路線','核對取還車門市、停車、加油與日歸入浴時間。','出發前 1～2 週',null,'drive','C'],
- ['twoday','確認第二個租車日的支笏湖／登別或積丹路線','若租兩天，需核對第二天的取還車時間與車位。','出發前 1～2 週',null,'two']
+ ['airport','確認新千歲機場至札幌的 JR 快速 Airport 班次','核對 6/11 抵達與 6/19 回程航班銜接。','出發前 1～2 週'],
+ ['jrAsahikawa','預訂 6/13 JR 特急 札幌 → 旭川車票','建議劃指定席並配合旭川取車時間。','出發前 2～4 週','https://www.jrhokkaido.co.jp/global/english/travel/furanobiei/course/3a.html'],
+ ['rentA','預訂方案 A 租車：6/13 旭川取車 → 6/17 札幌還車（5 天）','確認異地還車費（乗り捨て料金）、ETC 卡、HEP 高速公路周遊券、NOC 補償與 3 人行李後車廂空間。','出發前 1～3 個月','https://www.driveplaza.com/en/trip/drawari/hokkaido_expass/',null,'A'],
+ ['rentB','預訂方案 B 租車：6/13 旭川取車 → 6/15 旭川還車（3 天同站）','同站取還免異地費；確認車款行李空間、ETC 卡與 NOC 全險補償。','出發前 1～3 個月',null,null,'B'],
+ ['jrToyaB','核對方案 B 6/15 旭川→札幌→洞爺與 6/17 洞爺→札幌 JR／接駁巴士','確認道南巴士轉乘時刻或預約洞爺湖飯店直達札幌站接駁車。','出發前 2～4 週','https://www.jrhokkaido.co.jp/global/english/travel/',null,'B'],
+ ['license','備妥有效台灣駕照正本＋指定日文譯本＋護照','在日本開車必帶上述三項文件，若多人輪流駕駛須全員備齊。','出發前 2～4 週','https://english.jaf.or.jp/driving-in-japan/drive-in-japan/switch-to-japanese-license'],
+ ['routeA','核對方案 A 648 km 路線、加油站與小樽停車場','特別確認 6/17 積丹回札幌還車前的滿油加油站與門市截止時間；確認 6/17 週四有營業的海膽店。','出發前 1～2 週',null,null,'A'],
+ ['routeB','核對方案 B 6/12 小樽 JR 與美瑛／富良野 3 天自駕路線','6/15 還車前預留富良野開回旭川的加油與驗車緩衝。','出發前 1～2 週',null,null,'B']
 ]},
 {id:'packing',icon:'▤',name:'行李打包清單',en:'Packing checklist',tasks:[
- ['coat','輕薄防風外套或保暖外搭','北海道 6 月早晚及山區偏涼。','出發前 3 天'],
- ['layer','薄長袖、T 恤、長褲及換洗衣物','以分層穿搭為主；洗衣設備可減少行李量。','出發前 3 天'],
- ['shoes','好走的防滑鞋與備用襪','地獄谷、溪谷步道及市區移動均需要好走的鞋。','出發前 3 天'],
- ['rain','折疊傘／輕量防水外套','北海道沒有典型梅雨季，但仍有降雨與風。','出發前 3 天'],
- ['sun','防曬乳、太陽眼鏡、帽子','湖區及海岸曝曬時間較長。','出發前 3 天'],
- ['care','盥洗用品、個人常用備品','確認飯店有提供哪些備品，避免重複攜帶。','出發前 3 天'],
- ['bags','隨身小包、購物袋及行李空間','購物與伴手禮預留托運空間。','出發前 3 天']
+ ['coat','輕薄防風外套或保暖外搭','北海道 6 月早晚、湖畔與積丹海岸偏涼風大。','出發前 3 天'],
+ ['layer','薄長袖、T 恤、長褲及換洗衣物','以分層穿搭為主；換宿行程可利用大件行李宅配減輕搬運。','出發前 3 天'],
+ ['shoes','好走的防滑鞋與備用襪','地獄谷、神威岬、白鬚瀑布與市區移動均需要好走的鞋。','出發前 3 天'],
+ ['rain','折疊傘／輕量防水外套','海岬與山區風大時雨衣或防水外套比雨傘更實用。','出發前 3 天'],
+ ['sun','防曬乳、太陽眼鏡、帽子（附帽繩）','湖區、丘陵與自駕日照強。','出發前 3 天'],
+ ['care','盥洗用品、泡湯小毛巾與個人備品','確認溫泉旅館與飯店備品清單。','出發前 3 天'],
+ ['bags','過夜小袋、購物袋及預留行李空間','中段換宿用小袋打包 1–2 天衣物更輕鬆，6/18 購物預留托運空間。','出發前 3 天']
 ]},
 {id:'payment',icon:'¥',name:'電子設備與支付',en:'Devices & payment',tasks:[
- ['net','設定日本 eSIM／漫遊或 Wi-Fi','確認抵達後可連線，用於查 JR、路線及飯店資訊。','出發前 1 週'],
- ['battery','充電線、充電器與行動電源','行動電源須依航空公司規定隨身攜帶，確認容量限制。','出發前 3 天'],
- ['wallet','信用卡、日圓現金與小額零錢','鄉間停車與小店未必全面支援行動支付。','出發前 1 週'],
- ['transitcard','確認交通 IC 卡與可用餘額','札幌地鐵、市區交通可用；跨區搭車須確認路線支援。','出發前 1 週'],
- ['apps','離線地圖、翻譯 App 與飯店定位','出發前先下載地圖範圍，預防山區收訊不佳。','出發前 3 天']
+ ['net','設定日本 eSIM／漫遊或 Wi-Fi','確認抵達後可連線，用於導航、查 JR 與即時天氣。','出發前 1 週'],
+ ['battery','充電線、車充（USB-C）與行動電源','長途自駕必備車充與手機架；行動電源須隨身攜帶上機。','出發前 3 天'],
+ ['wallet','信用卡、日圓現金與小額零錢','鄉間停車場、溫泉稅（入湯稅）與海產小店常只收現金。','出發前 1 週'],
+ ['transitcard','確認交通 IC 卡與可用餘額','札幌地鐵、JR 札幌—小樽可用；跨區特急需另購票。','出發前 1 週'],
+ ['apps','離線地圖、翻譯 App、各飯店地址與電話','出發前下載北海道離線地圖，預防山區收訊不佳。','出發前 3 天']
 ]},
 {id:'taxrefund',icon:'¥',name:'日本免稅・退稅新制',en:'Tax-free refund 2027',tasks:[
  ['taxrule','了解 2026/11 新制：購物先付款含稅價格','2027 年退稅須等離境時海關確認攜出日本後，由免稅店／受託業者退款。','出發前 1～2 週','https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html'],
@@ -71,13 +68,13 @@ const categories=[
 const $=id=>document.getElementById(id);
 let storeOK=true;
 function load(){try{const raw=localStorage.getItem(STORE);if(!raw)return {done:{},custom:[]};const v=JSON.parse(raw);return {done: typeof v.done==='object'&&v.done&&!Array.isArray(v.done)?v.done:{},custom:Array.isArray(v.custom)?v.custom.filter(x=>x&&typeof x.text==='string'&&typeof x.id==='string').slice(0,100):[]};}catch(_){storeOK=false;return {done:{},custom:[]}}}
-let saved=load(),onlyPending=false; const expanded=new Set(['booking','taxrefund']);
+let saved=load(),onlyPending=false; const expanded=new Set(['booking','transport','taxrefund']);
 function persist(){try{localStorage.setItem(STORE,JSON.stringify(saved));storeOK=true;}catch(_){storeOK=false;} $('checklistSaveState').textContent=storeOK?'已自動儲存至此瀏覽器；跨裝置可使用「匯出清單／匯入紀錄」。':'此瀏覽器無法儲存；本次操作有效。建議匯出清單保存。';}
-let route={plan:'A',car:0};
+let route={plan:'A',car:5};
 function applicable(task){
- const mode=task[5],plans=task[6],car=route.car;
+ const plans=task[6];
  if(plans&&!plans.includes(route.plan))return false;
- return !mode||(mode==='public'&&car===0)||(mode==='one'&&car===1)||(mode==='drive'&&car>0)||(mode==='two'&&car===2);
+ return true;
 }
 function tasksFor(cat){
  return cat.id==='custom'?saved.custom.map(x=>[x.id,x.text,'自行新增的準備事項','自訂']):cat.tasks.filter(applicable);
@@ -91,8 +88,8 @@ function summarize(){
  $('checklistPct').textContent=percent+'%';
  $('checklistProgressFill').style.width=percent+'%';
  $('checklistProgress').setAttribute('aria-valuenow',String(percent));
- const transport=route.car===0?'全程大眾運輸':'租車 '+route.car+' 天';
- $('checklistModeNote').textContent='目前：'+route.plan+' 方案／'+transport+'。清單已依所選行程調整。';
+ const planText=route.plan==='A'?'方案 A｜山湖海環狀路線（自駕 5 天）':'方案 B｜減少自駕版（自駕 3 天＋JR）';
+ $('checklistModeNote').textContent='目前：'+planText+'。清單已依所選版本自動調整。';
 }
 function render(){const root=$('checklistCategories');const focusId=document.activeElement?.getAttribute?.('data-task-id');root.replaceChildren();for(const cat of categories){const tasks=tasksFor(cat),done=tasks.filter(t=>saved.done[t[0]]).length,items=onlyPending?tasks.filter(t=>!saved.done[t[0]]):tasks;const card=elt('article','checklist-card');const toggle=elt('button','checklist-card-toggle');toggle.type='button';toggle.setAttribute('aria-expanded',expanded.has(cat.id)?'true':'false');toggle.setAttribute('aria-controls','prep-group-'+cat.id);toggle.append(elt('span','checklist-card-icon',cat.icon));const title=elt('span','checklist-card-head');title.append(elt('strong','',cat.name),elt('small','',cat.en));toggle.append(title,elt('span','checklist-card-count',done+' / '+tasks.length),elt('span','checklist-card-arrow','›'));
  toggle.addEventListener('click',()=>{expanded.has(cat.id)?expanded.delete(cat.id):expanded.add(cat.id);render();});card.append(toggle);const bar=elt('div','checklist-card-bar');bar.append(elt('span'));bar.firstChild.style.width=(tasks.length?done/tasks.length*100:0)+'%';card.append(bar);const body=elt('div','checklist-card-body');body.id='prep-group-'+cat.id;body.hidden=!expanded.has(cat.id);if(items.length===0){body.append(elt('p','checklist-empty',tasks.length?'此分類目前都已完成。':'還沒有自己的待辦事項。'));}

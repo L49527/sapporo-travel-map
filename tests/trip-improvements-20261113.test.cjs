@@ -26,11 +26,11 @@ test('closedStatus reads single days, lists, ranges and nth-week closures',()=>{
  assert.equal(closedStatus('',3),null);
 });
 
-test('Plan B lunch on Thursday 6/17 flags the three closed Shakotan shops',()=>{
+test('Plan A lunch on Thursday 6/17 flags the three closed Shakotan shops',()=>{
  const sandbox={window:{}};
  vm.runInNewContext(read('js/dining-catalog.js'),sandbox);
  const {catalog,roster}=sandbox.window.HOKKAIDO_DINING;
- const closed=Array.from(roster['6B'].lunch).filter(id=>closedStatus(catalog[id]?.hours,tripWeekday(6))==='closed');
+ const closed=Array.from(roster['6A'].lunch).filter(id=>closedStatus(catalog[id]?.hours,tripWeekday(6))==='closed');
  assert.deepEqual(closed.sort(),['shakotanFuji','shakotanNakamuraya','shakotanSugino']);
 });
 
@@ -103,33 +103,30 @@ test('shared flight choices override the recipient’s previously saved time',()
  assert.equal(unshared.state.flightTime,'10:00');
 });
 
-test('Plan C keeps 6/15 in Sapporo in every transport mode; A and B still go to Biei',()=>{
+test('Plan A covers the 5-day 648 km loop and Plan B reduces driving to 3 days with Toyako 2N & Otaru day trip',()=>{
  const ctx=loadItinerary();
- for(const car of [0,1,2]){
-  ctx.state.car=car;
-  ctx.state.plan='C';
-  const day=ctx.getDay(4);
-  assert.doesNotMatch(JSON.stringify([day.title,day.stops]),/美瑛|富良野|青池/);
-  assert.deepEqual(Array.from(day.landmarks,([name])=>name),['白色戀人公園','大通公園','藻岩山纜車山麓站']);
-  for(const plan of ['A','B']){
-   ctx.state.plan=plan;
-   assert.match(JSON.stringify(ctx.getDay(4)),/美瑛|青池/);
-  }
- }
-});
+ ctx.state.plan='A';
+ assert.match(ctx.getDay(2).title,/美瑛|青池/);
+ assert.match(ctx.getDay(3).title,/富田農場|支笏湖/);
+ assert.match(ctx.getDay(4).title,/登別|洞爺湖/);
+ assert.match(ctx.getDay(5).title,/二世谷|小樽/);
+ assert.match(ctx.getDay(6).title,/積丹|神威岬/);
 
-test('Plan B with one rental day uses the same Shakotan bus route as no-car',()=>{
- const ctx=loadItinerary();
  ctx.state.plan='B';
- ctx.state.car=0;const noCar=ctx.getDay(6);
- ctx.state.car=1;const rental1=ctx.getDay(6);
- assert.equal(rental1,noCar);
- assert.doesNotMatch(JSON.stringify(rental1),/尚未確認 2027 年 6\/17/);
+ assert.match(ctx.getDay(1).title,/小樽/);
+ assert.match(ctx.getDay(4).title,/旭川還車|洞爺湖/);
+ assert.match(ctx.getDay(5).title,/有珠山|洞爺湖/);
+ assert.doesNotMatch(JSON.stringify(ctx.getDay(6)),/積丹|神威岬/);
+
+ const legacy=loadItinerary('?plan=C&day=2');
+ legacy.readTripUrl();
+ assert.equal(legacy.state.plan,'B');
+ assert.equal(legacy.state.car,3);
 });
 
-test('Day 3 lunch window and Day 4 distance are realistic',()=>{
+test('Driving distances use realistic 648 km loop totals',()=>{
  const app=read('js/app.js');
- assert.match(app,/'12:00–13:30','前往小樽、海鮮午餐'/);
+ assert.match(app,/648 km/);
  assert.doesNotMatch(app,/400–450 公里/);
 });
 
