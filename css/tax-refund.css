@@ -4,20 +4,18 @@
   --refund-forest: #253f35;
   --refund-clay: #a1503c;
   margin-block: 36px;
-  border-color: #d7d0c2 !important;
-  background: var(--refund-paper) !important;
-}
+  border-color: #d7d0c2;
+  background: var(--refund-paper) !important;}
 #tax-refund-2027 .refund-feature-head {
   padding: clamp(24px, 3.5vw, 44px);
   background: var(--refund-paper);
   border-bottom: 1px solid #d7d0c2;
 }
 #tax-refund-2027 .refund-overline {
-  color: var(--refund-clay) !important;
+  color: var(--refund-clay);
   font-size: 11px;
   letter-spacing: .19em;
-  line-height: 1.8;
-}
+  line-height: 1.8;}
 #tax-refund-2027 .refund-overline::before { background: var(--refund-clay); }
 #tax-refund-2027 .refund-title-row { margin-top: 14px; align-items: center; }
 #tax-refund-2027 .refund-feature-head h3 {
@@ -28,16 +26,15 @@
   letter-spacing: .015em;
 }
 #tax-refund-2027 .refund-feature-head h3 span { display: inline-block; }
-#tax-refund-2027 .refund-feature-head p { color: #5a6762; font-size: 14px; margin-top: 10px; }
+#tax-refund-2027 .refund-feature-head p { color: var(--muted); font-size: 14px; margin-top: 10px; }
 #tax-refund-2027 .refund-chip {
   display: inline-block;
   border: 1px solid #c6b89c;
   background: #eee9dd !important;
-  color: #6f5439 !important;
+  color: #6f5439;
   font-size: 12px;
   padding: 9px 12px;
-  white-space: nowrap;
-}
+  white-space: nowrap;}
 .refund-artwork { margin: 0; }
 .refund-artwork-link { display: block; }
 .refund-artwork img { display: block; width: 100%; height: auto; object-fit: contain; }
@@ -50,7 +47,7 @@
   padding: 16px clamp(20px, 3.5vw, 44px);
   border-block: 1px solid #d7d0c2;
   font-size: 12px;
-  color: #5a6762;
+  color: var(--muted);
 }
 .refund-artwork-actions { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .refund-artwork-actions a {
@@ -94,7 +91,7 @@
   border-color: #d7d0c2;
 }
 #tax-refund-2027 .refund-feature-links a { display: inline-flex; align-items: center; min-height: 44px; }
-#tax-refund-2027 .refund-feature-links span { color: #5a6762; line-height: 1.8; }
+#tax-refund-2027 .refund-feature-links span { color: var(--muted); line-height: 1.8; }
 @media (max-width: 720px) {
   #tax-refund-2027 .refund-title-row { align-items: flex-start; flex-direction: column; gap: 12px; }
   #tax-refund-2027 .refund-feature-head h3 { max-width: 14em; }
