@@ -1,5 +1,6 @@
 'use strict';
 const PHOTOS={"bluepond":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Biei_Blue-pond.jpg/960px-Biei_Blue-pond.jpg","otaru":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Otaru_Canal_Center.jpg/960px-Otaru_Canal_Center.jpg","flowers":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Shikisai-no-oka.jpg/960px-Shikisai-no-oka.jpg","sapporoLilac":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Odori_park_at_Sapporo_TV_tower.jpg/960px-Odori_park_at_Sapporo_TV_tower.jpg","farm":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Farm_Tomita_2.jpg/960px-Farm_Tomita_2.jpg","shakotan":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Cape_Kamui_HDR1.jpg/960px-Cape_Kamui_HDR1.jpg","noboribetsu":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Jigokudani_%28Hell_Valley%29%2C_Noboribetsu_Onsen%2C_Hokkaido%2C_April_2023_05.jpg/960px-Jigokudani_%28Hell_Valley%29%2C_Noboribetsu_Onsen%2C_Hokkaido%2C_April_2023_05.jpg","hero":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Sapporo_TV_Tower_at_Odori_Park_01.jpg/1280px-Sapporo_TV_Tower_at_Odori_Park_01.jpg",
+ toya:"./assets/photos/toya-fireworks-cover.webp",
  shikotsu:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Lake_Shikotsu%2C_Hokkaido%3B_August_2021_%2801%29.jpg/960px-Lake_Shikotsu%2C_Hokkaido%3B_August_2021_%2801%29.jpg",
  festival:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Yosakoi_Soran_Festival_2026%2C_Sapporo%3B_June_2026_%2813%29.jpg/960px-Yosakoi_Soran_Festival_2026%2C_Sapporo%3B_June_2026_%2813%29.jpg"
 };
@@ -104,42 +105,46 @@ const PLAN_DAYS={
     ['12:45–14:00','返回大通・飯店貴賓廳小憩','搭東西線 2 站回大通；大型購物與退稅集中到 6/18，免帶未拆封免稅品跑 5 天自駕'],
     ['14:00–18:00','大通公園 YOSAKOI 索朗祭週六主場','欣賞全日最熱鬧的街舞演出，中間可隨時回飯店貴賓廳小憩'],
     ['18:30–21:00','薄野晚餐・狸小路夜逛','週六晚間人潮多，建議先預約座位並早點休息準備隔天啟程']
-   ],note:'北海道神宮 6 月 06:00–17:00 開放，授與所與六花亭 09:00 營業。隔天一早退房出發旭川展開 5 天環狀自駕；今晚先把過夜行李與台灣駕照＋日文譯本備妥。'},
-  {title:'旭川租車・美瑛・青池・白鬚瀑布',desc:'搭 JR 進旭川取車正式開啟山湖海環狀線，直奔美瑛丘陵、青池與白鬚瀑布。',image:'bluepond',transport:'JR＋自駕第 1 天',stay:'富良野｜Winery Hotel and Condominium HITOHANA（已選定）',drive:'76 km · 約 1 小時 39 分',geo:'白金青い池 美瑛',
+   ],note:'北海道神宮 6 月 06:00–17:00 開放，授與所與六花亭 09:00 營業。隔天一早退房取車（札幌或旭川擇一）展開 5 天環狀自駕；今晚先把過夜行李與台灣駕照＋日文譯本備妥。'},
+  {title:'札幌取車・富田農場・HITOHANA',desc:'從札幌開車展開 5 天自駕（也可改搭 JR 到旭川取車），中午到中富良野的富田農場看初夏花田，傍晚入住富良野 HITOHANA。',image:'farm',transport:'自駕第 1 天（旭川取車則為 JR＋自駕）',stay:'富良野｜Winery Hotel and Condominium HITOHANA（已選定）',drive:'札幌取車 133 km · 約 2 小時 15 分｜旭川取車 57 km · 約 1 小時 10 分',geo:'ファーム富田 北海道',
    stops:[
-    ['08:00–09:40','札幌退房 → JR 特急往旭川','從 THE GATE HOTEL 步行至札幌站搭特急（約 1 小時 25 分）'],
-    ['09:45–10:30','旭川站周邊取車（5 天自駕起點）','確認 6/17 札幌異地還車方案、ETC 卡、HEP 與備齊駕照譯本'],
-    ['10:45–13:30','美瑛拼布之路・四季彩之丘與午餐','行駛美瑛丘陵景觀道路，欣賞初夏田園與花卉'],
-    ['14:00–16:00','白金青池・白鬚瀑布','青池步行拍照後順遊白鬚瀑布觀景橋；注意步道熊出沒告示'],
-    ['16:30–18:00','開車前往富良野・HITOHANA 入住與晚餐','當日總行車約 76 km（1 小時 39 分）；入住 15:00–22:00，連住 2 晚']
-   ],note:'今日為 5 天自駕第 1 天，行車距離最輕鬆（約 76 km）。白鬚瀑布周邊自然步道請走主要觀景區，勿深入林道。'},
-  {title:'富良野慢遊・富田農場・精靈露台',desc:'連住 HITOHANA 不用搬行李，整天留在富良野看花田、逛起司與葡萄酒工房，傍晚散步森林精靈露台。',image:'farm',transport:'自駕第 2 天',stay:'富良野｜Winery Hotel and Condominium HITOHANA（已選定）',drive:'約 40 km · 約 1 小時',geo:'ファーム富田 北海道',
+    ['08:30–09:30','札幌退房・札幌站周邊取車（方式一）','6/17 同店還車，不用付異地還車費；確認 ETC 卡、HEP 高速公路周遊券與駕照譯本'],
+    ['09:30–11:45','自駕前往中富良野・富田農場','約 123 km、純行車約 2 小時；中途在休息站停 15 分鐘'],
+    ['08:00–10:45','JR 特急到旭川・旭川站周邊取車（方式二）','與上面兩段擇一：特急約 1 小時 25 分；旭川→富田農場約 47 km、約 1 小時；6/17 札幌還車要付異地還車費'],
+    ['12:00–15:00','富田農場・午餐與哈密瓜甜點','6 月中旬以初夏花卉與花田散步為主，薰衣草通常要到 7 月盛開'],
+    ['15:15–15:45','開往 HITOHANA 入住','富田農場→HITOHANA 約 10 km、15 分鐘；入住 15:00–22:00，連住 2 晚'],
+    ['17:30–19:30','富良野市區晚餐','咖哩蛋包飯或蕎麥麵；飯店不含早餐，順便買明天的早餐']
+   ],note:'取車方式擇一：札幌取車多開約 76 km（約 1 小時），但不用訂 JR、不用付異地還車費；旭川取車行車較短，但要訂 JR 特急並付異地還車費。'},
+  {title:'美瑛・四季彩之丘・青池・白鬚瀑布',desc:'從富良野往北到美瑛，看四季彩之丘花田、白金青池與白鬚瀑布，傍晚回富良野續住 HITOHANA。',image:'bluepond',transport:'自駕第 2 天',stay:'富良野｜Winery Hotel and Condominium HITOHANA（已選定）',drive:'84 km · 約 1 小時 50 分',geo:'白金青い池 美瑛',
    stops:[
-    ['09:00–11:30','富田農場・哈密瓜甜點','6 月中旬以初夏花卉與花田散步為主，薰衣草通常要到 7 月盛開'],
-    ['11:45–13:15','富良野市區午餐（咖哩蛋包飯／蕎麥麵）','富良野站周邊與富良野 Marche 順遊採買'],
-    ['13:30–16:00','富良野起司工房・葡萄酒工廠','試吃起司與冰淇淋、參觀釀酒廠；駕駛勿試飲酒類'],
-    ['16:30–19:30','森林精靈露台（ニングルテラス）黃昏與晚餐','木屋小店傍晚點燈最有氣氛；回 HITOHANA 休息（飯店不含早餐，可前一晚先買）']
-   ],note:'今日行車短、節奏最輕鬆。明天 6/15 要長途南下洞爺湖，晚上早點休息並先加滿油。'},
-  {title:'富良野南下・支笏湖・登別地獄谷・洞爺湖',desc:'一早離開富良野走道東道南下，途經支笏湖短暫停留、登別地獄谷午餐，傍晚抵達洞爺湖溫泉。',image:'noboribetsu',transport:'自駕第 3 天',stay:'洞爺湖｜洞爺湖萬世閣飯店 Lakeside Terrace（已選定）',drive:'約 255 km · 約 4 小時',geo:'登別地獄谷 北海道',
+    ['08:30–09:00','HITOHANA 出發 → 美瑛','富良野→四季彩之丘約 26 km、30 分鐘'],
+    ['09:00–11:30','四季彩之丘・美瑛拼布之路','6 月中旬花田剛開始，可搭園內拖拉機巴士；沿丘陵景觀道路拍照'],
+    ['11:45–13:00','美瑛午餐','美瑛站周邊或丘陵上的咖啡館'],
+    ['13:30–15:00','白金青池・白鬚瀑布','四季彩之丘→青池約 16 km、20 分鐘，青池→白鬚瀑布約 3 km；注意步道熊出沒告示'],
+    ['15:00–16:00','回富良野（續住 HITOHANA）','白鬚瀑布→富良野約 38 km、40 分鐘'],
+    ['16:15–17:30','順路備選｜富良野起司工房・葡萄酒工廠','回程順路；試吃起司與冰淇淋，駕駛勿試飲酒類'],
+    ['17:30–19:30','順路備選｜森林精靈露台黃昏與晚餐','木屋小店傍晚點燈最有氣氛']
+   ],note:'白鬚瀑布周邊自然步道請走主要觀景區，勿深入林道。起司工房與精靈露台是順路備選，累了可直接回飯店。明天長途南下，晚上先加滿油。'},
+  {title:'富良野南下・洞爺湖萬世閣',desc:'從富良野直接南下洞爺湖溫泉，下午入住萬世閣，晚上看湖上煙火。時間夠可順路去支笏湖或登別地獄谷。',image:'toya',transport:'自駕第 3 天',stay:'洞爺湖｜洞爺湖萬世閣飯店 Lakeside Terrace（已選定）',drive:'215 km · 約 3 小時 30 分（繞支笏湖＋登別約 286 km · 約 5 小時）',geo:'洞爺湖温泉 北海道',
    stops:[
-    ['07:30–10:15','HITOHANA 退房 → 道東道南下（占冠 IC → 千歲東 IC）','全程最長車程日（約 255 km）；這段約 150 km，純行車約 2 小時～2 小時半；出發前加滿油，中途在占冠 PA 或休息站停 15 分鐘'],
-    ['10:15–11:00','支笏湖畔短暫停留','湖畔遊客中心與山線鐵橋拍照，不住宿只順路看湖'],
-    ['12:00–14:45','登別地獄谷步道與溫泉街午餐','支笏湖→登別約 63 km、1 小時；欣賞硫磺噴氣谷地與大湯沼，在溫泉街品嚐拉麵或海鮮'],
-    ['14:45–16:00','自駕前往洞爺湖溫泉','登別→洞爺湖約 46 km、50 分鐘；約 16:00 抵達萬世閣辦理入住'],
+    ['09:00–10:00','HITOHANA 退房・加滿油出發','全程最長車程日；走道東道、道央道南下，中途在占冠 PA 或休息站停 15 分鐘'],
+    ['10:00–14:00','南下洞爺湖（含午餐休息）','約 215 km、純行車約 3 小時 30 分；兩位駕駛可輪流開'],
+    ['11:30–12:15','順路備選｜支笏湖畔短暫停留','要去就提早 1 小時出發；湖畔遊客中心與山線鐵橋拍照'],
+    ['13:00–14:30','順路備選｜登別地獄谷與溫泉街午餐','支笏湖→登別約 76 km；兩處都去，全天約 286 km、純行車約 5 小時'],
+    ['15:00–16:00','抵達洞爺湖溫泉・萬世閣入住','入住 15:00 起，一泊二食'],
     ['19:30–21:00','洞爺湖畔泡湯與夜間湖上煙火','6 月適逢洞爺湖長期煙火大會（天候許可每晚約 20:45 施放），建議到戶外看']
-   ],note:'今日為週二（6/15），登別溫泉街部分店家（如北登のおうどん）週二公休，下方餐廳卡片會自動標示公休提醒。車程約 4 小時不含休息，兩位駕駛可輪流開車。'},
-  {title:'洞爺湖・羊蹄山・二世谷・小樽',desc:'沿著「蝦夷富士」羊蹄山與二世谷高原一路向北，傍晚抵達浪漫的小樽運河住一晚。',image:'otaru',transport:'自駕第 4 天',stay:'小樽｜OMO5 Otaru by Hoshino Resorts（已選定）',drive:'121 km · 約 2 小時 23 分（有珠山往返另加約 15 km）',geo:'小樽運河 北海道',
+   ],note:'今日為週二（6/15）。若去登別，溫泉街部分店家（如北登のおうどん）週二公休，下方餐廳卡片會自動標示。支笏湖、登別是順路備選，累了就直接到洞爺湖。'},
+  {title:'洞爺湖・二世谷高橋牧場・小樽',desc:'早上在洞爺湖慢慢出發，中午到二世谷高橋牧場吃午餐與霜淇淋，傍晚抵達小樽運河旁的 OMO5 住一晚。',image:'otaru',transport:'自駕第 4 天',stay:'小樽｜OMO5 Otaru by Hoshino Resorts（已選定）',drive:'123 km · 約 2 小時 20 分（有珠山往返另加約 15 km）',geo:'小樽運河 北海道',
    stops:[
     ['06:30–08:00','晨間露天溫泉・飯店早餐','萬世閣一泊二食含早餐；早起可再泡一次溫泉看湖面晨景'],
-    ['08:00–09:00','溫泉街湖畔碼頭・馬達天鵝船','步行可到，約 30 分鐘 ¥3,000，不用自己划；首班時間與天候停駛請前一晚向櫃檯確認'],
-    ['09:00–09:30','退房（10:00 前）・開車前往有珠山','溫泉街往南約 15 分鐘，昭和新山山麓有停車場'],
-    ['09:30–11:00','有珠山纜車・昭和新山','纜車約 6 分鐘登山頂，看火口原與洞爺湖全景；山麓可順看昭和新山熔岩穹丘'],
-    ['11:00–11:45','沿湖北上・筒倉展望台','國道 230 號順路停留，從高處俯瞰洞爺湖中島與羊蹄山'],
-    ['12:15–14:00','羊蹄山京極名水公園・二世谷高橋牧場','午餐與牧場霜淇淋，取羊蹄山湧泉；行程較緊時擇一即可'],
-    ['14:00–16:00','自駕前往小樽・OMO5 入住','山路轉入港町，入住 15:00 起；停車場請事先向飯店確認'],
+    ['08:00–08:30','順路備選｜溫泉街碼頭・馬達天鵝船','步行可到，約 30 分鐘 ¥3,000；首班時間與天候停駛請前一晚向櫃檯確認'],
+    ['09:00','退房（10:00 前）・開往二世谷','洞爺湖→高橋牧場約 54 km、約 1 小時，沿途看羊蹄山'],
+    ['09:15–10:30','順路備選｜有珠山纜車・昭和新山','退房後往南開約 15 分鐘；纜車約 6 分鐘登山頂，看火口原與洞爺湖全景'],
+    ['11:30–13:30','二世谷高橋牧場・午餐與霜淇淋','牧場餐廳、起司蛋糕與泡芙；天氣好可在草地看羊蹄山'],
+    ['13:30–15:00','自駕前往小樽・OMO5 入住','約 69 km、約 1 小時；入住 15:00 起，停車場請事先向飯店確認'],
     ['16:00–20:30','小樽運河黃昏夜景・堺町通晚餐','難得入住小樽一晚，悠閒欣賞點燈後的小樽運河與壽司晚餐']
-   ],note:'早上行程較滿：天鵝船停駛或下雨時，改去洞爺湖遊客中心・火山科學館（溫泉街內，室內）。小樽市區單行道多、運河周邊停車位緊湊，請事先向 OMO5 確認停車方式。今日週三（6/16），政壽司本店與伊勢鮨駅中店公休，請留意下方營業標記。'},
-  {title:'積丹半島・神威岬・返回札幌還車',desc:'壓軸探訪夢幻「積丹藍」神威岬與海膽名店，傍晚開回札幌還車，完成 約 666 km 環狀壯遊。',image:'shakotan',transport:'自駕第 5 天',stay:'札幌｜THE GATE HOTEL 札幌 by HULIC（已選定）',drive:'174 km · 約 3 小時 27 分',geo:'神威岬 北海道',
+   ],note:'天鵝船、有珠山纜車是順路備選：去有珠山的話約 10:30 才離開洞爺湖，約 11:30 到牧場。小樽市區單行道多、運河周邊停車位緊湊，請事先向 OMO5 確認停車方式。今日週三（6/16），政壽司本店與伊勢鮨駅中店公休，請留意下方營業標記。'},
+  {title:'積丹半島・神威岬・返回札幌還車',desc:'壓軸探訪夢幻「積丹藍」神威岬與海膽名店，傍晚開回札幌還車，完成約 730 km 環狀壯遊。',image:'shakotan',transport:'自駕第 5 天',stay:'札幌｜THE GATE HOTEL 札幌 by HULIC（已選定）',drive:'174 km · 約 3 小時 27 分',geo:'神威岬 北海道',
    stops:[
     ['08:30–10:30','小樽出發經余市海岸 → 神威岬','沿積丹半島海岸線行駛，視風勢走訪神威岬女人禁制之門步道'],
     ['11:30–13:30','積丹海膽丼午餐（6 月正值海膽季）','留意 6/17 週四為多家積丹店公休日，務必事先核對營業店家'],
@@ -155,17 +160,17 @@ const PLAN_DAYS={
 const variations={
  A:{
   label:'山湖海環狀路線',
-  shortLabel:'自駕 5 天 · 約 666 km',
+  shortLabel:'自駕 5 天 · 約 730 km',
   carDays:5,
   intro:'一次欣賞丘陵、森林、湖泊、火山與海岸五種自然景觀，富良野連住 2 晚，含積丹半島與小樽住宿 1 晚。',
   short:'丘陵 · 森林 · 湖泊 · 火山 · 海岸',
-  notice:'自駕 5 天共約 666 km（純行車約 12 小時半，不含繞行、用餐與休息）；6/15 富良野→洞爺湖約 255 km 為最長車程日。6/13 旭川取車、6/17 札幌還車需注意異地還車費，6/17 週四積丹多家海膽名店公休請先確認營業。',
-  modeExplainer:'6/11–12 札幌搭 JR／地鐵；6/13 搭 JR 到旭川取車連開 5 天走環狀線（美瑛→富良野連住 2 晚→支笏湖→登別→洞爺湖→二世谷→小樽→積丹），6/17 札幌還車；6/18–19 搭地鐵與 JR。',
+  notice:'自駕 5 天共約 730 km（札幌取車，純行車約 13 小時半，不含順路備選、用餐與休息；旭川取車約 650 km）。6/15 富良野→洞爺湖約 215 km 為最長車程日。旭川取車、札幌還車要付異地還車費；6/17 週四積丹多家海膽名店公休，請先確認營業。',
+  modeExplainer:'6/11–12 札幌搭 JR／地鐵；6/13 在札幌取車（或搭 JR 到旭川取車）連開 5 天走環狀線（富田農場→富良野連住 2 晚→美瑛→洞爺湖→二世谷→小樽→積丹），6/17 札幌還車；6/18–19 搭地鐵與 JR。',
   routes:[
-   ['6/13（76 km · 1h39m）','JR 札幌 → 旭川取車 → 美瑛・青池・白鬚瀑布 → 住富良野 HITOHANA'],
-   ['6/14（約 40 km）','富田農場・起司／葡萄酒工房・精靈露台（續住 HITOHANA）'],
-   ['6/15（約 255 km · 約 4h）','富良野 → 支笏湖 → 登別地獄谷 → 洞爺湖（住洞爺湖）'],
-   ['6/16（121 km · 2h23m）','洞爺湖天鵝船・有珠山纜車 → 羊蹄山・二世谷 → 小樽（住小樽）'],
+   ['6/13（133 km · 約 2h15m）','札幌取車 → 富田農場 → 住富良野 HITOHANA（或 JR 到旭川取車，57 km）'],
+   ['6/14（84 km · 約 1h50m）','富良野 → 美瑛・四季彩之丘 → 青池 → 白鬚瀑布 → 富良野（續住 HITOHANA）'],
+   ['6/15（215 km · 約 3h30m）','HITOHANA → 洞爺湖萬世閣（順路備選：支笏湖、登別地獄谷）'],
+   ['6/16（123 km · 約 2h20m）','洞爺湖 → 二世谷高橋牧場 → OMO5 小樽（順路備選：天鵝船、有珠山纜車）'],
    ['6/17（174 km · 3h27m）','小樽 → 積丹半島・神威岬 → 札幌還車（住札幌）']
   ],
   mapQuery:'神威岬 北海道'
@@ -184,11 +189,11 @@ const railEstimate={A:2600};
 function updateTransitLinks(){
  const sources=[
   ['JR 北海道：新千歲機場交通','https://www.jrhokkaido.co.jp/global/english/travel/airport.html'],
-  ['JR 北海道：札幌－旭川・特急列車','https://www.jrhokkaido.co.jp/global/english/travel/furanobiei/course/3a.html'],
+  ['JR 北海道：札幌－旭川・特急列車（旭川取車才需要）','https://www.jrhokkaido.co.jp/global/english/travel/furanobiei/course/3a.html'],
   ['北海道高速公路周遊券（HEP）','https://www.driveplaza.com/en/trip/drawari/hokkaido_expass/']
  ];
  sources.push(['日本自駕駕照譯本規定（JAF）','https://english.jaf.or.jp/driving-in-japan/drive-in-japan/switch-to-japanese-license']);
- $('#transitNote').textContent='請事先確認異地還車費與 HEP 高速公路周遊券。';
+ $('#transitNote').textContent='請事先確認 HEP 高速公路周遊券；旭川取車要再確認異地還車費。';
  $('#transitResources').innerHTML=sources.map(([label,url])=>
   `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('');
 }
@@ -320,6 +325,7 @@ const DAY_PHOTO_LABELS={
  festival:'2026 年札幌 YOSAKOI 索朗祭',
  noboribetsu:'登別地獄谷',
  shikotsu:'支笏湖',
+ toya:'洞爺湖湖上煙火',
  shakotan:'積丹神威岬',
 };
 function getDay(i){
@@ -436,7 +442,7 @@ function renderMap(){
   shikotsu:[342,334,'支笏湖'],
   noboribetsu:[284,386,'登別'],
   toyako:[220,378,'洞爺湖'],
-  niseko:[196,314,'羊蹄山・二世谷'],
+  niseko:[196,314,'二世谷高橋牧場'],
   otaru:[256,252,'小樽'],
   shakotan:[144,218,'神威岬']
  };
@@ -448,7 +454,7 @@ function renderMap(){
   const anchor=n==='shakotan'||n==='toyako'||n==='niseko'?'end':'start';
   return `<g><circle cx="${x}" cy="${y}" r="${isMain?11:7.5}" fill="${isMain?'#d97249':'#176b88'}" stroke="#fff" stroke-width="3"/><text x="${lx}" y="${y-8}" text-anchor="${anchor}" font-family="sans-serif" font-size="13" font-weight="700" fill="#213b4a" paint-order="stroke" stroke="#e7efee" stroke-width="4">${t}</text></g>`;
  }).join('');
- const path=[map.sapporo,map.asahikawa,map.biei,map.furano,map.shikotsu,map.noboribetsu,map.toyako,map.niseko,map.otaru,map.shakotan,map.sapporo];
+ const path=[map.sapporo,map.furano,map.biei,map.furano,map.toyako,map.niseko,map.otaru,map.shakotan,map.sapporo];
  $('#mapRoutes').setAttribute('stroke-dasharray','none');
  $('#mapRoutes').setAttribute('d','M'+path.map(([x,y])=>x+' '+y).join(' L'));
  window.dispatchEvent(new CustomEvent('hokkaido:routechange',{detail:{plan:state.plan,car:state.car}}));
@@ -524,7 +530,7 @@ function goToday(){
  selectDay(i);
  $('#days').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function renderHighlights(){const x=[['札幌・YOSAKOI 索朗祭','CITY & FESTIVAL','6/11–12 連住 THE GATE HOTEL 札幌，步行直達大通公園參與初夏最熱血祭典。','festival','大通公園 札幌'],['美瑛・青池與富良野花田','HILLS & FLOWERS','6/13–14 旭川取車走美瑛丘陵、白金青池、白鬚瀑布與富田農場、精靈露台。','bluepond','白金青池'],['支笏湖・登別與洞爺湖','LAKES & ONSEN','串聯支笏湖清澈湖水、登別地獄谷火山景觀與洞爺湖溫泉湖上煙火。','shikotsu','洞爺湖温泉'],['小樽運河・積丹神威岬','COAST & HARBOR','6/16 住小樽運河旁一晚，隔天探訪積丹藍神威岬。','shakotan','神威岬 北海道']];$('#highlightGrid').innerHTML=x.map(a=>`<article class="highlight-card"><img loading="lazy" src="${PHOTOS[a[3]]}" alt="${a[0]}"><div><div class="k">${a[1]}</div><h3>${a[0]}</h3><p>${a[2]}</p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a[4])}" target="_blank" rel="noopener noreferrer">查看目的地 ↗</a></div></article>`).join('')}
+function renderHighlights(){const x=[['札幌・YOSAKOI 索朗祭','CITY & FESTIVAL','6/11–12 連住 THE GATE HOTEL 札幌，步行直達大通公園參與初夏最熱血祭典。','festival','大通公園 札幌'],['美瑛・青池與富良野花田','HILLS & FLOWERS','6/13 富田農場，6/14 美瑛四季彩之丘、白金青池與白鬚瀑布，連住富良野 2 晚。','bluepond','白金青池'],['支笏湖・登別與洞爺湖','LAKES & ONSEN','6/15 住洞爺湖溫泉看湖上煙火；支笏湖與登別地獄谷可順路一遊。','shikotsu','洞爺湖温泉'],['小樽運河・積丹神威岬','COAST & HARBOR','6/16 住小樽運河旁一晚，隔天探訪積丹藍神威岬。','shakotan','神威岬 北海道']];$('#highlightGrid').innerHTML=x.map(a=>`<article class="highlight-card"><img loading="lazy" src="${PHOTOS[a[3]]}" alt="${a[0]}"><div><div class="k">${a[1]}</div><h3>${a[0]}</h3><p>${a[2]}</p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a[4])}" target="_blank" rel="noopener noreferrer">查看目的地 ↗</a></div></article>`).join('')}
 function value(id){return Math.max(0,Number($('#'+id).value)||0)}
 
 function updateRoomFields(threePeople){

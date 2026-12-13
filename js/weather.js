@@ -18,9 +18,9 @@
  function locationsFor({day=0,plan='A'}){
   if(day===0)return ['sapporo','chitose'];
   if(day===1)return ['sapporo'];
-  if(day===2)return ['biei','asahikawa','furano'];
-  if(day===3)return ['furano'];
-  if(day===4)return ['shikotsu','noboribetsu','toyako'];
+  if(day===2)return ['furano','sapporo','asahikawa'];
+  if(day===3)return ['biei','furano'];
+  if(day===4)return ['toyako','shikotsu','noboribetsu'];
   if(day===5)return ['toyako','niseko','otaru'];
   if(day===6)return ['shakotan','otaru','sapporo'];
   return day===8?['chitose','sapporo']:['sapporo'];
