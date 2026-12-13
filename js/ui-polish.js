@@ -483,15 +483,15 @@
         ids: ['daimaru', 'stellar', 'tokyu', 'apia', 'tanukikoji']
       },
       '2A': {
-        hint: '自駕首日以美瑛農產選物與富良野市集補給為主，車廂空間優先留給行李。',
-        ids: ['bieiSenka', 'furanoMarche']
+        hint: '自駕首日：富田農場選物與 Furano Marche 農產市集補給，車廂空間優先留給行李；旭川取車可先逛站前 AEON。',
+        ids: ['furanoMarche', 'asahikawaAeon']
       },
       '3A': {
-        hint: '富良野連住日：上午逛富田農場小物，下午 Furano Marche 農產市集，傍晚精靈露台木屋手作。',
-        ids: ['ningle', 'furanoMarche']
+        hint: '美瑛日：中午逛美瑛選果農產；回富良野可順路逛精靈露台木屋手作（備選）。',
+        ids: ['bieiSenka', 'ningle']
       },
       '4A': {
-        hint: '溫泉移動日以登別、洞爺湖在地溫泉土產散步為主，輕巧好帶即可。',
+        hint: '溫泉移動日以洞爺湖溫泉街土產為主；順路去登別再逛極樂通，輕巧好帶即可。',
         ids: ['onsenStreet']
       },
       '5A': {

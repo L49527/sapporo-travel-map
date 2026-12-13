@@ -103,13 +103,13 @@ test('shared flight choices override the recipient’s previously saved time',()
  assert.equal(unshared.state.flightTime,'10:00');
 });
 
-test('Plan A covers the 5-day 666 km loop and archived plan B links fall back to A',()=>{
+test('Plan A covers the 5-day 730 km loop and archived plan B links fall back to A',()=>{
  const ctx=loadItinerary();
  ctx.state.plan='A';
- assert.match(ctx.getDay(2).title,/美瑛|青池/);
- assert.match(ctx.getDay(3).title,/富田農場|富良野/);
- assert.match(ctx.getDay(4).title,/登別|洞爺湖/);
- assert.match(ctx.getDay(5).title,/二世谷|小樽/);
+ assert.match(ctx.getDay(2).title,/富田農場/);
+ assert.match(ctx.getDay(3).title,/美瑛|青池/);
+ assert.match(ctx.getDay(4).title,/洞爺湖/);
+ assert.match(ctx.getDay(5).title,/高橋牧場/);
  assert.match(ctx.getDay(6).title,/積丹|神威岬/);
 
  const legacy=loadItinerary('?plan=C&day=2');
@@ -118,9 +118,10 @@ test('Plan A covers the 5-day 666 km loop and archived plan B links fall back to
  assert.equal(legacy.state.car,5);
 });
 
-test('Driving distances use realistic 666 km loop totals',()=>{
+test('Driving distances use realistic 730 km loop totals',()=>{
  const app=read('js/app.js');
- assert.match(app,/約 666 km/);
+ assert.match(app,/約 730 km/);
+ assert.doesNotMatch(app,/約 666 km/);
  assert.doesNotMatch(app,/400–450 公里/);
 });
 

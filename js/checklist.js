@@ -27,10 +27,10 @@ const categories=[
 ]},
 {id:'transport',icon:'▥',name:'交通與租車',en:'Transport & rental',tasks:[
  ['airport','確認新千歲機場至札幌的 JR 快速 Airport 班次','核對 6/11 抵達與 6/19 回程航班銜接。','出發前 1～2 週'],
- ['jrAsahikawa','預訂 6/13 JR 特急 札幌 → 旭川車票','建議劃指定席並配合旭川取車時間。','出發前 2～4 週','https://www.jrhokkaido.co.jp/global/english/travel/furanobiei/course/3a.html'],
- ['rentA','預訂租車：6/13 旭川取車 → 6/17 札幌還車（5 天）','確認異地還車費（乗り捨て料金）、ETC 卡、HEP 高速公路周遊券、NOC 補償與 3 人行李後車廂空間。','出發前 1～3 個月','https://www.driveplaza.com/en/trip/drawari/hokkaido_expass/',null,'A'],
+ ['jrAsahikawa','（旭川取車才需要）預訂 6/13 JR 特急 札幌 → 旭川車票','札幌取車可略過這項；選旭川取車時建議劃指定席並配合取車時間。','出發前 2～4 週','https://www.jrhokkaido.co.jp/global/english/travel/furanobiei/course/3a.html'],
+ ['rentA','預訂租車：6/13 札幌（或旭川）取車 → 6/17 札幌還車（5 天）','札幌取車同店還車；旭川取車要確認異地還車費（乗り捨て料金）。另確認 ETC 卡、HEP 高速公路周遊券、NOC 補償與 3 人行李後車廂空間。','出發前 1～3 個月','https://www.driveplaza.com/en/trip/drawari/hokkaido_expass/',null,'A'],
  ['license','備妥有效台灣駕照正本＋指定日文譯本＋護照','在日本開車必帶上述三項文件，若多人輪流駕駛須全員備齊。','出發前 2～4 週','https://english.jaf.or.jp/driving-in-japan/drive-in-japan/switch-to-japanese-license'],
- ['routeA','核對約 666 km 路線、加油站與小樽停車場','特別確認 6/17 積丹回札幌還車前的滿油加油站與門市截止時間；確認 6/17 週四有營業的海膽店。','出發前 1～2 週',null,null,'A'],
+ ['routeA','核對約 730 km 路線、加油站與小樽停車場','特別確認 6/17 積丹回札幌還車前的滿油加油站與門市截止時間；確認 6/17 週四有營業的海膽店。','出發前 1～2 週',null,null,'A'],
 ]},
 {id:'packing',icon:'▤',name:'行李打包清單',en:'Packing checklist',tasks:[
  ['coat','輕薄防風外套或保暖外搭','北海道 6 月早晚、湖畔與積丹海岸偏涼風大。','出發前 3 天'],
