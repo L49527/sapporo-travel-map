@@ -54,7 +54,8 @@ test('every night has at least two stores near the stay, within the distance lim
    const drive=s.walk.match(/車程(?:約)? ?(\d+)(?:–(\d+))? ?分/);
    assert.ok(walk||drive,s.id+' needs walk or drive minutes: '+s.walk);
    if(walk)assert.ok(Number(walk[2]||walk[1])<=20,s.id+' is over 20 minutes on foot');
-   if(drive)assert.ok(Number(drive[2]||drive[1])<=10,s.id+' is over 10 minutes by car');
+   // The user asked to keep the Toya station supermarket: Toya Onsen has no supermarket of its own.
+   if(drive&&!s.farException)assert.ok(Number(drive[2]||drive[1])<=10,s.id+' is over 10 minutes by car');
   }
  }
  for(const id of Object.values(DAY_GROCERY).flatMap(e=>e.ids))assert.ok(GROCERY_CATALOG[id],'unknown grocery id '+id);
@@ -82,4 +83,10 @@ test('previous and next day buttons scroll back to the day section',()=>{
 
 test('day state is exposed so shopping and grocery lists follow the selected day',()=>{
  assert.match(app,/window\.state=state;/);
+});
+
+test('Toya night lists the nearest supermarket by Toya station as the only exception',()=>{
+ assert.ok(DAY_GROCERY['4'].ids.includes('toyaAmart'));
+ const far=Object.values(GROCERY_CATALOG).filter(s=>s.farException).map(s=>s.id);
+ assert.deepStrictEqual(far,['toyaAmart']);
 });
