@@ -201,6 +201,8 @@ function updateTransitLinks(){
 function adjustRailEstimate(){let el=document.getElementById('rail'); if(!el || el.dataset.manuallyEdited==='yes')return;el.value=railEstimate[state.plan];}
 
 const state={plan:'A',car:5,day:0,flight:'late',flightTime:''};
+// ui-polish.js reads the current day through window.state (a top-level const is not a window property).
+if(typeof window!=='undefined')window.state=state;
 const FLIGHT_STORE='sapporo2027_flight_v1';
 const FLIGHT_TIME_STORE='sapporo2027_flight_time';
 
@@ -621,8 +623,10 @@ function init(){
    renderBudget();
   });
  }
- $('#prevDay').onclick=()=>{if(state.day>0)selectDay(state.day-1)};
- $('#nextDay').onclick=()=>{if(state.day<dates.length-1)selectDay(state.day+1)};
+ // After stepping to another day, bring the new day's title and timeline into view.
+ const scrollToDays=()=>$('#days').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ $('#prevDay').onclick=()=>{if(state.day>0){selectDay(state.day-1);scrollToDays()}};
+ $('#nextDay').onclick=()=>{if(state.day<dates.length-1){selectDay(state.day+1);scrollToDays()}};
  $('#copyDay').onclick=copyDay;
  $('#shareDay').onclick=shareDay;
  $('#downloadJson').onclick=exportJson;

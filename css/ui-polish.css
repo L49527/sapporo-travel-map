@@ -683,7 +683,7 @@ html.motion-on .dd-meal-group:not([hidden]) {
 
 .dd-primary-tabs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   margin: 18px 0 20px;
 }
@@ -711,6 +711,9 @@ html.motion-on .dd-meal-group:not([hidden]) {
   color: #fff;
 }
 
+/* Collapse-to-featured scroll target: html scroll-padding-top already clears the fixed nav; add a small gap. */
+#dd-meal-tabs,
+#dd-gifts-collection { scroll-margin-top: 16px; }
 .dd-meal-tabs {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1340,6 +1343,24 @@ html.motion-on .dd-meal-group:not([hidden]) {
     transform: none !important;
     opacity: 1 !important;
   }
+}
+
+/* Grocery tab: same cards as daily shopping, no photos. */
+.dd-grocery-grid .dd-shop-card { border-left: 3px solid var(--br-forest); }
+.dd-grocery-grid .dd-shop-card.is-route { border-left-color: var(--br-gold); }
+.dd-grocery-dist {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--c-tint);
+  color: var(--br-forest);
+  font-size: 12px;
+  font-weight: 800;
+}
+.dd-grocery-note { margin: 12px 0 0; font-size: 12.5px; color: var(--c-text-3); }
+@media (max-width: 640px) {
+  .dd-primary-tabs { grid-template-columns: 1fr; gap: 8px; }
 }
 
 @media print {

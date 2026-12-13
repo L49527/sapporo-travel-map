@@ -448,6 +448,72 @@
         desc: '無須預約導覽亦可進入賣店選購余市限定威士忌、酒香巧克力與蘋果酒（注意自駕駕駛嚴禁試飲）。',
         query: 'ニッカウヰスキー 余市蒸溜所 ディスティラリーショップ'
       },
+      alpenAsahikawa: {
+        id: 'alpenAsahikawa',
+        name: 'スポーツデポ旭川永山店（Alpen Outdoors 店中店）',
+        tag: 'Alpen 戶外',
+        lat: 43.800,
+        lng: 142.445,
+        walk: '旭川取車才順路・開車',
+        hours: '10:00–21:00（出發前確認）',
+        desc: '旭川市永山3条7丁目2-3。運動與戶外用品，店內有 Alpen Outdoors 專區；只有選旭川取車時才順路，從美瑛單程約 35 km。',
+        query: 'スポーツデポ 旭川永山店'
+      },
+      alpenChitose: {
+        id: 'alpenChitose',
+        name: 'アルペン千歳店',
+        tag: 'Alpen 戶外',
+        lat: 42.817,
+        lng: 141.640,
+        walk: '千歲 IC 下約 3–4 km',
+        hours: '10:00–20:00（出發前確認）',
+        desc: '千歳市富士3丁目5-13。富良野南下洞爺湖走道東道時最順路的 Alpen；補登山襪、雨具或戶外小物。',
+        query: 'アルペン 千歳店'
+      },
+      alpenOtaru: {
+        id: 'alpenOtaru',
+        name: 'アルペン小樽店',
+        tag: 'Alpen 戶外',
+        lat: 43.188,
+        lng: 141.012,
+        walk: '離 OMO5 約 2 km・開車 5–7 分',
+        hours: '出發前確認',
+        desc: '小樽市信香町3-8，南小樽一帶。隔天要去積丹神威岬步道，可先補防風外套或健走鞋。',
+        query: 'アルペン 小樽店'
+      },
+      alpenMiyanosawa: {
+        id: 'alpenMiyanosawa',
+        name: 'スポーツデポ宮の沢店',
+        tag: 'Alpen 戶外',
+        lat: 43.090,
+        lng: 141.275,
+        walk: '回札幌 Route 5 旁・繞路約 1–2 km',
+        hours: '出發前確認',
+        desc: '札幌市手稲区西宮の沢4条2丁目1-8。積丹回札幌還車前順路，運動鞋與戶外用品齊。',
+        query: 'スポーツデポ 宮の沢店'
+      },
+      alpenKosei: {
+        id: 'alpenKosei',
+        name: 'スポーツデポ光星店',
+        tag: 'Alpen 戶外',
+        lat: 43.072,
+        lng: 141.360,
+        walk: '飯店步行約 15–20 分（JR 札幌站北口）',
+        hours: '出發前確認',
+        desc: '札幌市東区北9条東4丁目1-10。離 THE GATE HOTEL 最近的 Alpen 系門市，購物日可走路來回。',
+        query: 'スポーツデポ 光星店'
+      },
+      alpenTsukisamu: {
+        id: 'alpenTsukisamu',
+        name: 'スポーツデポ＋Alpen Outdoors 札幌月寒旗艦店',
+        tag: 'Alpen 戶外',
+        lat: 43.043,
+        lng: 141.385,
+        walk: '東豊線月寒中央站步行約 10 分',
+        hours: '10:00–21:00',
+        desc: '札幌市豊平区月寒中央通2丁目1-1。2026/3 開幕、北海道最大的 Alpen 旗艦店，戶外品牌最齊；從さっぽろ站搭東豊線約 10 分。',
+        query: 'スポーツデポ アルペンアウトドアーズ 札幌月寒店'
+      },
       ctsDomestic: {
         id: 'ctsDomestic',
         name: '新千歲機場｜國內線 2F 伴手禮主戰場',
@@ -485,7 +551,7 @@
       },
       '2A': {
         hint: '自駕首日：富田農場選物與 Furano Marche（6/20 前 18:00 打烊，順便買隔天早餐）；大行李箱可先寄放 THE GATE HOTEL 札幌。',
-        ids: ['furanoMarche', 'asahikawaAeon']
+        ids: ['furanoMarche', 'asahikawaAeon', 'alpenAsahikawa']
       },
       '3A': {
         hint: '美瑛日：中午逛美瑛選果農產；回富良野可順路逛精靈露台木屋手作（備選）。',
@@ -493,19 +559,19 @@
       },
       '4A': {
         hint: '溫泉移動日以洞爺湖溫泉街土產為主；順路去登別再逛極樂通，輕巧好帶即可。',
-        ids: ['onsenStreet']
+        ids: ['onsenStreet', 'alpenChitose']
       },
       '5A': {
         hint: '途經二世谷牧場選物，下午進駐小樽：堺町通商店多在 18:00 關門，請趁入住後先逛老街、晚上再看運河夜景。',
-        ids: ['nisekoMilk', 'sakaimachi']
+        ids: ['nisekoMilk', 'sakaimachi', 'alpenOtaru']
       },
       '6A': {
         hint: '回程經余市可順逛威士忌賣店；傍晚札幌還車後，晚上可先去薄野 COCONO 或狸小路暖身。',
-        ids: ['yoichiShop', 'cocono', 'tanukikoji']
+        ids: ['yoichiShop', 'alpenMiyanosawa', 'cocono', 'tanukikoji']
       },
       '7': {
         hint: '完整購物日核心策略：上午先掃「札幌站 3 大主力」買完走 5 分鐘提回飯店放；下午輕裝南下大通，晚餐後再掃狸小路藥妝！（點選卡片可跳轉地圖）',
-        ids: ['daimaru', 'stellar', 'tokyu', 'parco', 'moyuk', 'mitsukoshi', 'tanukikoji', 'cocono', 'apia']
+        ids: ['daimaru', 'stellar', 'tokyu', 'parco', 'moyuk', 'mitsukoshi', 'tanukikoji', 'cocono', 'apia', 'alpenKosei', 'alpenTsukisamu']
       },
       '8': {
         hint: '新千歲機場黃金法則：先在「國內線 2F」買齊 70% 北海道限定甜點與海產放入託運，過安檢後再去「國際線免稅店」補生巧克力與酒類！',
@@ -630,6 +696,87 @@
       renderDailyShopping();
     });
     renderDailyShopping();
+
+    // 5b. Grocery & convenience stores near tonight's stay (kept out of the photo-led food cards)
+    const GROCERY_CATALOG = {
+      gateSeicoNissei: {"id": "gateSeicoNissei", "name": "セイコーマート ニッセイ札幌ビル店", "tag": "便利商店", "near": "stay", "lat": 43.0653, "lng": 141.3518, "walk": "今晚住宿旁・步行約 2 分", "hours": "06:00–24:00", "address": "札幌市中央区北3条西4-1-1 日本生命札幌ビル1F", "desc": "北海道在地超商，HOT CHEF 現做飯糰與便當；早餐、宵夜最近的一間。", "query": "セイコーマート ニッセイ札幌ビル店", "source": "https://tokubai.co.jp/%E3%82%BB%E3%82%A4%E3%82%B3%E3%83%BC%E3%83%9E%E3%83%BC%E3%83%88"},
+      gateSeicoKita3: {"id": "gateSeicoKita3", "name": "セイコーマート 北3条店", "tag": "便利商店", "near": "stay", "lat": 43.0648, "lng": 141.3565, "walk": "今晚住宿旁・步行約 4 分", "hours": "24 小時", "address": "札幌市中央区北3条西1-2-9", "desc": "24 小時營業，深夜回飯店也買得到水與早餐。", "query": "セイコーマート 北3条店", "source": "https://tokubai.co.jp/%E3%82%BB%E3%82%A4%E3%82%B3%E3%83%BC%E3%83%9E%E3%83%BC%E3%83%88"},
+      gateTokyuFood: {"id": "gateTokyuFood", "name": "東急百貨店さっぽろ店 B1 東急フードショー", "tag": "百貨食品館", "near": "stay", "lat": 43.0672, "lng": 141.354, "walk": "今晚住宿旁・步行約 3 分", "hours": "10:00–20:00", "address": "札幌市中央区北4条西2-1", "desc": "生鮮、水果與熟食；傍晚可買哈密瓜切片、壽司當宵夜。", "query": "東急百貨店 さっぽろ店", "source": "https://www.tokyu-dept.co.jp/sapporo/"},
+      gateDaimaruFood: {"id": "gateDaimaruFood", "name": "大丸札幌店 B1 食品館", "tag": "百貨食品館", "near": "stay", "lat": 43.0681, "lng": 141.3512, "walk": "今晚住宿旁・步行約 5 分", "hours": "10:00–20:00", "address": "札幌市中央区北5条西4-7", "desc": "熟食、便當與北海道甜點最齊，適合買房內晚餐或隔天早餐麵包。", "query": "大丸札幌店", "source": "https://www.daimaru.co.jp/sapporo/hours.html"},
+      gateMaxvalu: {"id": "gateMaxvalu", "name": "マックスバリュ 北1条東店", "tag": "超市", "near": "stay", "lat": 43.0625, "lng": 141.366, "walk": "今晚住宿旁・步行約 18–20 分", "hours": "09:00–23:00", "address": "札幌市中央区北1条東6-10-9", "desc": "飯店步行範圍內最近的一般超市，價格比百貨食品館便宜；要買大量飲料、零食再來。", "query": "マックスバリュ 北1条東店", "source": "https://tokubai.co.jp/%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5/188071"},
+      furanoSeico: {"id": "furanoSeico", "name": "セイコーマート 富良野北の峰店", "tag": "便利商店", "near": "stay", "lat": 43.336, "lng": 142.369, "walk": "今晚住宿旁・車程約 2–3 分", "hours": "06:00–24:00", "address": "富良野市北の峰町30-19", "desc": "離 HITOHANA 最近；06:00 開門，HOT CHEF 熱飯糰適合早出發。", "query": "セイコーマート 富良野北の峰店", "source": "https://tokubai.co.jp/%E3%82%BB%E3%82%A4%E3%82%B3%E3%83%BC%E3%83%9E%E3%83%BC%E3%83%88/91410"},
+      furanoLawson: {"id": "furanoLawson", "name": "ローソン 富良野北の峰店", "tag": "便利商店", "near": "stay", "lat": 43.338, "lng": 142.373, "walk": "今晚住宿旁・車程約 3 分", "hours": "24 小時", "address": "富良野市北の峰町1-26", "desc": "24 小時營業；深夜補水、冰品。", "query": "ローソン 富良野北の峰店", "source": "https://tokubai.co.jp/%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3/188293"},
+      furanoRalse: {"id": "furanoRalse", "name": "ラルズマート 富良野店", "tag": "超市", "near": "stay", "lat": 43.343, "lng": 142.386, "walk": "今晚住宿旁・車程約 6 分", "hours": "09:00–20:30", "address": "富良野市幸町12-12", "desc": "富良野市區超市；富良野牛奶、起司、哈密瓜與熟食，買房內晚餐或隔天早餐。", "query": "ラルズマート 富良野店", "source": "https://tokubai.co.jp/%E9%81%93%E5%8C%97%E3%82%A2%E3%83%BC%E3%82%AF%E3%82%B9/309"},
+      furanoCoop: {"id": "furanoCoop", "name": "コープさっぽろ 富良野店", "tag": "超市", "near": "stay", "lat": 43.347, "lng": 142.381, "walk": "今晚住宿旁・車程約 6–7 分", "hours": "09:00–20:00（部分資料寫至 21:00）", "address": "富良野市若葉町13-1", "desc": "北海道生協；熟食與在地蔬果多，傍晚常有折扣。", "query": "コープさっぽろ 富良野店", "source": "https://tokubai.co.jp/%E3%82%B3%E3%83%BC%E3%83%97%E3%81%95%E3%81%A3%E3%81%BD%E3%82%8D/13302"},
+      furanoHokuren: {"id": "furanoHokuren", "name": "ホクレンショップ フードファーム ふらのフォーレスト店", "tag": "超市", "near": "stay", "lat": 43.341, "lng": 142.39, "walk": "今晚住宿旁・車程約 7 分", "hours": "09:30–21:00（部分日子不同）", "address": "富良野市新富町2-5", "desc": "農協系超市，北海道產蔬果、乳製品齊；營業到 21:00，晚歸也來得及。", "query": "ホクレンショップ ふらのフォーレスト店", "source": "https://tokubai.co.jp/%E3%83%9B%E3%82%AF%E3%83%AC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97%E3%83%95%E3%83%BC%E3%83%89%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0/71523"},
+      toyaSeico: {"id": "toyaSeico", "name": "セイコーマート 洞爺たなか店", "tag": "便利商店", "near": "stay", "lat": 42.567, "lng": 140.821, "walk": "今晚住宿旁・步行約 5 分", "hours": "06:00–24:00", "address": "虻田郡洞爺湖町洞爺湖温泉38-1", "desc": "溫泉街內的北海道超商；看完湖上煙火可來買宵夜。", "query": "セイコーマート 洞爺たなか店", "source": "https://tokubai.co.jp/%E3%82%BB%E3%82%A4%E3%82%B3%E3%83%BC%E3%83%9E%E3%83%BC%E3%83%88/90441"},
+      toyaSeven: {"id": "toyaSeven", "name": "セブン-イレブン 洞爺湖温泉店", "tag": "便利商店", "near": "stay", "lat": 42.565, "lng": 140.823, "walk": "今晚住宿旁・步行約 6 分", "hours": "24 小時", "address": "虻田郡洞爺湖町洞爺湖温泉13-6", "desc": "24 小時營業；溫泉街沒有超市，補給以兩間超商為主。", "query": "セブンイレブン 洞爺湖温泉店", "source": "https://tokubai.co.jp/%E3%82%BB%E3%83%96%E3%83%B3%E3%82%A4%E3%83%AC%E3%83%96%E3%83%B3/193791"},
+      yuniPA: {"id": "yuniPA", "name": "道東道 由仁PA（札幌方向）特設攤位", "tag": "休息站", "near": "route", "lat": 43.0, "lng": 141.85, "walk": "沿途補給・富良野出發約 1 小時 15 分", "hours": "10:00–17:00（2026 年 4/22–11/3；2027 年待公布）", "address": "夕張郡由仁町（道東自動車道 往千歳恵庭JCT 方向）", "desc": "6/15 南下洞爺湖途中休息；霜淇淋、和菓子、在地蔬果與伴手禮。", "query": "由仁PA 道東自動車道", "source": "https://www.driveplaza.com/trip/area/hokkaido/specialbooth/"},
+      otaruFamima: {"id": "otaruFamima", "name": "ファミリーマート 小樽色内1丁目店", "tag": "便利商店", "near": "stay", "lat": 43.1958, "lng": 140.9965, "walk": "今晚住宿旁・步行約 2 分", "hours": "出發前確認", "address": "小樽市色内1-3-13", "desc": "離 OMO5 最近，運河散步順路。", "query": "ファミリーマート 小樽色内1丁目店", "source": "https://tokubai.co.jp/%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%83%9E%E3%83%BC%E3%83%88/94507"},
+      otaruLawson: {"id": "otaruLawson", "name": "ローソン 小樽色内店", "tag": "便利商店", "near": "stay", "lat": 43.198, "lng": 140.995, "walk": "今晚住宿旁・步行約 5–7 分", "hours": "24 小時", "address": "小樽市色内1-15-13", "desc": "24 小時營業；隔天早出發積丹前可先買早餐與飲料。", "query": "ローソン 小樽色内店", "source": "https://tokubai.co.jp/%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3/59256"},
+      otaruRalse: {"id": "otaruRalse", "name": "ラルズマート 手宮店", "tag": "超市", "near": "stay", "lat": 43.205, "lng": 140.993, "walk": "今晚住宿旁・步行約 13–15 分", "hours": "09:00–21:00", "address": "小樽市錦町2-16", "desc": "最近的一般超市（開車約 4 分）；積丹自駕前補水、水果與零食。", "query": "ラルズマート 手宮店", "source": "https://tokubai.co.jp/%E3%83%A9%E3%83%AB%E3%82%BA%E3%83%9E%E3%83%BC%E3%83%88/193215"}
+    };
+    const DAY_GROCERY = {
+      '0': { hint: "今晚住 THE GATE HOTEL 札幌：Seicomart 就在斜對面，百貨 B1 食品館營業到 20:00。", ids: ["gateSeicoNissei", "gateSeicoKita3", "gateTokyuFood", "gateDaimaruFood", "gateMaxvalu"] },
+      '1': { hint: "索朗祭回飯店前，可在大丸或東急 B1 買熟食回房間吃；深夜用 Seicomart。", ids: ["gateSeicoNissei", "gateSeicoKita3", "gateTokyuFood", "gateDaimaruFood", "gateMaxvalu"] },
+      '2': { hint: "今晚住 HITOHANA（富良野北之峰）：超商車程 3 分內；市區超市 20:30–21:00 打烊，晚餐後要買請趁早。", ids: ["furanoSeico", "furanoLawson", "furanoRalse", "furanoCoop", "furanoHokuren"] },
+      '3': { hint: "明天 09:00 退房長途南下：今晚先在超市或 Seicomart 買好隔天早餐、飲料與車上零食。", ids: ["furanoSeico", "furanoLawson", "furanoRalse", "furanoCoop", "furanoHokuren"] },
+      '4': { hint: "洞爺湖溫泉街沒有超市，只有兩間超商（步行 5–6 分）；南下途中可在由仁 PA 休息補給。", ids: ["toyaSeico", "toyaSeven", "yuniPA"] },
+      '5': { hint: "今晚住 OMO5 小樽：FamilyMart 步行 2 分；隔天積丹自駕的水與零食可在超市一次買齊。", ids: ["otaruFamima", "otaruLawson", "otaruRalse"] },
+      '6': { hint: "還車回札幌後：Seicomart 最近；百貨 B1 食品館 20:00 打烊，趕不上就改用超商。", ids: ["gateSeicoNissei", "gateSeicoKita3", "gateTokyuFood", "gateDaimaruFood", "gateMaxvalu"] },
+      '7': { hint: "購物日：B1 食品館順路買宵夜；大量零食與飲料去マックスバリュ比較便宜。", ids: ["gateSeicoNissei", "gateSeicoKita3", "gateTokyuFood", "gateDaimaruFood", "gateMaxvalu"] },
+      '8': { hint: "返台早上：退房前在 Seicomart 買早餐；機場國內線也有便利商店。", ids: ["gateSeicoNissei", "gateSeicoKita3"] }
+    };
+    const groceryListEl = document.getElementById('dd-grocery-list');
+    const groceryHintEl = document.getElementById('dd-grocery-hint');
+    const resolveDayGrocery = () => {
+      const dayIdx = (typeof window.state !== 'undefined' && Number.isInteger(window.state.day)) ? window.state.day : 0;
+      const entry = DAY_GROCERY[String(dayIdx)] || DAY_GROCERY['0'];
+      return { hint: entry.hint, items: entry.ids.map((id) => GROCERY_CATALOG[id]).filter(Boolean) };
+    };
+    const renderDailyGrocery = () => {
+      if (!groceryListEl) return;
+      const { hint, items } = resolveDayGrocery();
+      if (groceryHintEl) groceryHintEl.textContent = hint;
+      groceryListEl.innerHTML = items.map((item, idx) => {
+        const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.query)}`;
+        const source = item.source
+          ? `<a href="${escapeHtml(item.source)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(item.name)} 店舖資訊">店舖資訊 ↗</a>`
+          : '';
+        return `<li class="dd-shop-card${item.near === 'route' ? ' is-route' : ''}" data-grocery="${escapeHtml(item.id)}">` +
+          `<div class="dd-shop-head">` +
+            `<div class="dd-shop-title"><span class="dd-shop-num">${idx + 1}</span><span>${escapeHtml(item.name)}</span></div>` +
+            `<span class="dd-shop-pill">${escapeHtml(item.tag)}</span>` +
+          `</div>` +
+          `<span class="dd-grocery-dist">${escapeHtml(item.walk)}</span>` +
+          `<div class="dd-shop-hours">營業時間｜${escapeHtml(item.hours)}</div>` +
+          `<p class="dd-shop-desc">${escapeHtml(item.address)}。${escapeHtml(item.desc)}</p>` +
+          `<div class="dd-shop-foot">` +
+            `<span>${item.near === 'route' ? '沿途補給' : '今晚住宿旁'}</span>` +
+            `<div class="dd-shop-actions">` +
+              `<button type="button" class="dd-shop-locate" data-grocery-locate="${escapeHtml(item.id)}" aria-label="在當日地圖定位 ${escapeHtml(item.name)}">地圖定位 ↓</button>` +
+              `${source}` +
+              `<a href="${escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer" aria-label="在 Google Maps 查看 ${escapeHtml(item.name)}">Google Maps ↗</a>` +
+            `</div>` +
+          `</div>` +
+        `</li>`;
+      }).join('') || '<li class="dd-empty">當天以機場與移動為主，沒有住宿旁補給點。</li>';
+    };
+    if (groceryListEl) {
+      groceryListEl.addEventListener('click', (event) => {
+        if (event.target.closest('a')) return;
+        const el = event.target.closest('[data-grocery-locate], [data-grocery]');
+        if (!el) return;
+        const spot = GROCERY_CATALOG[el.dataset.groceryLocate || el.dataset.grocery];
+        if (!spot) return;
+        groceryListEl.querySelectorAll('.dd-shop-card').forEach((card) => {
+          card.classList.toggle('is-map-focused', card.dataset.grocery === spot.id);
+        });
+        if (typeof window.hokkaidoFocusDayMap === 'function') window.hokkaidoFocusDayMap(spot);
+      });
+    }
+    window.addEventListener('hokkaido:daychange', renderDailyGrocery);
+    renderDailyGrocery();
 
     // 6. Interactive Sapporo Downtown Department Store Walking Map (#dept-walk-map)
     const deptSection = document.getElementById('sapporo-shopping');
