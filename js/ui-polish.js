@@ -230,7 +230,7 @@
         lng: 141.3497,
         walk: '飯店步行 4 分',
         hours: '10:00–20:00（餐飲至 22:00）',
-        desc: '1F 專櫃美妝與精品最齊；B1「Hoppe Town」一次買齊六花亭、北菓樓、LeTAO 等甜點禮盒。',
+        desc: '1F 專櫃美妝與精品最齊，3F 有 ANTEPRIMA/WIREBAG 專櫃；B1「Hoppe Town」一次買齊六花亭、北菓樓、LeTAO 等甜點禮盒。',
         floor: 'https://www.daimaru.co.jp/sapporo/floor/',
         query: '大丸札幌店'
       },
@@ -300,7 +300,7 @@
         lng: 141.3527,
         walk: '大通站直結',
         hours: '10:00–19:30／20:00',
-        desc: '大通老牌雙百貨，人潮較札幌站清幽，地下食品街適合挑送長輩的北海道老舖禮盒。',
+        desc: '大通老牌雙百貨，人潮較札幌站清幽，有 ANTEPRIMA 專櫃可與大丸比款，地下食品街適合挑送長輩的北海道老舖禮盒。',
         floor: 'https://www.mitsukoshi.mistore.jp/sapporo/shops.html',
         query: '札幌三越'
       },
@@ -410,8 +410,9 @@
         lat: 43.3446,
         lng: 142.3855,
         walk: '富良野市區・免費停車',
-        hours: '10:00–19:00',
+        hours: '10:00–18:00（6/20–8/31 延長至 19:00）',
         desc: '富良野農特產與伴手禮市集，起司、哈密瓜果凍、富良野葡萄酒與輕食一次買齊。',
+        photo: './assets/photos/specialties/furanoMarche.webp',
         query: 'フラノマルシェ'
       },
       onsenStreet: {
@@ -479,11 +480,11 @@
         ids: ['stellar', 'cocono', 'tanukikoji']
       },
       '1A': {
-        hint: '白天順逛飯店步行 5 分鐘內的札幌站核心百貨，傍晚看索朗祭；點選任一卡片即可在下方地圖定位。',
+        hint: '上午參拜北海道神宮（可買神宮の梅）、中午円山教授。，下午大通看 YOSAKOI 索朗祭；大型購物與退稅集中至 6/18（免帶免稅品跑 5 天自駕）。',
         ids: ['daimaru', 'stellar', 'tokyu', 'apia', 'tanukikoji']
       },
       '2A': {
-        hint: '自駕首日：富田農場選物與 Furano Marche 農產市集補給，車廂空間優先留給行李；旭川取車可先逛站前 AEON。',
+        hint: '自駕首日：富田農場選物與 Furano Marche（6/20 前 18:00 打烊，順便買隔天早餐）；大行李箱可先寄放 THE GATE HOTEL 札幌。',
         ids: ['furanoMarche', 'asahikawaAeon']
       },
       '3A': {
@@ -573,7 +574,11 @@
           ? `<a href="${escapeHtml(item.floor)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(item.name)} 樓層指南">樓層指南 ↗</a>`
           : '';
         const isFocused = focusedDayShopId === item.id;
+        const photoMarkup = item.photo
+          ? `<figure class="dd-photo dd-photo-verified dd-photo-user"><img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async"><figcaption><span>${escapeHtml(item.name)}</span><span>圖片由使用者提供</span></figcaption></figure>`
+          : '';
         return `<li class="dd-shop-card${isFocused ? ' is-map-focused' : ''}" data-day-shop="${escapeHtml(item.id)}">` +
+          `${photoMarkup}` +
           `<div class="dd-shop-head">` +
             `<div class="dd-shop-title"><span class="dd-shop-num">${idx + 1}</span><span>${escapeHtml(item.name)}</span></div>` +
             `<span class="dd-shop-pill">${escapeHtml(item.tag)}</span>` +
@@ -959,8 +964,10 @@
       }
     };
     window.addEventListener('hokkaido:daychange', () => {
-      if (ddMealCtrl) ddMealCtrl.activateById('dd-meal-tab-breakfast');
-      window.requestAnimationFrame(syncMealTabLabels);
+      window.requestAnimationFrame(() => {
+        if (ddMealCtrl) ddMealCtrl.activateById('dd-meal-tab-breakfast');
+        syncMealTabLabels();
+      });
     });
     window.requestAnimationFrame(syncMealTabLabels);
 

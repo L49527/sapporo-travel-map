@@ -20,7 +20,8 @@ test('supplied specialty photos map to the intended products and are precached',
   s9:'薯條三兄弟.webp',
   s11:'furanoLavenderCandle.webp',
   s12:'farmTomitaSouvenirs.webp',
-  s13:'北海道哈密瓜果凍.webp'
+  s13:'北海道哈密瓜果凍.webp',
+  s14:'神宮の梅.webp'
  };
  assert.deepEqual(photos,expected);
  for(const [id,file] of Object.entries(expected)){

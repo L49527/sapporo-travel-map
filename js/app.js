@@ -52,10 +52,10 @@ function departureDay(preset,time){
   stops.push(['上午視時間安排','整理退稅行李・札幌站周邊短暫購物','6/19 不排外圍景點；先核對免稅收據並將免稅品集中裝箱（利於海關抽檢），有餘裕再於札幌站周邊補買。']);
  }
  stops.push(
-  [beforeFlight(checkoutOffset,'起飛前 4 小時 30 分'),'退房、取行李','2026/11 新制退稅查驗建議多預留 30–60 分鐘；有退稅者建議約 10:30–10:45 完成退房準備出發。'],
-  [beforeFlight(transferOffset,'起飛前 4 小時'),'離開札幌、前往新千歲機場','以 60 分鐘估算 JR 與航廈移動；有退稅者建議提前至約 11:00–11:15 搭 JR，避開週六午後海關排隊。'],
-  [beforeFlight(airportOffset,'起飛前至少 3 小時'),'抵達國際線航廈','有退稅者建議 12:15–12:45 抵達；托運前務必先依海關指示完成免稅確認（抽檢須出示商品），再交付托運行李。'],
-  ['起飛前','安檢、出境及登機','確認航空公司報到與登機截止時間，並預留退稅查驗與安檢排隊時間。']
+  [beforeFlight(checkoutOffset,'起飛前 4 小時 30 分'),'退房、取行李',minutes!==null&&minutes-checkoutOffset>660?'THE GATE HOTEL 官方退房時間為 11:00 前；請先辦理退房並將行李寄放櫃檯，約 11:45 再取行李準備出發（2026/11 新制退稅查驗建議多預留 30–60 分鐘）。':'2026/11 新制退稅查驗建議多預留 30–60 分鐘；有退稅者建議提前完成退房與行李準備。'],
+  [beforeFlight(transferOffset,'起飛前 4 小時'),'離開札幌、前往新千歲機場',flight==='late'?'以 60 分鐘估算 JR 與航廈移動；11:00–11:15 搭 JR 抵國內線 B1 後，可先於 13:15 長榮開櫃前逛國內線 2F 買伴手禮／3F 吃午餐並裝入托運箱。':'以 60 分鐘估算 JR 與航廈移動；有退稅者建議提前出發，避開海關排隊。'],
+  [beforeFlight(airportOffset,'起飛前至少 3 小時'),'抵達國際線航廈','約 13:15 長榮開櫃前後轉往國際線 3F；托運前務必先依海關指示完成免稅確認（抽檢須出示商品），再交付托運行李。'],
+  ['起飛前','安檢、出境及登機','過安檢出境後可至國際線免稅店補 ROYCE\' 生巧克力（附保冷袋）與酒類；確認報到與登機截止時間。']
  );
  let note='以上採日本時間，基本以起飛前 3 小時抵機場倒推；因 2026/11 起採機場海關確認退稅新制，建議再提早 30–60 分鐘抵達（長榮 16:15 班機約 11:00–11:15 搭 JR）。';
  if(flight==='early')note+=' 若清晨 JR 無法銜接，請先確認可預約的接駁車，或考慮前一晚住機場附近。';
@@ -101,57 +101,58 @@ const PLAN_DAYS={
   {title:'北海道神宮・円山午餐・索朗祭',desc:'上午參拜北海道神宮與六花亭神宮茶屋，中午順吃円山教授。咖哩，下午回大通感受 YOSAKOI 索朗祭週六高潮。',image:'sapporoLilac',transport:'地鐵／計程車＋步行',stay:'札幌｜THE GATE HOTEL 札幌 by HULIC（已選定）',geo:'北海道神宮 札幌',
    stops:[
     ['08:30–10:30','北海道神宮參拜・六花亭神宮茶屋','走地下街至大通站搭東西線到円山公園站（3 站約 5 分，步行約 12 分；3 人搭計程車約 12 分直達）；09:00 授與所與六花亭開門，買御守＋限定梅酒「神宮の梅」（500 ml，須托運）＋吃現烤判官餅'],
-    ['11:00–12:30','円山午餐｜円山教授。（本店）','搭東西線 1 站至西 18 丁目站（或步行約 15 分），11:00 開門吃蝦高湯濃厚咖哩'],
+    ['10:35–12:30','円山午餐｜円山教授。（本店）','該店不可預約且座位少；建議 10:35 從神宮搭計程車直達店門（約 5 分、約 ¥800／車），趕 11:00 開門第一輪吃蝦高湯濃厚咖哩'],
     ['12:45–14:00','返回大通・飯店貴賓廳小憩','搭東西線 2 站回大通；大型購物與退稅集中到 6/18，免帶未拆封免稅品跑 5 天自駕'],
     ['14:00–18:00','大通公園 YOSAKOI 索朗祭週六主場','欣賞全日最熱鬧的街舞演出，中間可隨時回飯店貴賓廳小憩'],
     ['18:30–21:00','薄野晚餐・狸小路夜逛','週六晚間人潮多，建議先預約座位並早點休息準備隔天啟程']
    ],note:'北海道神宮 6 月 06:00–17:00 開放，授與所與六花亭 09:00 營業。隔天一早退房取車（札幌或旭川擇一）展開 5 天環狀自駕；今晚先把過夜行李與台灣駕照＋日文譯本備妥。'},
-  {title:'札幌取車・富田農場・HITOHANA',desc:'從札幌開車展開 5 天自駕（也可改搭 JR 到旭川取車），中午到中富良野的富田農場看初夏花田，傍晚入住富良野 HITOHANA。',image:'farm',transport:'自駕第 1 天（旭川取車則為 JR＋自駕）',stay:'富良野｜Winery Hotel and Condominium HITOHANA（已選定）',drive:'札幌取車 133 km · 約 2 小時 15 分｜旭川取車 57 km · 約 1 小時 10 分',geo:'ファーム富田 北海道',
+  {title:'札幌取車・富田農場・HITOHANA',desc:'從札幌取車展開 5 天自駕（6/17 同店還車免異地費），中午到中富良野的富田農場看初夏花田，傍晚入住富良野 HITOHANA。',image:'farm',transport:'自駕第 1 天',stay:'富良野｜Winery Hotel and Condominium HITOHANA（已選定）',drive:'133 km · 約 2 小時 15 分',geo:'ファーム富田 北海道',
    stops:[
-    ['08:30–09:30','札幌退房・札幌站周邊取車（方式一）','6/17 同店還車，不用付異地還車費；確認 ETC 卡、HEP 高速公路周遊券與駕照譯本'],
+    ['08:30–09:30','札幌退房・札幌站北口／東側取車','6/17 同店還車免異地還車費；6/13 週日適逢索朗祭最終日，選車站北側或東側門市取車直接上札幌北 IC，可避開大通交管。可先向 THE GATE HOTEL 確認寄放 1–2 件大行李箱（含玻璃瓶梅酒）'],
     ['09:30–11:45','自駕前往中富良野・富田農場','約 123 km、純行車約 2 小時；中途在休息站停 15 分鐘'],
-    ['08:00–10:45','JR 特急到旭川・旭川站周邊取車（方式二）','與上面兩段擇一：特急約 1 小時 25 分；旭川→富田農場約 47 km、約 1 小時；6/17 札幌還車要付異地還車費'],
     ['12:00–15:00','富田農場・午餐與哈密瓜甜點','6 月中旬以初夏花卉與花田散步為主，薰衣草通常要到 7 月盛開'],
-    ['15:15–15:45','開往 HITOHANA 入住','富田農場→HITOHANA 約 10 km、15 分鐘；入住 15:00–22:00，連住 2 晚'],
-    ['17:30–19:30','富良野市區晚餐','咖哩蛋包飯或蕎麥麵；飯店不含早餐，順便買明天的早餐']
-   ],note:'取車方式擇一：札幌取車多開約 76 km（約 1 小時），但不用訂 JR、不用付異地還車費；旭川取車行車較短，但要訂 JR 特急並付異地還車費。'},
+    ['15:15–17:30','Furano Marche 採買隔日早餐 → 入住 HITOHANA','富田農場→HITOHANA 約 10 km、15 分鐘；入住 15:00–22:00，連住 2 晚。Furano Marche 6/20 前 18:00 打烊，先買好明天早餐'],
+    ['17:30–19:30','富良野市區晚餐','因「唯我獨尊」「福壽司」週一公休，想吃這兩間建議排在今晚（週日）；另備燒肉まんぐう、涮涮鍋千成等']
+   ],note:'備選方案為「08:00 搭 JR 特急至旭川站取車」（行車較短約 57 km，但須購票並付異地還車費）。請確認 ETC 卡、HEP 高速公路周遊券與全員駕照日文譯本。'},
   {title:'美瑛・四季彩之丘・青池・白鬚瀑布',desc:'從富良野往北到美瑛，看四季彩之丘花田、白金青池與白鬚瀑布，傍晚回富良野續住 HITOHANA。',image:'bluepond',transport:'自駕第 2 天',stay:'富良野｜Winery Hotel and Condominium HITOHANA（已選定）',drive:'84 km · 約 1 小時 50 分',geo:'白金青い池 美瑛',
    stops:[
     ['08:30–09:00','HITOHANA 出發 → 美瑛','富良野→四季彩之丘約 26 km、30 分鐘'],
     ['09:00–11:30','四季彩之丘・美瑛拼布之路','6 月中旬花田剛開始，可搭園內拖拉機巴士；沿丘陵景觀道路拍照'],
-    ['11:45–13:00','美瑛午餐','美瑛站周邊或丘陵上的咖啡館'],
+    ['11:45–13:00','美瑛午餐','美瑛站周邊（ASPERGES 週一營業）或丘陵上的咖啡館'],
     ['13:30–15:00','白金青池・白鬚瀑布','四季彩之丘→青池約 16 km、20 分鐘，青池→白鬚瀑布約 3 km；注意步道熊出沒告示'],
     ['15:00–16:00','回富良野（續住 HITOHANA）','白鬚瀑布→富良野約 38 km、40 分鐘'],
     ['16:15–17:30','順路備選｜富良野起司工房・葡萄酒工廠','回程順路；試吃起司與冰淇淋，駕駛勿試飲酒類'],
-    ['17:30–19:30','順路備選｜森林精靈露台黃昏與晚餐','木屋小店傍晚點燈最有氣氛']
+    ['17:30–19:30','順路備選｜森林精靈露台黃昏與晚餐','木屋小店傍晚點燈最有氣氛；今日週一，唯我獨尊與福壽司公休，請選其他營業店家']
    ],note:'白鬚瀑布周邊自然步道請走主要觀景區，勿深入林道。起司工房與精靈露台是順路備選，累了可直接回飯店。明天長途南下，晚上先加滿油。'},
-  {title:'富良野南下・洞爺湖萬世閣',desc:'從富良野直接南下洞爺湖溫泉，下午入住萬世閣，晚上看湖上煙火。時間夠可順路去支笏湖或登別地獄谷。',image:'toya',transport:'自駕第 3 天',stay:'洞爺湖｜洞爺湖萬世閣飯店 Lakeside Terrace（已選定）',drive:'215 km · 約 3 小時 30 分（繞支笏湖＋登別約 286 km · 約 5 小時）',geo:'洞爺湖温泉 北海道',
+  {title:'富良野南下・洞爺湖萬世閣',desc:'從富良野直接南下洞爺湖溫泉，中午抵達溫泉街用餐散步，下午入住萬世閣一泊二食並看湖上煙火。',image:'toya',transport:'自駕第 3 天',stay:'洞爺湖｜洞爺湖萬世閣飯店 Lakeside Terrace（已選定）',drive:'215 km · 約 3 小時 30 分（順路單停登別多約 15 km）',geo:'洞爺湖温泉 北海道',
    stops:[
     ['09:00–10:00','HITOHANA 退房・加滿油出發','全程最長車程日；走道東道、道央道南下，中途在占冠 PA 或休息站停 15 分鐘'],
-    ['10:00–14:00','南下洞爺湖（含午餐休息）','約 215 km、純行車約 3 小時 30 分；兩位駕駛可輪流開'],
-    ['11:30–12:15','順路備選｜支笏湖畔短暫停留','要去就提早 1 小時出發；湖畔遊客中心與山線鐵橋拍照'],
-    ['13:00–14:30','順路備選｜登別地獄谷與溫泉街午餐','支笏湖→登別約 76 km；兩處都去，全天約 286 km、純行車約 5 小時'],
-    ['15:00–16:00','抵達洞爺湖溫泉・萬世閣入住','入住 15:00 起，一泊二食'],
-    ['19:30–21:00','洞爺湖畔泡湯與夜間湖上煙火','6 月適逢洞爺湖長期煙火大會（天候許可每晚約 20:45 施放），建議到戶外看']
-   ],note:'今日為週二（6/15）。若去登別，溫泉街部分店家（如北登のおうどん）週二公休，下方餐廳卡片會自動標示。支笏湖、登別是順路備選，累了就直接到洞爺湖。'},
-  {title:'洞爺湖・二世谷高橋牧場・小樽',desc:'早上在洞爺湖慢慢出發，中午到二世谷高橋牧場吃午餐與霜淇淋，傍晚抵達小樽運河旁的 OMO5 住一晚。',image:'otaru',transport:'自駕第 4 天',stay:'小樽｜OMO5 Otaru by Hoshino Resorts（已選定）',drive:'123 km · 約 2 小時 20 分（有珠山往返另加約 15 km）',geo:'小樽運河 北海道',
+    ['10:00–12:30','南下洞爺湖（道東道→道央道）','約 215 km、純行車約 3 小時 30 分（若 09:00 準時出發約 12:30–13:00 抵洞爺湖）；兩位駕駛可輪流開'],
+    ['12:30–15:00','洞爺湖溫泉街午餐・湖畔足湯散步','可吃「望羊蹄」老字號洋食或「仙堂庵」湖景和食；順逛わかさいも本舗'],
+    ['13:00–14:30','順路備選｜登別地獄谷（或支笏湖擇一）','若想順路停一站，建議只選交流道旁 10 分鐘的登別地獄谷（僅多 15 km）；支笏湖＋登別兩處全去約 286 km／5 小時不建議同日雙塞'],
+    ['15:00–16:00','抵達洞爺湖溫泉・萬世閣入住','入住 15:00 起，一泊二食；入房後可先泡湯欣賞湖景'],
+    ['17:30–19:15','飯店一泊二食晚餐','入住時優先選早場用餐，從容吃完休息後準備看煙火'],
+    ['20:30–21:15','洞爺湖夜間湖上煙火與泡湯','6 月適逢洞爺湖長期煙火大會（天候許可每晚約 20:45 施放），建議到戶外湖畔觀看']
+   ],note:'今日為週二（6/15），洞爺湖望羊蹄、仙堂庵皆正常營業；若順路去登別，部分店家（如北登のおうどん）週二公休，下方餐廳卡片會自動標示。'},
+  {title:'洞爺湖・二世谷高橋牧場・小樽',desc:'早上從洞爺湖經筒倉展望台到二世谷高橋牧場午餐，下午趁 18:00 打烊前先逛小樽堺町通，傍晚看運河日落點燈夜景。',image:'otaru',transport:'自駕第 4 天',stay:'小樽｜OMO5 Otaru by Hoshino Resorts（已選定）',drive:'123 km · 約 2 小時 20 分（有珠山往返另加約 15 km）',geo:'小樽運河 北海道',
    stops:[
     ['06:30–08:00','晨間露天溫泉・飯店早餐','萬世閣一泊二食含早餐；早起可再泡一次溫泉看湖面晨景'],
     ['08:00–08:30','順路備選｜溫泉街碼頭・馬達天鵝船','步行可到，約 30 分鐘 ¥3,000；首班時間與天候停駛請前一晚向櫃檯確認'],
-    ['09:00','退房（10:00 前）・開往二世谷','洞爺湖→高橋牧場約 54 km、約 1 小時，沿途看羊蹄山'],
+    ['09:00–09:45','退房（10:00 前）→ 筒倉展望台短停','洞爺湖→二世谷必經筒倉展望台（サイロ展望台），零繞路停 15 分鐘拍洞爺湖全景'],
     ['09:15–10:30','順路備選｜有珠山纜車・昭和新山','退房後往南開約 15 分鐘；纜車約 6 分鐘登山頂，看火口原與洞爺湖全景'],
-    ['11:30–13:30','二世谷高橋牧場・午餐與霜淇淋','牧場餐廳、起司蛋糕與泡芙；天氣好可在草地看羊蹄山'],
-    ['13:30–15:00','自駕前往小樽・OMO5 入住','約 69 km、約 1 小時；入住 15:00 起，停車場請事先向飯店確認'],
-    ['16:00–20:30','小樽運河黃昏夜景・堺町通晚餐','難得入住小樽一晚，悠閒欣賞點燈後的小樽運河與壽司晚餐']
-   ],note:'天鵝船、有珠山纜車是順路備選：去有珠山的話約 10:30 才離開洞爺湖，約 11:30 到牧場。小樽市區單行道多、運河周邊停車位緊湊，請事先向 OMO5 確認停車方式。今日週三（6/16），政壽司本店與伊勢鮨駅中店公休，請留意下方營業標記。'},
-  {title:'積丹半島・神威岬・返回札幌還車',desc:'壓軸探訪夢幻「積丹藍」神威岬與海膽名店，傍晚開回札幌還車，完成約 730 km 環狀壯遊。',image:'shakotan',transport:'自駕第 5 天',stay:'札幌｜THE GATE HOTEL 札幌 by HULIC（已選定）',drive:'174 km · 約 3 小時 27 分',geo:'神威岬 北海道',
+    ['11:15–13:30','二世谷高橋牧場・午餐與霜淇淋','可選 PRATIVO 蔬菜自助餐廳或 MANDRIANO 窯烤披薩，再吃泡芙與霜淇淋賞羊蹄山'],
+    ['13:30–15:30','自駕前往小樽・OMO5 入住','約 69 km、約 1 小時；入住 15:00 起，停車場請事先向飯店確認'],
+    ['15:30–18:00','先逛小樽堺町通商店街（18:00 前）','LeTAO、北菓樓、六花亭、音樂盒堂與北一硝子多在 17:30–18:00 打烊，趁入住後先逛老街！'],
+    ['18:00–20:30','小樽壽司／炸雞晚餐・19:15 運河日落點燈夜景','6 月小樽日落約 19:18，飯後或傍晚散步看藍調時段的小樽運河點燈']
+   ],note:'天鵝船、有珠山纜車是順路備選：去有珠山的話約 10:30 才離開洞爺湖。小樽市區單行道多、運河周邊停車位緊湊，請事先向 OMO5 確認停車方式。今日週三（6/16），政壽司本店與伊勢鮨駅中店公休，請留意下方營業標記。'},
+  {title:'積丹半島・神威岬・返回札幌還車',desc:'趁早探訪夢幻「積丹藍」神威岬與搶吃週四有營業的海膽名店，傍晚回札幌先至飯店卸行李再還車，完成約 730 km 環狀壯遊。',image:'shakotan',transport:'自駕第 5 天',stay:'札幌｜THE GATE HOTEL 札幌 by HULIC（已選定）',drive:'174 km · 約 3 小時 27 分',geo:'神威岬 北海道',
    stops:[
-    ['08:30–10:30','小樽出發經余市海岸 → 神威岬','沿積丹半島海岸線行駛，視風勢走訪神威岬女人禁制之門步道'],
-    ['11:30–13:30','積丹海膽丼午餐（6 月正值海膽季）','留意 6/17 週四為多家積丹店公休日，務必事先核對營業店家'],
-    ['13:30–15:00','島武意海岸展望或余市短暫停留','海天一色的積丹藍海岸線；若風雨大可提早改逛余市／小樽室內景點'],
-    ['15:00–18:00','返回札幌市區加油還車（累計 174 km）','今日約 174 km（純行車 3 小時 27 分），車程僅次於 6/15；務必預留加油、市區塞車與還車截止時間'],
+    ['08:00–10:30','小樽出發經余市海岸 → 神威岬','今日早餐建議輕食留胃給海膽丼；08:00 出發可避開積丹海膽售完潮，視風勢走訪神威岬女人禁制之門步道（來回約 60–75 分）'],
+    ['11:00–13:00','積丹海膽丼午餐（6 月正值海膽季）','今日週四僅「みさき」「食堂 鱗晃」等少數名店營業，11:00 前入店最穩妥'],
+    ['13:15–14:45','島武意海岸展望或余市短暫停留','積丹藍海岸線；若風雨大可提早改逛余市蒸餾所賣店（注意柿崎商店週四亦公休）或小樽室內景點'],
+    ['14:45–18:00','返回札幌：先至 THE GATE HOTEL 卸行李 → 加油還車','今日約 174 km（純行車 3 小時 27 分），車程僅次於 6/15；建議先開到飯店門口讓旅伴與行李下車，再單人去加油還車最輕鬆'],
     ['18:30–21:00','入住札幌後段飯店與薄野晚餐','還車後完全卸下駕駛負擔，享受市區美食']
-   ],note:'重要：今日為週四（6/17），積丹多數海膽名店（中村屋、ふじ鮨、すぎ乃）週四休，建議鎖定「お食事処 みさき」或「食堂 鱗晃」並提早抵達！神威岬遇強風可能關閉步道。'},
+   ],note:'重要：今日為週四（6/17），積丹多數海膽名店（中村屋、ふじ鮨、すぎ乃）與余市柿崎商店週四公休，建議鎖定「お食事処 みさき」或「食堂 鱗晃」並提早抵達！神威岬遇強風可能關閉步道。'},
   shoppingDay,
   null
  ]
@@ -178,14 +179,14 @@ const variations={
 };
 
 const hotels=[
- {name:"THE GATE HOTEL 札幌 by HULIC",photos:[{src:"./assets/photos/gate-hotel-sapporo-exterior.webp",label:"外觀"},{src:"./assets/photos/gate-hotel-sapporo-room.webp",label:"豪華三人房"},{src:"./assets/photos/gate-hotel-sapporo-bath.webp",label:"大浴場"}],checkIn:"以訂單為準",checkOut:"以訂單為準",meals:"不含早餐（可於入住時加購）",en:"THE GATE HOTEL SAPPORO by HULIC",area:"札幌站南口・北3條西3丁目",rating:"4 星級 · Booking 9.3",selected:true,description:"6/11–6/13 札幌前段 2 晚（¥111,504，約 NT$22,896，6/10 前免費取消）與 6/17–6/19 札幌後段 2 晚（¥89,201，約 NT$18,316）都已訂這間，前後同一間不用重新熟悉環境。位於北3條西3丁目 1-44，緊鄰札幌站南口與地下步行空間，搭 JR 往旭川與散步去大通看 YOSAKOI 都超方便。",url:"https://www.gate-hotel.jp/sapporo/",bookingUrl:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",photo:"./assets/photos/gate-hotel-sapporo-exterior.webp",photoAlt:"./assets/photos/gate-hotel-sapporo-room.webp",photoSource:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",photoAltSource:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",roomType:"豪華三人房（可使用貴賓廳・禁菸）｜3 張單人床",roomSizes:[{"area":34}],roomSizeSource:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",facilities:"住客專用大浴場、貴賓廳（Premium Lounge）、健身中心、免費 Wi‑Fi、咖啡機、電熱水壺、冰箱；早餐可於入住時加購；洗衣：館內無投幣洗衣公告，請於入住前確認送洗服務"},
- {name:"Winery Hotel and Condominium HITOHANA",photos:[{src:"./assets/photos/hotels/hitohana-exterior.webp",label:"外觀"},{src:"./assets/photos/hotels/hitohana-room.webp",label:"高級雙床房"},{src:"./assets/photos/hotels/hitohana-living.webp",label:"客房起居區"}],checkIn:"15:00–22:00",checkOut:"11:00 前",meals:"不含早餐（可於入住時加購，TWD 657）",en:"Winery Hotel and Condominium HITOHANA",area:"富良野・北之峰町 23-10",rating:"4 星級",selected:true,description:"6/13–6/15 已選定富良野中段住宿（Booking 2 晚 ¥77,627，約 TWD 15,940，房價未含稅與其他費用，已計入 15% Genius 折扣）。位於北之峰町，靠近富良野滑雪場與森林精靈露台，連住 2 晚不必每天搬行李。6/5 23:59（當地時間）前可免費取消；入住日前 7 天內取消收 50%，未入住收全額。電話 +81 167-23-8800。照片為富良野周邊示意，非飯店實景。",url:"https://www.google.com/maps/search/?api=1&query=Winery+Hotel+and+Condominium+HITOHANA+Furano",photo:"./assets/photos/hotels/hitohana-exterior.webp",photoSource:"https://www.booking.com/hotel/jp/hitohana.zh-tw.html",photoAlt:"./assets/photos/hotels/hitohana-room.webp",photoAltSource:"https://www.booking.com/hotel/jp/hitohana.zh-tw.html",roomType:"高級雙床房｜2 張單人床＋1 張沙發床（3 位成人）",roomSizes:[{"area":36}],roomSizeSource:"https://www.booking.com/",facilities:"免費 Wi‑Fi、空調、景觀、平面電視、加長床（>2 m）；早餐不含，可於入住時加購（TWD 657）；入住 15:00–22:00、退房 11:00 前；洗衣：訂單未列，請於入住前向飯店確認"},
- {name:"OMO5 Otaru by Hoshino Resorts",photos:[{src:"./assets/photos/hotels/omo5-otaru-exterior.webp",label:"外觀"},{src:"./assets/photos/hotels/omo5-otaru-room.webp",label:"三人房"},{src:"./assets/photos/hotels/omo5-otaru-cafe.webp",label:"早餐餐廳"}],checkIn:"15:00–00:00",checkOut:"11:00 前",meals:"不含早餐（可於入住時加購，TWD 472）",en:"OMO5 Otaru by Hoshino Resorts",area:"小樽・色內 1-6-31（小樽運河旁）",rating:"4 星級",selected:true,description:"6/16–6/17 已選定小樽住宿（Booking 1 晚 ¥26,641，約 TWD 5,470，房價未含稅與其他費用，已計入 10% Genius 折扣）。位於小樽色內，步行可到小樽運河與堺町通。5/4 23:59（當地時間）前可免費取消；入住日前 42 天內取消收 50%，未入住收全額。電話 +81 50-3134-8096。照片為小樽運河示意，非飯店實景。",url:"https://www.google.com/maps/search/?api=1&query=OMO5+Otaru+by+Hoshino+Resorts",photo:"./assets/photos/hotels/omo5-otaru-exterior.webp",photoSource:"https://www.booking.com/hotel/jp/omo5-otaru-by-hoshino-resorts.zh-tw.html",photoAlt:"./assets/photos/hotels/omo5-otaru-room.webp",photoAltSource:"https://www.booking.com/hotel/jp/omo5-otaru-by-hoshino-resorts.zh-tw.html",roomType:"三人房｜3 張單人床（3 位成人）",roomSizes:[{"area":30}],roomSizeSource:"https://www.booking.com/",facilities:"免費 Wi‑Fi、房內衛浴、空調、平面電視；早餐不含，可於入住時加購（TWD 472）；入住 15:00–00:00、退房 11:00 前；停車與洗衣：訂單未列，請於入住前向飯店確認"},
- {name:"洞爺湖萬世閣飯店 Lakeside Terrace",photos:[{src:"./assets/photos/hotels/toya-manseikaku-exterior.webp",label:"外觀"},{src:"./assets/photos/hotels/toya-manseikaku-room.webp",label:"湖景客房"},{src:"./assets/photos/hotels/toya-manseikaku-bath.webp",label:"湖景大浴場"}],checkIn:"15:00 起",checkOut:"10:00 前",meals:"一泊二食（晚餐＋早餐）",en:"Toyako Manseikaku Hotel Lakeside Terrace",area:"洞爺湖溫泉 21（溫泉街湖畔）",rating:"4 星級・一泊二食",selected:true,description:"6/15–6/16 已選定洞爺湖住宿，湖景高級客房（禁菸）一泊二食。位於洞爺湖溫泉街湖畔，步行可到遊船碼頭；6 月湖上煙火約 20:45 施放，湖景房可直接看，到戶外看更震撼。入住 15:00 起、退房 10:00 前。總房價 ¥83,981（約 NT$17,245）；取消期限請以訂單為準。照片為洞爺湖煙火示意（自攝），非飯店實景。",url:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96%E4%B8%87%E4%B8%96%E9%96%A3%E3%83%9B%E3%83%86%E3%83%AB%E3%83%AC%E3%82%A4%E3%82%AF%E3%82%B5%E3%82%A4%E3%83%89%E3%83%86%E3%83%A9%E3%82%B9",photo:"./assets/photos/hotels/toya-manseikaku-exterior.webp",photoAlt:"./assets/photos/hotels/toya-manseikaku-room.webp",photoSource:"https://www.booking.com/hotel/jp/toyako-manseikaku-lakeside-terrace.zh-tw.html",photoAltSource:"https://www.booking.com/hotel/jp/toyako-manseikaku-lakeside-terrace.zh-tw.html",roomType:"湖景高級客房（禁菸）｜3 張單人床（3 位成人）",roomSizes:[{area:35}],roomSizeSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96%E4%B8%87%E4%B8%96%E9%96%A3%E3%83%9B%E3%83%86%E3%83%AB%E3%83%AC%E3%82%A4%E3%82%AF%E3%82%B5%E3%82%A4%E3%83%89%E3%83%86%E3%83%A9%E3%82%B9",facilities:"私人衛浴（淋浴）、衣櫃、保險箱、吹風機、電熱水壺、浴衣、暖氣、平面電視、湖景；含早餐與晚餐（Ryokan meal）；停車與洗衣請於入住前向飯店確認"},
+ {name:"THE GATE HOTEL 札幌 by HULIC",photos:[{src:"./assets/photos/gate-hotel-sapporo-exterior.webp",label:"外觀"},{src:"./assets/photos/gate-hotel-sapporo-room.webp",label:"豪華三人房"},{src:"./assets/photos/gate-hotel-sapporo-bath.webp",label:"大浴場"}],checkIn:"14:00 起",checkOut:"11:00 前",meals:"不含早餐（可於入住時加購）",en:"THE GATE HOTEL SAPPORO by HULIC",area:"札幌站南口・北3條西3丁目",rating:"4 星級 · Booking 9.3",selected:true,description:"6/11–6/13 札幌前段 2 晚（¥111,504，約 NT$22,896，6/10 前免費取消）與 6/17–6/19 札幌後段 2 晚（¥89,201，約 NT$18,316）都已訂這間，前後同一間不用重新熟悉環境（可詢問飯店 6/13→6/17 寄放大行李箱）。位於北3條西3丁目 1-44，緊鄰札幌站南口與地下步行空間，散步去大通看 YOSAKOI 與 6/18 購物都超方便。",url:"https://www.gate-hotel.jp/sapporo/",bookingUrl:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",photo:"./assets/photos/gate-hotel-sapporo-exterior.webp",photoAlt:"./assets/photos/gate-hotel-sapporo-room.webp",photoSource:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",photoAltSource:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",roomType:"豪華三人房（可使用貴賓廳・禁菸）｜3 張單人床",roomSizes:[{"area":34}],roomSizeSource:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",facilities:"住客專用大浴場、貴賓廳（Premium Lounge）、健身中心、免費 Wi‑Fi、咖啡機、電熱水壺、冰箱；早餐可於入住時加購；洗衣：館內無投幣洗衣公告，請於入住前確認送洗服務"},
+ {name:"Winery Hotel and Condominium HITOHANA",photos:[{src:"./assets/photos/hotels/hitohana-exterior.webp",label:"外觀"},{src:"./assets/photos/hotels/hitohana-room.webp",label:"高級雙床房"},{src:"./assets/photos/hotels/hitohana-living.webp",label:"客房起居區"}],checkIn:"15:00–22:00",checkOut:"11:00 前",meals:"不含早餐（可於入住時加購，TWD 657）",en:"Winery Hotel and Condominium HITOHANA",area:"富良野・北之峰町 23-10",rating:"4 星級",selected:true,description:"6/13–6/15 已選定富良野中段住宿（Booking 2 晚 ¥77,627，約 TWD 15,940，房價未含稅與其他費用，已計入 15% Genius 折扣）。位於北之峰町，靠近富良野滑雪場與森林精靈露台，連住 2 晚不必每天搬行李。6/5 23:59（當地時間）前可免費取消；入住日前 7 天內取消收 50%，未入住收全額。電話 +81 167-23-8800。",url:"https://www.google.com/maps/search/?api=1&query=Winery+Hotel+and+Condominium+HITOHANA+Furano",photo:"./assets/photos/hotels/hitohana-exterior.webp",photoSource:"https://www.booking.com/hotel/jp/hitohana.zh-tw.html",photoAlt:"./assets/photos/hotels/hitohana-room.webp",photoAltSource:"https://www.booking.com/hotel/jp/hitohana.zh-tw.html",roomType:"高級雙床房｜2 張單人床＋1 張沙發床（3 位成人）",roomSizes:[{"area":36}],roomSizeSource:"https://www.booking.com/",facilities:"免費 Wi‑Fi、空調、景觀、平面電視、加長床（>2 m）；早餐不含，可於入住時加購（TWD 657）；入住 15:00–22:00、退房 11:00 前；洗衣：訂單未列，請於入住前向飯店確認"},
+ {name:"OMO5 Otaru by Hoshino Resorts",photos:[{src:"./assets/photos/hotels/omo5-otaru-exterior.webp",label:"外觀"},{src:"./assets/photos/hotels/omo5-otaru-room.webp",label:"三人房"},{src:"./assets/photos/hotels/omo5-otaru-cafe.webp",label:"早餐餐廳"}],checkIn:"15:00–00:00",checkOut:"11:00 前",meals:"不含早餐（可於入住時加購，TWD 472）",en:"OMO5 Otaru by Hoshino Resorts",area:"小樽・色內 1-6-31（小樽運河旁）",rating:"4 星級",selected:true,description:"6/16–6/17 已選定小樽住宿（Booking 1 晚 ¥26,641，約 TWD 5,470，房價未含稅與其他費用，已計入 10% Genius 折扣）。位於小樽色內，步行可到小樽運河與堺町通。5/4 23:59（當地時間）前可免費取消；入住日前 42 天內取消收 50%，未入住收全額。電話 +81 50-3134-8096。",url:"https://www.google.com/maps/search/?api=1&query=OMO5+Otaru+by+Hoshino+Resorts",photo:"./assets/photos/hotels/omo5-otaru-exterior.webp",photoSource:"https://www.booking.com/hotel/jp/omo5-otaru-by-hoshino-resorts.zh-tw.html",photoAlt:"./assets/photos/hotels/omo5-otaru-room.webp",photoAltSource:"https://www.booking.com/hotel/jp/omo5-otaru-by-hoshino-resorts.zh-tw.html",roomType:"三人房｜3 張單人床（3 位成人）",roomSizes:[{"area":30}],roomSizeSource:"https://www.booking.com/",facilities:"免費 Wi‑Fi、房內衛浴、空調、平面電視；早餐不含，可於入住時加購（TWD 472）；入住 15:00–00:00、退房 11:00 前；停車與洗衣：訂單未列，請於入住前向飯店確認"},
+ {name:"洞爺湖萬世閣飯店 Lakeside Terrace",photos:[{src:"./assets/photos/hotels/toya-manseikaku-exterior.webp",label:"外觀"},{src:"./assets/photos/hotels/toya-manseikaku-room.webp",label:"湖景客房"},{src:"./assets/photos/hotels/toya-manseikaku-bath.webp",label:"湖景大浴場"}],checkIn:"15:00 起",checkOut:"10:00 前",meals:"一泊二食（晚餐＋早餐）",en:"Toyako Manseikaku Hotel Lakeside Terrace",area:"洞爺湖溫泉 21（溫泉街湖畔）",rating:"4 星級・一泊二食",selected:true,description:"6/15–6/16 已選定洞爺湖住宿，湖景高級客房（禁菸）一泊二食。位於洞爺湖溫泉街湖畔，步行可到遊船碼頭；6 月湖上煙火約 20:45 施放，湖景房可直接看，到戶外看更震撼。入住 15:00 起、退房 10:00 前。總房價 ¥83,981（約 NT$17,245）；取消期限請以訂單為準。",url:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96%E4%B8%87%E4%B8%96%E9%96%A3%E3%83%9B%E3%83%86%E3%83%AB%E3%83%AC%E3%82%A4%E3%82%AF%E3%82%B5%E3%82%A4%E3%83%89%E3%83%86%E3%83%A9%E3%82%B9",photo:"./assets/photos/hotels/toya-manseikaku-exterior.webp",photoAlt:"./assets/photos/hotels/toya-manseikaku-room.webp",photoSource:"https://www.booking.com/hotel/jp/toyako-manseikaku-lakeside-terrace.zh-tw.html",photoAltSource:"https://www.booking.com/hotel/jp/toyako-manseikaku-lakeside-terrace.zh-tw.html",roomType:"湖景高級客房（禁菸）｜3 張單人床（3 位成人）",roomSizes:[{area:35}],roomSizeSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96%E4%B8%87%E4%B8%96%E9%96%A3%E3%83%9B%E3%83%86%E3%83%AB%E3%83%AC%E3%82%A4%E3%82%AF%E3%82%B5%E3%82%A4%E3%83%89%E3%83%86%E3%83%A9%E3%82%B9",facilities:"私人衛浴（淋浴）、衣櫃、保險箱、吹風機、電熱水壺、浴衣、暖氣、平面電視、湖景；含早餐與晚餐（Ryokan meal）；停車與洗衣請於入住前向飯店確認"},
  {name:"洞爺湖乃之風渡假飯店",bookingUrl:"https://www.booking.com/hotel/jp/the-lake-view-toya.zh-tw.html",photos:[{src:"./assets/photos/hotels/toya-nonokaze-exterior.webp",label:"外觀"},{src:"./assets/photos/hotels/toya-nonokaze-room.webp",label:"湖景客房"},{src:"./assets/photos/hotels/toya-nonokaze-bath.webp",label:"湖景露天浴池"}],checkIn:"以飯店公告為準",checkOut:"以飯店公告為準",meals:"一泊二食（晚餐吃到飽＋早餐）",en:"Toyako Nonokaze Resort",area:"洞爺湖溫泉街・湖畔",rating:"溫泉旅館・一泊二食",selected:false,description:"6/15–6/16 洞爺湖原首選（已改訂萬世閣 Lakeside Terrace）；若之後開放預訂可再比較。位於洞爺湖溫泉街湖畔，湖景房可直接看 6 月湖上煙火。目標方案「彈性＋一泊二食」1 晚參考價 ¥92,821（原價 ¥103,134），2027/6/8 前免費取消、6/6 前無需付款。目前尚無法預訂，開放後再訂並計入預算。",url:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96+%E4%B9%83%E3%81%AE%E9%A2%A8%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",photo:"./assets/photos/hotels/toya-nonokaze-exterior.webp",photoAlt:"./assets/photos/hotels/toya-nonokaze-room.webp",photoAltSource:"https://www.booking.com/hotel/jp/the-lake-view-toya.zh-tw.html",photoSource:"https://www.booking.com/hotel/jp/the-lake-view-toya.zh-tw.html",roomType:"禁煙湖景客房（設榻榻米區）｜2 張單人床＋3 張日式床鋪（3 位成人）",roomSizes:[{"area":39}],roomSizeSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96+%E4%B9%83%E3%81%AE%E9%A2%A8%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",facilities:"私人衛浴、電話、湖景、平面電視；含早餐與晚餐；溫泉大浴場、停車與洗衣請於預訂前向飯店確認",tips:["晚餐吃到飽：入住時向櫃檯預約 17:00 第一場窗邊座位；這場不限用餐時間", "9 樓露天溫泉：飯後去泡，煙火前可看夕陽，不需預約", "湖上煙火 20:45：飯店前 Nonokaze Café 一帶與湖畔同時施放，建議到戶外看", "飯店正前方就是遊船與天鵝船碼頭：推薦馬達天鵝船，30 分鐘 ¥3,000，不用自己划", "計程車可請櫃檯預約，到洞爺站約 ¥2,700（我們自駕，僅備用）"]},
 ];
 
-const railEstimate={A:2600};
+const railEstimate={A:1200};
 function updateTransitLinks(){
  const sources=[
   ['JR 北海道：新千歲機場交通','https://www.jrhokkaido.co.jp/global/english/travel/airport.html'],
