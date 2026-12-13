@@ -412,7 +412,6 @@
         walk: '富良野市區・免費停車',
         hours: '10:00–18:00（6/20–8/31 延長至 19:00）',
         desc: '富良野農特產與伴手禮市集，起司、哈密瓜果凍、富良野葡萄酒與輕食一次買齊。',
-        photo: './assets/photos/specialties/furanoMarche.webp',
         query: 'フラノマルシェ'
       },
       onsenStreet: {
@@ -526,6 +525,102 @@
         floor: 'https://www.hokkaido-airports.com/ja/new-chitose/spend/shop/',
         query: '新千歳空港 国内線ターミナル 2F ショッピング'
       },
+      ctsKitakaro: {
+        id: 'ctsKitakaro',
+        name: '北菓楼 新千歲機場店',
+        tag: '國內線 2F',
+        lat: 42.7875,
+        lng: 141.6813,
+        walk: '國內線 2F・安檢前',
+        hours: '08:00–20:00（12/31・1/1 09:00–19:00）',
+        desc: '招牌「開拓おかき」米果與年輪蛋糕「妖精の森」；國內線安檢前。',
+        floor: 'https://www.hokkaido-airports.com/ja/new-chitose/spend/shop/71/',
+        query: '北菓楼 新千歳空港店'
+      },
+      ctsLetao: {
+        id: 'ctsLetao',
+        name: 'LeTAO（小樽洋菓子舗ルタオ／ヌーベルバーグ ショコラティエ）',
+        tag: '國內線 2F',
+        lat: 42.7875,
+        lng: 141.6813,
+        walk: '國內線 2F・安檢前',
+        hours: '08:00–20:00',
+        desc: '2F 有兩間：起司蛋糕「ドゥーブルフロマージュ」（需冷藏，請問保冷袋）與機場限定巧克力。',
+        floor: 'https://www.hokkaido-airports.com/ja/new-chitose/spend/shop/70/',
+        query: 'ルタオ 新千歳空港'
+      },
+      ctsKinotoya: {
+        id: 'ctsKinotoya',
+        name: 'きのとや 新千歲機場店',
+        tag: '國內線 2F',
+        lat: 42.7875,
+        lng: 141.6813,
+        walk: '國內線 2F・安檢前',
+        hours: '08:00–20:00',
+        desc: '現烤起司塔與「札幌農學校」牛奶餅乾；同層另有「札幌農学校 新千歳空港ファクトリー店」（09:00–20:00）。',
+        floor: 'https://www.hokkaido-airports.com/ja/new-chitose/special/airport-icecream/',
+        query: 'きのとや 新千歳空港店'
+      },
+      ctsBieiSenka: {
+        id: 'ctsBieiSenka',
+        name: '美瑛選果 新千歲機場店',
+        tag: '國內線 2F',
+        lat: 42.7875,
+        lng: 141.6813,
+        walk: '國內線 2F・安檢前',
+        hours: '08:00–19:00',
+        desc: '空港限定「びえいのコーンぱん」：一天出爐 4–5 次，每人每天限 2 盒，出爐前 30 分開始排隊。',
+        floor: 'https://www.hokkaido-airports.com/ja/new-chitose/spend/shop/61/',
+        query: '美瑛選果 新千歳空港店'
+      },
+      ctsCalbee: {
+        id: 'ctsCalbee',
+        name: 'Calbee+ 新千歲機場店',
+        tag: '國內線 2F',
+        lat: 42.7875,
+        lng: 141.6813,
+        walk: '國內線 2F・安檢前',
+        hours: '08:00–20:00（現炸洋芋片約 10:00–17:00）',
+        desc: '薯條三兄弟、じゃがポックル等 Calbee 北海道限定零食；現炸洋芋片只外帶。',
+        floor: 'https://www.hokkaido-airports.com/ja/new-chitose/spend/shop/83',
+        query: 'カルビープラス 新千歳空港店'
+      },
+      ctsSnowShop: {
+        id: 'ctsSnowShop',
+        name: 'スノーショップ 出發賣店（六花亭・ISHIYA）',
+        tag: '國內線 2F',
+        lat: 42.7875,
+        lng: 141.6813,
+        walk: '國內線 2F・安檢前',
+        hours: '07:15–20:30',
+        desc: '綜合伴手禮店：六花亭奶油葡萄夾心餅、ISHIYA 白色戀人等定番一次買齊。',
+        floor: 'https://www.hokkaido-airports.com/ja/new-chitose/spend/shop/14/',
+        query: 'スノーショップ 出発売店 新千歳空港'
+      },
+      ctsAnaFesta: {
+        id: 'ctsAnaFesta',
+        name: 'ANA FESTA 千歲大廳店（ROYCE’ 生巧克力）',
+        tag: '國內線 2F',
+        lat: 42.7875,
+        lng: 141.6813,
+        walk: '國內線 2F・安檢前',
+        hours: '07:15–20:30',
+        desc: '可買 ROYCE’ 生巧克力等熱門品項；生巧克力需冷藏，最後一站買再放保冷袋。',
+        floor: 'https://www.hokkaido-airports.com/ja/new-chitose/spend/shop/',
+        query: 'ANA FESTA 千歳ロビー店'
+      },
+      ctsRoyceWorld: {
+        id: 'ctsRoyceWorld',
+        name: 'ROYCE’ Chocolate World',
+        tag: '連絡施設 3F',
+        lat: 42.7877,
+        lng: 141.679,
+        walk: '連絡施設 3F・往國際線途中',
+        hours: '08:00–19:00（麵包 09:00 起；工廠參觀 08:30–17:30）',
+        desc: '國內線往國際線的連絡通道上：ROYCE’ 全品項、機場限定巧克力與現烤麵包，可隔窗看工廠。',
+        floor: 'https://www.hokkaido-airports.com/ja/new-chitose/spend/shop/170/',
+        query: 'ロイズチョコレートワールド 新千歳空港'
+      },
       ctsDutyFree: {
         id: 'ctsDutyFree',
         name: '新千歲機場｜國際線 3F 出境後免稅店',
@@ -575,7 +670,7 @@
       },
       '8': {
         hint: '新千歲機場黃金法則：先在「國內線 2F」買齊 70% 北海道限定甜點與海產放入託運，過安檢後再去「國際線免稅店」補生巧克力與酒類！',
-        ids: ['ctsDomestic', 'ctsDutyFree', 'daimaru']
+        ids: ['ctsDomestic', 'ctsKitakaro', 'ctsLetao', 'ctsKinotoya', 'ctsBieiSenka', 'ctsCalbee', 'ctsSnowShop', 'ctsAnaFesta', 'ctsRoyceWorld', 'ctsDutyFree', 'daimaru']
       }
     };
 
@@ -586,6 +681,75 @@
       '"': '&quot;',
       "'": '&#39;'
     }[ch]));
+
+    const EXTERIOR_PHOTOS = {
+      // Shopping & department stores (26)
+      daimaru: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/001_Daimaru_Sapporo.jpg/960px-001_Daimaru_Sapporo.jpg', credit: 'https://commons.wikimedia.org/wiki/File:001_Daimaru_Sapporo.jpg', author: 'Braveheart', license: 'CC BY-SA 4.0', label: '大丸札幌店外觀' },
+      stellar: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Stellar_Place_Sapporo_exterior.jpg/960px-Stellar_Place_Sapporo_exterior.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Stellar_Place_Sapporo_exterior.jpg', author: 'Braveheart', license: 'CC BY-SA 4.0', label: 'JR Tower Stellar Place 外觀' },
+      tokyu: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Sapporo-Tokyu-Department-Store01.JPG/960px-Sapporo-Tokyu-Department-Store01.JPG', credit: 'https://commons.wikimedia.org/wiki/File:Sapporo-Tokyu-Department-Store01.JPG', author: 'RJD', license: 'CC BY 3.0', label: '札幌東急百貨外觀' },
+      parco: { src: 'https://upload.wikimedia.org/wikipedia/commons/a/a6/Sapporo_PARCO_01.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Sapporo_PARCO_01.jpg', author: '逃亡者', license: '公眾領域', label: '札幌 PARCO 外觀' },
+      moyuk: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/MOYUK_SAPPORO.jpg/960px-MOYUK_SAPPORO.jpg', credit: 'https://commons.wikimedia.org/wiki/File:MOYUK_SAPPORO.jpg', author: '禁樹なずな', license: 'CC BY-SA 4.0', label: 'moyuk SAPPORO 外觀' },
+      mitsukoshi: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Sapporo_Mitsukoshi_Building_02.jpg/960px-Sapporo_Mitsukoshi_Building_02.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Sapporo_Mitsukoshi_Building_02.jpg', author: 'Braveheart', license: 'CC BY-SA 4.0', label: '札幌三越本館外觀' },
+      tanukikoji: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Tanukikoji_-_the_150th_Anniversary.jpg/960px-Tanukikoji_-_the_150th_Anniversary.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Tanukikoji_-_the_150th_Anniversary.jpg', author: '禁樹なずな', license: 'CC BY-SA 4.0', label: '狸小路拱廊街外觀' },
+      cocono: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/COCONO_SUSUKINO.jpg/960px-COCONO_SUSUKINO.jpg', credit: 'https://commons.wikimedia.org/wiki/File:COCONO_SUSUKINO.jpg', author: '禁樹なずな', license: 'CC BY-SA 4.0', label: 'COCONO SUSUKINO 外觀' },
+      apia: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/APIA_Main_access_to_JR_Sapporo_station_2014.jpg/960px-APIA_Main_access_to_JR_Sapporo_station_2014.jpg', credit: 'https://commons.wikimedia.org/wiki/File:APIA_Main_access_to_JR_Sapporo_station_2014.jpg', author: 'Wpcpey', license: 'CC BY-SA 4.0', label: 'APIA 地下街連通口' },
+      redbrick: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/%E8%B5%A4%E3%82%8C%E3%82%93%E3%81%8C%E3%83%86%E3%83%A9%E3%82%B9%EF%BC%88Akarenga_terrace%EF%BC%89_-_panoramio.jpg/960px-%E8%B5%A4%E3%82%8C%E3%82%93%E3%81%8C%E3%83%86%E3%83%A9%E3%82%B9%EF%BC%88Akarenga_terrace%EF%BC%89_-_panoramio.jpg', credit: 'https://commons.wikimedia.org/wiki/File:%E8%B5%A4%E3%82%8C%E3%82%93%E3%81%8C%E3%83%86%E3%83%A9%E3%82%B9%EF%BC%88Akarenga_terrace%EF%BC%89_-_panoramio.jpg', author: 't-konno', license: 'CC BY-SA 3.0', label: '赤れんが テラス外觀' },
+      sakaimachi: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Otaru_Sakaimachi_Dori_Shopping_Street%2C_Otaru%2C_Hokkaido%2C_Japan%2C_%E5%B0%8F%E6%A8%BD%E5%A0%BA%E7%94%BA%E9%80%9A%E5%95%86%E5%BA%97%E8%A1%97%2C_%E5%B0%8F%E6%A8%BD%2C_%E5%8C%97%E6%B5%B7%E9%81%93%2C_%E6%97%A5%E6%9C%AC%2C_%E5%B0%8F%E6%A8%BD%E5%A0%BA%E7%94%BA%E9%80%9A%E3%82%8A%E5%95%86%E5%BA%97%E8%A1%97%2C_%E3%81%8A%E3%81%9F%E3%82%8B%E3%81%97%2C_%E3%81%BB%E3%81%A3%E3%81%8B%E3%81%84%E3%81%A9%E3%81%86%2C_%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93%2C_%E3%81%AB%E3%81%BB%E3%82%93_%2816145496863%29.jpg/960px-thumbnail.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Otaru_Sakaimachi_Dori_Shopping_Street,_Otaru,_Hokkaido,_Japan,_%E5%B0%8F%E6%A8%BD%E5%A0%BA%E7%94%BA%E9%80%9A%E5%95%86%E5%BA%97%E8%A1%97,_%E5%B0%8F%E6%A8%BD,_%E5%8C%97%E6%B5%B7%E9%81%93,_%E6%97%A5%E6%9C%AC,_%E5%B0%8F%E6%A8%BD%E5%A0%BA%E7%94%BA%E9%80%9A%E3%82%8A%E5%95%86%E5%BA%97%E8%A1%97,_%E3%81%8A%E3%81%9F%E3%82%8B%E3%81%97,_%E3%81%BB%E3%81%A3%E3%81%8B%E3%81%84%E3%81%A9%E3%81%86,_%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93,_%E3%81%AB%E3%81%BB%E3%82%93_(16145496863).jpg', author: 'bryan...', license: 'CC BY-SA 2.0', label: '小樽堺町通商店街外觀' },
+      asahikawaAeon: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/AEON_MALL_Asahikawa_Station.jpg/960px-AEON_MALL_Asahikawa_Station.jpg', credit: 'https://commons.wikimedia.org/wiki/File:AEON_MALL_Asahikawa_Station.jpg', author: 'ノボホショコロトソ', license: 'CC BY 4.0', label: 'AEON Mall 旭川站前外觀' },
+      bieiSenka: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Vegitable_Shop_%5E_Restaurant_JA%E3%81%B3%E3%81%88%E3%81%84%E7%BE%8E%E7%91%9B%E9%81%B8%E6%9E%9C_-_panoramio.jpg/960px-Vegitable_Shop_%5E_Restaurant_JA%E3%81%B3%E3%81%88%E3%81%84%E7%BE%8E%E7%91%9B%E9%81%B8%E6%9E%9C_-_panoramio.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Vegitable_Shop_%5E_Restaurant_JA%E3%81%B3%E3%81%88%E3%81%84%E7%BE%8E%E7%91%9B%E9%81%B8%E6%9E%9C_-_panoramio.jpg', author: 'MNRNSD', license: 'CC BY-SA 3.0', label: 'JA びえい美瑛選果外觀' },
+      ningle: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/130503_Ningle_Terrace_Furano_Hokkaido_Japan03s.jpg/960px-130503_Ningle_Terrace_Furano_Hokkaido_Japan03s.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130503_Ningle_Terrace_Furano_Hokkaido_Japan03s.jpg', author: '663highland', license: 'CC BY-SA 4.0', label: '森林精靈露台木屋群外觀' },
+      furanoMarche: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/%E3%83%95%E3%83%A9%E3%83%8E%E3%83%9E%E3%83%AB%E3%82%B7%E3%82%A7%E5%A4%96%E8%A6%B3.jpg/960px-%E3%83%95%E3%83%A9%E3%83%8E%E3%83%9E%E3%83%AB%E3%82%B7%E3%82%A7%E5%A4%96%E8%A6%B3.jpg', credit: 'https://commons.wikimedia.org/wiki/File:%E3%83%95%E3%83%A9%E3%83%8E%E3%83%9E%E3%83%AB%E3%82%B7%E3%82%A7%E5%A4%96%E8%A6%B3.jpg', author: '西本伸顕', license: 'CC BY-SA 4.0', label: 'フラノマルシェ外觀' },
+      onsenStreet: { src: 'https://upload.wikimedia.org/wikipedia/commons/6/67/Wakasaimo-honpo.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Wakasaimo-honpo.jpg', author: '橄欖岩', license: 'CC BY-SA 3.0', label: 'わかさいも本舗洞爺湖本店外觀' },
+      nisekoMilk: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/%E3%83%8B%E3%82%BB%E3%82%B3%E9%AB%99%E6%A9%8B%E7%89%A7%E5%A0%B4%E3%81%8B%E3%82%89%E3%81%AE%E7%BE%8A%E8%B9%84%E5%B1%B1.jpg/960px-%E3%83%8B%E3%82%BB%E3%82%B3%E9%AB%99%E6%A9%8B%E7%89%A7%E5%A0%B4%E3%81%8B%E3%82%89%E3%81%AE%E7%BE%8A%E8%B9%84%E5%B1%B1.jpg', credit: 'https://commons.wikimedia.org/wiki/File:%E3%83%8B%E3%82%BB%E3%82%B3%E9%AB%99%E6%A9%8B%E7%89%A7%E5%A0%B4%E3%81%8B%E3%82%89%E3%81%AE%E7%BE%8A%E8%B9%84%E5%B1%B1.jpg', author: 'Koda6029', license: 'CC BY-SA 4.0', label: '二世谷高橋牧場園區與羊蹄山' },
+      yoichiShop: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/130823Nikka_Wisky_Yoichi_Distillery_Hokkaido_Japan02s3.jpg/960px-130823Nikka_Wisky_Yoichi_Distillery_Hokkaido_Japan02s3.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130823Nikka_Wisky_Yoichi_Distillery_Hokkaido_Japan02s3.jpg', author: '663highland', license: 'CC BY 2.5', label: '余市蒸餾所建築外觀' },
+      alpenAsahikawa: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Sports_Depo_Barajima_20260607.jpg/960px-Sports_Depo_Barajima_20260607.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Sports_Depo_Barajima_20260607.jpg', author: '掬茶', license: 'CC BY-SA 4.0', label: 'SPORTS DEPO 門市外觀（非指定分店）' },
+      alpenChitose: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Alpen_Tokyo_Sporting_Goods_Store%2C_Shinjuku_%2853416989724%29.jpg/960px-Alpen_Tokyo_Sporting_Goods_Store%2C_Shinjuku_%2853416989724%29.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Alpen_Tokyo_Sporting_Goods_Store,_Shinjuku_(53416989724).jpg', author: 'Stephen Kelly', license: 'CC BY 2.0', label: 'Alpen 門市外觀（非指定分店）' },
+      alpenOtaru: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Alpen_Tokyo_Sporting_Goods_Store%2C_Shinjuku_%2853416989724%29.jpg/960px-Alpen_Tokyo_Sporting_Goods_Store%2C_Shinjuku_%2853416989724%29.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Alpen_Tokyo_Sporting_Goods_Store,_Shinjuku_(53416989724).jpg', author: 'Stephen Kelly', license: 'CC BY 2.0', label: 'Alpen 門市外觀（非指定分店）' },
+      alpenMiyanosawa: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/SPORTS_DEPO_Akita.jpg/960px-SPORTS_DEPO_Akita.jpg', credit: 'https://commons.wikimedia.org/wiki/File:SPORTS_DEPO_Akita.jpg', author: '掬茶', license: 'CC BY-SA 3.0', label: 'SPORTS DEPO 門市外觀（非指定分店）' },
+      alpenKosei: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/SPORTS_DEPO_in_the_Port_of_Sendai.JPG/960px-SPORTS_DEPO_in_the_Port_of_Sendai.JPG', credit: 'https://commons.wikimedia.org/wiki/File:SPORTS_DEPO_in_the_Port_of_Sendai.JPG', author: '広瀬川', license: '公眾領域', label: 'SPORTS DEPO 門市外觀（非指定分店）' },
+      alpenTsukisamu: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Sports_Depo_Barajima_20260607.jpg/960px-Sports_Depo_Barajima_20260607.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Sports_Depo_Barajima_20260607.jpg', author: '掬茶', license: 'CC BY-SA 4.0', label: 'SPORTS DEPO 門市外觀（非指定分店）' },
+      ctsDomestic: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '新千歲機場國內線航廈外觀' },
+      ctsKitakaro: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '店舖所在的新千歲機場國內線航廈外觀（非店面照）' },
+      ctsLetao: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '店舖所在的新千歲機場國內線航廈外觀（非店面照）' },
+      ctsKinotoya: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '店舖所在的新千歲機場國內線航廈外觀（非店面照）' },
+      ctsBieiSenka: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '店舖所在的新千歲機場國內線航廈外觀（非店面照）' },
+      ctsCalbee: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '店舖所在的新千歲機場國內線航廈外觀（非店面照）' },
+      ctsSnowShop: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '店舖所在的新千歲機場國內線航廈外觀（非店面照）' },
+      ctsAnaFesta: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '店舖所在的新千歲機場國內線航廈外觀（非店面照）' },
+      ctsRoyceWorld: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '新千歲機場航廈外觀；Chocolate World 在國內線與國際線之間的連絡施設 3F（非店面照）' },
+      ctsDutyFree: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/New_Chitose_Airport_outside_%28International%29.jpg/960px-New_Chitose_Airport_outside_%28International%29.jpg', credit: 'https://commons.wikimedia.org/wiki/File:New_Chitose_Airport_outside_(International).jpg', author: '欅 (Keyaki)', license: 'CC BY-SA 3.0', label: '新千歲機場國際線航廈外觀' },
+      // Supermarkets & convenience stores (17)
+      gateSeicoNissei: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Nissay_Sapporo_Building_202507.jpg/960px-Nissay_Sapporo_Building_202507.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Nissay_Sapporo_Building_202507.jpg', author: '掬茶', license: 'CC BY-SA 4.0', label: '日本生命札幌ビル外觀（1F 門市）' },
+      gateSeicoKita3: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Seicomart._%2851898080052%29.jpg/960px-Seicomart._%2851898080052%29.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Seicomart._(51898080052).jpg', author: 'MIKI Yoshihito', license: 'CC BY 2.0', label: 'Seicomart 札幌門市外觀（非指定分店）' },
+      gateTokyuFood: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Tokyu_Dept_Store_Sapporo_20070603-001.jpg/960px-Tokyu_Dept_Store_Sapporo_20070603-001.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Tokyu_Dept_Store_Sapporo_20070603-001.jpg', author: 'J o', license: 'CC BY-SA 3.0', label: '東急百貨さっぽろ店外觀' },
+      gateDaimaruFood: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Daimaru_JR_Sapporo_station.jpg/960px-Daimaru_JR_Sapporo_station.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Daimaru_JR_Sapporo_station.jpg', author: 'Sengoku40', license: 'CC BY-SA 3.0', label: '大丸札幌店外觀' },
+      gateMaxvalu: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Iias_Max_Valu.jpg/960px-Iias_Max_Valu.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Iias_Max_Valu.jpg', author: 'Ninosan', license: 'CC0', label: 'MaxValu 札幌門市外觀（非指定分店）' },
+      furanoSeico: { src: 'https://upload.wikimedia.org/wikipedia/commons/f/f0/Seicomart_in_Hokkaido.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Seicomart_in_Hokkaido.jpg', author: 'Sgroey', license: 'CC BY-SA 4.0', label: 'Seicomart 北海道門市外觀（非指定分店）' },
+      furanoLawson: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/LAWSON-dekitate3.jpg/960px-LAWSON-dekitate3.jpg', credit: 'https://commons.wikimedia.org/wiki/File:LAWSON-dekitate3.jpg', author: 'ノースマン5614', license: 'CC BY-SA 3.0', label: 'Lawson 北海道門市外觀（非指定分店）' },
+      furanoRalse: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Ralse_Plaza_Ralse_Mart_Ashibetsu.jpg/960px-Ralse_Plaza_Ralse_Mart_Ashibetsu.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Ralse_Plaza_Ralse_Mart_Ashibetsu.jpg', author: 'Sinryow', license: 'CC BY-SA 4.0', label: 'ラルズマート門市外觀（非指定分店）' },
+      furanoCoop: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/COOP-Sapporo-Shinhassamu01.JPG/960px-COOP-Sapporo-Shinhassamu01.JPG', credit: 'https://commons.wikimedia.org/wiki/File:COOP-Sapporo-Shinhassamu01.JPG', author: 'RJD', license: 'CC BY 3.0', label: 'コープさっぽろ門市外觀（非指定分店）' },
+      furanoHokuren: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Hokuren-Shop.Maeda02.JPG/960px-Hokuren-Shop.Maeda02.JPG', credit: 'https://commons.wikimedia.org/wiki/File:Hokuren-Shop.Maeda02.JPG', author: 'RJD', license: 'CC BY 3.0', label: 'ホクレンショップ門市外觀（非指定分店）' },
+      toyaSeico: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Seicomart_S%C5%8Dunky%C5%8D.JPG/960px-Seicomart_S%C5%8Dunky%C5%8D.JPG', credit: 'https://commons.wikimedia.org/wiki/File:Seicomart_S%C5%8Dunky%C5%8D.JPG', author: '221.20', license: '公眾領域', label: 'Seicomart 溫泉街門市外觀（非指定分店）' },
+      toyaSeven: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Eniwa_711_Aioi.jpg/960px-Eniwa_711_Aioi.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Eniwa_711_Aioi.jpg', author: 'Prosperosity', license: 'CC BY-SA 3.0', label: '7-Eleven 北海道門市外觀（非指定分店）' },
+      toyaAmart: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/A-Coop_Nanporo_Store.jpg/960px-A-Coop_Nanporo_Store.jpg', credit: 'https://commons.wikimedia.org/wiki/File:A-Coop_Nanporo_Store.jpg', author: '禁樹なずな', license: 'CC BY-SA 4.0', label: '北海道農協系超市外觀（非指定分店）' },
+      yuniPA: { src: 'https://upload.wikimedia.org/wikipedia/commons/f/fe/Yuni_PA%2C_for_Obihiro_%2C_Doto_Expwy.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Yuni_PA,_for_Obihiro_,_Doto_Expwy.jpg', author: 'Him56', license: 'CC BY-SA 3.0', label: '道東自動車道 由仁PA 外觀' },
+      otaruFamima: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/FamilyMart_Sapporo_Kita_6_jo_Nishi_7_chome_Shop_-_Jan_20%2C_2026.jpg/960px-FamilyMart_Sapporo_Kita_6_jo_Nishi_7_chome_Shop_-_Jan_20%2C_2026.jpg', credit: 'https://commons.wikimedia.org/wiki/File:FamilyMart_Sapporo_Kita_6_jo_Nishi_7_chome_Shop_-_Jan_20,_2026.jpg', author: 'Keiichi Yasu', license: 'CC BY-SA 4.0', label: 'FamilyMart 北海道門市外觀（非指定分店）' },
+      otaruLawson: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Lawson_Hakodate_Ishikawach%C5%8D_Store_20240901.jpg/960px-Lawson_Hakodate_Ishikawach%C5%8D_Store_20240901.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Lawson_Hakodate_Ishikawach%C5%8D_Store_20240901.jpg', author: 'Ryo FUKAsawa', license: 'CC BY 2.0', label: 'Lawson 北海道門市外觀（非指定分店）' },
+      otaruRalse: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Ralse_Store_Oasa.jpg/960px-Ralse_Store_Oasa.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Ralse_Store_Oasa.jpg', author: 'Sinryow', license: 'CC BY-SA 4.0', label: 'ラルズ系超市外觀（非指定分店）' }
+    };
+
+    const renderExteriorPhoto = (item) => {
+      if (!item) return '';
+      if (item.photo) {
+        return `<figure class="dd-photo dd-photo-verified dd-photo-user dd-exterior-photo"><img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.name)} 外觀" loading="lazy" decoding="async"><figcaption><span>${escapeHtml(item.name)}</span><span>圖片由使用者提供</span></figcaption></figure>`;
+      }
+      const ext = EXTERIOR_PHOTOS[item.id];
+      if (!ext) return '';
+      return `<figure class="dd-photo dd-exterior-photo" data-exterior-photo="${escapeHtml(item.id)}">` +
+        `<img src="${escapeHtml(ext.src)}" alt="${escapeHtml(item.name + '｜' + ext.label)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` +
+        `<figcaption><span>${escapeHtml(ext.label)}</span>` +
+        `<a href="${escapeHtml(ext.credit)}" target="_blank" rel="noopener noreferrer" title="查看攝影來源與授權">© ${escapeHtml(ext.author)} · ${escapeHtml(ext.license)} ↗</a></figcaption></figure>`;
+    };
 
     const shopHintEl = document.getElementById('dd-shopping-hint');
     const shopTagsEl = document.getElementById('dd-shopping-tags');
@@ -640,9 +804,7 @@
           ? `<a href="${escapeHtml(item.floor)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(item.name)} 樓層指南">樓層指南 ↗</a>`
           : '';
         const isFocused = focusedDayShopId === item.id;
-        const photoMarkup = item.photo
-          ? `<figure class="dd-photo dd-photo-verified dd-photo-user"><img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async"><figcaption><span>${escapeHtml(item.name)}</span><span>圖片由使用者提供</span></figcaption></figure>`
-          : '';
+        const photoMarkup = renderExteriorPhoto(item);
         return `<li class="dd-shop-card${isFocused ? ' is-map-focused' : ''}" data-day-shop="${escapeHtml(item.id)}">` +
           `${photoMarkup}` +
           `<div class="dd-shop-head">` +
@@ -744,7 +906,9 @@
         const source = item.source
           ? `<a href="${escapeHtml(item.source)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(item.name)} 店舖資訊">店舖資訊 ↗</a>`
           : '';
+        const photoMarkup = renderExteriorPhoto(item);
         return `<li class="dd-shop-card${item.near === 'route' ? ' is-route' : ''}" data-grocery="${escapeHtml(item.id)}">` +
+          `${photoMarkup}` +
           `<div class="dd-shop-head">` +
             `<div class="dd-shop-title"><span class="dd-shop-num">${idx + 1}</span><span>${escapeHtml(item.name)}</span></div>` +
             `<span class="dd-shop-pill">${escapeHtml(item.tag)}</span>` +
@@ -957,6 +1121,29 @@
     };
 
     if (deptSection) {
+      for (const card of deptSection.querySelectorAll('.dept-shop-item[data-dept-spot]')) {
+        if (card.querySelector('.dd-exterior-photo')) continue;
+        const spot = SHOP_CATALOG[card.dataset.deptSpot];
+        const html = renderExteriorPhoto(spot);
+        if (html) card.insertAdjacentHTML('afterbegin', html);
+      }
+      deptSection.addEventListener('error', (event) => {
+        const image = event.target;
+        if (!(image instanceof HTMLImageElement) || !image.closest('.dd-photo')) return;
+        const figure = image.closest('.dd-photo');
+        figure.classList.add('dd-photo-unavailable');
+        image.remove();
+        if (!figure.querySelector('.dd-photo-placeholder')) {
+          const placeholder = document.createElement('div');
+          placeholder.className = 'dd-photo-placeholder';
+          const label = document.createElement('span');
+          label.textContent = 'HOKKAIDO / EXTERIOR';
+          const msg = document.createElement('small');
+          msg.textContent = '外觀照片暫時無法載入，可點來源查看';
+          placeholder.append(label, msg);
+          figure.prepend(placeholder);
+        }
+      }, true);
       deptSection.addEventListener('click', (event) => {
         if (event.target.closest('a')) return;
         const trigger = event.target.closest('[data-dept-focus], .dept-shop-item[data-dept-spot]');
@@ -1020,7 +1207,10 @@
           const panel = panelId ? document.getElementById(panelId) : null;
           if (panel) panel.hidden = !isSelected;
         }
-        if (moveFocus) targetTab.focus();
+        if (moveFocus) {
+          targetTab.focus();
+          targetTab.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+        }
         if (typeof onSelect === 'function') onSelect(targetTab);
       };
 
@@ -1054,55 +1244,49 @@
     const ddPrimaryCtrl = wireTablist(document.getElementById('dd-primary-tabs'));
     const ddMealCtrl = wireTablist(document.getElementById('dd-meal-tabs'));
     wireTablist(document.getElementById('pay-tabs'));
-    const hubCtrl = wireTablist(document.getElementById('hub-tabs'), (tab) => {
-      if (tab.getAttribute('aria-controls') === 'sapporo-shopping') {
-        if (!deptMap) {
-          initDeptMap();
-        } else {
-          window.requestAnimationFrame(() => {
-            deptMap.invalidateSize();
-            if (deptBounds) deptMap.fitBounds(deptBounds, { padding: [26, 26], animate: false });
+
+    // Redirect legacy #food-guide / #dd-gifts-collection hashes into the daily specialties tab
+    const syncGiftsOrDeptFromHash = (hash, shouldScroll = false) => {
+      if (hash === '#food-guide' || hash === '#dd-gifts-collection') {
+        if (ddPrimaryCtrl) ddPrimaryCtrl.activateById('dd-tab-shopping');
+        const giftsEl = document.getElementById('dd-gifts-collection');
+        if (giftsEl) {
+          giftsEl.scrollIntoView({
+            behavior: reducedMotion.matches ? 'auto' : 'smooth',
+            block: 'start'
           });
         }
-      }
-    });
-
-    // Keep top navigation links (#food-guide / #sapporo-shopping) synced with #discover-hub tabs
-    const syncHubFromHash = (hash, shouldScroll = false) => {
-      if (!hubCtrl) return;
-      if (hash === '#food-guide' || hash === '#sapporo-shopping') {
-        const panelId = hash.slice(1);
-        hubCtrl.activateById(panelId);
-        if (shouldScroll) {
-          const hub = document.getElementById('discover-hub');
-          if (hub) {
-            hub.scrollIntoView({
-              behavior: reducedMotion.matches ? 'auto' : 'smooth',
-              block: 'start'
-            });
-          }
+      } else if (hash === '#sapporo-shopping' && shouldScroll) {
+        const shopEl = document.getElementById('sapporo-shopping');
+        if (shopEl) {
+          shopEl.scrollIntoView({
+            behavior: reducedMotion.matches ? 'auto' : 'smooth',
+            block: 'start'
+          });
         }
       }
     };
 
     for (const link of navLinks) {
       const href = link.getAttribute('href');
-      if (href === '#food-guide' || href === '#sapporo-shopping') {
+      if (href === '#sapporo-shopping') {
         link.addEventListener('click', (event) => {
           event.preventDefault();
-          syncHubFromHash(href, true);
+          syncGiftsOrDeptFromHash(href, true);
         });
       }
     }
-    window.addEventListener('hashchange', () => syncHubFromHash(window.location.hash, false));
-    syncHubFromHash(window.location.hash, false);
+    window.addEventListener('hashchange', () => syncGiftsOrDeptFromHash(window.location.hash, false));
+    syncGiftsOrDeptFromHash(window.location.hash, false);
 
     // Sync meal sub-tab counts & reset to breakfast when day changes
     const syncMealTabLabels = () => {
       const map = [
         ['dd-meal-tab-breakfast', '早餐', 'dd-count-breakfast'],
         ['dd-meal-tab-lunch', '午餐', 'dd-count-lunch'],
-        ['dd-meal-tab-dinner', '晚餐', 'dd-count-dinner']
+        ['dd-meal-tab-dinner', '晚餐', 'dd-count-dinner'],
+        ['dd-meal-tab-sweets', '點心', 'dd-count-sweets'],
+        ['dd-meal-tab-latenight', '宵夜', 'dd-count-latenight']
       ];
       for (const [tabId, label, countId] of map) {
         const tab = document.getElementById(tabId);

@@ -49,7 +49,9 @@ test('index.html aligns default static copy, dual-route comparison, Gate Hotel, 
   assert.match(html, /id="dd-primary-tabs"/);
   assert.match(html, /id="dd-meal-tabs"/);
   assert.match(html, /id="discover-hub"/);
-  assert.match(html, /id="hub-tabs"/);
+  assert.doesNotMatch(html, /id="hub-tabs"/);
+  assert.doesNotMatch(html, /id="food-guide"/);
+  assert.match(html, /id="dd-gifts-collection"/);
   assert.match(html, /id="sapporo-shopping"/);
   assert.match(html, /id="dept-walk-map"/);
   assert.match(html, /data-dept-focus="daimaru"/);
@@ -67,15 +69,16 @@ test('index.html aligns default static copy, dual-route comparison, Gate Hotel, 
   assert.doesNotMatch(html, /download="日本免稅新制_2026\.png"/);
   assert.match(html, /class="read-progress"/);
   assert.match(html, /id="backToTop"/);
-  assert.match(html, /href="\.\/css\/ui-polish\.css\?v=20261213p5"/);
-  assert.match(html, /src="\.\/js\/ui-polish\.js\?v=20261213r7"/);
+  assert.match(html, /href="\.\/css\/ui-polish\.css\?v=20261213p6"/);
+  assert.match(html, /src="\.\/js\/ui-polish\.js\?v=20261213r10"/);
   assert.ok(html.indexOf('./css/ui-polish.css') < html.indexOf('./css/print.css'));
 });
 
-test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches v116', () => {
+test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches v145', () => {
   const css = read('css/ui-polish.css');
   const js = read('js/ui-polish.js');
   const sw = read('sw.js');
+  const food = read('js/food-guide.js');
 
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.match(css, /@media print/);
@@ -83,9 +86,36 @@ test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches 
   assert.match(js, /prefers-reduced-motion: reduce/);
   assert.match(js, /beforeprint/);
   assert.match(js, /hokkaido:daychange/);
-  assert.match(sw, /sapporo-travel-shell-v116/);
-  assert.match(sw, /"\.\/css\/ui-polish\.css\?v=20261213p5"/);
-  assert.match(sw, /"\.\/js\/ui-polish\.js\?v=20261213r7"/);
+  assert.doesNotMatch(food, /showOverview/);
+  assert.match(food, /if\(!dayRoot\)return;/);
+  assert.match(sw, /sapporo-travel-shell-v145/);
+  assert.match(sw, /"\.\/css\/ui-polish\.css\?v=20261213p6"/);
+  assert.match(sw, /"\.\/js\/ui-polish\.js\?v=20261213r10"/);
   assert.match(sw, /gate-hotel-sapporo-exterior\.webp/);
   assert.match(sw, /gate-hotel-sapporo-room\.webp/);
+});
+
+test('every shopping venue and grocery/convenience store renders a credited exterior photograph', () => {
+  const ui = read('js/ui-polish.js');
+  const extractBlock = (name) => {
+    const start = ui.indexOf(`const ${name} = `);
+    assert.ok(start >= 0, `missing ${name}`);
+    const end = ui.indexOf('\n    };\n', start);
+    return vm.runInNewContext('(' + ui.slice(start + `const ${name} = `.length, end + 6) + ')');
+  };
+  const shops = extractBlock('SHOP_CATALOG');
+  const groceries = extractBlock('GROCERY_CATALOG');
+  const exteriors = extractBlock('EXTERIOR_PHOTOS');
+
+  for (const item of [...Object.values(shops), ...Object.values(groceries)]) {
+    const ext = exteriors[item.id];
+    assert.ok(ext || item.photo, `missing exterior photo for ${item.id}`);
+    if (ext) {
+      assert.match(ext.src, /^https:\/\/(thumb|upload)\.wikimedia\.org\/wikipedia\/commons\//, `${item.id} invalid image src`);
+      assert.match(ext.credit, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, `${item.id} invalid credit url`);
+      assert.ok(ext.author && ext.license && ext.label, `${item.id} missing attribution metadata`);
+    }
+  }
+  assert.match(ui, /renderExteriorPhoto\(item\)/);
+  assert.match(ui, /deptSection\.querySelectorAll\('\.dept-shop-item\[data-dept-spot\]'\)/);
 });

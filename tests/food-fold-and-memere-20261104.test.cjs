@@ -17,7 +17,7 @@ test('Memere lakeside sweets uses a user photo and no Tabelog dependency',()=>{
  assert.equal(direct['gx-shik'],undefined,'gift has no Tabelog page');
 });
 test('Meal groups fold only after three cards',()=>{
- assert.ok(food.includes('const FEATURED={breakfast:3,lunch:3,dinner:3,gifts:3};'));
+ assert.ok(food.includes('const FEATURED={breakfast:3,lunch:3,dinner:3,sweets:3,latenight:3,gifts:3};'));
  assert.match(food,/mealGrids\[meal\]\.innerHTML=\(expanded\[meal\]\?options:options\.slice\(0,limit\)\)/);
  assert.match(food,/btn\.hidden=!remainder/);
 });
