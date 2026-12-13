@@ -6,10 +6,9 @@
 @media (max-width: 1250px) {
   .topnav .main-links,
   .topnav .main-links.open {
-    top: 100% !important;
-    left: 0 !important;
-    right: 0 !important;
-  }
+    top: 100%;
+    left: 0;
+    right: 0;}
   .topnav .main-links {
     display: flex;
     opacity: 0;
@@ -45,8 +44,7 @@ main#top { overflow-x: clip; }
 html.motion-on .reveal-pending {
   opacity: 0 !important;
   transform: translate3d(var(--reveal-x, 0px), var(--reveal-y, 80px), 0) !important;
-  will-change: opacity, transform;
-}
+  will-change: opacity, transform;}
 html.motion-on .reveal-visible {
   animation: hokkaido-card-reveal var(--reveal-duration, 550ms) cubic-bezier(.22, 1, .36, 1) backwards;
   animation-delay: var(--reveal-delay, 0ms);

@@ -53,9 +53,9 @@ test('Reveal covers section headings, timeline and preparation blocks',()=>{
 });
 
 test('Page and service worker load the current motion build',()=>{
- assert.match(html,/interaction-effects\.css\?v=20261104-motion3/);
+ assert.match(html,/interaction-effects\.css\?v=20261213p3/);
  assert.match(html,/interaction-effects\.js\?v=20261104-motion3/);
- assert.match(sw,/interaction-effects\.css\?v=20261104-motion3/);
+ assert.match(sw,/interaction-effects\.css\?v=20261213p3/);
  assert.match(sw,/interaction-effects\.js\?v=20261104-motion3/);
  const version=sw.match(/sapporo-travel-shell-v(\d+)/);
  assert.ok(version,'Cache name missing');

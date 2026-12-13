@@ -7,7 +7,7 @@
   .topnav .main-links {
     position: absolute;
     z-index: 110;
-    background: #f7f6f1;
+    background: var(--paper);
     padding: 12px clamp(18px, 4vw, 38px) 20px;
     flex-direction: column;
     align-items: stretch;
@@ -71,7 +71,7 @@
   padding: 10px;
   font: inherit;
   background: #fff;
-  color: #253f35;
+  color: var(--br-forest);
 }
 .day-share-url { margin-top: 6px; }
 
@@ -86,7 +86,7 @@
   gap: 12px;
   max-width: calc(100vw - 32px);
   padding: 10px 14px;
-  background: #253f35;
+  background: var(--br-forest);
   color: #fff;
   font-size: .875rem;
   line-height: 1.5;
@@ -122,18 +122,18 @@
 /* Departure flight switch on 6/18 */
 .flight-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 16px; }
 .flight-switch[hidden] { display: none; }
-.flight-switch-label { font-size: 13px; font-weight: 700; color: #253f35; margin-right: 4px; }
+.flight-switch-label { font-size: 13px; font-weight: 700; color: var(--br-forest); margin-right: 4px; }
 .flight-switch button {
   min-height: 40px;
   padding: 6px 12px;
   border: 1px solid #9fb5ad;
   background: #fff;
-  color: #253f35;
+  color: var(--br-forest);
   font: inherit;
   font-size: 14px;
   cursor: pointer;
 }
-.flight-switch button.active { background: #253f35; border-color: #253f35; color: #fff; }
+.flight-switch button.active { background: var(--br-forest); border-color: var(--br-forest); color: #fff; }
 .flight-switch button:focus-visible { outline: 2px solid #176b88; outline-offset: 2px; }
 
 /* "Today" shortcut during the trip */
@@ -163,7 +163,7 @@
 /* Mobile: show the timetable sooner, fold the long hotel list */
 
 @media (max-width: 768px) {
-  .day-content .day-img { height: 120px !important; }
+  .day-content .day-img { height: 120px;}
   
   
   .pwa-offline { bottom: 72px; }
@@ -171,9 +171,9 @@
 
 /* Readability: raise the smallest text people read on the road.
    Photo credits stay small on purpose. */
-.dd-pick-kicker,.dd-pick-en,.dd-shop-hours,.dd-shop-hours > span,.dd-shop-hours strong,.dd-shop-hours a,.dd-pick-foot a,.dd-pick-foot .dd-actual-photo-link,.dd-map-action,.hotel .area,.hotel .en,.hotel .facilities,.hotel .facilities b,.checklist-task-meta,.checklist-card-head small,.checklist-task-link,.eyebrow,.budget-field label,.budget-field small,.day-tag,.time-step time{ font-size: 12px !important; }
-.dd-pick-detail,.checklist-task-help,.time-step p,.selector-bar p{ font-size: 13px !important; line-height: 1.65; }
-.day-nav small { font-size: 12px !important; }
+.dd-pick-kicker,.dd-pick-en,.dd-shop-hours,.dd-shop-hours > span,.dd-shop-hours strong,.dd-shop-hours a,.dd-pick-foot a,.dd-pick-foot .dd-actual-photo-link,.dd-map-action,.hotel .area,.hotel .en,.hotel .facilities,.hotel .facilities b,.checklist-task-meta,.checklist-card-head small,.checklist-task-link,.eyebrow,.budget-field label,.budget-field small,.day-tag,.time-step time{ font-size: 12px !important;}
+.dd-pick-detail,.checklist-task-help,.time-step p,.selector-bar p{ font-size: 13px; line-height: 1.65;}
+.day-nav small { font-size: 12px;}
 
 /* Touch targets: at least 40px tall for actions inside cards and lists */
 .dd-pick-foot a,.dd-pick-foot .dd-actual-photo-link,.dd-map-action,.dd-shop-hours a,.transit-resource-links a,.checklist-official a,.checklist-task-link,.dd-overview-link,.map-external-link,.day-actions .text-link{
@@ -198,7 +198,7 @@
   min-height: 40px;
   padding: 6px 10px;
   border: 1px solid #9fb5ad;
-  color: #253f35;
+  color: var(--br-forest);
   background: #fff;
   font: inherit;
 }
