@@ -905,6 +905,7 @@
 
     const ddPrimaryCtrl = wireTablist(document.getElementById('dd-primary-tabs'));
     const ddMealCtrl = wireTablist(document.getElementById('dd-meal-tabs'));
+    wireTablist(document.getElementById('pay-tabs'));
     const hubCtrl = wireTablist(document.getElementById('hub-tabs'), (tab) => {
       if (tab.getAttribute('aria-controls') === 'sapporo-shopping') {
         if (!deptMap) {

@@ -68,11 +68,11 @@ test('index.html aligns default static copy, dual-route comparison, Gate Hotel, 
   assert.match(html, /class="read-progress"/);
   assert.match(html, /id="backToTop"/);
   assert.match(html, /href="\.\/css\/ui-polish\.css\?v=20261213p4"/);
-  assert.match(html, /src="\.\/js\/ui-polish\.js\?v=20261213r4"/);
+  assert.match(html, /src="\.\/js\/ui-polish\.js\?v=20261213r5"/);
   assert.ok(html.indexOf('./css/ui-polish.css') < html.indexOf('./css/print.css'));
 });
 
-test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches v113', () => {
+test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches v114', () => {
   const css = read('css/ui-polish.css');
   const js = read('js/ui-polish.js');
   const sw = read('sw.js');
@@ -83,9 +83,9 @@ test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches 
   assert.match(js, /prefers-reduced-motion: reduce/);
   assert.match(js, /beforeprint/);
   assert.match(js, /hokkaido:daychange/);
-  assert.match(sw, /sapporo-travel-shell-v113/);
+  assert.match(sw, /sapporo-travel-shell-v114/);
   assert.match(sw, /"\.\/css\/ui-polish\.css\?v=20261213p4"/);
-  assert.match(sw, /"\.\/js\/ui-polish\.js\?v=20261213r4"/);
+  assert.match(sw, /"\.\/js\/ui-polish\.js\?v=20261213r5"/);
   assert.match(sw, /gate-hotel-sapporo-exterior\.webp/);
   assert.match(sw, /gate-hotel-sapporo-room\.webp/);
 });

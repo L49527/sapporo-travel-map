@@ -58,6 +58,12 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-13（四十八）｜新增「2027 年 6 月・北海道支付優惠」
+
+- **新區塊 `#payment-2027`（`index.html`、`css/payment.css`、`js/ui-polish.js`）**：導覽列加「支付優惠」。分三個分頁：信用卡與商店券、行動支付 PayPay、刷卡策略與追蹤。參考 `kyushu-travel-map` 的支付頁內容架構，視覺沿用 Backroads 森林綠、赤陶色與米白底。
+- **狀態分三級**：確定適用（期間涵蓋 6/11–6/19）、6 月未涵蓋、尚未公告。行動支付 2027 年 4–6 月方案尚未公告，表格只列 2026 Q4 參考值。
+- `sw.js` 快取 `v114`；新增 `tests/payment-2027-20261213.test.cjs`。
+
 ### 2026-12-13（四十七）｜補上「仙堂庵 (Sendoan)」實拍照片
 - **餐廳實拍（`assets/photos/restaurants/sendoanToyako.webp`、`js/food-guide.js`）**：將使用者提供的「仙堂庵」帆立貝料理照片轉存為 WebP，並綁定至 `toyaSendoan`（`USER_RESTAURANT_PHOTOS.toyaSendoan`）。
 - **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r33`、`sw.js` 快取升至 `v113`。
