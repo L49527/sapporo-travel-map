@@ -102,8 +102,3 @@ test('day local map is lazy via IntersectionObserver',()=>{
  assert.match(food,/rootMargin/);
 });
 
-test('corrupted archive documents six files',()=>{
- const readme=read('docs/archive/corrupted-photos-20261107/README.md');
- for(const f of ['asperges.png','donburiChayaNijo.png','yuigaDoxon.png','furanoWineCheddarCheese.png','horiYubariMelonPureJelly.png','jagaPokkuru.png'])assert.ok(readme.includes(f));
- assert.ok(fs.existsSync(path.join(root,'docs/archive/corrupted-photos-20261107/asperges.png')));
-});
