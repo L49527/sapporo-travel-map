@@ -14,7 +14,6 @@ test('Donburi Chaya uses the supplied image named for its branch',()=>{
  assert.equal(pics.b2,file);
  assert.ok(fs.existsSync(path.join(root,'assets/photos/restaurants',file)));
  assert.ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('./assets/photos/restaurants/'+file));
- assert.ok(fs.existsSync(path.join(root,'docs/archive/corrupted-photos-20261107/donburiChayaNijo.png')));
  assert.match(src,/if\(p\.meal\)return verifiedRestaurantPhoto\(p\)/);
 });
 test('Otaru Isezushi station and Takinami Tabelog links are correct',()=>{

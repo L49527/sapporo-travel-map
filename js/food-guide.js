@@ -219,7 +219,13 @@ const VERIFIED_RESTAURANT_PHOTOS={
   label:'成吉思汗 だるま 店內實拍',type:'現場餐點'},
  l5:{file:'Wakadorijidainaruto-honten01.JPG',
   author:'Gpx-evo',license:'CC BY-SA 3.0',
-  label:'若鶏時代なると小樽本店 店面實景',type:'店面外觀'}
+  label:'若鶏時代なると小樽本店 店面實景',type:'店面外觀'},
+ sweetKitakaroSapporo:{file:'KITAKARO Sapporo Honkan interior 201904.jpg',
+  author:'MIKI Yoshihito',license:'CC BY 2.0',
+  label:'北菓楼 札幌本館 館內實景',type:'店面實景'},
+ sweetCtsKinotoya:{file:'KINOTOYA, Sapporo, Hokkaido, Japan, 札幌, 北海道, 日本, 焼きたてチーズタルト, きのとや, 新千歳空港店, さっぽろし, ほっかいどう, にっぽん, にほん (16720983681).jpg',
+  author:'bryan...',license:'CC BY-SA 2.0',
+  label:'きのとや 新千歲機場店 現烤起司塔',type:'店面實拍'}
 };
 /* Direct links are source-verified Tabelog store pages. For unverified shops,
    use Tabelog's own restaurant search rather than guessing an ID or branch. */
@@ -239,8 +245,10 @@ function googleRestaurantURL(p){
 // Photos selected and supplied in this conversation, keyed by actual restaurant ID.
 // Do not display another restaurant's photo. Asset files are provided separately in the
 // image package and must be committed under assets/photos/restaurants/ before rendering.
-// 損壞原檔保存在 docs/archive；s12 使用使用者指定的既有照片。
+// 損壞原檔已刪除（Git 提交 50ce819 可取回）；s12 使用使用者指定的既有照片。
 const USER_SPECIALTY_PHOTOS={"s8":"bieiCornBread.webp","s11":"furanoLavenderCandle.webp","s12":"farmTomitaSouvenirs.webp","s13":"北海道哈密瓜果凍.webp","s9":"薯條三兄弟.webp","s14":"神宮の梅.webp","gx-furano":"furanoLavenderOil.jpg","gx-toya-wakasaimo":"wakasaimoToya.jpg","gx-niseko-milk":"nisekoMilkKobo.jpg"};
+USER_SPECIALTY_PHOTOS.sweetNisekoMilk='nisekoMilkKobo.jpg';
+USER_SPECIALTY_PHOTOS.sweetWakasaimo='wakasaimoToya.jpg';
 function suppliedSpecialtyPhotoMarkup(p){
  const file=USER_SPECIALTY_PHOTOS[p.id];
  if(!file)return null;
@@ -316,6 +324,10 @@ function verifiedRestaurantPhoto(p){
  const supplied=suppliedPhotoMarkup(p);
  if(supplied)return supplied;
  const photo=VERIFIED_RESTAURANT_PHOTOS[p.id];
+ if(!photo){
+  const specialty=suppliedSpecialtyPhotoMarkup(p);
+  if(specialty)return specialty;
+ }
  if(!photo){
   return '<div class="dd-photo dd-photo-authentic-pending" role="group" aria-label="查看'+safe(p.name)+'真實照片">'+
     '<div class="dd-authentic-symbol">HOKKAIDO / FOOD JOURNAL</div>'+

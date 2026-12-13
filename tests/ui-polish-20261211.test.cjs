@@ -74,7 +74,7 @@ test('index.html aligns default static copy, dual-route comparison, Gate Hotel, 
   assert.ok(html.indexOf('./css/ui-polish.css') < html.indexOf('./css/print.css'));
 });
 
-test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches v145', () => {
+test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches v146', () => {
   const css = read('css/ui-polish.css');
   const js = read('js/ui-polish.js');
   const sw = read('sw.js');
@@ -88,7 +88,7 @@ test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches 
   assert.match(js, /hokkaido:daychange/);
   assert.doesNotMatch(food, /showOverview/);
   assert.match(food, /if\(!dayRoot\)return;/);
-  assert.match(sw, /sapporo-travel-shell-v145/);
+  assert.match(sw, /sapporo-travel-shell-v146/);
   assert.match(sw, /"\.\/css\/ui-polish\.css\?v=20261213p6"/);
   assert.match(sw, /"\.\/js\/ui-polish\.js\?v=20261213r10"/);
   assert.match(sw, /gate-hotel-sapporo-exterior\.webp/);
