@@ -6,11 +6,11 @@ const PHOTOS={"bluepond":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/
 const dates=['6/11 五','6/12 六','6/13 日','6/14 一','6/15 二','6/16 三','6/17 四','6/18 五','6/19 六'];
 const STAY_SCHEDULES={
  A:[
-  {dates:'6/11–6/13',nights:'2 晚',city:'札幌',hotel:'THE GATE HOTEL 札幌 by HULIC',selected:true,tip:'NT$22,896（¥111,504，已計入預算）・豪華三人房 34 m²・3 單人床・含貴賓廳（6/10 前免費取消）'},
-  {dates:'6/13–6/15',nights:'2 晚',city:'富良野',hotel:'Winery Hotel and Condominium HITOHANA',selected:true,tip:'NT$15,940（¥77,627，已計入預算・未含稅）・高級雙床房 36 m²・2 單人床＋沙發床・不含早餐（6/5 前免費取消）'},
-  {dates:'6/15–6/16',nights:'1 晚',city:'洞爺湖',hotel:'洞爺湖萬世閣飯店 Lakeside Terrace',selected:true,tip:'約 NT$17,245（¥83,981，已計入預算）・湖景高級客房（禁菸）35 m²・3 單人床・一泊二食；入住 15:00 起、退房 10:00 前'},
-  {dates:'6/16–6/17',nights:'1 晚',city:'小樽',hotel:'OMO5 Otaru by Hoshino Resorts',selected:true,tip:'NT$5,470（¥26,641，已計入預算・未含稅）・三人房 30 m²・3 單人床・不含早餐（5/4 前免費取消）；停車請向飯店確認'},
-  {dates:'6/17–6/19',nights:'2 晚',city:'札幌',hotel:'THE GATE HOTEL 札幌 by HULIC',selected:true,tip:'約 NT$18,316（¥89,201，已計入預算）・再住同一間；6/17 還車後入住，6/18 購物戰利品直接提回房，6/19 走地下道搭 JR 去機場'}
+  {start:0,count:2,dates:'6/11–6/13',nights:'2 晚',city:'札幌',hotel:'THE GATE HOTEL 札幌 by HULIC',selected:true,price:'¥111,504（約 NT$22,896）',cancel:'6/10 前免費取消',note:'含貴賓廳；早餐可於入住時加購。B1 直通地下步行空間，到札幌站 4 分鐘。',tip:'NT$22,896（¥111,504，已計入預算）・豪華三人房 34 m²・3 單人床・含貴賓廳（6/10 前免費取消）'},
+  {start:2,count:2,dates:'6/13–6/15',nights:'2 晚',city:'富良野',hotel:'Winery Hotel and Condominium HITOHANA',selected:true,price:'¥77,627（約 NT$15,940，未含稅）',cancel:'6/5 23:59 前免費取消；7 天內取消收 50%',note:'連住 2 晚不用搬行李；不含早餐，可前一晚先買或入住時加購。',tip:'NT$15,940（¥77,627，已計入預算・未含稅）・高級雙床房 36 m²・2 單人床＋沙發床・不含早餐（6/5 前免費取消）'},
+  {start:4,count:1,dates:'6/15–6/16',nights:'1 晚',city:'洞爺湖',hotel:'洞爺湖萬世閣飯店 Lakeside Terrace',selected:true,price:'¥83,981（約 NT$17,245）',cancel:'以訂單為準',note:'一泊二食；6 月湖上煙火約 20:45 施放，湖景房可直接看。訂單上請填抵達時間約 16:00。',backup:'洞爺湖乃之風渡假飯店',tip:'約 NT$17,245（¥83,981，已計入預算）・湖景高級客房（禁菸）35 m²・3 單人床・一泊二食；入住 15:00 起、退房 10:00 前'},
+  {start:5,count:1,dates:'6/16–6/17',nights:'1 晚',city:'小樽',hotel:'OMO5 Otaru by Hoshino Resorts',selected:true,price:'¥26,641（約 NT$5,470，未含稅）',cancel:'5/4 23:59 前免費取消；42 天內取消收 50%',note:'步行可到小樽運河與堺町通；不含早餐；停車請事先向飯店確認。',tip:'NT$5,470（¥26,641，已計入預算・未含稅）・三人房 30 m²・3 單人床・不含早餐（5/4 前免費取消）；停車請向飯店確認'},
+  {start:6,count:2,dates:'6/17–6/19',nights:'2 晚',city:'札幌',hotel:'THE GATE HOTEL 札幌 by HULIC',selected:true,price:'¥89,201（約 NT$18,316）',cancel:'以訂單為準',note:'和 6/11–13 同一間；6/17 還車後入住，6/18 購物戰利品直接提回房，6/19 走地下道搭 JR 去機場。',tip:'約 NT$18,316（¥89,201，已計入預算）・再住同一間；6/17 還車後入住，6/18 購物戰利品直接提回房，6/19 走地下道搭 JR 去機場'}
  ]
 };
 
@@ -173,11 +173,11 @@ const variations={
 };
 
 const hotels=[
- {name:"THE GATE HOTEL 札幌 by HULIC",en:"THE GATE HOTEL SAPPORO by HULIC",area:"札幌站南口・北3條西3丁目",region:"selected",rating:"4 星級 · Booking 9.3",selected:true,stayBadge:"6/11–6/13＋6/17–6/19（共 4 晚）· 已選定",description:"6/11–6/13 札幌前段 2 晚（¥111,504，約 NT$22,896，6/10 前免費取消）與 6/17–6/19 札幌後段 2 晚（¥89,201，約 NT$18,316）都已訂這間，前後同一間不用重新熟悉環境。位於北3條西3丁目 1-44，緊鄰札幌站南口與地下步行空間，搭 JR 往旭川與散步去大通看 YOSAKOI 都超方便。",stayNote:"6/11–6/13、6/17–6/19 已選定",for:["A","B"],url:"https://www.gate-hotel.jp/sapporo/",bookingUrl:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",photo:"./assets/photos/gate-hotel-sapporo-exterior.webp",photoAlt:"./assets/photos/gate-hotel-sapporo-room.webp",photoSource:"https://www.gate-hotel.jp/sapporo/",photoAltSource:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",roomType:"豪華三人房（可使用貴賓廳・禁菸）｜3 張單人床",roomSizes:[{"area":34}],roomSizeSource:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",facilities:"住客專用大浴場、貴賓廳（Premium Lounge）、健身中心、免費 Wi‑Fi、咖啡機、電熱水壺、冰箱；早餐可於入住時加購；洗衣：館內無投幣洗衣公告，請於入住前確認送洗服務",ico:"⭐"},
- {name:"Winery Hotel and Condominium HITOHANA",en:"Winery Hotel and Condominium HITOHANA",area:"富良野・北之峰町 23-10",region:"selected",rating:"4 星級",selected:true,stayBadge:"6/13–6/15（2 晚）· 已選定",stayNote:"6/13–6/15 富良野已選定",description:"6/13–6/15 已選定富良野中段住宿（Booking 2 晚 ¥77,627，約 TWD 15,940，房價未含稅與其他費用，已計入 15% Genius 折扣）。位於北之峰町，靠近富良野滑雪場與森林精靈露台，連住 2 晚不必每天搬行李。6/5 23:59（當地時間）前可免費取消；入住日前 7 天內取消收 50%，未入住收全額。電話 +81 167-23-8800。照片為富良野周邊示意，非飯店實景。",for:["A","B"],url:"https://www.google.com/maps/search/?api=1&query=Winery+Hotel+and+Condominium+HITOHANA+Furano",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Farm_Tomita_2.jpg/960px-Farm_Tomita_2.jpg",photoSource:"https://commons.wikimedia.org/wiki/File:Farm_Tomita_2.jpg",photoAlt:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Shikisai-no-oka.jpg/960px-Shikisai-no-oka.jpg",photoAltSource:"https://commons.wikimedia.org/wiki/File:Shikisai-no-oka.jpg",roomType:"高級雙床房｜2 張單人床＋1 張沙發床（3 位成人）",roomSizes:[{"area":36}],roomSizeSource:"https://www.booking.com/",facilities:"免費 Wi‑Fi、空調、景觀、平面電視、加長床（>2 m）；早餐不含，可於入住時加購（TWD 657）；入住 15:00–22:00、退房 11:00 前；洗衣：訂單未列，請於入住前向飯店確認",ico:"🍷"},
- {name:"OMO5 Otaru by Hoshino Resorts",en:"OMO5 Otaru by Hoshino Resorts",area:"小樽・色內 1-6-31（小樽運河旁）",region:"selected",rating:"4 星級",selected:true,stayBadge:"6/16–6/17（1 晚）· 已選定",stayNote:"6/16–6/17 小樽已選定",description:"6/16–6/17 已選定小樽住宿（Booking 1 晚 ¥26,641，約 TWD 5,470，房價未含稅與其他費用，已計入 10% Genius 折扣）。位於小樽色內，步行可到小樽運河與堺町通。5/4 23:59（當地時間）前可免費取消；入住日前 42 天內取消收 50%，未入住收全額。電話 +81 50-3134-8096。照片為小樽運河示意，非飯店實景。",for:["A"],url:"https://www.google.com/maps/search/?api=1&query=OMO5+Otaru+by+Hoshino+Resorts",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Otaru_Canal_Center.jpg/960px-Otaru_Canal_Center.jpg",photoSource:"https://commons.wikimedia.org/wiki/File:Otaru_Canal_Center.jpg",photoAlt:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Otaru_Canal_Center.jpg/960px-Otaru_Canal_Center.jpg",photoAltSource:"https://commons.wikimedia.org/wiki/File:Otaru_Canal_Center.jpg",roomType:"三人房｜3 張單人床（3 位成人）",roomSizes:[{"area":30}],roomSizeSource:"https://www.booking.com/",facilities:"免費 Wi‑Fi、房內衛浴、空調、平面電視；早餐不含，可於入住時加購（TWD 472）；入住 15:00–00:00、退房 11:00 前；停車與洗衣：訂單未列，請於入住前向飯店確認",ico:"⚓"},
- {name:"洞爺湖萬世閣飯店 Lakeside Terrace",en:"Toyako Manseikaku Hotel Lakeside Terrace",area:"洞爺湖溫泉 21（溫泉街湖畔）",region:"toya",rating:"4 星級・一泊二食",selected:true,stayBadge:"6/15–6/16（1 晚）· 已選定",stayNote:"6/15–6/16 洞爺湖已選定",description:"6/15–6/16 已選定洞爺湖住宿，湖景高級客房（禁菸）一泊二食。位於洞爺湖溫泉街湖畔，步行可到遊船碼頭；6 月湖上煙火約 20:45 施放，湖景房可直接看，到戶外看更震撼。入住 15:00 起、退房 10:00 前。總房價 ¥83,981（約 NT$17,245）；取消期限請以訂單為準。照片為洞爺湖煙火示意（自攝），非飯店實景。",for:["A"],url:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96%E4%B8%87%E4%B8%96%E9%96%A3%E3%83%9B%E3%83%86%E3%83%AB%E3%83%AC%E3%82%A4%E3%82%AF%E3%82%B5%E3%82%A4%E3%83%89%E3%83%86%E3%83%A9%E3%82%B9",photo:"./assets/photos/toya-fireworks-cover.webp",photoAlt:"./assets/photos/toya-fireworks-cover.webp",photoSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96%E4%B8%87%E4%B8%96%E9%96%A3%E3%83%9B%E3%83%86%E3%83%AB%E3%83%AC%E3%82%A4%E3%82%AF%E3%82%B5%E3%82%A4%E3%83%89%E3%83%86%E3%83%A9%E3%82%B9",photoAltSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96%E4%B8%87%E4%B8%96%E9%96%A3%E3%83%9B%E3%83%86%E3%83%AB%E3%83%AC%E3%82%A4%E3%82%AF%E3%82%B5%E3%82%A4%E3%83%89%E3%83%86%E3%83%A9%E3%82%B9",roomType:"湖景高級客房（禁菸）｜3 張單人床（3 位成人）",roomSizes:[{area:35}],roomSizeSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96%E4%B8%87%E4%B8%96%E9%96%A3%E3%83%9B%E3%83%86%E3%83%AB%E3%83%AC%E3%82%A4%E3%82%AF%E3%82%B5%E3%82%A4%E3%83%89%E3%83%86%E3%83%A9%E3%82%B9",facilities:"私人衛浴（淋浴）、衣櫃、保險箱、吹風機、電熱水壺、浴衣、暖氣、平面電視、湖景；含早餐與晚餐（Ryokan meal）；停車與洗衣請於入住前向飯店確認",ico:"♨️"},
- {name:"洞爺湖乃之風渡假飯店",en:"Toyako Nonokaze Resort",area:"洞爺湖溫泉街・湖畔",region:"toya",rating:"溫泉旅館・一泊二食",selected:false,stayBadge:"6/15–6/16（1 晚）· 備選・已訂萬世閣",stayNote:"已訂萬世閣；乃之風若開放可再比較",description:"6/15–6/16 洞爺湖原首選（已改訂萬世閣 Lakeside Terrace）；若之後開放預訂可再比較。位於洞爺湖溫泉街湖畔，湖景房可直接看 6 月湖上煙火。目標方案「彈性＋一泊二食」1 晚參考價 ¥92,821（原價 ¥103,134），2027/6/8 前免費取消、6/6 前無需付款。目前尚無法預訂，開放後再訂並計入預算。照片為洞爺湖煙火示意（自攝），非飯店實景。",for:["A"],url:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96+%E4%B9%83%E3%81%AE%E9%A2%A8%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",photo:"./assets/photos/toya-fireworks-cover.webp",photoAlt:"./assets/photos/toya-fireworks-cover.webp",photoAltSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96+%E4%B9%83%E3%81%AE%E9%A2%A8%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",photoSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96+%E4%B9%83%E3%81%AE%E9%A2%A8%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",roomType:"禁煙湖景客房（設榻榻米區）｜2 張單人床＋3 張日式床鋪（3 位成人）",roomSizes:[{"area":39}],roomSizeSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96+%E4%B9%83%E3%81%AE%E9%A2%A8%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",facilities:"私人衛浴、電話、湖景、平面電視；含早餐與晚餐；溫泉大浴場、停車與洗衣請於預訂前向飯店確認",tips:["晚餐吃到飽：入住時向櫃檯預約 17:00 第一場窗邊座位；這場不限用餐時間", "9 樓露天溫泉：飯後去泡，煙火前可看夕陽，不需預約", "湖上煙火 20:45：飯店前 Nonokaze Café 一帶與湖畔同時施放，建議到戶外看", "飯店正前方就是遊船與天鵝船碼頭：推薦馬達天鵝船，30 分鐘 ¥3,000，不用自己划", "計程車可請櫃檯預約，到洞爺站約 ¥2,700（我們自駕，僅備用）"],ico:"♨️"},
+ {name:"THE GATE HOTEL 札幌 by HULIC",photos:[{src:"./assets/photos/gate-hotel-sapporo-exterior.webp",label:"外觀"},{src:"./assets/photos/gate-hotel-sapporo-room.webp",label:"客房"}],checkIn:"以訂單為準",checkOut:"以訂單為準",meals:"不含早餐（可於入住時加購）",en:"THE GATE HOTEL SAPPORO by HULIC",area:"札幌站南口・北3條西3丁目",rating:"4 星級 · Booking 9.3",selected:true,description:"6/11–6/13 札幌前段 2 晚（¥111,504，約 NT$22,896，6/10 前免費取消）與 6/17–6/19 札幌後段 2 晚（¥89,201，約 NT$18,316）都已訂這間，前後同一間不用重新熟悉環境。位於北3條西3丁目 1-44，緊鄰札幌站南口與地下步行空間，搭 JR 往旭川與散步去大通看 YOSAKOI 都超方便。",url:"https://www.gate-hotel.jp/sapporo/",bookingUrl:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",photo:"./assets/photos/gate-hotel-sapporo-exterior.webp",photoAlt:"./assets/photos/gate-hotel-sapporo-room.webp",photoSource:"https://www.gate-hotel.jp/sapporo/",photoAltSource:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",roomType:"豪華三人房（可使用貴賓廳・禁菸）｜3 張單人床",roomSizes:[{"area":34}],roomSizeSource:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",facilities:"住客專用大浴場、貴賓廳（Premium Lounge）、健身中心、免費 Wi‑Fi、咖啡機、電熱水壺、冰箱；早餐可於入住時加購；洗衣：館內無投幣洗衣公告，請於入住前確認送洗服務"},
+ {name:"Winery Hotel and Condominium HITOHANA",photos:[{src:"./assets/photos/hotels/hitohana-exterior.webp",label:"外觀"},{src:"./assets/photos/hotels/hitohana-room.webp",label:"高級雙床房"},{src:"./assets/photos/hotels/hitohana-living.webp",label:"客房起居區"}],checkIn:"15:00–22:00",checkOut:"11:00 前",meals:"不含早餐（可於入住時加購，TWD 657）",en:"Winery Hotel and Condominium HITOHANA",area:"富良野・北之峰町 23-10",rating:"4 星級",selected:true,description:"6/13–6/15 已選定富良野中段住宿（Booking 2 晚 ¥77,627，約 TWD 15,940，房價未含稅與其他費用，已計入 15% Genius 折扣）。位於北之峰町，靠近富良野滑雪場與森林精靈露台，連住 2 晚不必每天搬行李。6/5 23:59（當地時間）前可免費取消；入住日前 7 天內取消收 50%，未入住收全額。電話 +81 167-23-8800。照片為富良野周邊示意，非飯店實景。",url:"https://www.google.com/maps/search/?api=1&query=Winery+Hotel+and+Condominium+HITOHANA+Furano",photo:"./assets/photos/hotels/hitohana-exterior.webp",photoSource:"https://www.booking.com/hotel/jp/hitohana.zh-tw.html",photoAlt:"./assets/photos/hotels/hitohana-room.webp",photoAltSource:"https://www.booking.com/hotel/jp/hitohana.zh-tw.html",roomType:"高級雙床房｜2 張單人床＋1 張沙發床（3 位成人）",roomSizes:[{"area":36}],roomSizeSource:"https://www.booking.com/",facilities:"免費 Wi‑Fi、空調、景觀、平面電視、加長床（>2 m）；早餐不含，可於入住時加購（TWD 657）；入住 15:00–22:00、退房 11:00 前；洗衣：訂單未列，請於入住前向飯店確認"},
+ {name:"OMO5 Otaru by Hoshino Resorts",photos:[{src:"./assets/photos/hotels/omo5-otaru-exterior.webp",label:"外觀"},{src:"./assets/photos/hotels/omo5-otaru-room.webp",label:"三人房"},{src:"./assets/photos/hotels/omo5-otaru-cafe.webp",label:"早餐餐廳"}],checkIn:"15:00–00:00",checkOut:"11:00 前",meals:"不含早餐（可於入住時加購，TWD 472）",en:"OMO5 Otaru by Hoshino Resorts",area:"小樽・色內 1-6-31（小樽運河旁）",rating:"4 星級",selected:true,description:"6/16–6/17 已選定小樽住宿（Booking 1 晚 ¥26,641，約 TWD 5,470，房價未含稅與其他費用，已計入 10% Genius 折扣）。位於小樽色內，步行可到小樽運河與堺町通。5/4 23:59（當地時間）前可免費取消；入住日前 42 天內取消收 50%，未入住收全額。電話 +81 50-3134-8096。照片為小樽運河示意，非飯店實景。",url:"https://www.google.com/maps/search/?api=1&query=OMO5+Otaru+by+Hoshino+Resorts",photo:"./assets/photos/hotels/omo5-otaru-exterior.webp",photoSource:"https://www.booking.com/hotel/jp/omo5-otaru-by-hoshino-resorts.zh-tw.html",photoAlt:"./assets/photos/hotels/omo5-otaru-room.webp",photoAltSource:"https://www.booking.com/hotel/jp/omo5-otaru-by-hoshino-resorts.zh-tw.html",roomType:"三人房｜3 張單人床（3 位成人）",roomSizes:[{"area":30}],roomSizeSource:"https://www.booking.com/",facilities:"免費 Wi‑Fi、房內衛浴、空調、平面電視；早餐不含，可於入住時加購（TWD 472）；入住 15:00–00:00、退房 11:00 前；停車與洗衣：訂單未列，請於入住前向飯店確認"},
+ {name:"洞爺湖萬世閣飯店 Lakeside Terrace",photos:[{src:"./assets/photos/hotels/toya-manseikaku-exterior.webp",label:"外觀"},{src:"./assets/photos/hotels/toya-manseikaku-room.webp",label:"湖景客房"},{src:"./assets/photos/hotels/toya-manseikaku-bath.webp",label:"湖景大浴場"}],checkIn:"15:00 起",checkOut:"10:00 前",meals:"一泊二食（晚餐＋早餐）",en:"Toyako Manseikaku Hotel Lakeside Terrace",area:"洞爺湖溫泉 21（溫泉街湖畔）",rating:"4 星級・一泊二食",selected:true,description:"6/15–6/16 已選定洞爺湖住宿，湖景高級客房（禁菸）一泊二食。位於洞爺湖溫泉街湖畔，步行可到遊船碼頭；6 月湖上煙火約 20:45 施放，湖景房可直接看，到戶外看更震撼。入住 15:00 起、退房 10:00 前。總房價 ¥83,981（約 NT$17,245）；取消期限請以訂單為準。照片為洞爺湖煙火示意（自攝），非飯店實景。",url:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96%E4%B8%87%E4%B8%96%E9%96%A3%E3%83%9B%E3%83%86%E3%83%AB%E3%83%AC%E3%82%A4%E3%82%AF%E3%82%B5%E3%82%A4%E3%83%89%E3%83%86%E3%83%A9%E3%82%B9",photo:"./assets/photos/hotels/toya-manseikaku-exterior.webp",photoAlt:"./assets/photos/hotels/toya-manseikaku-room.webp",photoSource:"https://www.booking.com/hotel/jp/toyako-manseikaku-lakeside-terrace.zh-tw.html",photoAltSource:"https://www.booking.com/hotel/jp/toyako-manseikaku-lakeside-terrace.zh-tw.html",roomType:"湖景高級客房（禁菸）｜3 張單人床（3 位成人）",roomSizes:[{area:35}],roomSizeSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96%E4%B8%87%E4%B8%96%E9%96%A3%E3%83%9B%E3%83%86%E3%83%AB%E3%83%AC%E3%82%A4%E3%82%AF%E3%82%B5%E3%82%A4%E3%83%89%E3%83%86%E3%83%A9%E3%82%B9",facilities:"私人衛浴（淋浴）、衣櫃、保險箱、吹風機、電熱水壺、浴衣、暖氣、平面電視、湖景；含早餐與晚餐（Ryokan meal）；停車與洗衣請於入住前向飯店確認"},
+ {name:"洞爺湖乃之風渡假飯店",checkIn:"以飯店公告為準",checkOut:"以飯店公告為準",meals:"一泊二食（晚餐吃到飽＋早餐）",photoNote:"照片為洞爺湖煙火示意（自攝），非飯店實景",en:"Toyako Nonokaze Resort",area:"洞爺湖溫泉街・湖畔",rating:"溫泉旅館・一泊二食",selected:false,description:"6/15–6/16 洞爺湖原首選（已改訂萬世閣 Lakeside Terrace）；若之後開放預訂可再比較。位於洞爺湖溫泉街湖畔，湖景房可直接看 6 月湖上煙火。目標方案「彈性＋一泊二食」1 晚參考價 ¥92,821（原價 ¥103,134），2027/6/8 前免費取消、6/6 前無需付款。目前尚無法預訂，開放後再訂並計入預算。照片為洞爺湖煙火示意（自攝），非飯店實景。",url:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96+%E4%B9%83%E3%81%AE%E9%A2%A8%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",photo:"./assets/photos/toya-fireworks-cover.webp",photoAlt:"./assets/photos/toya-fireworks-cover.webp",photoAltSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96+%E4%B9%83%E3%81%AE%E9%A2%A8%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",photoSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96+%E4%B9%83%E3%81%AE%E9%A2%A8%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",roomType:"禁煙湖景客房（設榻榻米區）｜2 張單人床＋3 張日式床鋪（3 位成人）",roomSizes:[{"area":39}],roomSizeSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96+%E4%B9%83%E3%81%AE%E9%A2%A8%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",facilities:"私人衛浴、電話、湖景、平面電視；含早餐與晚餐；溫泉大浴場、停車與洗衣請於預訂前向飯店確認",tips:["晚餐吃到飽：入住時向櫃檯預約 17:00 第一場窗邊座位；這場不限用餐時間", "9 樓露天溫泉：飯後去泡，煙火前可看夕陽，不需預約", "湖上煙火 20:45：飯店前 Nonokaze Café 一帶與湖畔同時施放，建議到戶外看", "飯店正前方就是遊船與天鵝船碼頭：推薦馬達天鵝船，30 分鐘 ¥3,000，不用自己划", "計程車可請櫃檯預約，到洞爺站約 ¥2,700（我們自駕，僅備用）"]},
 ];
 
 const railEstimate={A:2600};
@@ -194,7 +194,7 @@ function updateTransitLinks(){
 }
 function adjustRailEstimate(){let el=document.getElementById('rail'); if(!el || el.dataset.manuallyEdited==='yes')return;el.value=railEstimate[state.plan];}
 
-const state={plan:'A',car:5,day:0,filter:'all',flight:'late',flightTime:''};
+const state={plan:'A',car:5,day:0,flight:'late',flightTime:''};
 const FLIGHT_STORE='sapporo2027_flight_v1';
 const FLIGHT_TIME_STORE='sapporo2027_flight_time';
 
@@ -327,11 +327,83 @@ function getDay(i){
  return PLAN_DAYS[state.plan][i];
 }
 function renderPlanInsights(){
- const stayHost=$('#stayTimeline');
- if(stayHost){
-  const items=STAY_SCHEDULES[state.plan];
-  stayHost.innerHTML=items.map(s=>`<div class="stay-pill${s.selected?' is-booked':''}"><div class="stay-pill-top"><b>${clean(s.city)}</b><span>${clean(s.nights)}</span></div><div class="stay-pill-dates">${clean(s.dates)}</div><div class="stay-pill-hotel">${s.selected?'<em class="booked-badge">已選定</em> ':''}${clean(s.hotel)}</div><p>${clean(s.tip)}</p></div>`).join('');
+ renderStayStrip();
+}
+function stayForDay(day){
+ const stay=STAY_SCHEDULES[state.plan].find(s=>day>=s.start&&day<s.start+s.count);
+ if(!stay)return null;
+ return {stay,hotel:hotels.find(h=>h.name===stay.hotel)||null,night:day-stay.start+1};
+}
+function renderStayStrip(){
+ const host=$('#stayTimeline');
+ if(!host)return;
+ host.innerHTML=STAY_SCHEDULES[state.plan].map(s=>{
+  const current=state.day>=s.start&&state.day<s.start+s.count;
+  return `<li><button type="button" class="stay-pill${current?' is-current':''}" data-stay-start="${s.start}"${current?' aria-current="true"':''} aria-label="${clean(s.dates+' '+s.city+' '+s.nights+'：'+s.hotel+'，跳到第一天')}"><span class="stay-pill-top"><b>${clean(s.city)}</b><span>${clean(s.nights)}</span></span><span class="stay-pill-dates">${clean(s.dates)}</span><span class="stay-pill-hotel">${clean(s.hotel)}</span></button></li>`;
+ }).join('');
+ for(const button of $$('[data-stay-start]'))button.onclick=()=>selectDay(Number(button.dataset.stayStart));
+}
+const BED_ICON='<svg class="stay-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function stayFacts(h,s){
+ const size=(h.roomSizes||[]).map(r=>`${r.label?r.label+' ':''}${r.area} m²（約 ${(r.area*0.3025).toFixed(1)} 坪）`).join('、');
+ const rows=[['房型',h.roomType],['面積',size],['餐食',h.meals],['入住／退房',h.checkIn&&h.checkOut?`入住 ${h.checkIn}・退房 ${h.checkOut}`:''],['房價',s?.price],['取消',s?.cancel]].filter(r=>r[1]);
+ return `<dl class="stay-card-facts">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${clean(v)}</dd></div>`).join('')}</dl>`;
+}
+function stayLinks(h){
+ const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(h.en||h.name);
+ const links=[[map,'Google Maps']];
+ if(h.url&&!/google\.com\/maps/.test(h.url))links.push([h.url,'飯店官網']);
+ if(h.bookingUrl)links.push([h.bookingUrl,'Booking']);
+ return `<div class="stay-card-actions">${links.map(([u,t])=>`<a href="${clean(u)}" target="_blank" rel="noopener noreferrer">${t} <span aria-hidden="true">↗</span><span class="sr-only">（另開新分頁）</span></a>`).join('')}</div>`;
+}
+function stayPhoto(h){
+ const shots=(Array.isArray(h.photos)&&h.photos.length?h.photos:[{src:h.photo,label:'外觀'},{src:h.photoAlt,label:'客房'}]).filter((p,i,a)=>p.src&&a.findIndex(x=>x.src===p.src)===i);
+ const slides=shots.map(p=>p.src),labels=shots.map(p=>p.label||'');
+ const tabs=shots.length>1?`<div class="stay-photo-tabs" role="group" aria-label="切換飯店照片">${shots.map((p,i)=>`<button type="button" data-photo-index="${i}" aria-pressed="${i===0}">${clean(p.label)}</button>`).join('')}</div>`:'';
+ return `<figure class="stay-card-photo hotel-photo${slides.length>1?' is-rotating':''}" data-slides="${clean(JSON.stringify(slides))}" data-labels="${clean(JSON.stringify(labels))}"><img loading="lazy" decoding="async" width="1200" height="800" src="${clean(slides[0])}" data-fallback="${clean(h.photoFallback||'')}" alt="${clean(h.name)}：${clean(labels[0]||'外觀')}"><figcaption>${tabs}${h.photoNote?`<span>${clean(h.photoNote)}</span>`:''}<a href="${clean(h.photoSource)}" target="_blank" rel="noopener noreferrer">照片來源 ↗<span class="sr-only">（另開新分頁）</span></a></figcaption></figure>`;
+}
+function renderStayCard(day){
+ const host=$('#dayStayCard');
+ if(!host)return;
+ hotelPhotoTimers.splice(0).forEach(clearInterval);
+ if(typeof window!=='undefined'&&window.__hotelIos){window.__hotelIos.splice(0).forEach(o=>{try{o.disconnect()}catch(_){}});}
+ const found=stayForDay(day);
+ if(!found||!found.hotel){
+  host.className='stay-card is-none';
+  host.innerHTML=`<div class="stay-card-copy"><p class="stay-card-kicker">${BED_ICON}<span>TONIGHT'S STAY</span></p><h4 id="stayCardTitle">返台，無住宿</h4><p class="stay-card-note">今天退房後前往新千歲機場，晚上回到台灣。</p></div>`;
+  return;
  }
+ const {stay,hotel:h,night}=found;
+ const continued=night>1;
+ const backup=stay.backup?hotels.find(x=>x.name===stay.backup):null;
+ const kicker=`<p class="stay-card-kicker">${BED_ICON}<span>TONIGHT'S STAY</span><span class="stay-card-night">第 ${night} 晚／共 ${stay.count} 晚</span></p>`;
+ const head=`<h4 id="stayCardTitle">${clean(h.name)}</h4><p class="stay-card-en">${h.en&&h.en!==h.name?clean(h.en)+' · ':''}${clean(h.area)}</p>`;
+ const more=`<details class="stay-card-more"><summary>飯店介紹與設施</summary><p>${clean(h.description)}</p><p><b>設施</b>　${clean(h.facilities||'請依飯店公告確認')}</p>${h.roomSizeSource?`<p><a href="${clean(h.roomSizeSource)}" target="_blank" rel="noopener noreferrer">房型規格來源 ↗</a></p>`:''}</details>`;
+ const backupBlock=backup?`<details class="stay-card-backup"><summary>備選：${clean(backup.name)}</summary><p>${clean(backup.description)}</p>${stayFacts(backup,null)}${Array.isArray(backup.tips)&&backup.tips.length?`<ul>${backup.tips.map(t=>`<li>${clean(t)}</li>`).join('')}</ul>`:''}${stayLinks(backup)}</details>`:'';
+ if(continued){
+  host.className='stay-card is-continued';
+  host.innerHTML=`<div class="stay-card-copy">${kicker}${head}<p class="stay-card-note">續住同一間，不用搬行李。</p><details class="stay-card-more"><summary>房型、房價與入住資訊</summary>${stayFacts(h,stay)}<p>${clean(stay.note)}</p>${stayLinks(h)}</details></div>`;
+  return;
+ }
+ host.className='stay-card';
+ host.innerHTML=`<div class="stay-card-copy">${kicker}${head}${stayFacts(h,stay)}<p class="stay-card-note">${clean(stay.note)}</p>${stayLinks(h)}${more}${backupBlock}</div>${stayPhoto(h)}`;
+ startStayPhotos(host);
+}
+function startStayPhotos(root){
+ root.querySelectorAll('.hotel-photo img').forEach(img=>img.addEventListener('error',()=>{const fallback=img.dataset.fallback;if(fallback&&img.src!==fallback){img.src=fallback;return}img.closest('.hotel-photo')?.classList.add('photo-missing')}));
+ root.querySelectorAll('.hotel-photo.is-rotating').forEach(figure=>{
+  const img=figure.querySelector('img'),slides=JSON.parse(figure.dataset.slides||'[]'),labels=JSON.parse(figure.dataset.labels||'[]'),buttons=[...figure.querySelectorAll('[data-photo-index]')];
+  if(slides.length<2)return;
+  const name=(img.alt||'').split('：')[0];
+  let index=0,visible=false,timer=null;
+  const show=next=>{index=(next+slides.length)%slides.length;buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));img.classList.add('is-fading');window.setTimeout(()=>{img.src=slides[index];img.alt=name+'：'+(labels[index]||'');img.classList.remove('is-fading')},240)};
+  const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start=()=>{if(reduced)return;if(timer){clearInterval(timer);const k=hotelPhotoTimers.indexOf(timer);if(k>=0)hotelPhotoTimers.splice(k,1)}figure.classList.remove('is-rotating');void figure.offsetWidth;figure.classList.add('is-rotating');timer=setInterval(()=>{if(document.hidden||!visible)return;show(index+1)},8000);hotelPhotoTimers.push(timer)};
+  buttons.forEach(b=>b.addEventListener('click',()=>{show(Number(b.dataset.photoIndex));start()}));
+  if(reduced)figure.classList.remove('is-rotating');
+  start();
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting},{threshold:0.1});io.observe(figure);if(!window.__hotelIos)window.__hotelIos=[];window.__hotelIos.push(io);}else{visible=true;}
+ });
 }
 function renderControls(){
  for(const el of $$('[data-plan]')){
@@ -347,7 +419,6 @@ function renderControls(){
  adjustRailEstimate();
  renderMap();
  renderDays();
- renderHotels();
  renderBudget();
 }
 function renderMap(){
@@ -403,11 +474,6 @@ function renderDays(){
  const day=getDay(state.day);
  $('#dayDate').textContent='DAY '+String(state.day+1).padStart(2,'0')+' / 2027.06.'+(11+state.day);
  $('#dayTransport').textContent=day.transport+(day.drive?' · '+day.drive:'');
- const stayEl=$('#dayStay');
- if(stayEl){
-  stayEl.textContent='住宿｜'+(day.stay||'—');
-  stayEl.hidden=!day.stay;
- }
  $('#dayTitle').textContent=day.title;
  $('#dayDesc').textContent=day.desc;
  renderDayPhoto(day.image);
@@ -417,6 +483,8 @@ function renderDays(){
  $('#prevDay').disabled=state.day===0;
  $('#nextDay').disabled=state.day===dates.length-1;
  renderFlightSwitch();
+ renderStayCard(state.day);
+ renderStayStrip();
  window.dispatchEvent(new CustomEvent('hokkaido:daychange',{detail:{day:state.day,plan:state.plan,car:state.car}}));
 }
 function renderDayPhoto(key){
@@ -456,36 +524,6 @@ function goToday(){
  $('#days').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function renderHighlights(){const x=[['札幌・YOSAKOI 索朗祭','CITY & FESTIVAL','6/11–12 連住 THE GATE HOTEL 札幌，步行直達大通公園參與初夏最熱血祭典。','festival','大通公園 札幌'],['美瑛・青池與富良野花田','HILLS & FLOWERS','6/13–14 旭川取車走美瑛丘陵、白金青池、白鬚瀑布與富田農場、精靈露台。','bluepond','白金青池'],['支笏湖・登別與洞爺湖','LAKES & ONSEN','串聯支笏湖清澈湖水、登別地獄谷火山景觀與洞爺湖溫泉湖上煙火。','shikotsu','洞爺湖温泉'],['小樽運河・積丹神威岬','COAST & HARBOR','6/16 住小樽運河旁一晚，隔天探訪積丹藍神威岬。','shakotan','神威岬 北海道']];$('#highlightGrid').innerHTML=x.map(a=>`<article class="highlight-card"><img loading="lazy" src="${PHOTOS[a[3]]}" alt="${a[0]}"><div><div class="k">${a[1]}</div><h3>${a[0]}</h3><p>${a[2]}</p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a[4])}" target="_blank" rel="noopener noreferrer">查看目的地 ↗</a></div></article>`).join('')}
-function renderRoomSizes(hotel){
- const sizes=hotel.roomSizes.map(({label,area})=>`<li>${label?`<span>${clean(label)}</span> `:''}<strong>${area} m²</strong> <span class="room-ping">（約 ${(area*0.3025).toFixed(1)} 坪）</span></li>`).join('');
- return `<div class="room-size">
-   <div class="room-size-head"><b>客房面積</b><a href="${clean(hotel.roomSizeSource)}" target="_blank" rel="noopener noreferrer">官方規格 ↗</a></div>
-   <ul>${sizes}</ul>
- </div>`;
-}
-function renderHotels(){
- $('[data-filter="all"]').textContent=`全部 ${hotels.length} 間`;
- hotelPhotoTimers.splice(0).forEach(clearInterval);if(typeof window!=='undefined'&&window.__hotelIos){window.__hotelIos.splice(0).forEach(o=>{try{o.disconnect()}catch(_){}});}
- const arr=hotels.filter(h=>{
-  if(state.filter==='all')return true;
-  if(state.filter==='selected')return !!h.selected;
-  if(state.filter==='toya')return h.region===state.filter;
-  return h.for.includes(state.filter);
- });
- $('#hotelGrid').innerHTML=arr.map(h=>{
-  const slides=[h.photo,h.photoAlt].filter((src,i,a)=>src&&a.indexOf(src)===i);
-  const bookingLink=h.bookingUrl?`<a href="${clean(h.bookingUrl)}" target="_blank" rel="noopener noreferrer">Booking ↗</a>`:'';
-  const badge=h.stayBadge?`<span class="hotel-booked-chip">${clean(h.stayBadge)}</span>`:'';
-  return `<article class="hotel${h.selected?' is-selected-hotel':''}"><figure class="hotel-photo${slides.length>1?' is-rotating':''}" data-slides="${clean(JSON.stringify(slides))}"><img loading="lazy" src="${clean(slides[0])}" data-fallback="${clean(h.photoFallback||'')}" alt="${clean(h.name)}外觀與客房照片"><figcaption><a href="${clean(h.photoSource)}" target="_blank" rel="noopener noreferrer">外觀來源 ↗</a>${h.photoAltSource?`<a href="${clean(h.photoAltSource)}" target="_blank" rel="noopener noreferrer">客房照片來源 ↗</a>`:''}</figcaption></figure><div class="area">${clean(h.area)} · ${clean(h.rating)} ${badge}</div><h3>${clean(h.name)}</h3><div class="en">${clean(h.en)}</div><div class="room-type"><b>3 人入住房型</b>　${clean(h.roomType||'請依訂房頁確認')}</div>${renderRoomSizes(h)}<div class="facilities"><b>設施</b>　${clean(h.facilities||'請依飯店公告確認')}</div>${Array.isArray(h.tips)&&h.tips.length?`<div class="facilities hotel-tips"><b>備選原因</b><ul>${h.tips.map(t=>`<li>${clean(t)}</li>`).join('')}</ul></div>`:''}<p>${clean(h.description)}</p><footer><span>${h.selected?clean(h.stayNote||'已選定'):clean(h.stayNote||'6/17–6/19 札幌後段候選')}</span><div class="hotel-footer-links">${bookingLink}<a href="${h.url}" target="_blank" rel="noopener noreferrer">飯店官網 ↗</a></div></footer></article>`;
- }).join('');
- $$('.hotel-photo img').forEach(img=>img.addEventListener('error',()=>{const fallback=img.dataset.fallback;if(fallback&&img.src!==fallback){img.src=fallback;return}img.closest('.hotel-photo')?.classList.add('photo-missing')}));
- $$('.hotel-photo.is-rotating').forEach(figure=>{const img=figure.querySelector('img'),slides=JSON.parse(figure.dataset.slides||'[]');if(slides.length<2)return;const reduced=(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);if(reduced)return;let index=0,visible=false;const tick=()=>{if(document.hidden||!visible)return;index=(index+1)%slides.length;img.classList.add('is-fading');window.setTimeout(()=>{img.src=slides[index];img.classList.remove('is-fading')},240)};const timer=setInterval(tick,8000);hotelPhotoTimers.push(timer);if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting},{threshold:0.1});io.observe(figure);if(typeof window!=='undefined'){if(!window.__hotelIos)window.__hotelIos=[];window.__hotelIos.push(io);}}else{visible=true;}});
- $$('[data-filter]').forEach(button=>{
-  const selected=button.dataset.filter===state.filter;
-  button.classList.toggle('active',selected);
-  button.setAttribute('aria-pressed',String(selected));
- });
-}
 function value(id){return Math.max(0,Number($('#'+id).value)||0)}
 
 function updateRoomFields(threePeople){
@@ -567,12 +605,6 @@ function init(){
    renderControls();
   };
  }
- for(const button of $$('[data-filter]')){
-  button.onclick=()=>{
-   state.filter=button.dataset.filter;
-   renderHotels();
-  };
- }
 
  restoreBudget();
  for(const input of $$('#budget input')){
@@ -598,9 +630,6 @@ function init(){
    $('#menuBtn').setAttribute('aria-expanded','false');
   });
  }
- // Phones: fold the long hotel list behind a summary button.
- const hotelFold=$('#hotelFold');
- if(hotelFold&&typeof matchMedia==='function'&&matchMedia('(max-width: 768px)').matches)hotelFold.open=false;
  const todayBtn=$('#todayBtn');
  if(todayBtn&&tripDayIndex()>=0){
   todayBtn.hidden=false;
