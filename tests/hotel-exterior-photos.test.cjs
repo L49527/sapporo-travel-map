@@ -95,7 +95,9 @@ test('each trip day shows tonight’s stay inside the daily itinerary',()=>{
   assert.equal(host.className,'stay-card is-continued');
   assert.match(host.innerHTML,/續住同一間，不用搬行李/);
   context.renderStayCard(4);
-  assert.match(host.innerHTML,/備選：洞爺湖乃之風渡假飯店/);
+  assert.match(host.innerHTML,/BACKUP · 備選住宿/);
+  assert.match(host.innerHTML,/洞爺湖乃之風渡假飯店/);
+  assert.match(host.innerHTML,/toya-nonokaze-exterior/);
   assert.match(host.innerHTML,/¥83,981/);
   context.renderStayCard(8);
   assert.equal(host.className,'stay-card is-none');
