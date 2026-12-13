@@ -17,9 +17,9 @@ test('forecast uses each actual destination, Celsius, metres per second, and Jap
 });
 test('destinations follow the Plan A 5-day loop',()=>{
  assert.deepEqual(w.locationsFor({day:1,plan:'A'}),['sapporo']);
- assert.deepEqual(w.locationsFor({day:2,plan:'A'}),['biei','asahikawa','furano']);
- assert.deepEqual(w.locationsFor({day:3,plan:'A'}),['furano']);
- assert.deepEqual(w.locationsFor({day:4,plan:'A'}),['shikotsu','noboribetsu','toyako']);
+ assert.deepEqual(w.locationsFor({day:2,plan:'A'}),['furano','sapporo','asahikawa']);
+ assert.deepEqual(w.locationsFor({day:3,plan:'A'}),['biei','furano']);
+ assert.deepEqual(w.locationsFor({day:4,plan:'A'}),['toyako','shikotsu','noboribetsu']);
  assert.deepEqual(w.locationsFor({day:5,plan:'A'}),['toyako','niseko','otaru']);
  assert.deepEqual(w.locationsFor({day:6,plan:'A'}),['shakotan','otaru','sapporo']);
  assert.equal(w.tripDate(0),'2027-06-11');

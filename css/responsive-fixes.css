@@ -24,7 +24,7 @@
     min-height: 44px;
     font-size: 14px;
     white-space: normal;
-    border-bottom: 1px solid #d8ddd5;
+    border-bottom: 1px solid var(--c-line);
   }
   .topnav .menu-toggle {
     display: grid;
@@ -67,7 +67,7 @@
 .day-share-url{
   width: 100%;
   min-width: 0;
-  border: 1px solid #cbd7da;
+  border: 1px solid var(--c-line);
   padding: 10px;
   font: inherit;
   background: #fff;

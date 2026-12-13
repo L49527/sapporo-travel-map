@@ -3,7 +3,7 @@ const STORE='sapporo2027_checklist_v1';
 const categories=[
 {id:'booking',icon:'✈',name:'預訂與確認',en:'Reservations',tasks:[
  ['flight','確認長榮來回航班與行李額度','已訂：6/11 桃園 10:10 → 新千歲 15:00（經濟艙基本 Basic）；6/19 新千歲 16:15 → 桃園 19:15（經典 Standard）。Basic 票價的托運行李與選位規則較嚴，確認 3 人行李額度與座位。','已訂 · 出發前複核'],
-  ['hotelSapporo1','確認 6/11–13 札幌住宿：THE GATE HOTEL 札幌 by HULIC','豪華三人房 34 m²・3 單人床・可使用貴賓廳；留意 6/8 付款與 6/10 免費取消期限。','已選定 · 出發前複核'],
+  ['hotelSapporo1','確認 6/11–13 札幌住宿：THE GATE HOTEL 札幌 by HULIC','豪華三人房 34 m²・3 單人床・可使用貴賓廳（入住 14:00 起、退房 11:00 前）；留意 6/8 付款與 6/10 免費取消期限，並詢問 6/13→6/17 跨日寄放大行李箱。','已選定 · 出發前複核'],
   ['hotelFurano','確認 6/13–15 富良野住宿：Winery Hotel and Condominium HITOHANA','高級雙床房 36 m²・2 單人床＋沙發床・不含早餐；TWD 15,940 未含稅，6/5 23:59（當地）前免費取消，之後取消收 50%。','已選定 · 出發前複核'],
  ['hotelOtaru','確認 6/16–17 小樽住宿：OMO5 Otaru by Hoshino Resorts','三人房 30 m²・3 單人床・不含早餐；TWD 5,470 未含稅，5/4 23:59（當地）前免費取消，之後取消收 50%；確認停車方式。','已選定 · 出發前複核',null,null,'A'],
  ['hotelToya','確認 6/15–16 洞爺湖住宿：洞爺湖萬世閣飯店 Lakeside Terrace','湖景高級客房（禁菸）35 m²・3 單人床・一泊二食；入住 15:00 起、退房 10:00 前；總房價 ¥83,981；記下付款與免費取消期限，並在訂單填寫抵達時間（約 16:00）。','已選定 · 出發前複核'],
@@ -27,10 +27,10 @@ const categories=[
 ]},
 {id:'transport',icon:'▥',name:'交通與租車',en:'Transport & rental',tasks:[
  ['airport','確認新千歲機場至札幌的 JR 快速 Airport 班次','核對 6/11 抵達與 6/19 回程航班銜接。','出發前 1～2 週'],
- ['jrAsahikawa','預訂 6/13 JR 特急 札幌 → 旭川車票','建議劃指定席並配合旭川取車時間。','出發前 2～4 週','https://www.jrhokkaido.co.jp/global/english/travel/furanobiei/course/3a.html'],
- ['rentA','預訂租車：6/13 旭川取車 → 6/17 札幌還車（5 天）','確認異地還車費（乗り捨て料金）、ETC 卡、HEP 高速公路周遊券、NOC 補償與 3 人行李後車廂空間。','出發前 1～3 個月','https://www.driveplaza.com/en/trip/drawari/hokkaido_expass/',null,'A'],
+ ['jrAsahikawa','（旭川取車才需要）預訂 6/13 JR 特急 札幌 → 旭川車票','札幌取車可略過這項；選旭川取車時建議劃指定席並配合取車時間。','出發前 2～4 週','https://www.jrhokkaido.co.jp/global/english/travel/furanobiei/course/3a.html'],
+ ['rentA','預訂租車：6/13 札幌（或旭川）取車 → 6/17 札幌還車（5 天）','札幌取車同店還車；旭川取車要確認異地還車費（乗り捨て料金）。另確認 ETC 卡、HEP 高速公路周遊券、NOC 補償與 3 人行李後車廂空間。','出發前 1～3 個月','https://www.driveplaza.com/en/trip/drawari/hokkaido_expass/',null,'A'],
  ['license','備妥有效台灣駕照正本＋指定日文譯本＋護照','在日本開車必帶上述三項文件，若多人輪流駕駛須全員備齊。','出發前 2～4 週','https://english.jaf.or.jp/driving-in-japan/drive-in-japan/switch-to-japanese-license'],
- ['routeA','核對約 666 km 路線、加油站與小樽停車場','特別確認 6/17 積丹回札幌還車前的滿油加油站與門市截止時間；確認 6/17 週四有營業的海膽店。','出發前 1～2 週',null,null,'A'],
+ ['routeA','核對約 730 km 路線、加油站與小樽停車場','特別確認 6/17 積丹回札幌還車前的滿油加油站與門市截止時間；確認 6/17 週四有營業的海膽店。','出發前 1～2 週',null,null,'A'],
 ]},
 {id:'packing',icon:'▤',name:'行李打包清單',en:'Packing checklist',tasks:[
  ['coat','輕薄防風外套或保暖外搭','北海道 6 月早晚、湖畔與積丹海岸偏涼風大。','出發前 3 天'],
@@ -44,7 +44,7 @@ const categories=[
 {id:'payment',icon:'¥',name:'電子設備與支付',en:'Devices & payment',tasks:[
  ['net','設定日本 eSIM／漫遊或 Wi-Fi','確認抵達後可連線，用於導航、查 JR 與即時天氣。','出發前 1 週'],
  ['battery','充電線、車充（USB-C）與行動電源','長途自駕必備車充與手機架；行動電源須隨身攜帶上機。','出發前 3 天'],
- ['wallet','信用卡、日圓現金與小額零錢','鄉間停車場、溫泉稅（入湯稅）與海產小店常只收現金。','出發前 1 週'],
+ ['wallet','信用卡、日圓現金與小額零錢','鄉間停車場、北海道／各市町村宿泊稅與溫泉入湯稅（現場另付）、海產小店常只收現金。','出發前 1 週'],
  ['transitcard','確認交通 IC 卡與可用餘額','札幌地鐵、JR 札幌—小樽可用；跨區特急需另購票。','出發前 1 週'],
  ['apps','離線地圖、翻譯 App、各飯店地址與電話','出發前下載北海道離線地圖，預防山區收訊不佳。','出發前 3 天']
 ]},

@@ -1,15 +1,15 @@
 # 札幌・北海道 2027 旅行地圖
 
-這個網站用來規劃 **2027 年 6 月 11 日至 19 日的北海道九天八夜旅行（3 位成人）**。網站提供「**方案 A：山湖海環狀路線（5 天自駕 約 666 km）**」與「**方案 B：減少自駕版（3 天自駕＋JR 銜接）**」一鍵切換比較，並收錄已選定的 6/11–6/13 札幌住宿 **THE GATE HOTEL 札幌 by HULIC**、八晚換宿總覽、互動地圖、每日餐廳／名產、天氣穿搭、旅費試算與日本免稅新制。
+這個網站用來規劃 **2027 年 6 月 11 日至 19 日的北海道九天八夜旅行（3 位成人）**。採行「**山湖海環狀路線（5 天自駕 約 730 km）**」，已訂長榮桃園⇄新千歲來回機票與全部 8 晚住宿（**THE GATE HOTEL 札幌 by HULIC** 前後 4 晚、**富良野 HITOHANA** 2 晚、**洞爺湖萬世閣** 1 晚、**OMO5 小樽** 1 晚），並整合每日行程、互動地圖、餐廳／名產、天氣穿搭、旅費試算與日本免稅新制。
 
 [開啟札幌・北海道旅行地圖](https://l49527.github.io/sapporo-travel-map/)
 
 ## 開始規劃
 
-1. 在「兩個版本，一鍵切換比較」切換 **A 山湖海環狀（5 天自駕）** 或 **B 減少自駕版（3 天自駕＋JR）**，即時切換全站行程、地圖、住宿、天氣與預算。
-2. 在「九日旅行時間軸」點選日期，查看每日行程、住宿城市、行車距離、天氣穿搭、餐廳公休提示與地方特產。
-3. 在「八晚住宿配置與札幌飯店」檢視 8 晚分區換宿進度（6/11–13 已選定 THE GATE HOTEL 札幌）與 6/17–19 後段 12 間札幌三人房候選。
-4. 按「分享這一天」。開啟分享連結時，網址包含版本、日期及回程航班設定。
+1. 在「九日旅行時間軸」點選日期或上方八晚住宿條，查看每日時間表、住宿資訊、行車距離、天氣穿搭、餐廳公休提示與地方特產。
+2. 在「當日路線總覽地圖」與「北海道旅程地圖」查看路線順序、當日景點、餐廳、購物點與今晚住宿位置。
+3. 在「旅費預算試算」核對已訂機票、8 晚實付房價與租車／餐飲分攤，並於「行前準備清單」追蹤待辦事項。
+4. 按「分享這一天」。開啟分享連結時，網址包含日期及回程航班設定。
 
 ## 網站功能
 
@@ -57,6 +57,201 @@ python3 -m http.server 8000
 - [歷史維護紀錄](docs/archive/)
 
 ## 修改紀錄
+
+### 2026-12-13（五十）｜6/15 洞爺湖加入洞爺站旁超市
+
+- **`js/ui-polish.js`**：溫泉街內沒有超市，加入最近的「Aマート とうや湖店」（洞爺湖町旭町30-3，車程約 10–12 分，10:00–19:00）。依使用者要求列為 10 分車程上限的唯一例外（`farException`）。
+- `sw.js` 快取 `v116`。
+
+### 2026-12-13（四十九）｜新增「超市・便利商店」分頁、Alpen 點位、修正兩個捲動
+
+- **「超市・便利商店」分頁（`index.html`、`js/ui-polish.js`、`css/ui-polish.css`）**：當日探索新增第 3 個分頁。每晚住宿旁的超市／超商都列出地址、營業時間、步行或車程分鐘數與地圖定位。範圍：城市步行 20 分內、自駕地區車程 10 分內。住宿：THE GATE HOTEL 札幌、HITOHANA、洞爺湖萬世閣、OMO5 小樽；另列 6/15 由仁 PA 沿途補給。
+- **美食只留餐廳（`js/food-guide.js`）**：Seicomart 富良野／洞爺湖、HITOHANA 房內早餐、PA 輕食移出早餐。6/15 改列新富良野王子飯店自助早餐、炭焼処 きたぐに、Hotel Munin Furano（非住客可否用餐需出發前確認）；6/16 加入サイロ展望台。
+- **Alpen 點位（`js/ui-polish.js` 購物分頁）**：旭川永山（旭川取車才順路）、千歲（6/15）、小樽（6/16）、宮の沢（6/17）、光星與札幌月寒旗艦店（6/18）。富良野、美瑛、洞爺、二世谷、積丹沒有門市。
+- **捲動修正**：點「收起精選」會回到餐期分頁（特產回到特產標題）；點「← 前一天／下一天 →」會回到 `#days`。
+- **修正「購物・百貨與特產」永遠顯示 6/11 清單（`js/app.js`）**：`state` 是頂層 `const`，`window.state` 讀不到，導致每日購物清單不跟著換日。現在公開為 `window.state`，購物與超市清單都會跟著選定日期更新。
+- `sw.js` 快取 `v115`；新增 `tests/grocery-alpen-scroll-20261213.test.cjs`。
+
+### 2026-12-13（四十八）｜新增「2027 年 6 月・北海道支付優惠」
+
+- **新區塊 `#payment-2027`（`index.html`、`css/payment.css`、`js/ui-polish.js`）**：導覽列加「支付優惠」。分三個分頁：信用卡與商店券、行動支付 PayPay、刷卡策略與追蹤。參考 `kyushu-travel-map` 的支付頁內容架構，視覺沿用 Backroads 森林綠、赤陶色與米白底。
+- **狀態分三級**：確定適用（期間涵蓋 6/11–6/19）、6 月未涵蓋、尚未公告。行動支付 2027 年 4–6 月方案尚未公告，表格只列 2026 Q4 參考值。
+- `sw.js` 快取 `v114`；新增 `tests/payment-2027-20261213.test.cjs`。
+
+### 2026-12-13（四十七）｜補上「仙堂庵 (Sendoan)」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/sendoanToyako.webp`、`js/food-guide.js`）**：將使用者提供的「仙堂庵」帆立貝料理照片轉存為 WebP，並綁定至 `toyaSendoan`（`USER_RESTAURANT_PHOTOS.toyaSendoan`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r33`、`sw.js` 快取升至 `v113`。
+
+### 2026-12-13（四十六）｜補上「望羊蹄 (Boyotei)」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/boyoteiToyako.webp`、`js/food-guide.js`）**：將使用者提供的「望羊蹄」漢堡排照片轉存為 WebP，並綁定至 `toyaBoyotei`（`USER_RESTAURANT_PHOTOS.toyaBoyotei`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r32`、`sw.js` 快取升至 `v112`。
+
+### 2026-12-13（四十五）｜補上「ジンギスカン まさじん (MASAJIN)」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/masajinFurano.webp`、`js/food-guide.js`）**：將使用者提供的「ジンギスカン まさじん」成吉思汗烤羊肉照片轉存為 WebP，並綁定至 `furanoMasajin`（`USER_RESTAURANT_PHOTOS.furanoMasajin`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r31`、`sw.js` 快取升至 `v111`。
+
+### 2026-12-13（四十四）｜補上「居酒屋キッチン 鈴喜福太朗」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/suzukifukutaroFurano.webp`、`js/food-guide.js`）**：將使用者提供的「居酒屋キッチン 鈴喜福太朗」壽司與拼盤照片轉存為 WebP，並綁定至 `furanoSuzukifukutaro`（`USER_RESTAURANT_PHOTOS.furanoSuzukifukutaro`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r30`、`sw.js` 快取升至 `v110`。
+
+### 2026-12-13（四十三）｜補上「千成 (Sennari)」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/sennariFurano.webp`、`js/food-guide.js`）**：將使用者提供的「千成 (Sennari)」照片轉存為 WebP，並綁定至 `furanoSennari`（`USER_RESTAURANT_PHOTOS.furanoSennari`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r29`、`sw.js` 快取升至 `v109`。
+
+### 2026-12-13（四十二）｜補上「炉ばた (Robata)」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/robataFurano.webp`、`js/food-guide.js`）**：將使用者提供的「炉ばた (Robata)」爐端燒照片轉存為 WebP，並綁定至 `furanoRobata`（`USER_RESTAURANT_PHOTOS.furanoRobata`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r28`、`sw.js` 快取升至 `v108`。
+
+### 2026-12-13（四十一）｜補上「焼肉 まんぐう (Mangoo)」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/yakinikuMangooFurano.webp`、`js/food-guide.js`）**：將使用者提供的「焼肉 まんぐう (Mangoo)」和牛燒肉照片轉存為 WebP，並綁定至 `furanoMangoo`（`USER_RESTAURANT_PHOTOS.furanoMangoo`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r27`、`sw.js` 快取升至 `v107`。
+
+### 2026-12-13（四十）｜移除「7-ELEVEN 富良野北の峰店」並改列「キッチン EVELSA」
+- **早餐調整（`js/food-guide.js`）**：依使用者指示刪除 `bf7`（`7-ELEVEN 富良野北の峰店`），改補富良野市區 `07:30` 開門的 `bf10`（`キッチン EVELSA（Concierge Furano 早餐）`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：更新 `food-guide.js` 版本至 `20261213r26`、`sw.js` 快取升至 `v106`。
+
+### 2026-12-13（三十九）｜清理已閉店／休業之富良野餐廳
+- **移除 4 間已閉店／休業店家（`js/dining-catalog.js`、`js/food-guide.js`）**：經查核後刪除 `furanoTubas`（`農場廚房 Tuba's`，2019/7 閉店）、`furanoYamadori`（`炭焼倶楽部 やまどり`，閉店）、`furanoKobayashi`（`法式餐廳 小林先生的店`，閉店）、`furanoNord`（`Restaurant Nord`，一時休業中），並移除 `tubasFarmKitchenFurano.webp` 與 `nordFurano.webp`。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：更新 `dining-catalog.js` 至 `20261213r5`、`food-guide.js` 至 `20261213r25`、`sw.js` 快取升至 `v105`。
+
+### 2026-12-13（三十八）｜移除已歇業富良野早餐佔位並改列「RONIN Coffee」
+- **早餐調整（`js/food-guide.js`）**：移除 `bf3`（`富良野市區麵包店・咖啡輕食（北之峰／站前）`），改補北之峰町實際早開的 `bf9`（`RONIN Coffee（富良野北之峰）`，07:00–14:00 營業）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：更新 `food-guide.js` 版本至 `20261213r24`、`sw.js` 快取升至 `v104`。
+
+### 2026-12-13（三十七）｜將「フラノマルシェ」移出早餐並補上購物卡片實拍照片
+- **早餐調整（`js/food-guide.js`）**：移除誤放於早餐的 `bf2`（`フラノマルシェ 晨間採買／麵包輕食`，10:00 才營業），改補 6/14 順路的 `bf8`（`美瑛選果・美瑛町店（晨間麵包輕食）`，09:00 開門）。
+- **購物卡片實拍（`assets/photos/specialties/furanoMarche.webp`、`js/ui-polish.js`）**：將使用者提供的「フラノマルシェ」照片轉存為 WebP，並綁定至「購物・百貨與特產」分頁中的 `Furano Marche（富良野マルシェ）` 購物卡片。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 至 `20261213r23`、`ui-polish.js` 至 `20261213r4`、`sw.js` 快取升至 `v103`。
+
+### 2026-12-13（三十六）｜移除「HITOHANA 飯店早餐」
+- **早餐清單（`js/food-guide.js`）**：依使用者指示刪除 `bf1`（`HITOHANA 飯店早餐（入住加購）`），並於 6/14（`Day 3`）補上北之峰町住宿旁的 `bf7`（`7-ELEVEN 富良野北の峰店（咖啡・三明治輕食）`）維持每日至少三間早餐候選。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：更新 `food-guide.js` 版本至 `20261213r22`、`sw.js` 快取升至 `v102`。
+
+### 2026-12-13（三十五）｜補上「珈琲 森の時計（森之時計）」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/moriNoTokeiFurano.webp`、`js/food-guide.js`）**：將使用者提供的「珈琲 森の時計」手磨咖啡照片轉存為 WebP，並綁定至 `furanoMorinotokei`（`USER_RESTAURANT_PHOTOS.furanoMorinotokei`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r21`、`sw.js` 快取升至 `v101`。
+
+### 2026-12-13（三十四）｜補上「Restaurant Nord」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/nordFurano.webp`、`js/food-guide.js`）**：將使用者提供的「Restaurant Nord」洋食料理照片轉存為 WebP，並綁定至 `furanoNord`（`USER_RESTAURANT_PHOTOS.furanoNord`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r20`、`sw.js` 快取升至 `v100`。
+
+### 2026-12-13（三十三）｜補上「富良野ラーメン 彩玄」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/saigenRamenFurano.webp`、`js/food-guide.js`）**：將使用者提供的「富良野ラーメン 彩玄」拉麵照片轉存為 WebP，並綁定至 `furanoSaigen`（`USER_RESTAURANT_PHOTOS.furanoSaigen`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r19`、`sw.js` 快取升至 `v99`。
+
+### 2026-12-13（三十二）｜補上「農場廚房 Tuba's」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/tubasFarmKitchenFurano.webp`、`js/food-guide.js`）**：將使用者提供的「農場廚房 Tuba's」鐵鍋洋食料理照片轉存為 WebP，並綁定至 `furanoTubas`（`USER_RESTAURANT_PHOTOS.furanoTubas`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r18`、`sw.js` 快取升至 `v98`。
+
+### 2026-12-13（三十一）｜移除「キッチン ココフラ (KITCHEN COCO-FURA)」
+- **美食清單（`js/dining-catalog.js`）**：依使用者指示刪除 `furanoCocofura`（`キッチン ココフラ`）及其於 `2A`、`3A` 午晚餐清單中的項目。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：更新 `dining-catalog.js` 版本至 `20261213r4`、`sw.js` 快取升至 `v97`。
+
+### 2026-12-13（三十）｜補上「てっぱん・お好み焼 まさ屋 (MASA屋)」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/masayaOkonomiyakiFurano.webp`、`js/food-guide.js`）**：將使用者提供的「てっぱん・お好み焼 まさ屋 (MASA屋)」御好燒照片轉存為 WebP，並綁定至 `furanoMasaya`（`USER_RESTAURANT_PHOTOS.furanoMasaya`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r17`、`sw.js` 快取升至 `v96`。
+
+### 2026-12-13（二十九）｜補上「ふらのワインハウス（富良野葡萄酒屋）」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/furanoWineHouse.webp`、`js/food-guide.js`）**：將使用者提供的「ふらのワインハウス（富良野葡萄酒屋）」橡木桶與富良野葡萄酒照片轉存為 WebP，並綁定至 `furanoWinehouse`（`USER_RESTAURANT_PHOTOS.furanoWinehouse`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r16`、`sw.js` 快取升至 `v95`。
+
+### 2026-12-13（二十八）｜補上「富良野起司工房 ピッツァ工房」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/furanoCheesePizza.webp`、`js/food-guide.js`）**：將使用者提供的「富良野起司工房 ピッツァ工房」窯烤披薩照片轉存為 WebP，並綁定至 `furanoPizza`（`USER_RESTAURANT_PHOTOS.furanoPizza`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r15`、`sw.js` 快取升至 `v94`。
+
+### 2026-12-13（二十七）｜補上「カンパーナ六花亭」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/campanaRokkateiFurano.webp`、`js/food-guide.js`）**：將使用者提供的「カンパーナ六花亭」雪こん起司霜淇淋與甜點照片轉存為 WebP，並綁定至 `furanoCampana`（`USER_RESTAURANT_PHOTOS.furanoCampana`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r14`、`sw.js` 快取升至 `v93`。
+
+### 2026-12-13（二十六）｜補上「市場食堂」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/ichibaShokudoFurano.webp`、`js/food-guide.js`）**：將使用者提供的「市場食堂」海鮮丼定食照片轉存為 WebP，並綁定至 `furanoIchiba`（`USER_RESTAURANT_PHOTOS.furanoIchiba`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r13`、`sw.js` 快取升至 `v92`。
+
+### 2026-12-13（二十五）｜補上「回転寿司 トピカル (Topical)」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/topicalSushiFurano.webp`、`js/food-guide.js`）**：將使用者提供的「回転寿司 トピカル (Topical)」壽司照片轉存為 WebP，並綁定至 `furanoTopical`（`USER_RESTAURANT_PHOTOS.furanoTopical`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r12`、`sw.js` 快取升至 `v91`。
+
+### 2026-12-13（二十四）｜補上「富川製麵所 日の出店」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/tomikawaHinodeFurano.webp`、`js/food-guide.js`）**：將使用者提供的「富川製麵所 日の出店」拉麵照片轉存為 WebP，並綁定至 `furanoTomikawa`（`USER_RESTAURANT_PHOTOS.furanoTomikawa`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r11`、`sw.js` 快取升至 `v90`。
+
+### 2026-12-13（二十三）｜補上「ジャクソンビル moyuk SAPPORO 店」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/jacksonvilleMoyukSapporo.webp`、`js/food-guide.js`）**：將使用者提供的「ジャクソンビル moyuk SAPPORO 店」漢堡照片轉存為 WebP，並綁定至 `cityJacksonville`（`USER_RESTAURANT_PHOTOS.cityJacksonville`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r10`、`sw.js` 快取升至 `v89`。
+
+### 2026-12-13（二十二）｜補上「円山教授。」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/maruyamaKyojuCurry.webp`、`js/food-guide.js`）**：將使用者提供的「円山教授。」濃厚蝦高湯咖哩照片轉存為 WebP，並綁定至 `cityMaruyamaKyoju`（`USER_RESTAURANT_PHOTOS.cityMaruyamaKyoju`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r9`、`sw.js` 快取升至 `v88`。
+
+### 2026-12-13（二十一）｜補上「室蘭やきとり 鳥辰 狸小路店」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/toritatsuTanukikoji.webp`、`js/food-guide.js`）**：將使用者提供的「室蘭やきとり 鳥辰 狸小路店」燒鳥料理照片轉存為 WebP，並綁定至 `cityToritatsu`（`USER_RESTAURANT_PHOTOS.cityToritatsu`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r8`、`sw.js` 快取升至 `v87`。
+
+### 2026-12-13（二十）｜補上「鉄板ハンバーグ よしだや」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/yoshidayaTeppanHamburg.webp`、`js/food-guide.js`）**：將使用者提供的「鉄板ハンバーグ よしだや」漢堡排照片轉存為 WebP，並綁定至 `cityYoshidaya`（`USER_RESTAURANT_PHOTOS.cityYoshidaya`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r7`、`sw.js` 快取升至 `v86`。
+
+### 2026-12-13（十九）｜補上「カキ小屋 ルンゴカーニバル」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/lungoCarnivalTanukikoji.webp`、`js/food-guide.js`）**：將使用者提供的「カキ小屋 ルンゴカーニバル」生牡蠣照片轉存為 WebP，並綁定至 `cityLungo`（`USER_RESTAURANT_PHOTOS.cityLungo`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r6`、`sw.js` 快取升至 `v85`。
+
+### 2026-12-13（十八）｜補上「パフェ、珈琲、酒、佐藤 本店」實拍照片
+- **餐廳實拍（`assets/photos/restaurants/parfaitSatoHonten.webp`、`js/food-guide.js`）**：將使用者提供的「パフェ、珈琲、酒、佐藤 本店」芭菲照片轉存為 WebP，並綁定至 `citySato`（`USER_RESTAURANT_PHOTOS.citySato`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r5`、`sw.js` 快取升至 `v84`。
+
+### 2026-12-13（十七）｜整體行程健檢補強與跨模組資料同步
+- **每日行程與實務動線（`js/app.js`）**：
+  - **6/12**：補充北海道神宮→`円山教授。` 搭計程車 5 分鐘直達，搶 11:00 第一輪入座。
+  - **6/13**：主時間軸收斂為札幌站北口／東側取車（避開週日索朗祭交管，旭川取車移至備註）；提醒向 THE GATE HOTEL 確認跨日寄放 1–2 件大行李箱，並於 18:00 打烊前至 Furano Marche 買隔日早餐。
+  - **6/15**：補齊洞爺湖溫泉街午餐與萬世閣一泊二食晚餐時段（銜接 20:45 煙火），備選建議優先單停登別地獄谷。
+  - **6/16**：加入零繞路「筒倉展望台」短停；小樽拆為 `15:30–18:00` 先逛堺町通（18:00 前打烊）與 `18:00–20:30` 晚餐＋19:15 日落藍調運河夜景。
+  - **6/17**：提前 08:00 出發搶週四營業海膽名店，回札幌先至飯店卸行李與旅伴再單人還車。
+  - **6/19**：對齊 THE GATE HOTEL 官方 `11:00` 退房時間，並補上新千歲國內線 2F/3F 先採買用餐 → `13:15` 開櫃前後至國際線 3F 先做海關退稅確認再托運。
+  - 移除 HITOHANA、OMO5、萬世閣飯店介紹過時的「非飯店實景」文字；預算每人 JR／地鐵預設由 NT$2,600 下修為 NT$1,200。
+- **美食與伴手禮補齊（`js/dining-catalog.js`、`js/food-guide.js`、`js/ui-polish.js`）**：
+  - 6/15 補入洞爺湖午餐（`望羊蹄`、`仙堂庵`）並移除 `zoneMap['4A']` 誤混入的札幌站區域，新增洞爺湖名菓 `わかさいも` 與 `Lake Hill Farm`。
+  - 6/16 補入高橋牧場午餐 `PRATIVO` 與 `MANDRIANO` 及牛奶工房伴手禮，小樽週三公休店退至展開清單後段；6/17 週四有營業的 `食堂 鱗晃` 移至積丹第 2 名。
+  - 6/13 富田農場伴手禮 `gx-furano` 與 `カンパーナ六花亭` 補齊至 3 項以上；校正 `Furano Marche`（18:00 打烊）、`千成`（17:00 起）與 `炉ばた`（週日休）營業資訊。
+- **快取與測試（`index.html`、`sw.js`、`tests/`）**：`sw.js` 快取升至 `v83`；`tests/gifts-daily-coverage-20261104.test.cjs` 的 `dayPlanZones` 對齊實際 `zoneMap`。
+
+### 2026-12-13（十六）｜新增 23 間札幌／富良野餐廳＋修正外宿早餐／晚餐位置錯置與分頁顯示錯誤
+- **新增 23 間餐廳（`js/dining-catalog.js`）**：
+  - 來自 3 支 IG Reels 的札幌 4 間：`カキ小屋 ルンゴカーニバル`（狸小路）、`パフェ、珈琲、酒、佐藤 本店`（大通夜芭菲）、`ジャクソンビル moyuk SAPPORO 店`、`室蘭やきとり 鳥辰 狸小路店`，排入 6/11、6/12、6/17 晚與 6/18。
+  - 來自娜塔蝦與 Savor Japan 文章的富良野 19 間：`焼肉 まんぐう`、`回転寿司 トピカル`、`富川製麵所 日の出店`、`炉ばた`、`富良野起司工房 ピッツァ工房`、`市場食堂`、`カンパーナ六花亭`、`珈琲 森の時計`、`まさじん`、`炭焼倶楽部 やまどり`、`鈴喜福太朗`、`農場廚房 Tuba's`、`ふらのワインハウス`、`富良野ラーメン 彩玄`、`Restaurant Nord`、`法式餐廳 小林先生的店`、`千成`、`まさ屋`、`KITCHEN COCO-FURA`，排入 6/13、6/14。
+- **修正外宿城市錯置（`js/food-guide.js`、`js/dining-catalog.js`）**：
+  - 6/14–6/15 富良野、6/16 洞爺湖、6/17 小樽改顯示各城市當地早餐候選（`bf1`–`bf6`、`bt1`–`bt3`、`bo1`–`bo3`），不再顯示札幌早餐。
+  - 移除 6/14 誤排的支笏湖餐廳，並移除 6/15 洞爺湖晚餐誤排的札幌薄野餐廳（改為洞爺湖萬世閣一泊二食與溫泉街 `望羊蹄`、`仙堂庵`）。
+- **修正早午晚分頁錯亂（`js/food-guide.js`、`js/ui-polish.js`）**：`draw()` 依目前選中分頁隱藏非作用中的餐期區塊，修正切到「晚餐」卻仍顯示「早餐」卡片的問題。
+- **快取與測試（`index.html`、`sw.js`、`tests/`）**：更新資源版本並升級 `sw.js` 快取至 `v82`；`tabelog-links.test.cjs` 允許新加入店家使用內建食べログ搜尋連結。
+
+### 2026-12-13（十五）｜補上「神宮の梅」實拍照片
+- **伴手禮實拍（`assets/photos/specialties/神宮の梅.webp`、`js/food-guide.js`）**：將使用者提供的北海道神宮限定梅酒「神宮の梅」照片轉存為 WebP，並綁定至 `s14`（`USER_SPECIALTY_PHOTOS`）。
+- **快取與測試（`index.html`、`sw.js`、`tests/ui-polish-20261211.test.cjs`）**：將照片加入 `PHOTO_PRECACHE`，更新 `food-guide.js` 版本至 `20261213r2`、`sw.js` 快取升至 `v81`。
+
+### 2026-12-13（十四）｜6/13–6/16 行程改版
+- **6/13 札幌取車・富田農場・HITOHANA**：主案在札幌取車，直接開往富田農場（133 km，約 2 小時 15 分），6/17 同店還車，不用付異地還車費。原本的「JR 到旭川取車」保留為方式二（57 km，約 1 小時 10 分，要付異地還車費）。
+- **6/14 美瑛・四季彩之丘・青池・白鬚瀑布**：從富良野來回（84 km）。起司／葡萄酒工房與森林精靈露台改為「順路備選」。
+- **6/15 富良野南下・洞爺湖萬世閣**：直接南下（215 km，約 3 小時 30 分）。支笏湖、登別地獄谷改為順路備選（都去約 286 km）。當日主圖改用洞爺湖煙火照片。
+- **6/16 洞爺湖・二世谷高橋牧場・小樽**：主行程是高橋牧場午餐後到 OMO5 小樽（123 km）。天鵝船、有珠山纜車改為順路備選。
+- **同步更新**：路線摘要、地圖點位與連線、當日地圖景點、美食與購物區域、天氣地點、行前清單（JR 旭川車票標為「旭川取車才需要」）。總里程改為約 730 km（旭川取車約 650 km）。
+- 車程用 OSRM 路線估算，再加約兩成日本實際車速的餘裕；出發前請用 Google Maps 再確認。
+- 版本：改到的 JS `?v=20261213r1`，`sw.js` 快取 `v80`；`npm test` 132 項通過。
+
+### 2026-12-13（十三）｜住宿照片、備選與地圖位置
+- **THE GATE HOTEL 札幌**：原「外觀」其實是大廳。換成 Booking.com 的大樓外觀，並加入豪華三人房、大浴場，共 3 張輪播。
+- **洞爺湖乃之風（備選）**：原本收在住宿卡最下方的摺疊列，不容易看到。改成主住宿連結下方一直顯示的小卡，有實景外觀照、重點摘要、Google Maps 與 Booking 連結；細節仍可展開。乃之風也換成實景照片（外觀、湖景客房、露天浴池）。
+- **北海道旅程地圖**：從獨立的深色區塊移到「山湖海環狀路線」區塊內，路線說明和地圖放在一起。
+- **當日地圖**：從當日探索區塊最下方，移到時間軸上方，改名「當日路線總覽地圖」。點日期後先看到當天路線，再看細節。
+- 合併到樣式第四階段：新加的備選小卡、地圖標題改用 `--c-*` token；備選小標 11→12px（含中文）。`sw.js` 快取 `v79`。
+
+### 2026-12-13（十三）｜樣式整理第四階段：統一顏色、字級、圓角
+- **語意色 token（7 個）**：在 `css/ui-polish.css` 的 `:root` 新增 `--c-text`（主文字 `#183630`）、`--c-text-2`（次文字 `#485850`）、`--c-text-3`（說明文字 `#5a6762`）、`--c-line`（分隔線 `#d8dfd9`）、`--c-surface`（淺底 `#f6f4ee`）、`--c-tint`（小區塊底 `#eeede6`）、`--c-card`（卡片 `#fff`）。全部沿用既有 Backroads 色，沒有新色相。
+- **灰色／灰綠合併（229 處）**：淺底上的文字色、淺色背景、淺色邊框，依明度歸到上面 7 個 token。深色區塊與照片上的文字、半透明色、陰影、漸層、暖棕色不動。全站色碼從 405 種降到 215 種。舊變數 `--ink`、`--muted`、`--line`、`--paper`、`--warm`、`--grey` 改指向新 token。
+- **一種分隔線色**：所有淺色邊框（含原本暖色 `#d7d0c2`）統一為 `--c-line`。
+- **字級階梯**：11（大寫字距小標）、12、13、14、15、17、22，標題維持 `clamp()`。半號字（12.5、13.5、14.5）往上取整；16→17、18／19→17、20／21／23→22。Logo、封面、輸入框字級不動（輸入框保留 16px，避免 iOS 放大）。
+- **圓角只剩三種**：`0`（方卡）、`4px`、`999px`（膠囊），另保留圓點用的 `50%`。
+- **檢查**：文字對比在淺底皆 ≥ 4.5:1（說明文字在 `--c-tint` 上 5.0:1），沒有新增小於 12px 的文字或小於 44px 的觸控目標；375px 無橫向捲動，無 console error。
+- 版本：改到的 CSS `?v=20261213p4`，`npm test` 132 項通過。
 
 ### 2026-12-13（十二）｜樣式整理第三階段（畫面不變）
 - **移除多餘的 `!important`（227 個）**：在瀏覽器逐條把 `!important` 拿掉，比對該規則套用元素的 computed 值。只拿掉不影響結果的。同一規則內簡寫重疊（例如 `border:0!important` 與 `border-bottom`）、`[hidden]`、`.sr-only`、`:hover` 類規則一律保留。全站從約 433 個降到 204 個。

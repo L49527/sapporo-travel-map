@@ -18,9 +18,9 @@ const HOURS=val('const SHOP_HOURS=');
 const dayPlanZones={
  '0':['station','susukino','odori'],
  '1A':['station','maruyama','odori','nijo','susukino'],
- '2A':['asahikawa','biei','furano'],
- '3A':['tomita','furano'],
- '4A':['shikotsu','noboribetsu','toyako','station'],
+ '2A':['tomita','furano','asahikawa'],
+ '3A':['biei','furano','tomita'],
+ '4A':['toyako','noboribetsu','shikotsu'],
  '5A':['toyako','niseko','otaru','sakaimachi','yoichi'],
  '6A':['otaru','sakaimachi','yoichi','shakotan','station','susukino'],
  '7':['station','odori','nijo','susukino'],

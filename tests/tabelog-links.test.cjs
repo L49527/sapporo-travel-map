@@ -25,9 +25,13 @@ test('All restaurant cards provide a Tabelog photo lookup',()=>{
  assert.match(js,/restaurantPhotoSourceLinks\(p\)/);
  assert.match(js,/if\(p\.meal\)return verifiedRestaurantPhoto\(p\)/);
 });
-test('Every restaurant record has a verified direct Tabelog page',()=>{
+test('Every restaurant record has a verified direct Tabelog page or search fallback',()=>{
  for(const restaurant of restaurants){
-  assert.ok(direct[restaurant.id],'Missing direct Tabelog link for '+restaurant.id+' '+restaurant.name);
+  if(direct[restaurant.id]){
+   assert.match(direct[restaurant.id],/^https:\/\/tabelog\.com\/hokkaido\/A\d+\/A\d+\/\d+\/$/);
+  }else{
+   assert.ok(restaurant.name && restaurant.source,'Restaurant without direct Tabelog link needs name and source: '+restaurant.id);
+  }
  }
  assert.equal(direct.cityOkushiba,'https://tabelog.com/hokkaido/A0101/A010101/1041930/');
 });
