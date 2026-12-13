@@ -14,7 +14,7 @@ test('HITOHANA is booked for 6/13–15 and counted in budget',()=>{
  assert.match(app,/name:"Winery Hotel and Condominium HITOHANA"/);
  assert.match(html,/id="roomBooked2"[^>]*value="15940"/);
  assert.match(app,/'roomBooked2'/);
- assert.match(app,/booked\+3\*value\('roomTriple'\)/);
+ assert.match(app,/value\('roomBooked4'\)\+value\('roomBooked5'\)/);
  assert.match(app,/富良野 HITOHANA 2 晚分攤/);
 });
 
