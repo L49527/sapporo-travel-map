@@ -6,14 +6,17 @@ const PHOTOS={"bluepond":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/
 const dates=['6/11 五','6/12 六','6/13 日','6/14 一','6/15 二','6/16 三','6/17 四','6/18 五','6/19 六'];
 const STAY_SCHEDULES={
  A:[
-  {dates:'6/11–6/13',nights:'2 晚',city:'札幌',hotel:'THE GATE HOTEL 札幌 by HULIC',selected:true,tip:'NT$22,896（已計入預算）・豪華三人房 34 m²・3 單人床・含貴賓廳（6/10 前免費取消）'},
-  {dates:'6/13–6/15',nights:'2 晚',city:'富良野',hotel:'Winery Hotel and Condominium HITOHANA',selected:true,tip:'NT$15,940（已計入預算・未含稅）・高級雙床房 36 m²・2 單人床＋沙發床・不含早餐（6/5 前免費取消）'},
-  {dates:'6/15–6/16',nights:'1 晚',city:'洞爺湖',hotel:'洞爺湖萬世閣飯店 Lakeside Terrace',selected:true,tip:'湖景高級客房（禁菸）35 m²・3 單人床・一泊二食；入住 15:00 起、退房 10:00 前；房價待補，暫以預算估算'},
-  {dates:'6/16–6/17',nights:'1 晚',city:'小樽',hotel:'OMO5 Otaru by Hoshino Resorts',selected:true,tip:'NT$5,470（已計入預算・未含稅）・三人房 30 m²・3 單人床・不含早餐（5/4 前免費取消）；停車請向飯店確認'},
-  {dates:'6/17–6/19',nights:'2 晚',city:'札幌',hotel:'札幌站或大通周邊（可續訂或參考下方 12 間）',selected:false,tip:'6/17 還車後免再開車，方便 6/18 完整購物與 6/19 搭 JR 去機場'}
+  {dates:'6/11–6/13',nights:'2 晚',city:'札幌',hotel:'THE GATE HOTEL 札幌 by HULIC',selected:true,tip:'NT$22,896（¥111,504，已計入預算）・豪華三人房 34 m²・3 單人床・含貴賓廳（6/10 前免費取消）'},
+  {dates:'6/13–6/15',nights:'2 晚',city:'富良野',hotel:'Winery Hotel and Condominium HITOHANA',selected:true,tip:'NT$15,940（¥77,627，已計入預算・未含稅）・高級雙床房 36 m²・2 單人床＋沙發床・不含早餐（6/5 前免費取消）'},
+  {dates:'6/15–6/16',nights:'1 晚',city:'洞爺湖',hotel:'洞爺湖萬世閣飯店 Lakeside Terrace',selected:true,tip:'約 NT$17,245（¥83,981，已計入預算）・湖景高級客房（禁菸）35 m²・3 單人床・一泊二食；入住 15:00 起、退房 10:00 前'},
+  {dates:'6/16–6/17',nights:'1 晚',city:'小樽',hotel:'OMO5 Otaru by Hoshino Resorts',selected:true,tip:'NT$5,470（¥26,641，已計入預算・未含稅）・三人房 30 m²・3 單人床・不含早餐（5/4 前免費取消）；停車請向飯店確認'},
+  {dates:'6/17–6/19',nights:'2 晚',city:'札幌',hotel:'THE GATE HOTEL 札幌 by HULIC',selected:true,tip:'約 NT$18,316（¥89,201，已計入預算）・再住同一間；6/17 還車後入住，6/18 購物戰利品直接提回房，6/19 走地下道搭 JR 去機場'}
  ]
 };
 
+// Booked flights (EVA Air): 6/11 TPE 10:10 → CTS 15:00; 6/19 CTS 16:15 → TPE 19:15.
+const BOOKED_FLIGHT_TIME='16:15';
+const BOOKED_FLIGHT_FLAG='sapporo2027_flight_booked_v1';
 const FLIGHT_OPTIONS={
  early:{label:'早班｜11:00 前',title:'早班機返台',desc:'提前準備行李與伴手禮，直接前往機場。'},
  noon:{label:'中午｜11:00–13:59',title:'中午班機返台',desc:'退房後前往機場。先辦出境相關手續，有餘裕再用餐。'},
@@ -45,32 +48,33 @@ function departureDay(preset,time){
  }
  const stops=[];
  if(flight==='late'){
-  stops.push(['上午視時間安排','札幌站周邊購物','若已先退房，可依飯店規定寄放行李。請在取行李的建議時間前結束購物。']);
+  stops.push(['上午視時間安排','整理退稅行李・札幌站周邊短暫購物','6/19 不排外圍景點；先核對免稅收據並將免稅品集中裝箱（利於海關抽檢），有餘裕再於札幌站周邊補買。']);
  }
  stops.push(
-  [beforeFlight(checkoutOffset,'起飛前 4 小時 30 分'),'退房、取行李','依飯店的退房期限先辦理，並預留前往車站的時間。'],
-  [beforeFlight(transferOffset,'起飛前 4 小時'),'離開札幌、前往新千歲機場','以 60 分鐘估算 JR 與航廈移動。請選擇能配合抵達目標的實際班次。'],
-  [beforeFlight(airportOffset,'起飛前至少 3 小時'),'抵達國際線航廈','依航空公司時間報到。若有免稅品，先依海關指示完成確認，再交付托運行李。'],
-  ['起飛前','安檢、出境及登機','確認航空公司報到與登機截止時間，並預留退稅或安檢排隊的時間。']
+  [beforeFlight(checkoutOffset,'起飛前 4 小時 30 分'),'退房、取行李','2026/11 新制退稅查驗建議多預留 30–60 分鐘；有退稅者建議約 10:30–10:45 完成退房準備出發。'],
+  [beforeFlight(transferOffset,'起飛前 4 小時'),'離開札幌、前往新千歲機場','以 60 分鐘估算 JR 與航廈移動；有退稅者建議提前至約 11:00–11:15 搭 JR，避開週六午後海關排隊。'],
+  [beforeFlight(airportOffset,'起飛前至少 3 小時'),'抵達國際線航廈','有退稅者建議 12:15–12:45 抵達；托運前務必先依海關指示完成免稅確認（抽檢須出示商品），再交付托運行李。'],
+  ['起飛前','安檢、出境及登機','確認航空公司報到與登機截止時間，並預留退稅查驗與安檢排隊時間。']
  );
- let note='以上採日本時間，預留起飛前 3 小時抵達航廈。請核對實際交通班次、航空公司報到時間及機場開放時間，必要時提早出發。';
+ let note='以上採日本時間，基本以起飛前 3 小時抵機場倒推；因 2026/11 起採機場海關確認退稅新制，建議再提早 30–60 分鐘抵達（長榮 16:15 班機約 11:00–11:15 搭 JR）。';
  if(flight==='early')note+=' 若清晨 JR 無法銜接，請先確認可預約的接駁車，或考慮前一晚住機場附近。';
  return {
   title:option.title, flight, flightTime:minutes===null?'':time,
-  desc:minutes===null?option.desc:time+' 起飛（日本時間）。'+option.desc,
+  desc:minutes===null?option.desc:time===BOOKED_FLIGHT_TIME?'長榮航空 16:15 新千歲起飛 → 19:15 桃園（已訂，經典 Standard）。'+option.desc:time+' 起飛（日本時間）。'+option.desc,
   image:'city',transport:'JR',stay:'—（返台）',geo:'新千歳空港',stops,note
  };
 }
 
 const arrivalDay={
  title:'抵達札幌・YOSAKOI 索朗祭',
- desc:'從新千歲進市區入住 THE GATE HOTEL 札幌 by HULIC，晚上直接散步感受索朗祭熱鬧氛圍。',
+ desc:'搭長榮 10:10 桃園起飛、15:00 抵達新千歲，搭 JR 進市區入住 THE GATE HOTEL 札幌 by HULIC，晚上直接散步感受索朗祭熱鬧氛圍。',
  image:'festival',transport:'JR',stay:'札幌｜THE GATE HOTEL 札幌 by HULIC（已選定）',geo:'THE GATE HOTEL 札幌 by HULIC',
  stops:[
-  ['13:00–15:00','抵達新千歲機場','入境、領取行李；時段依實際航班調整'],
-  ['15:00–16:00','JR 快速 Airport 前往札幌站','最快約 33–39 分鐘，從南口步行或走地下步行空間即可抵達飯店'],
-  ['16:00–17:30','入住 THE GATE HOTEL 札幌 by HULIC','豪華三人房 34 m²・3 單人床，稍作休息並可體驗住客貴賓廳'],
-  ['18:00–21:00','大通公園 YOSAKOI 索朗祭與薄野晚餐','步行至大通會場感受祭典，晚餐推薦薄野成吉思汗烤肉或湯咖哩']
+  ['10:10','長榮航空 桃園 T2 起飛','經濟艙基本 Basic；建議 07:40 前到桃園機場報到'],
+  ['15:00–16:00','抵達新千歲機場','入境、領取行李；國際線航廈走到 JR 站約 10 分鐘'],
+  ['16:00–17:00','JR 快速 Airport 前往札幌站','最快約 33–39 分鐘，從南口步行或走地下步行空間即可抵達飯店'],
+  ['17:00–18:00','入住 THE GATE HOTEL 札幌 by HULIC','豪華三人房 34 m²・3 單人床，稍作休息並可體驗住客貴賓廳'],
+  ['18:30–21:00','大通公園 YOSAKOI 索朗祭與薄野晚餐','步行至大通會場感受祭典，晚餐推薦薄野成吉思汗烤肉或湯咖哩']
  ],
  note:'6/11 週五適逢 YOSAKOI 索朗祭期間，大通與薄野晚餐尖峰人潮多，熱門餐廳建議提前訂位。'
 };
@@ -78,13 +82,13 @@ const arrivalDay={
 const shoppingDay={
  title:'札幌完整購物日',
  desc:'目標是「全程不提重物逛街」：上午先掃飯店旁 5 分鐘內的札幌站 3 大主力並提回房間放，下午輕裝走地下街往南逛大通，藥妝留到晚餐後狸小路一次買齊。',
- image:'city',transport:'地下步行＋地鐵',stay:'札幌',geo:'大通・狸小路 札幌',
+ image:'city',transport:'地下步行＋地鐵',stay:'札幌｜THE GATE HOTEL 札幌 by HULIC（已選定）',geo:'大通・狸小路 札幌',
  stops:[
   ['09:30–10:00','飯店 B1 直入地下步行空間（或二條市場早午餐）','走 Chi-Ka-Ho 往北 4 分鐘即達札幌站南口，雨天免撐傘；早起派可先吃二條市場海鮮丼'],
-  ['10:00–12:00','大丸札幌店（1F 美妝精品＋B1 甜點伴手禮）','趁剛開門人少先逛；想吃根室花丸建議 11:00 前先到隔壁 Stellar Place 6F 抽號碼牌'],
+  ['10:00–12:00','大丸札幌店（1F 美妝精品＋3F ANTEPRIMA/WIREBAG＋B1 甜點伴手禮）','趁剛開門人少先逛；3F ANTEPRIMA/WIREBAG 看鋼絲包；想吃根室花丸建議 11:00 前先到隔壁 Stellar Place 6F 抽號碼牌'],
   ['12:00–13:30','JR Tower Stellar Place（6F 午餐＋日系服飾／MUJI）','與大丸直通，吃完午餐順逛 Center／East 200+ 間日系選物與服飾'],
   ['13:30–15:00','札幌東急百貨 → 買完回飯店放重物休息','5–6F BicCamera 電器、7F UNIQLO／GU、8F HANDS 雜貨；買完走 5 分鐘先提回飯店卸貨'],
-  ['15:15–18:15','輕裝南下大通（PARCO・moyuk LOFT・三越）','兩手空空走地下街 8–10 分鐘到大通：只挑想逛的動漫潮牌（PARCO）、文具雜貨（LOFT）或精品禮盒'],
+  ['15:15–18:15','輕裝南下大通（PARCO・moyuk LOFT・三越）','兩手空空走地下街 8–10 分鐘到大通：只挑想逛的動漫潮牌（PARCO）、文具雜貨（LOFT）或精品禮盒；大丸沒買到的 ANTEPRIMA 款式可到札幌三越再比一次'],
   ['18:30–21:30','薄野晚餐 → 狸小路夜間藥妝／COCONO 超市','吃完烤肉或湯咖哩，百貨 20:00 關門後正好接狸小路藥妝（Satudora／松本清／唐吉訶德）與超市水果']
  ],
  note:'2027 年適用先付含稅、機場離境確認退稅新制，退稅品勿在境內拆封，收據集中收妥。路線細節見「札幌市區百貨購物選擇」。'
@@ -93,13 +97,14 @@ const shoppingDay={
 const PLAN_DAYS={
  A:[
   arrivalDay,
-  {title:'札幌市區・百貨・祭典',desc:'白天輕鬆逛市區景點與百貨，下午回大通感受 YOSAKOI 索朗祭週六高潮。',image:'sapporoLilac',transport:'地鐵＋步行',stay:'札幌｜THE GATE HOTEL 札幌 by HULIC（已選定）',geo:'大通公園 札幌',
+  {title:'北海道神宮・円山午餐・索朗祭',desc:'上午參拜北海道神宮與六花亭神宮茶屋，中午順吃円山教授。咖哩，下午回大通感受 YOSAKOI 索朗祭週六高潮。',image:'sapporoLilac',transport:'地鐵／計程車＋步行',stay:'札幌｜THE GATE HOTEL 札幌 by HULIC（已選定）',geo:'北海道神宮 札幌',
    stops:[
-    ['09:00–11:00','北海道大學或紅磚舊本廳舍散步','從飯店步行即可展開初夏市區散步，節奏輕鬆'],
-    ['11:30–13:30','札幌站核心百貨圈與午餐（大丸・Stellar Place・東急）','飯店步行 1–5 分鐘直達，先逛大丸 B1 伴手禮、Stellar Place 或東急百貨，午餐安排根室花丸或湯咖哩'],
-    ['14:00–18:00','大通公園 YOSAKOI 索朗祭週六主場','欣賞全日最熱鬧的街舞演出，中間可回飯店貴賓廳小憩'],
+    ['08:30–10:30','北海道神宮參拜・六花亭神宮茶屋','走地下街至大通站搭東西線到円山公園站（3 站約 5 分，步行約 12 分；3 人搭計程車約 12 分直達）；09:00 授與所與六花亭開門，買御守＋限定梅酒「神宮の梅」（500 ml，須托運）＋吃現烤判官餅'],
+    ['11:00–12:30','円山午餐｜円山教授。（本店）','搭東西線 1 站至西 18 丁目站（或步行約 15 分），11:00 開門吃蝦高湯濃厚咖哩'],
+    ['12:45–14:00','返回大通・飯店貴賓廳小憩','搭東西線 2 站回大通；大型購物與退稅集中到 6/18，免帶未拆封免稅品跑 5 天自駕'],
+    ['14:00–18:00','大通公園 YOSAKOI 索朗祭週六主場','欣賞全日最熱鬧的街舞演出，中間可隨時回飯店貴賓廳小憩'],
     ['18:30–21:00','薄野晚餐・狸小路夜逛','週六晚間人潮多，建議先預約座位並早點休息準備隔天啟程']
-   ],note:'隔天一早退房出發旭川並展開 5 天環狀自駕；可先把過夜精簡行李與台灣駕照＋日文譯本整理好。'},
+   ],note:'北海道神宮 6 月 06:00–17:00 開放，授與所與六花亭 09:00 營業。隔天一早退房出發旭川展開 5 天環狀自駕；今晚先把過夜行李與台灣駕照＋日文譯本備妥。'},
   {title:'旭川租車・美瑛・青池・白鬚瀑布',desc:'搭 JR 進旭川取車正式開啟山湖海環狀線，直奔美瑛丘陵、青池與白鬚瀑布。',image:'bluepond',transport:'JR＋自駕第 1 天',stay:'富良野｜Winery Hotel and Condominium HITOHANA（已選定）',drive:'76 km · 約 1 小時 39 分',geo:'白金青い池 美瑛',
    stops:[
     ['08:00–09:40','札幌退房 → JR 特急往旭川','從 THE GATE HOTEL 步行至札幌站搭特急（約 1 小時 25 分）'],
@@ -117,10 +122,10 @@ const PLAN_DAYS={
    ],note:'今日行車短、節奏最輕鬆。明天 6/15 要長途南下洞爺湖，晚上早點休息並先加滿油。'},
   {title:'富良野南下・支笏湖・登別地獄谷・洞爺湖',desc:'一早離開富良野走道東道南下，途經支笏湖短暫停留、登別地獄谷午餐，傍晚抵達洞爺湖溫泉。',image:'noboribetsu',transport:'自駕第 3 天',stay:'洞爺湖｜洞爺湖萬世閣飯店 Lakeside Terrace（已選定）',drive:'約 255 km · 約 4 小時',geo:'登別地獄谷 北海道',
    stops:[
-    ['07:30–10:00','HITOHANA 退房 → 道東道南下（占冠 IC）','全程最長車程日，出發前加滿油；中途於休息站小憩'],
-    ['10:00–10:45','支笏湖畔短暫停留','湖畔遊客中心與山線鐵橋拍照，不住宿只順路看湖'],
-    ['11:45–14:30','登別地獄谷步道與溫泉街午餐','欣賞硫磺噴氣谷地與大湯沼，在溫泉街品嚐拉麵或海鮮'],
-    ['14:30–16:00','自駕前往洞爺湖溫泉','沿太平洋海岸與山道進入洞爺湖畔辦理入住'],
+    ['07:30–10:15','HITOHANA 退房 → 道東道南下（占冠 IC → 千歲東 IC）','全程最長車程日（約 255 km）；這段約 150 km，純行車約 2 小時～2 小時半；出發前加滿油，中途在占冠 PA 或休息站停 15 分鐘'],
+    ['10:15–11:00','支笏湖畔短暫停留','湖畔遊客中心與山線鐵橋拍照，不住宿只順路看湖'],
+    ['12:00–14:45','登別地獄谷步道與溫泉街午餐','支笏湖→登別約 63 km、1 小時；欣賞硫磺噴氣谷地與大湯沼，在溫泉街品嚐拉麵或海鮮'],
+    ['14:45–16:00','自駕前往洞爺湖溫泉','登別→洞爺湖約 46 km、50 分鐘；約 16:00 抵達萬世閣辦理入住'],
     ['19:30–21:00','洞爺湖畔泡湯與夜間湖上煙火','6 月適逢洞爺湖長期煙火大會（天候許可每晚約 20:45 施放），建議到戶外看']
    ],note:'今日為週二（6/15），登別溫泉街部分店家（如北登のおうどん）週二公休，下方餐廳卡片會自動標示公休提醒。車程約 4 小時不含休息，兩位駕駛可輪流開車。'},
   {title:'洞爺湖・羊蹄山・二世谷・小樽',desc:'沿著「蝦夷富士」羊蹄山與二世谷高原一路向北，傍晚抵達浪漫的小樽運河住一晚。',image:'otaru',transport:'自駕第 4 天',stay:'小樽｜OMO5 Otaru by Hoshino Resorts（已選定）',drive:'121 km · 約 2 小時 23 分（有珠山往返另加約 15 km）',geo:'小樽運河 北海道',
@@ -134,12 +139,12 @@ const PLAN_DAYS={
     ['14:00–16:00','自駕前往小樽・OMO5 入住','山路轉入港町，入住 15:00 起；停車場請事先向飯店確認'],
     ['16:00–20:30','小樽運河黃昏夜景・堺町通晚餐','難得入住小樽一晚，悠閒欣賞點燈後的小樽運河與壽司晚餐']
    ],note:'早上行程較滿：天鵝船停駛或下雨時，改去洞爺湖遊客中心・火山科學館（溫泉街內，室內）。小樽市區單行道多、運河周邊停車位緊湊，請事先向 OMO5 確認停車方式。今日週三（6/16），政壽司本店與伊勢鮨駅中店公休，請留意下方營業標記。'},
-  {title:'積丹半島・神威岬・返回札幌還車',desc:'壓軸探訪夢幻「積丹藍」神威岬與海膽名店，傍晚開回札幌還車，完成 約 666 km 環狀壯遊。',image:'shakotan',transport:'自駕第 5 天',stay:'札幌',drive:'174 km · 約 3 小時 27 分',geo:'神威岬 北海道',
+  {title:'積丹半島・神威岬・返回札幌還車',desc:'壓軸探訪夢幻「積丹藍」神威岬與海膽名店，傍晚開回札幌還車，完成 約 666 km 環狀壯遊。',image:'shakotan',transport:'自駕第 5 天',stay:'札幌｜THE GATE HOTEL 札幌 by HULIC（已選定）',drive:'174 km · 約 3 小時 27 分',geo:'神威岬 北海道',
    stops:[
     ['08:30–10:30','小樽出發經余市海岸 → 神威岬','沿積丹半島海岸線行駛，視風勢走訪神威岬女人禁制之門步道'],
     ['11:30–13:30','積丹海膽丼午餐（6 月正值海膽季）','留意 6/17 週四為多家積丹店公休日，務必事先核對營業店家'],
     ['13:30–15:00','島武意海岸展望或余市短暫停留','海天一色的積丹藍海岸線；若風雨大可提早改逛余市／小樽室內景點'],
-    ['15:00–18:00','返回札幌市區加油還車（累計 174 km）','今日行車最長（3 小時 27 分），務必預留加油、市區塞車與還車截止時間'],
+    ['15:00–18:00','返回札幌市區加油還車（累計 174 km）','今日約 174 km（純行車 3 小時 27 分），車程僅次於 6/15；務必預留加油、市區塞車與還車截止時間'],
     ['18:30–21:00','入住札幌後段飯店與薄野晚餐','還車後完全卸下駕駛負擔，享受市區美食']
    ],note:'重要：今日為週四（6/17），積丹多數海膽名店（中村屋、ふじ鮨、すぎ乃）週四休，建議鎖定「お食事処 みさき」或「食堂 鱗晃」並提早抵達！神威岬遇強風可能關閉步道。'},
   shoppingDay,
@@ -168,23 +173,11 @@ const variations={
 };
 
 const hotels=[
- {name:"THE GATE HOTEL 札幌 by HULIC",en:"THE GATE HOTEL SAPPORO by HULIC",area:"札幌站南口・北3條西3丁目",region:"selected",rating:"4 星級 · Booking 9.3",selected:true,stayBadge:"6/11–6/13（2 晚）· 已選定",description:"6/11–6/13 已選定札幌前段住宿（Booking 參考 2 晚 NT$22,896，6/10 前免費取消）。位於北3條西3丁目 1-44，緊鄰札幌站南口與地下步行空間，搭 JR 往旭川與散步去大通看 YOSAKOI 都超方便。",stayNote:"6/11–6/13 已選定",for:["A","B"],url:"https://www.gate-hotel.jp/sapporo/",bookingUrl:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",photo:"./assets/photos/gate-hotel-sapporo-exterior.webp",photoAlt:"./assets/photos/gate-hotel-sapporo-room.webp",photoSource:"https://www.gate-hotel.jp/sapporo/",photoAltSource:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",roomType:"豪華三人房（可使用貴賓廳・禁菸）｜3 張單人床",roomSizes:[{"area":34}],roomSizeSource:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",facilities:"住客專用大浴場、貴賓廳（Premium Lounge）、健身中心、免費 Wi‑Fi、咖啡機、電熱水壺、冰箱；早餐可於入住時加購；洗衣：館內無投幣洗衣公告，請於入住前確認送洗服務",ico:"⭐"},
- {name:"Winery Hotel and Condominium HITOHANA",en:"Winery Hotel and Condominium HITOHANA",area:"富良野・北之峰町 23-10",region:"selected",rating:"4 星級",selected:true,stayBadge:"6/13–6/15（2 晚）· 已選定",stayNote:"6/13–6/15 富良野已選定",description:"6/13–6/15 已選定富良野中段住宿（Booking 2 晚 TWD 15,940，房價未含稅與其他費用，已計入 15% Genius 折扣）。位於北之峰町，靠近富良野滑雪場與森林精靈露台，連住 2 晚不必每天搬行李。6/5 23:59（當地時間）前可免費取消；入住日前 7 天內取消收 50%，未入住收全額。電話 +81 167-23-8800。照片為富良野周邊示意，非飯店實景。",for:["A","B"],url:"https://www.google.com/maps/search/?api=1&query=Winery+Hotel+and+Condominium+HITOHANA+Furano",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Farm_Tomita_2.jpg/960px-Farm_Tomita_2.jpg",photoSource:"https://commons.wikimedia.org/wiki/File:Farm_Tomita_2.jpg",photoAlt:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Shikisai-no-oka.jpg/960px-Shikisai-no-oka.jpg",photoAltSource:"https://commons.wikimedia.org/wiki/File:Shikisai-no-oka.jpg",roomType:"高級雙床房｜2 張單人床＋1 張沙發床（3 位成人）",roomSizes:[{"area":36}],roomSizeSource:"https://www.booking.com/",facilities:"免費 Wi‑Fi、空調、景觀、平面電視、加長床（>2 m）；早餐不含，可於入住時加購（TWD 657）；入住 15:00–22:00、退房 11:00 前；洗衣：訂單未列，請於入住前向飯店確認",ico:"🍷"},
- {name:"OMO5 Otaru by Hoshino Resorts",en:"OMO5 Otaru by Hoshino Resorts",area:"小樽・色內 1-6-31（小樽運河旁）",region:"selected",rating:"4 星級",selected:true,stayBadge:"6/16–6/17（1 晚）· 已選定",stayNote:"6/16–6/17 小樽已選定",description:"6/16–6/17 已選定小樽住宿（Booking 1 晚 TWD 5,470，房價未含稅與其他費用，已計入 10% Genius 折扣）。位於小樽色內，步行可到小樽運河與堺町通。5/4 23:59（當地時間）前可免費取消；入住日前 42 天內取消收 50%，未入住收全額。電話 +81 50-3134-8096。照片為小樽運河示意，非飯店實景。",for:["A"],url:"https://www.google.com/maps/search/?api=1&query=OMO5+Otaru+by+Hoshino+Resorts",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Otaru_Canal_Center.jpg/960px-Otaru_Canal_Center.jpg",photoSource:"https://commons.wikimedia.org/wiki/File:Otaru_Canal_Center.jpg",photoAlt:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Otaru_Canal_Center.jpg/960px-Otaru_Canal_Center.jpg",photoAltSource:"https://commons.wikimedia.org/wiki/File:Otaru_Canal_Center.jpg",roomType:"三人房｜3 張單人床（3 位成人）",roomSizes:[{"area":30}],roomSizeSource:"https://www.booking.com/",facilities:"免費 Wi‑Fi、房內衛浴、空調、平面電視；早餐不含，可於入住時加購（TWD 472）；入住 15:00–00:00、退房 11:00 前；停車與洗衣：訂單未列，請於入住前向飯店確認",ico:"⚓"},
- {name:"洞爺湖萬世閣飯店 Lakeside Terrace",en:"Toyako Manseikaku Hotel Lakeside Terrace",area:"洞爺湖溫泉 21（溫泉街湖畔）",region:"toya",rating:"4 星級・一泊二食",selected:true,stayBadge:"6/15–6/16（1 晚）· 已選定",stayNote:"6/15–6/16 洞爺湖已選定",description:"6/15–6/16 已選定洞爺湖住宿，湖景高級客房（禁菸）一泊二食。位於洞爺湖溫泉街湖畔，步行可到遊船碼頭；6 月湖上煙火約 20:45 施放，湖景房可直接看，到戶外看更震撼。入住 15:00 起、退房 10:00 前。房價與取消期限待補（請以訂單為準）。照片為洞爺湖煙火示意（自攝），非飯店實景。",for:["A"],url:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96%E4%B8%87%E4%B8%96%E9%96%A3%E3%83%9B%E3%83%86%E3%83%AB%E3%83%AC%E3%82%A4%E3%82%AF%E3%82%B5%E3%82%A4%E3%83%89%E3%83%86%E3%83%A9%E3%82%B9",photo:"./assets/photos/toya-fireworks-cover.webp",photoAlt:"./assets/photos/toya-fireworks-cover.webp",photoSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96%E4%B8%87%E4%B8%96%E9%96%A3%E3%83%9B%E3%83%86%E3%83%AB%E3%83%AC%E3%82%A4%E3%82%AF%E3%82%B5%E3%82%A4%E3%83%89%E3%83%86%E3%83%A9%E3%82%B9",photoAltSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96%E4%B8%87%E4%B8%96%E9%96%A3%E3%83%9B%E3%83%86%E3%83%AB%E3%83%AC%E3%82%A4%E3%82%AF%E3%82%B5%E3%82%A4%E3%83%89%E3%83%86%E3%83%A9%E3%82%B9",roomType:"湖景高級客房（禁菸）｜3 張單人床（3 位成人）",roomSizes:[{area:35}],roomSizeSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96%E4%B8%87%E4%B8%96%E9%96%A3%E3%83%9B%E3%83%86%E3%83%AB%E3%83%AC%E3%82%A4%E3%82%AF%E3%82%B5%E3%82%A4%E3%83%89%E3%83%86%E3%83%A9%E3%82%B9",facilities:"私人衛浴（淋浴）、衣櫃、保險箱、吹風機、電熱水壺、浴衣、暖氣、平面電視、湖景；含早餐與晚餐（Ryokan meal）；停車與洗衣請於入住前向飯店確認",ico:"♨️"},
+ {name:"THE GATE HOTEL 札幌 by HULIC",en:"THE GATE HOTEL SAPPORO by HULIC",area:"札幌站南口・北3條西3丁目",region:"selected",rating:"4 星級 · Booking 9.3",selected:true,stayBadge:"6/11–6/13＋6/17–6/19（共 4 晚）· 已選定",description:"6/11–6/13 札幌前段 2 晚（¥111,504，約 NT$22,896，6/10 前免費取消）與 6/17–6/19 札幌後段 2 晚（¥89,201，約 NT$18,316）都已訂這間，前後同一間不用重新熟悉環境。位於北3條西3丁目 1-44，緊鄰札幌站南口與地下步行空間，搭 JR 往旭川與散步去大通看 YOSAKOI 都超方便。",stayNote:"6/11–6/13、6/17–6/19 已選定",for:["A","B"],url:"https://www.gate-hotel.jp/sapporo/",bookingUrl:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",photo:"./assets/photos/gate-hotel-sapporo-exterior.webp",photoAlt:"./assets/photos/gate-hotel-sapporo-room.webp",photoSource:"https://www.gate-hotel.jp/sapporo/",photoAltSource:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",roomType:"豪華三人房（可使用貴賓廳・禁菸）｜3 張單人床",roomSizes:[{"area":34}],roomSizeSource:"https://www.booking.com/hotel/jp/the-gate-zha-huang-by-hulic.zh-tw.html",facilities:"住客專用大浴場、貴賓廳（Premium Lounge）、健身中心、免費 Wi‑Fi、咖啡機、電熱水壺、冰箱；早餐可於入住時加購；洗衣：館內無投幣洗衣公告，請於入住前確認送洗服務",ico:"⭐"},
+ {name:"Winery Hotel and Condominium HITOHANA",en:"Winery Hotel and Condominium HITOHANA",area:"富良野・北之峰町 23-10",region:"selected",rating:"4 星級",selected:true,stayBadge:"6/13–6/15（2 晚）· 已選定",stayNote:"6/13–6/15 富良野已選定",description:"6/13–6/15 已選定富良野中段住宿（Booking 2 晚 ¥77,627，約 TWD 15,940，房價未含稅與其他費用，已計入 15% Genius 折扣）。位於北之峰町，靠近富良野滑雪場與森林精靈露台，連住 2 晚不必每天搬行李。6/5 23:59（當地時間）前可免費取消；入住日前 7 天內取消收 50%，未入住收全額。電話 +81 167-23-8800。照片為富良野周邊示意，非飯店實景。",for:["A","B"],url:"https://www.google.com/maps/search/?api=1&query=Winery+Hotel+and+Condominium+HITOHANA+Furano",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Farm_Tomita_2.jpg/960px-Farm_Tomita_2.jpg",photoSource:"https://commons.wikimedia.org/wiki/File:Farm_Tomita_2.jpg",photoAlt:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Shikisai-no-oka.jpg/960px-Shikisai-no-oka.jpg",photoAltSource:"https://commons.wikimedia.org/wiki/File:Shikisai-no-oka.jpg",roomType:"高級雙床房｜2 張單人床＋1 張沙發床（3 位成人）",roomSizes:[{"area":36}],roomSizeSource:"https://www.booking.com/",facilities:"免費 Wi‑Fi、空調、景觀、平面電視、加長床（>2 m）；早餐不含，可於入住時加購（TWD 657）；入住 15:00–22:00、退房 11:00 前；洗衣：訂單未列，請於入住前向飯店確認",ico:"🍷"},
+ {name:"OMO5 Otaru by Hoshino Resorts",en:"OMO5 Otaru by Hoshino Resorts",area:"小樽・色內 1-6-31（小樽運河旁）",region:"selected",rating:"4 星級",selected:true,stayBadge:"6/16–6/17（1 晚）· 已選定",stayNote:"6/16–6/17 小樽已選定",description:"6/16–6/17 已選定小樽住宿（Booking 1 晚 ¥26,641，約 TWD 5,470，房價未含稅與其他費用，已計入 10% Genius 折扣）。位於小樽色內，步行可到小樽運河與堺町通。5/4 23:59（當地時間）前可免費取消；入住日前 42 天內取消收 50%，未入住收全額。電話 +81 50-3134-8096。照片為小樽運河示意，非飯店實景。",for:["A"],url:"https://www.google.com/maps/search/?api=1&query=OMO5+Otaru+by+Hoshino+Resorts",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Otaru_Canal_Center.jpg/960px-Otaru_Canal_Center.jpg",photoSource:"https://commons.wikimedia.org/wiki/File:Otaru_Canal_Center.jpg",photoAlt:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Otaru_Canal_Center.jpg/960px-Otaru_Canal_Center.jpg",photoAltSource:"https://commons.wikimedia.org/wiki/File:Otaru_Canal_Center.jpg",roomType:"三人房｜3 張單人床（3 位成人）",roomSizes:[{"area":30}],roomSizeSource:"https://www.booking.com/",facilities:"免費 Wi‑Fi、房內衛浴、空調、平面電視；早餐不含，可於入住時加購（TWD 472）；入住 15:00–00:00、退房 11:00 前；停車與洗衣：訂單未列，請於入住前向飯店確認",ico:"⚓"},
+ {name:"洞爺湖萬世閣飯店 Lakeside Terrace",en:"Toyako Manseikaku Hotel Lakeside Terrace",area:"洞爺湖溫泉 21（溫泉街湖畔）",region:"toya",rating:"4 星級・一泊二食",selected:true,stayBadge:"6/15–6/16（1 晚）· 已選定",stayNote:"6/15–6/16 洞爺湖已選定",description:"6/15–6/16 已選定洞爺湖住宿，湖景高級客房（禁菸）一泊二食。位於洞爺湖溫泉街湖畔，步行可到遊船碼頭；6 月湖上煙火約 20:45 施放，湖景房可直接看，到戶外看更震撼。入住 15:00 起、退房 10:00 前。總房價 ¥83,981（約 NT$17,245）；取消期限請以訂單為準。照片為洞爺湖煙火示意（自攝），非飯店實景。",for:["A"],url:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96%E4%B8%87%E4%B8%96%E9%96%A3%E3%83%9B%E3%83%86%E3%83%AB%E3%83%AC%E3%82%A4%E3%82%AF%E3%82%B5%E3%82%A4%E3%83%89%E3%83%86%E3%83%A9%E3%82%B9",photo:"./assets/photos/toya-fireworks-cover.webp",photoAlt:"./assets/photos/toya-fireworks-cover.webp",photoSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96%E4%B8%87%E4%B8%96%E9%96%A3%E3%83%9B%E3%83%86%E3%83%AB%E3%83%AC%E3%82%A4%E3%82%AF%E3%82%B5%E3%82%A4%E3%83%89%E3%83%86%E3%83%A9%E3%82%B9",photoAltSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96%E4%B8%87%E4%B8%96%E9%96%A3%E3%83%9B%E3%83%86%E3%83%AB%E3%83%AC%E3%82%A4%E3%82%AF%E3%82%B5%E3%82%A4%E3%83%89%E3%83%86%E3%83%A9%E3%82%B9",roomType:"湖景高級客房（禁菸）｜3 張單人床（3 位成人）",roomSizes:[{area:35}],roomSizeSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96%E4%B8%87%E4%B8%96%E9%96%A3%E3%83%9B%E3%83%86%E3%83%AB%E3%83%AC%E3%82%A4%E3%82%AF%E3%82%B5%E3%82%A4%E3%83%89%E3%83%86%E3%83%A9%E3%82%B9",facilities:"私人衛浴（淋浴）、衣櫃、保險箱、吹風機、電熱水壺、浴衣、暖氣、平面電視、湖景；含早餐與晚餐（Ryokan meal）；停車與洗衣請於入住前向飯店確認",ico:"♨️"},
  {name:"洞爺湖乃之風渡假飯店",en:"Toyako Nonokaze Resort",area:"洞爺湖溫泉街・湖畔",region:"toya",rating:"溫泉旅館・一泊二食",selected:false,stayBadge:"6/15–6/16（1 晚）· 備選・已訂萬世閣",stayNote:"已訂萬世閣；乃之風若開放可再比較",description:"6/15–6/16 洞爺湖原首選（已改訂萬世閣 Lakeside Terrace）；若之後開放預訂可再比較。位於洞爺湖溫泉街湖畔，湖景房可直接看 6 月湖上煙火。目標方案「彈性＋一泊二食」1 晚參考價 ¥92,821（原價 ¥103,134），2027/6/8 前免費取消、6/6 前無需付款。目前尚無法預訂，開放後再訂並計入預算。照片為洞爺湖煙火示意（自攝），非飯店實景。",for:["A"],url:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96+%E4%B9%83%E3%81%AE%E9%A2%A8%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",photo:"./assets/photos/toya-fireworks-cover.webp",photoAlt:"./assets/photos/toya-fireworks-cover.webp",photoAltSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96+%E4%B9%83%E3%81%AE%E9%A2%A8%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",photoSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96+%E4%B9%83%E3%81%AE%E9%A2%A8%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",roomType:"禁煙湖景客房（設榻榻米區）｜2 張單人床＋3 張日式床鋪（3 位成人）",roomSizes:[{"area":39}],roomSizeSource:"https://www.google.com/maps/search/?api=1&query=%E6%B4%9E%E7%88%BA%E6%B9%96+%E4%B9%83%E3%81%AE%E9%A2%A8%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",facilities:"私人衛浴、電話、湖景、平面電視；含早餐與晚餐；溫泉大浴場、停車與洗衣請於預訂前向飯店確認",tips:["晚餐吃到飽：入住時向櫃檯預約 17:00 第一場窗邊座位；這場不限用餐時間", "9 樓露天溫泉：飯後去泡，煙火前可看夕陽，不需預約", "湖上煙火 20:45：飯店前 Nonokaze Café 一帶與湖畔同時施放，建議到戶外看", "飯店正前方就是遊船與天鵝船碼頭：推薦馬達天鵝船，30 分鐘 ¥3,000，不用自己划", "計程車可請櫃檯預約，到洞爺站約 ¥2,700（我們自駕，僅備用）"],ico:"♨️"},
- {name:"京王廣場飯店札幌",en:"Keio Plaza Hotel Sapporo",area:"札幌站西側",region:"station",rating:"4 星級以上",description:"全服務型飯店，鄰近札幌站西側與租車據點，適合作為 6/17–6/19 還車後或搭 JR 往機場的後段兩晚住宿。",for:["A","B"],url:"https://www.keioplaza-sapporo.co.jp/english/",photo:"https://www.keioplaza-sapporo.co.jp/post/list_1118_10.jpg",photoAlt:"https://www.keioplaza-sapporo.co.jp/hotels/room/images/standard_triple/ph01.jpg",photoSource:"https://www.keioplaza-sapporo.co.jp/event/detail_1118.html",photoAltSource:"https://www.keioplaza-sapporo.co.jp/hotels/room/standard_triple.html",roomType:"Standard Triple｜3 張單人床",roomSizes:[{"area":31.4}],roomSizeSource:"https://www.keioplaza-sapporo.co.jp/hotels/room/standard_triple.html",facilities:"房內 Wi‑Fi、電視、冰箱、電熱水壺、加濕空氣清淨機、保險箱；洗衣：提供付費送洗／熨燙服務",ico:"🏙️"},
- {name:"三井花園飯店札幌西",en:"Mitsui Garden Hotel Sapporo West",area:"札幌站",region:"station",rating:"4 星級左右",description:"頂樓轉角套房可供 3 人入住，館內有住客大浴場，適合 6/17–6/19 後段採買兼泡湯。",for:["A","B"],url:"https://www.gardenhotels.co.jp/sapporo-west/eng/",photo:"https://www.gardenhotels.co.jp/assets/images/sapporo-west/photogallery/exterior_day_2_.jpg",photoAlt:"https://www.gardenhotels.co.jp/assets/images/sapporo-west/home-2025/mv2.jpg",photoSource:"https://www.gardenhotels.co.jp/sapporo-west/eng/photogallery/",photoAltSource:"https://www.gardenhotels.co.jp/sapporo-west/eng/",photoFallback:"https://lifebank.tw/wp-content/uploads/2023/02/%E5%85%AD%E8%8A%B1%E4%BA%AD%E7%B8%BD%E5%BA%97-2.jpg",roomType:"Junior Suite Twin｜雙床，3 人入住加床",roomSizes:[{"area":60.7}],roomSizeSource:"https://www.gardenhotels.co.jp/brochure/eng/sapporo-west/sapporo-west.pdf#page=2",facilities:"浴室、廁所、洗面台分開；Wi‑Fi、冰箱；洗衣：2 樓投幣洗衣（洗脫／烘乾）；館內有住客大浴場",ico:"♨️"},
- {name:"札幌索拉利亞西鐵飯店",en:"Solaria Nishitetsu Hotel Sapporo",area:"札幌站",region:"station",rating:"4 星級左右",description:"兼顧舒適客房與大浴場，緊鄰札幌站與舊道廳，適合 6/17–6/19 購物與回程搭 JR。",for:["A","B"],url:"https://solaria-sapporo.nnr-h.com/",photo:"https://www.agoda.com/wp-content/uploads/2024/10/Exterior_View_of_Solaria_Nishitetsu_Hotel_Sapporo_1200x799.jpg",photoAlt:"https://storage.googleapis.com/studio-cms-assets/projects/rROnGyjdqA/s-2400x1600_v-frms_webp_9a46cbb9-85f4-4c79-8dd8-5b7250fd6184.jpg",photoSource:"https://www.agoda.com/ms-my/travel-guides/japan/sapporo/sapporos-finest-a-guide-to-the-top-recommended-hotels-for-your-stay/",photoAltSource:"https://solaria-sapporo.nnr-h.com/stay/deluxe-triple",roomType:"Deluxe Triple｜3 張單人床",roomSizes:[{"area":43}],roomSizeSource:"https://solaria-sapporo.nnr-h.com/stay/deluxe-triple",facilities:"浴室、廁所、洗面台分離；Wi‑Fi、電視、冰箱、電熱水壺；洗衣：付費外包送洗；館內大浴場",ico:"🛀"},
- {name:"札幌 Cross Hotel",en:"Cross Hotel Sapporo",area:"札幌站與大通之間",region:"station",rating:"4 星級左右",description:"札幌站與大通兩邊都好走，6/17–6/19 逛百貨、吃飯與回程搭 JR 都很方便。",for:["A","B"],url:"https://cross-sapporo.orixhotelsandresorts.com/",photo:"https://aw-d.tripcdn.com/images/1mc6z12000egl5hlr00B9.jpg",photoAlt:"https://cross-sapporo.orixhotelsandresorts.com/uploads/2023/06/9dcc6254a3c6e2bf65970cfbd829f26b-1.jpg",photoSource:"https://kr.trip.com/hotels/sapporo-hotel-detail-703370/cross-hotel-sapporo/review.html",photoAltSource:"https://cross-sapporo.orixhotelsandresorts.com/contents/cross-triple/",photoFallback:"https://aw-d.tripcdn.com/images/1mc6z12000egl5hlr00B9.jpg",roomType:"Cross Floor Triple｜3 張單人床",roomSizes:[{"label":"Luxury","area":28},{"label":"Grande","area":35}],roomSizeSource:"https://cross-sapporo.orixhotelsandresorts.com/contents/cross-triple/",facilities:"景觀浴缸、洗面台與廁所分離；Wi‑Fi、電視、睡衣、NU THERAPY 備品、咖啡與茶；洗衣：付費送洗／乾洗服務",ico:"🌆"},
- {name:"札幌大通 La’gent Stay",en:"La’gent Stay Sapporo Odori",area:"大通／狸小路",region:"odori",rating:"4 星級左右",description:"狸小路與餐廳密集，館內有天然溫泉大浴場，6/18 購物完直接提回飯店很輕鬆。",for:["A","B"],url:"https://lagent.jp/sapporo-odori/en/",photo:"https://storage.googleapis.com/hafh-prod-travel_story_stay_image/4pcwt866h43stf2eulu9t23ti0em",photoAlt:"https://lagent.jp/sapporo-odori/wp-content/uploads/sites/13/2025/08/FLT3_01.jpg",photoSource:"https://www.hafh.com/en/travel-stories/548",photoAltSource:"https://lagent.jp/sapporo-odori/room/",roomType:"Family & Leisure 3 為 3 張床；Quadruple Room B 為雙床＋加床或沙發床",roomSizes:[{"label":"Quadruple Room B","area":29},{"label":"Family & Leisure 3","area":40}],roomSizeSource:"https://lagent.jp/sapporo-odori/room/",facilities:"Wi‑Fi、電視、冰箱；Family & Leisure 3 有廚房和房內洗衣機；館內另有投幣洗衣、大浴場與便利商店",ico:"🍣"},
- {name:"東急 Stay 札幌大通",en:"Tokyu Stay Sapporo Odori",area:"大通／狸小路",region:"odori",rating:"3 星級以上",description:"每房備有洗脫烘洗衣機，跑完道央道南 4 晚後，6/17 回到札幌洗衣服打包最方便。",for:["A","B"],url:"https://www.tokyustay.co.jp/en/hotel/sapporo-odori/",photo:"https://dom.jtb.co.jp/yado/photo2/XL/1/1529159/15291594000000096.jpg",photoAlt:"https://www.tokyustay.co.jp/hotel/SPO/img/room/top_pic_roomtype06_01.jpg?20220603=",photoSource:"https://www.jtb.co.jp/kokunai-hotel/htl/1529159/",photoAltSource:"https://www.tokyustay.co.jp/hotel/SPO/room/",roomType:"Stay Premier｜3 人入住可加床",roomSizes:[{"area":49}],roomSizeSource:"https://www.tokyustay.co.jp/en/hotel/sapporo-odori/",facilities:"洗衣：每房洗衣乾衣機；小廚房、微波爐、Wi‑Fi、獨立浴室與廁所；適合後段整理行李",ico:"🧺"},
- {name:"札幌 RESOL Trinity 飯店",en:"Hotel Resol Trinity Sapporo",area:"大通公園",region:"odori",rating:"3 星級以上",description:"緊鄰大通公園與地下街，和洋室空間寬敞，14 樓景觀大浴場適合逛街後放鬆。",for:["A","B"],url:"https://en.www.resol-hotel.jp/trinity-sapporo/",photo:"https://www.resol-hotel.jp/assets/hotels/images/trinity-sapporo/top/mainvisual_pht_01_pc.jpg",photoAlt:"https://www.resol-hotel.jp/assets/hotels/images/trinity-sapporo/rooms/japanese_pht_pc.jpg",photoSource:"https://www.resol-hotel.jp/trinity-sapporo/",photoAltSource:"https://www.resol-hotel.jp/trinity-sapporo/rooms/",roomType:"和洋室（3 人入住）｜2 張床＋日式被褥",roomSizes:[{"area":46}],roomSizeSource:"https://www.resol-hotel.jp/trinity-sapporo/rooms/",facilities:"Wi‑Fi、迷你冰箱、空調、書桌；洗衣：14 樓投幣洗衣；14 樓景觀大浴場、餐廳",ico:"🌿"},
- {name:"札幌 Emion 飯店",en:"Hotel Emion Sapporo",area:"札幌站北口",region:"station",rating:"4 星級左右",description:"札幌站北口步行約 4 分鐘，客房有兩個洗面台，方便三人輪流梳洗與最後一日搭車。",for:["A","B"],url:"https://www.hotelemion-sapporo.jp/",photo:"https://www.st-t.co.jp/assets/image/emion_sapporo-appear.jpg",photoSource:"https://www.st-t.co.jp/plan/sapporo_base/",photoAlt:"https://www.hotelemion-sapporo.jp/assets/image/standard-fourth1.webp",photoAltSource:"https://www.hotelemion-sapporo.jp/rooms/standard-fourth/",roomType:"Standard Fourth（3 人入住）｜3 張標準床",roomSizes:[{"area":43}],roomSizeSource:"https://www.hotelemion-sapporo.jp/rooms/standard-fourth/",facilities:"獨立浴室及兩個洗面台；館內大浴場；洗衣：投幣洗衣",ico:"♨️"},
- {name:"札幌格蘭飯店",en:"Sapporo Grand Hotel",area:"札幌站與大通之間",region:"station",rating:"4 星級以上",description:"位於札幌站與大通之間，與地下步行空間直連，別館三人房配置三張標準床。",for:["A","B"],url:"https://grand1934.com/",photo:"https://grand1934.com/img/top/pc-hotel.jpg",photoSource:"https://grand1934.com/",photoAlt:"https://grand1934.com/img/room/standard/sty-standard-triple-room-ma.jpg",photoAltSource:"https://grand1934.com/accommodation/standard/standard-triple-room/",roomType:"別館 Standard Triple｜3 張單人床",roomSizes:[{"area":41}],roomSizeSource:"https://grand1934.com/accommodation/standard/standard-triple-room/",facilities:"Wi‑Fi、冰箱、加濕空氣清淨機；洗衣：付費送洗",ico:"🏙️"},
- {name:"札幌蒙特利 Edelhof 飯店",en:"Hotel Monterey Edelhof Sapporo",area:"札幌站南側",region:"station",rating:"4 星級左右",description:"本館 16–22 樓的轉角房有大片窗戶，從 JR 札幌站南口步行約 7 分鐘。",for:["A","B"],url:"https://www.hotelmonterey.co.jp/edelhof/",photo:"https://www.hotelmonterey.co.jp/img/hotelinfo/img_edl.jpg",photoSource:"https://www.hotelmonterey.co.jp/hotellist/sapporo.html",photoAlt:"https://www.hotelmonterey.co.jp/upload_file/monedl/stay/deluxe_corner_twin_triple_960x600.jpg",photoAltSource:"https://www.hotelmonterey.co.jp/edelhof/stay/room/29.html",roomType:"Deluxe Corner Twin（3 人入住）｜雙床＋加床",roomSizes:[{"area":40}],roomSizeSource:"https://www.hotelmonterey.co.jp/edelhof/stay/room/29.html",facilities:"智慧電視、Wi‑Fi、加濕空氣清淨機；洗衣：館內投幣洗衣",ico:"🌆"},
- {name:"札幌 STREAM 飯店",en:"SAPPORO STREAM HOTEL",area:"薄野站",region:"odori",rating:"4 星級左右",description:"位於 COCONO SUSUKINO 商場樓上，步行可到狸小路，6/18 逛街採買回房超近。",for:["A","B"],url:"https://www.tokyuhotels.co.jp/sapporostream/",photo:"https://prcdn.freetls.fastly.net/release_image/5113/2976/5113-2976-857d6c3f52cb5bd80c87202431a65e0d-1435x948.jpg?auto=webp&fit=bounds&format=jpeg&height=480&width=720",photoSource:"https://prtimes.jp/main/html/rd/p/000002976.000005113.html",photoAlt:"https://www.tokyuhotels.co.jp/sapporostream/room/room_Superior%2B_FamilyDXTW_a_images_06.jpg",photoAltSource:"https://www-new.tokyuhotels.co.jp/sapporostream/room/superior_plus_family-deluxe-twin/index.html",roomType:"Deluxe Family Twin（3 人入住）｜雙床＋加床",roomSizes:[{"area":37}],roomSizeSource:"https://www-new.tokyuhotels.co.jp/sapporostream/room/superior_plus_family-deluxe-twin/index.html",facilities:"浴室與廁所分開；洗衣：8 樓投幣洗衣；此房型可使用附桑拿的溫浴設施",ico:"🏙️"},
- {name:"VIA INN PRIME 札幌大通",en:"VIA INN PRIME Sapporo Odori",area:"大通／狸小路",region:"odori",rating:"3 星級左右",description:"大通站步行約 3 分鐘，緊鄰狸小路商店街，館內頂樓設有大浴場。",for:["A","B"],url:"https://www.viainn.com/sapporo-o/",photo:"https://s3-ap-northeast-1.amazonaws.com/l-ey-images/1541/154137/1023271_20240322163019722.jpg",photoSource:"https://yado.knt.co.jp/photo/S010979/",photoAlt:"https://s3-ap-northeast-1.amazonaws.com/l-ey-images/1541/154137/993906_20230711142652238.jpg",photoAltSource:"https://yado.knt.co.jp/photo/S010979/",roomType:"Family（3 人入住）｜可配置 3 張床",roomSizes:[{"area":31}],roomSizeSource:"https://www.viainn.com/sapporo-o/room/",facilities:"浴室、廁所、洗面台分開；頂樓大浴場；洗衣：投幣洗衣",ico:"♨️"}
 ];
 
 const railEstimate={A:2600};
@@ -222,6 +215,11 @@ function readTripUrl(){
   try{
    preset=localStorage.getItem(FLIGHT_STORE);
    time=localStorage.getItem(FLIGHT_TIME_STORE);
+   if(!validFlightTime(time)&&!localStorage.getItem(BOOKED_FLIGHT_FLAG)){
+    time=BOOKED_FLIGHT_TIME;
+    localStorage.setItem(FLIGHT_TIME_STORE,time);
+    localStorage.setItem(BOOKED_FLIGHT_FLAG,'1');
+   }
   }catch(_){}
  }
  state.flightTime=validFlightTime(time)?time:'';
@@ -290,8 +288,8 @@ async function shareDay(){
  }
 }
 
-const BUDGET_STORE='sapporo2027_budget_v5';
-const BUDGET_FIELDS=['people','flight','roomBooked','roomBooked2','roomBooked3','room','roomMode','roomSecond','roomTriple','food','rail','car','activity','other'];
+const BUDGET_STORE='sapporo2027_budget_v6';
+const BUDGET_FIELDS=['people','flight','roomBooked','roomBooked2','roomBooked3','roomBooked4','roomBooked5','room','food','rail','car','activity','other'];
 function saveBudget(){try{const data={};for(const id of BUDGET_FIELDS)data[id]=$('#'+id)?.value??'';data.railEdited=$('#rail')?.dataset.manuallyEdited==='yes';localStorage.setItem(BUDGET_STORE,JSON.stringify(data));}catch(_){}}
 function restoreBudget(){
  let raw;
@@ -305,7 +303,6 @@ function restoreBudget(){
   if(id==='people'&&!isValidPeople(Number(data[id])))continue;
   if(field&&data[id]!=null&&data[id]!=='')field.value=String(data[id]).slice(0,12);
  }
- $('#roomMode').value=data.roomMode==='two'?'two':'triple';
  if(data.railEdited)$('#rail').dataset.manuallyEdited='yes';
 }
 const hotelPhotoTimers=[];
@@ -472,7 +469,7 @@ function renderHotels(){
  const arr=hotels.filter(h=>{
   if(state.filter==='all')return true;
   if(state.filter==='selected')return !!h.selected;
-  if(state.filter==='station'||state.filter==='odori'||state.filter==='toya')return h.region===state.filter;
+  if(state.filter==='toya')return h.region===state.filter;
   return h.for.includes(state.filter);
  });
  $('#hotelGrid').innerHTML=arr.map(h=>{
@@ -492,21 +489,18 @@ function renderHotels(){
 function value(id){return Math.max(0,Number($('#'+id).value)||0)}
 
 function updateRoomFields(threePeople){
- for(const id of ['roomBookedField','roomBooked2Field','roomBooked3Field','roomModeField','roomSecondField','roomTripleField','roomComparison']){
+ for(const id of ['roomBookedField','roomBooked2Field','roomBooked3Field','roomBooked4Field','roomBooked5Field','roomComparison']){
   $('#'+id).hidden=!threePeople;
  }
- $('#roomLabel').textContent=threePeople?'其餘 3 晚｜兩間房第 1 間每晚 NT$':'雙人房每晚 NT$';
+ $('#roomField').hidden=threePeople;
 }
 function lodgingCost(people){
  const firstRoom=value('room');
  if(people!==3)return Math.ceil(people/2)*8*firstRoom;
 
- const booked=value('roomBooked')+value('roomBooked2')+value('roomBooked3');
- const secondRoom=$('#roomSecond').value===''?firstRoom:value('roomSecond');
- const twoRooms=booked+3*(firstRoom+secondRoom);
- const triple=$('#roomTriple').value===''?null:booked+3*value('roomTriple');
- $('#roomComparison').textContent='八晚住宿總計（含已訂 5 晚 '+money(booked)+'）｜一間三人房 '+(triple===null?'待輸入房價':money(triple))+'｜兩間房 '+money(twoRooms);
- return $('#roomMode').value==='triple'?triple:twoRooms;
+ const booked=value('roomBooked')+value('roomBooked2')+value('roomBooked3')+value('roomBooked4')+value('roomBooked5');
+ $('#roomComparison').textContent='八晚住宿全部已訂，合計 '+money(booked)+'（3 人分攤約 '+money(booked/3)+'／人）';
+ return booked;
 }
 
 function isValidPeople(people){return Number.isInteger(people)&&people>=1&&people<=15;}
@@ -531,8 +525,8 @@ function renderBudget(){
  const bookedGate=people===3?value('roomBooked'):0;
  const bookedFurano=people===3?value('roomBooked2'):0;
  const bookedOtaru=people===3?value('roomBooked3'):0;
- const booked=bookedGate+bookedFurano+bookedOtaru;
- const remainingLodging=lodging===null?null:Math.max(0,lodging-booked);
+ const bookedGate2=people===3?value('roomBooked4'):0;
+ const bookedToya=people===3?value('roomBooked5'):0;
  const total=people*(flight+food+rail+activity+other)+(lodging??0)+rental;
  const lodgingPerPerson=lodging===null?null:lodging/people;
 
@@ -544,7 +538,8 @@ function renderBudget(){
    ['已訂飯店（Gate Hotel 2 晚分攤）',bookedGate/people],
    ['已訂飯店（富良野 HITOHANA 2 晚分攤）',bookedFurano/people],
    ['已訂飯店（小樽 OMO5 1 晚分攤）',bookedOtaru/people],
-   ['其餘 3 晚住宿分攤',remainingLodging===null?null:remainingLodging/people],
+   ['已訂飯店（Gate Hotel 6/17–19 2 晚分攤）',bookedGate2/people],
+   ['已訂飯店（洞爺湖萬世閣 1 晚分攤）',bookedToya/people],
    ['八晚住宿分攤小計',lodgingPerPerson],
    ['9 天餐飲',food],
    ['JR／巴士／地鐵',rail],
@@ -586,7 +581,6 @@ function init(){
    renderBudget();
   });
  }
- $('#roomMode').addEventListener('change',renderBudget);
  $('#prevDay').onclick=()=>{if(state.day>0)selectDay(state.day-1)};
  $('#nextDay').onclick=()=>{if(state.day<dates.length-1)selectDay(state.day+1)};
  $('#copyDay').onclick=copyDay;
