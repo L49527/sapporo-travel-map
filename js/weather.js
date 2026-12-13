@@ -193,7 +193,7 @@
  function packing(row,seasonal=false){
   const a=advice(row,LOCATIONS[place],seasonal);
   if(selection.day===6&&selection.plan==='A')a.gear.push('神威岬海岬風大，建議帶防風外層並出發前確認步道是否開放');
-  return `<div class="weather-packing"><div><h5>👕 穿什麼</h5>${a.clothes.map(x=>`<p>${escape(x)}</p>`).join('')}</div><div><h5>🎒 帶什麼</h5><ul>${a.gear.map(x=>`<li>${escape(x)}</li>`).join('')}</ul></div></div>${a.alerts.map(x=>`<p class="weather-alert">${escape(x)}</p>`).join('')}`;
+  return `<div class="weather-packing"><div><h5>穿什麼</h5>${a.clothes.map(x=>`<p>${escape(x)}</p>`).join('')}</div><div><h5>帶什麼</h5><ul>${a.gear.map(x=>`<li>${escape(x)}</li>`).join('')}</ul></div></div>${a.alerts.map(x=>`<p class="weather-alert">${escape(x)}</p>`).join('')}`;
  }
  function render(entry){
   if(!selection)return;

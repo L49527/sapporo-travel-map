@@ -14,7 +14,7 @@ body > .topnav {
 .topnav .nav-wrap { width: min(1170px, calc(100% - 40px)); }
 .topnav .logo { min-width: 0; gap: 10px !important; }
 .topnav .logo strong { font-size: 18px; }
-.topnav .logo small { font-size: 8px; }
+.topnav .logo small { font-size: 12px; }
 .topnav .logo svg { width: 34px; height: 34px; }
 main#top { padding-top: 0; }
 .hero.hero-sapporo {
@@ -118,7 +118,7 @@ main#top { padding-top: 0; }
     padding-top: calc(var(--cover-nav-height) + 40px);
     padding-bottom: 80px;
   }
-  .hero.hero-sapporo .hero-kicker { font-size: 10px !important; }
+  .hero.hero-sapporo .hero-kicker { font-size: 12px !important; }
   .hero.hero-sapporo .hero-dates { font-size: 12px; letter-spacing: .08em; }
   .hero.hero-sapporo .hero-visual img { object-position: 58% center !important; }
 }

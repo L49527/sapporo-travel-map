@@ -58,8 +58,8 @@ const FEATURED={breakfast:3,lunch:3,dinner:3,gifts:3};
 let expanded={breakfast:false,lunch:false,dinner:false,gifts:false};
 let localMap=null,markerLayer=null,markers={},currentPlaces=[],pendingFocus=null;
 const scenicStops={
- '0':[['THE GATE HOTEL 札幌',43.0653,141.3510],['大通公園・YOSAKOI',43.0604,141.3542],['薄野',43.0538,141.3535]],
- '1A':[['THE GATE HOTEL 札幌',43.0653,141.3510],['北海道神宮',43.0542,141.3078],['大通公園・YOSAKOI',43.0604,141.3542],['薄野・狸小路',43.0538,141.3535]],
+ '0':[['大通公園・YOSAKOI',43.0604,141.3542],['薄野',43.0538,141.3535]],
+ '1A':[['北海道神宮',43.0542,141.3078],['大通公園・YOSAKOI',43.0604,141.3542],['薄野・狸小路',43.0538,141.3535]],
  '2A':[['旭川站',43.7632,142.3650],['四季彩之丘',43.5479,142.4668],['白金青池',43.4939,142.6141],['富良野',43.3479,142.392]],
  '3A':[['富田農場',43.4170,142.4257],['富良野站周邊',43.3479,142.392],['森林精靈露台',43.3189,142.3578]],
  '4A':[['支笏湖',42.7586,141.3141],['登別地獄谷',42.4911,141.1649],['洞爺湖溫泉',42.5653,140.8220]],
@@ -68,6 +68,9 @@ const scenicStops={
  '7':[['二條市場',43.0582,141.3602],['札幌站百貨',43.0687,141.3508],['大通・狸小路',43.0572,141.3535]],
  '8':[['札幌站',43.0687,141.3508],['新千歲機場',42.7746,141.6926]]
 };
+// Tonight's hotel per trip day (index 0–7); day 8 flies home.
+const GATE=['THE GATE HOTEL 札幌',43.0653,141.3510];
+const STAY_PINS=[GATE,GATE,['Winery Hotel HITOHANA',43.3304,142.3647],['Winery Hotel HITOHANA',43.3304,142.3647],['洞爺湖萬世閣 Lakeside Terrace',42.5655,140.8195],['OMO5 小樽',43.1985,140.9977],GATE,GATE,null];
 function dayLandmarks(ctx){
  const p=(typeof state!=='undefined'&&state.plan==='B')?'B':'A';
  return scenicStops[ctx.day+p]||scenicStops[String(ctx.day)]||[];
@@ -394,6 +397,13 @@ function refreshMap(ctx){
   m.bindPopup('<strong>'+safe(name)+'</strong><p>當日行程景點方位示意；非道路導航。</p>');
   markerLayer.addLayer(m);bounds.push([lat,lng]);
  }
+ const stayPin=STAY_PINS[ctx.day];
+ if(stayPin){
+  const [name,lat,lng]=stayPin;
+  const h=window.L.marker([lat,lng],{title:'今晚住宿：'+name,icon:window.L.divIcon({className:'dd-map-hotel-wrap',html:'<span class="dd-map-hotel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>',iconSize:[30,30],iconAnchor:[15,15]})});
+  h.bindPopup('<strong>今晚住宿</strong><p>'+safe(name)+'</p>');
+  markerLayer.addLayer(h);bounds.push([lat,lng]);
+ }
  if(bounds.length>1)localMap.fitBounds(bounds,{padding:[24,24],maxZoom:12,animate:false});
  else if(bounds.length===1)localMap.setView(bounds[0],12,{animate:false});
  else localMap.setView([43.06,141.35],9,{animate:false});
@@ -445,7 +455,7 @@ async function initLocalMap(){
   window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:18}).addTo(localMap);
   markerLayer=window.L.layerGroup().addTo(localMap);
   window.L.control.scale({imperial:false}).addTo(localMap);
-  mapStatus.textContent='◆ 當日景點　● 當地美食與選物；點選上方推薦即可在這張地圖看方位（非路線導航）。';
+  mapStatus.textContent='◆ 當日景點　● 當地美食與選物　▣ 今晚住宿；點選上方推薦即可在這張地圖看方位（非路線導航）。';
   refreshMap(dayContext());
  }catch(error){
   console.warn('[SapporoDayDiscovery] 地圖載入失敗',error);

@@ -246,45 +246,61 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
 }
 
 /* 7. Dual-route cards, comparison & driving tables, stay timeline & booked hotel */
-.tour-grid.is-dual {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-@media (max-width: 820px) {
-  .tour-grid.is-dual {
-    grid-template-columns: 1fr;
-  }
-}
 
-.day-stay-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 8px 0 6px;
-  padding: 5px 12px;
-  background: #eef4f1;
-  border-left: 3px solid #253f35;
-  color: #1d3c33;
-  font-size: 13px;
+
+
+/* 7b. Stays inside the daily itinerary (Backroads editorial, ui-ux-pro-max a11y) */
+.stay-strip-wrap {
+  margin: 0 0 26px;
+  scroll-margin-top: 96px;
+}
+.stay-strip-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--br-forest, #253f35);
+}
+.stay-strip-label span + span {
+  letter-spacing: .02em;
   font-weight: 600;
+  color: var(--br-muted, #485850);
 }
-
-.stay-timeline {
+.stay-strip {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-  gap: 14px;
-  margin: 20px 0 14px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
 }
 .stay-pill {
-  background: #fff;
-  border: 1px solid #d7e0dc;
-  padding: 15px 16px;
+  width: 100%;
+  min-height: 44px;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
+  padding: 12px 14px;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--br-border, #d8dfd9);
+  border-radius: 0;
+  color: var(--br-ink, #183630);
+  transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
 }
-.stay-pill.is-booked {
+.stay-pill:hover {
+  border-color: var(--br-forest, #253f35);
+  background: var(--br-surface, #faf9f5);
+}
+.stay-pill.is-current {
+  border: 2px solid var(--br-forest, #253f35);
+  padding: 11px 13px;
   background: #f2f8f5;
-  border-color: #253f35;
   box-shadow: 0 6px 18px rgba(37, 63, 53, .1);
 }
 .stay-pill-top {
@@ -300,56 +316,273 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
 .stay-pill-top span {
   font-size: 12px;
   font-weight: 700;
-  color: #a1503c;
+  color: var(--br-terracotta, #a1503c);
 }
 .stay-pill-dates {
   font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  color: #55645c;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--br-muted, #485850);
 }
 .stay-pill-hotel {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
+  line-height: 1.4;
   color: #1c322c;
+}
+
+/* Tonight's stay card */
+.stay-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  margin-top: 26px;
+  background: var(--br-surface, #faf9f5);
+  border: 1px solid var(--br-border, #d8dfd9);
+  border-top: 3px solid var(--br-forest, #253f35);
+  scroll-margin-top: 96px;
+}
+.stay-card.is-continued,
+.stay-card.is-none {
+  grid-template-columns: 1fr;
+}
+.stay-card:empty { display: none; }
+.stay-card-copy {
+  padding: 22px 24px 20px;
+  min-width: 0;
+}
+.stay-card-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  color: var(--br-forest, #253f35);
+}
+.stay-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.stay-card-night {
+  padding: 2px 8px;
+  background: var(--br-terracotta, #a1503c);
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+.stay-card h4 {
+  font-size: 22px;
+  line-height: 1.35;
+  color: #16342c;
+}
+.stay-card-en {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--br-muted, #485850);
+}
+.stay-card-facts {
+  margin: 16px 0 0;
+  border-top: 1px solid var(--br-border, #d8dfd9);
+}
+.stay-card-facts > div {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #e7ebe6;
+}
+.stay-card-facts dt {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--br-muted, #485850);
+}
+.stay-card-facts dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--br-ink, #183630);
+}
+.stay-card-note {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #33473f;
+}
+.stay-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.stay-card-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--br-forest, #253f35);
+  background: #fff;
+  color: var(--br-forest, #253f35);
+  font-size: 13px;
+  font-weight: 700;
+  transition: background-color .18s ease, color .18s ease;
+}
+.stay-card-actions a:first-child {
+  background: var(--br-forest, #253f35);
+  color: #fff;
+}
+.stay-card-actions a:hover {
+  background: #1b3029;
+  color: #fff;
+}
+.stay-card details {
+  margin-top: 14px;
+  border-top: 1px solid var(--br-border, #d8dfd9);
+}
+.stay-card summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--br-forest, #253f35);
+  list-style: none;
+}
+.stay-card summary::-webkit-details-marker { display: none; }
+.stay-card summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: 0 12px 0 2px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform .18s ease;
+}
+.stay-card details[open] > summary::before { transform: rotate(45deg); }
+.stay-card details p,
+.stay-card details li {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #33473f;
+}
+.stay-card details p + p { margin-top: 8px; }
+.stay-card details ul { margin: 10px 0 0; padding-left: 20px; }
+.stay-card details a {
+  color: var(--br-forest, #253f35);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.stay-card details .stay-card-actions a { text-decoration: none; }
+.stay-card-backup {
+  background: #f4f2ea;
+  padding: 0 14px 14px;
+  border-top: 0 !important;
+  border-left: 3px solid var(--br-gold, #7c6745);
+}
+.stay-card .stay-card-photo {
+  margin: 0;
+  min-height: 100%;
+  position: relative;
+  background: #dfe7e2;
+}
+.stay-card .stay-card-photo img {
+  height: 100%;
+  min-height: 300px;
+  object-fit: cover;
+}
+.stay-card .stay-card-photo figcaption {
+  left: 10px;
+  right: auto;
+  bottom: 16px;
+  flex-wrap: wrap;
+  max-width: calc(100% - 20px);
+  font-size: 12px;
   line-height: 1.4;
 }
-.stay-pill p {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.55;
-  color: #55645c;
-}
-.booked-badge,
-.hotel-booked-chip {
-  display: inline-block;
-  font-style: normal;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 7px;
-  background: #253f35;
-  color: #fff;
-  letter-spacing: .04em;
-  vertical-align: middle;
-}
-.stay-alt-note {
-  font-size: 12.5px;
-  line-height: 1.65;
-  color: #4a5d54;
-  background: #f6f5f0;
-  border-left: 3px solid #9aa99e;
-  padding: 10px 14px;
-  margin: 0 0 18px;
-}
-.hotel.is-selected-hotel {
-  border: 2px solid #253f35;
-  box-shadow: 0 10px 26px rgba(24, 54, 48, .12);
-}
-.hotel-footer-links {
-  display: flex;
-  gap: 12px;
+.stay-card .stay-card-photo figcaption a { text-decoration: underline; }
+.stay-card .stay-card-photo figcaption {
   align-items: center;
+  gap: 4px 10px;
+  padding: 4px;
+  background: rgba(19, 43, 39, .82);
+}
+.stay-card .stay-card-photo figcaption > a { padding: 0 6px; }
+.stay-photo-tabs {
+  display: flex;
   flex-wrap: wrap;
+  gap: 2px;
+}
+.stay-photo-tabs button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: none;
+  cursor: pointer;
+}
+.stay-photo-tabs button:hover { background: rgba(255, 255, 255, .16); }
+.stay-photo-tabs button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--br-forest, #253f35);
+}
+.stay-photo-tabs button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.stay-card .stay-card-photo.is-rotating::before,
+.stay-card .stay-card-photo.is-rotating::after { top: 0; bottom: auto; left: 0; right: 0; width: 100%; height: 3px; }
+@media (max-width: 900px) {
+  .stay-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .stay-card { grid-template-columns: 1fr; }
+  .stay-card .stay-card-photo { order: -1; }
+  .stay-card .stay-card-photo img { min-height: 0; height: 210px; }
+  .stay-card .stay-card-photo figcaption {
+    position: static;
+    max-width: none;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    background: var(--br-forest, #253f35);
+  }
+  .stay-photo-tabs { flex-wrap: nowrap; overflow-x: auto; }
+  .stay-photo-tabs button { white-space: nowrap; padding: 0 10px; }
+  .stay-card .stay-card-photo figcaption > a { white-space: nowrap; }
+  .stay-card-copy { padding: 18px 16px 16px; }
+  .stay-card h4 { font-size: 19px; }
+  .stay-card-facts > div { grid-template-columns: 76px minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .stay-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .stay-pill { padding: 8px 9px; gap: 2px; }
+  .stay-pill.is-current { padding: 7px 8px; }
+  .stay-pill-top b { font-size: 15px; }
+  .stay-pill-hotel { display: none; }
+  .stay-strip-label span + span { display: none; }
+}
+.dd-map-hotel-wrap { border: 0; background: transparent; }
+.dd-map-hotel {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #fff;
+  background: var(--br-forest, #253f35);
+  color: #fff;
+  box-shadow: 0 3px 9px rgba(36, 62, 64, .35);
+}
+.dd-map-hotel svg { width: 18px; height: 18px; }
+@media print {
+  .stay-strip-wrap, .stay-card-actions { display: none !important; }
+  .stay-card { grid-template-columns: 1fr; break-inside: avoid; }
+  .stay-card .stay-card-photo { display: none; }
+  .stay-card details > *:not(summary) { display: block; }
 }
 
 /* 8. Sapporo Shopping Strategy (UI/UX Pro Max × Kyushu Decision UX × Backroads Editorial) */
@@ -969,13 +1202,13 @@ html.motion-on .dd-meal-group:not([hidden]) {
   border-radius: 50%;
   background: #253f35;
   color: #fff;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 .dd-shop-pill {
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   padding: 2px 8px;
   background: #f3efe6;
@@ -1118,3 +1351,48 @@ html.motion-on .dd-meal-group:not([hidden]) {
     display: none !important;
   }
 }
+
+/* 11. Phase 2 a11y floor: 44 px touch targets (ui-ux-pro-max) */
+.btn,
+.checklist-minibtn,
+.dd-meal-tab,
+.dd-map-action,
+.text-link,
+.map-external-link,
+.dd-actual-photo-link,
+.dd-overview-link,
+.checklist-task-link,
+#dd-lastday,
+#clearFlightTime,
+#flightTime,
+[data-plan],
+[data-flight],
+[data-car],
+[data-map-focus] {
+  min-height: 44px !important;
+}
+a.text-link,
+a.map-external-link,
+a.dd-actual-photo-link,
+a.dd-overview-link,
+a.checklist-task-link {
+  display: inline-flex;
+  align-items: center;
+}
+#days summary,
+#prep summary,
+.weather-panel summary,
+.dd-panel summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.cover-dot { min-height: 44px !important; }
+@media (min-width: 761px) {
+  .main-links a { min-height: 44px; display: inline-flex; align-items: center; }
+}
+.menu-toggle svg { display: block; }
+.checklist-card-icon { display: grid; place-items: center; color: var(--br-forest, #253f35); }
+.checklist-card-icon svg { width: 24px; height: 24px; }
+.checklist-countdown .checklist-kicker { color: #c9b98f !important; }
+.weather-day small { font-size: 12px; }
