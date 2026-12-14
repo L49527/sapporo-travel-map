@@ -327,7 +327,7 @@
         lng: 141.3531,
         walk: '薄野站直結',
         hours: '10:00–21:00（餐飲至 23:00）',
-        desc: '薄野新地標，B1 超市 DAIICHI 適合晚餐後順路買北海道鮮奶、草莓與宵夜熟食。',
+        desc: '薄野新地標，1F「ESPRESSO D WORKS」可外帶極上布丁，B1 超市 DAIICHI 適合晚餐後順路買北海道鮮奶、草莓與宵夜熟食。',
         floor: 'https://cocono-susukino.jp/floor',
         query: 'COCONO SUSUKINO'
       },
