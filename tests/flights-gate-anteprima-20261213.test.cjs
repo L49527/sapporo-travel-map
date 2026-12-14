@@ -23,7 +23,9 @@ test('booked EVA flights drive arrival day, departure default and budget',()=>{
  assert.match(app,/BOOKED_FLIGHT_TIME='16:15'/);
  assert.match(app,/\['15:00–16:00','抵達新千歲機場'/);
  assert.match(html,/id="flight"[^>]*value="25905"/);
- assert.match(html,/桃園 10:10 → 新千歲 15:00/);
+ // Journey line on the route section shows both booked flights.
+ assert.match(html,/<span>桃園 10:10<\/span><span class="trip-arrow">→ <\/span><span>新千歲 15:00<\/span>/);
+ assert.match(html,/<span>新千歲 16:15<\/span><span class="trip-arrow">→ <\/span><span>桃園 19:15<\/span>/);
 });
 
 test('ANTEPRIMA stores appear in Daimaru, Mitsukoshi and the shopping day',()=>{

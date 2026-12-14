@@ -1,0 +1,140 @@
+/* Journey line under "山湖海環狀路線" (2026-12-14).
+   One ordered line: outbound flight → 5 stays (8 nights) → return flight.
+   >= 860px: horizontal track. Smaller: vertical timeline. */
+
+#routes .trip-summary-lead { margin-top: 8px; }
+
+.trip-line {
+  --node: 22px;
+  --plane: 36px;
+  --track: var(--c-line, #d8dfd9);
+  position: relative;
+  margin: 6px 0 38px;
+  padding: 0;
+  list-style: none;
+}
+
+.trip-step { position: relative; }
+
+.trip-node {
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  border: 3px solid var(--br-terracotta, #a1503c);
+  border-radius: 50%;
+  background: var(--c-surface, #f6f4ee);
+}
+.is-flight .trip-node {
+  width: var(--plane);
+  height: var(--plane);
+  border: 0;
+  background: var(--br-forest, #253f35);
+  color: #fff;
+}
+.is-flight .trip-node svg { width: 20px; height: 20px; fill: currentColor; }
+.is-out .trip-node svg { transform: rotate(45deg); }
+.is-back .trip-node svg { transform: rotate(135deg); }
+
+.trip-copy { display: grid; gap: 2px; }
+.trip-copy small {
+  color: var(--c-text-3, #5a6762);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.trip-copy strong {
+  color: var(--c-text, #183630);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.trip-copy em {
+  margin-left: 6px;
+  color: var(--br-terracotta, #a1503c);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+}
+.is-flight .trip-copy strong { font-size: 16px; }
+.is-flight .trip-copy strong span:first-child { display: block; }
+.trip-arrow { color: var(--br-terracotta, #a1503c); }
+
+/* Horizontal track. */
+@media (min-width: 860px) {
+  .trip-line {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(5, 1fr) 1.5fr;
+    gap: 0 8px;
+    padding: 26px 22px 22px;
+    border: 1px solid var(--c-line, #d8dfd9);
+    background: var(--c-card, #fff);
+  }
+  /* The line runs through the centre of the nodes, from first to last. */
+  .trip-line::before {
+    content: "";
+    position: absolute;
+    top: calc(26px + var(--plane) / 2 - 1.5px);
+    left: calc(22px + var(--plane) / 2);
+    right: calc(22px + var(--plane) / 2);
+    height: 3px;
+    background: var(--track);
+  }
+  .trip-step {
+    display: grid;
+    grid-template-rows: var(--plane) auto;
+    justify-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+  .trip-node { position: relative; z-index: 1; align-self: center; }
+  .is-out { justify-items: start; text-align: left; }
+  .is-back { justify-items: end; text-align: right; }
+  .is-stay .trip-copy { justify-items: center; }
+  .trip-copy em { display: block; margin: 2px 0 0; }
+}
+
+/* Vertical timeline (phones and narrow tablets). */
+@media (max-width: 859px) {
+  .trip-line { padding-left: calc(var(--plane) + 14px); }
+  .trip-line::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--plane) / 2);
+    bottom: calc(var(--plane) / 2);
+    left: calc(var(--plane) / 2 - 1.5px);
+    width: 3px;
+    background: var(--track);
+  }
+  .trip-step {
+    min-height: 44px;
+    padding: 6px 0;
+    display: flex;
+    align-items: center;
+  }
+  .trip-step + .trip-step { margin-top: 4px; }
+  .trip-node {
+    position: absolute;
+    left: calc(-1 * (var(--plane) + 14px) + (var(--plane) - var(--node)) / 2);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+  }
+  .is-flight .trip-node { left: calc(-1 * (var(--plane) + 14px)); }
+  .is-stay .trip-copy {
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .is-stay .trip-copy strong { font-size: 16px; }
+  .is-flight { padding: 10px 0; }
+  .is-flight .trip-copy strong span:first-child { display: inline; }
+  .is-flight .trip-copy strong span:first-child::after { content: " "; }
+}
+
+@media print {
+  .trip-line { border: 1px solid #999; background: none; }
+  .trip-node, .is-flight .trip-node { background: none; color: #000; border: 2px solid #000; }
+}
