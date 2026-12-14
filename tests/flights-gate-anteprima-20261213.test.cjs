@@ -14,7 +14,7 @@ test('6/17–19 Sapporo is booked at THE GATE and counted in budget',()=>{
  assert.match(app,/value\('roomBooked3'\)\+value\('roomBooked4'\)/);
  assert.match(app,/Gate Hotel 6\/17–19 2 晚分攤/);
  assert.doesNotMatch(html,/6\/17–19 札幌待訂/);
- assert.match(read('js/checklist.js'),/hotelLoopA','確認 6\/17–19 札幌 2 晚：THE GATE HOTEL/);
+ assert.doesNotMatch(read('js/checklist.js'),/hotelLoopA/); // booked stays are no longer checklist reminders
 });
 
 test('booked EVA flights drive arrival day, departure default and budget',()=>{

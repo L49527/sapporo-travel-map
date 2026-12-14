@@ -69,12 +69,12 @@ test('index.html aligns default static copy, dual-route comparison, Gate Hotel, 
   assert.doesNotMatch(html, /download="日本免稅新制_2026\.png"/);
   assert.match(html, /class="read-progress"/);
   assert.match(html, /id="backToTop"/);
-  assert.match(html, /href="\.\/css\/ui-polish\.css\?v=20261213p6"/);
-  assert.match(html, /src="\.\/js\/ui-polish\.js\?v=20261213r10"/);
+  assert.match(html, /href="\.\/css\/ui-polish\.css\?v=20261214p10"/);
+  assert.match(html, /src="\.\/js\/ui-polish\.js\?v=20261214r11"/);
   assert.ok(html.indexOf('./css/ui-polish.css') < html.indexOf('./css/print.css'));
 });
 
-test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches v146', () => {
+test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches v155', () => {
   const css = read('css/ui-polish.css');
   const js = read('js/ui-polish.js');
   const sw = read('sw.js');
@@ -88,9 +88,9 @@ test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches 
   assert.match(js, /hokkaido:daychange/);
   assert.doesNotMatch(food, /showOverview/);
   assert.match(food, /if\(!dayRoot\)return;/);
-  assert.match(sw, /sapporo-travel-shell-v146/);
-  assert.match(sw, /"\.\/css\/ui-polish\.css\?v=20261213p6"/);
-  assert.match(sw, /"\.\/js\/ui-polish\.js\?v=20261213r10"/);
+  assert.match(sw, /sapporo-travel-shell-v155/);
+  assert.match(sw, /"\.\/css\/ui-polish\.css\?v=20261214p10"/);
+  assert.match(sw, /"\.\/js\/ui-polish\.js\?v=20261214r11"/);
   assert.match(sw, /gate-hotel-sapporo-exterior\.webp/);
   assert.match(sw, /gate-hotel-sapporo-room\.webp/);
 });
@@ -111,9 +111,13 @@ test('every shopping venue and grocery/convenience store renders a credited exte
     const ext = exteriors[item.id];
     assert.ok(ext || item.photo, `missing exterior photo for ${item.id}`);
     if (ext) {
-      assert.match(ext.src, /^https:\/\/(thumb|upload)\.wikimedia\.org\/wikipedia\/commons\//, `${item.id} invalid image src`);
-      assert.match(ext.credit, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, `${item.id} invalid credit url`);
-      assert.ok(ext.author && ext.license && ext.label, `${item.id} missing attribution metadata`);
+      if (ext.src.startsWith('./assets/photos/')) {
+        assert.ok(ext.author && ext.license && ext.label, `${item.id} missing attribution metadata`);
+      } else {
+        assert.match(ext.src, /^https:\/\/(thumb|upload)\.wikimedia\.org\/wikipedia\/commons\//, `${item.id} invalid image src`);
+        assert.match(ext.credit, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, `${item.id} invalid credit url`);
+        assert.ok(ext.author && ext.license && ext.label, `${item.id} missing attribution metadata`);
+      }
     }
   }
   assert.match(ui, /renderExteriorPhoto\(item\)/);

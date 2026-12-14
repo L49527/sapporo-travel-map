@@ -670,6 +670,7 @@
       },
       '8': {
         hint: '新千歲機場黃金法則：先在「國內線 2F」買齊 70% 北海道限定甜點與海產放入託運，過安檢後再去「國際線免稅店」補生巧克力與酒類！',
+        guide: { href: '#cts-duty-free-guide', label: '查看新千歲購物＆免稅攻略圖 →' },
         ids: ['ctsDomestic', 'ctsKitakaro', 'ctsLetao', 'ctsKinotoya', 'ctsBieiSenka', 'ctsCalbee', 'ctsSnowShop', 'ctsAnaFesta', 'ctsRoyceWorld', 'ctsDutyFree', 'daimaru']
       }
     };
@@ -708,11 +709,11 @@
       alpenMiyanosawa: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/SPORTS_DEPO_Akita.jpg/960px-SPORTS_DEPO_Akita.jpg', credit: 'https://commons.wikimedia.org/wiki/File:SPORTS_DEPO_Akita.jpg', author: '掬茶', license: 'CC BY-SA 3.0', label: 'SPORTS DEPO 門市外觀（非指定分店）' },
       alpenKosei: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/SPORTS_DEPO_in_the_Port_of_Sendai.JPG/960px-SPORTS_DEPO_in_the_Port_of_Sendai.JPG', credit: 'https://commons.wikimedia.org/wiki/File:SPORTS_DEPO_in_the_Port_of_Sendai.JPG', author: '広瀬川', license: '公眾領域', label: 'SPORTS DEPO 門市外觀（非指定分店）' },
       alpenTsukisamu: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Sports_Depo_Barajima_20260607.jpg/960px-Sports_Depo_Barajima_20260607.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Sports_Depo_Barajima_20260607.jpg', author: '掬茶', license: 'CC BY-SA 4.0', label: 'SPORTS DEPO 門市外觀（非指定分店）' },
-      ctsDomestic: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '新千歲機場國內線航廈外觀' },
+      ctsDomestic: { src: './assets/photos/specialties/ctsDomesticTop10.jpg', credit: '', author: '使用者提供', license: '旅伴整理', label: '新千歲機場必買 TOP 10 伴手禮圖卡' },
       ctsKitakaro: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '店舖所在的新千歲機場國內線航廈外觀（非店面照）' },
-      ctsLetao: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '店舖所在的新千歲機場國內線航廈外觀（非店面照）' },
-      ctsKinotoya: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '店舖所在的新千歲機場國內線航廈外觀（非店面照）' },
-      ctsBieiSenka: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '店舖所在的新千歲機場國內線航廈外觀（非店面照）' },
+      ctsLetao: { src: './assets/photos/specialties/ctsLetaoNouvelleVague.jpg', credit: '', author: '使用者提供', license: '官方商品照', label: 'LeTAO ヌーベルバーグ ショコラティエ 新千歲機場店' },
+      ctsKinotoya: { src: './assets/photos/restaurants/kinotoyaNewChitose.jpg', credit: '', author: '使用者提供', license: '門市實拍', label: 'きのとや 新千歲機場店 門市實景' },
+      ctsBieiSenka: { src: './assets/photos/specialties/ctsBieiSenka.jpg', credit: '', author: '使用者提供', license: '門市實拍', label: '美瑛選果 新千歲機場店 門市實景' },
       ctsCalbee: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '店舖所在的新千歲機場國內線航廈外觀（非店面照）' },
       ctsSnowShop: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '店舖所在的新千歲機場國內線航廈外觀（非店面照）' },
       ctsAnaFesta: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '店舖所在的新千歲機場國內線航廈外觀（非店面照）' },
@@ -766,13 +767,22 @@
         ids = ids.filter((id) => id !== 'daimaru');
       }
       const items = ids.map((id) => SHOP_CATALOG[id]).filter(Boolean);
-      return { hint: entry.hint, items };
+      return { hint: entry.hint, guide: entry.guide || null, items };
     };
 
     const renderDailyShopping = () => {
       if (!shopListEl) return;
-      const { hint, items } = resolveDayShops();
-      if (shopHintEl) shopHintEl.textContent = hint;
+      const { hint, guide, items } = resolveDayShops();
+      if (shopHintEl) {
+        shopHintEl.textContent = hint;
+        if (guide) {
+          const link = document.createElement('a');
+          link.className = 'dd-hint-guide-link';
+          link.href = guide.href;
+          link.textContent = guide.label;
+          shopHintEl.append(' ', link);
+        }
+      }
 
       const uniqueTags = Array.from(new Set(items.map((item) => item.tag)));
       if (activeShopTag !== 'all' && !uniqueTags.includes(activeShopTag)) {

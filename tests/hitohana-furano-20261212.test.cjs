@@ -34,7 +34,7 @@ test('OMO5 Otaru is booked for 6/16–17 in plan A and counted in budget',()=>{
  assert.match(html,/id="roomBooked3"[^>]*value="5470"/);
  assert.match(app,/value\('roomBooked'\)\+value\('roomBooked2'\)\+value\('roomBooked3'\)/);
  assert.match(app,/小樽 OMO5 1 晚分攤/);
- assert.match(read('js/checklist.js'),/hotelOtaru/);
+ assert.doesNotMatch(read('js/checklist.js'),/hotelOtaru/); // booked stays are no longer checklist reminders
 });
 
 test('plan B is archived and no longer offered',()=>{

@@ -2,12 +2,6 @@
 const STORE='sapporo2027_checklist_v1';
 const categories=[
 {id:'booking',icon:'✈',name:'預訂與確認',en:'Reservations',tasks:[
- ['flight','確認長榮來回航班與行李額度','已訂：6/11 桃園 10:10 → 新千歲 15:00（經濟艙基本 Basic）；6/19 新千歲 16:15 → 桃園 19:15（經典 Standard）。Basic 票價的托運行李與選位規則較嚴，確認 3 人行李額度與座位。','已訂 · 出發前複核'],
-  ['hotelSapporo1','確認 6/11–13 札幌住宿：THE GATE HOTEL 札幌 by HULIC','豪華三人房 34 m²・3 單人床・可使用貴賓廳（入住 14:00 起、退房 11:00 前）；留意 6/8 付款與 6/10 免費取消期限，並詢問 6/13→6/17 跨日寄放大行李箱。','已選定 · 出發前複核'],
-  ['hotelFurano','確認 6/13–15 富良野住宿：Winery Hotel and Condominium HITOHANA','高級雙床房 36 m²・2 單人床＋沙發床・不含早餐；TWD 15,940 未含稅，6/5 23:59（當地）前免費取消，之後取消收 50%。','已選定 · 出發前複核'],
- ['hotelOtaru','確認 6/16–17 小樽住宿：OMO5 Otaru by Hoshino Resorts','三人房 30 m²・3 單人床・不含早餐；TWD 5,470 未含稅，5/4 23:59（當地）前免費取消，之後取消收 50%；確認停車方式。','已選定 · 出發前複核',null,null,'A'],
- ['hotelToya','確認 6/15–16 洞爺湖住宿：洞爺湖萬世閣飯店 Lakeside Terrace','湖景高級客房（禁菸）35 m²・3 單人床・一泊二食；入住 15:00 起、退房 10:00 前；總房價 ¥83,981；記下付款與免費取消期限，並在訂單填寫抵達時間（約 16:00）。','已選定 · 出發前複核'],
- ['hotelLoopA','確認 6/17–19 札幌 2 晚：THE GATE HOTEL 札幌 by HULIC','已訂 ¥89,201，與 6/11–13 同一間；記下免費取消期限，並在訂單填寫 6/17 還車後的抵達時間（約 18:30）。','已選定 · 出發前複核',null,null,'A'],
  ['festival','確認 6/11–12 札幌 YOSAKOI 索朗祭與洞爺湖煙火時段','核對 YOSAKOI 舞台時刻與洞爺湖夜間湖上煙火施放時間。','出發前 2～4 週'],
  ['spots','檢查景點營業、花況及溫泉設施時間','6 月中旬非薰衣草盛開期；確認有珠山纜車與神威岬開放資訊。','出發前 1～2 週'],
  ['weather','下載備用雨天路線、查看官方天氣預報','尤其 6/17 積丹神威岬受強風影響可能封閉；山區湖畔溫差明顯。','出發前 3 天'],
@@ -61,52 +55,53 @@ const categories=[
  ['ban','確認農畜產品、鮮果與食品入境限制','豬肉及部分動物產品、鮮果等可能禁止攜入；有疑慮先詢問檢疫人員。','返台前 1 天','https://www.aphia.gov.tw/ws.php?id=10719'],
  ['customs','核對免稅額度、藥品及商品申報規則','特殊食品、植物與免稅商品以當時海關公告為準。','返台前 1 天','https://web.customs.gov.tw/taipei/singlehtml/3392?cntId=cus2_3392_3392_1351'],
  ['returnair','確認回程航班、機場交通與行李重量','提早安排 JR 往新千歲；尖峰時段與轉乘需保留彈性。','返台前 1 天']
-]},
-{id:'custom',icon:'＋',name:'自己的待辦',en:'Personal reminders',tasks:[]}
+]}
 ];
 const $=id=>document.getElementById(id);
-let storeOK=true;
-function load(){try{const raw=localStorage.getItem(STORE);if(!raw)return {done:{},custom:[]};const v=JSON.parse(raw);return {done: typeof v.done==='object'&&v.done&&!Array.isArray(v.done)?v.done:{},custom:Array.isArray(v.custom)?v.custom.filter(x=>x&&typeof x.text==='string'&&typeof x.id==='string').slice(0,100):[]};}catch(_){storeOK=false;return {done:{},custom:[]}}}
-let saved=load(),onlyPending=false; const expanded=new Set(['booking','transport','taxrefund']);
-function persist(){try{localStorage.setItem(STORE,JSON.stringify(saved));storeOK=true;}catch(_){storeOK=false;} $('checklistSaveState').textContent=storeOK?'已自動儲存至此瀏覽器；跨裝置可使用「匯出清單／匯入紀錄」。':'此瀏覽器無法儲存；本次操作有效。建議匯出清單保存。';}
+// Reminder list only: nothing is ticked or stored. Clear the old tick record left by earlier versions.
+try{localStorage.removeItem(STORE);}catch(_){}
+const expanded=new Set(['booking','transport','taxrefund']);
 let route={plan:'A',car:5};
 function applicable(task){
  const plans=task[6];
  if(plans&&!plans.includes(route.plan))return false;
  return true;
 }
-function tasksFor(cat){
- return cat.id==='custom'?saved.custom.map(x=>[x.id,x.text,'自行新增的準備事項','自訂']):cat.tasks.filter(applicable);
-}
+function tasksFor(cat){return cat.tasks.filter(applicable);}
 const CAT_ICONS={booking:'M3 7a2 2 0 0 0 0 4v6h18v-6a2 2 0 0 1 0-4V5H3zM14 5v12',immigration:'M6 3h12v18H6zM9 10a3 3 0 1 0 6 0a3 3 0 1 0-6 0M9 17h6',insurance:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM12 9v6M9 12h6',transport:'M5 17v-6l2-5h10l2 5v6zM5 11h14M5 17v2M19 17v2M8 14h1M15 14h1',packing:'M4 8h16v12H4zM9 8V5h6v3M9 12v4M15 12v4',payment:'M3 7h17v12H3zM3 7l12-3v3M15 13h5',taxrefund:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',return:'M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4',custom:'M12 5v14M5 12h14'};
-function catIcon(id){const span=elt('span','checklist-card-icon');span.setAttribute('aria-hidden','true');span.innerHTML=`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="${CAT_ICONS[id]||CAT_ICONS.custom}"/></svg>`;return span}
+function catIcon(id){const span=elt('span','checklist-card-icon');span.setAttribute('aria-hidden','true');span.innerHTML=`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="${CAT_ICONS[id]||CAT_ICONS.booking}"/></svg>`;return span}
 function elt(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
-function summarize(){
- const tasks=categories.flatMap(tasksFor);
- const done=tasks.filter(task=>saved.done[task[0]]).length;
- const percent=tasks.length?Math.round(done*100/tasks.length):0;
- $('checklistCount').textContent=done+' / '+tasks.length;
- $('checklistPct').textContent=percent+'%';
- $('checklistProgressFill').style.width=percent+'%';
- $('checklistProgress').setAttribute('aria-valuenow',String(percent));
- $('checklistModeNote').textContent='勾選不會影響旅遊行程。';
-}
-function render(){const root=$('checklistCategories');const focusId=document.activeElement?.getAttribute?.('data-task-id');root.replaceChildren();for(const cat of categories){const tasks=tasksFor(cat),done=tasks.filter(t=>saved.done[t[0]]).length,items=onlyPending?tasks.filter(t=>!saved.done[t[0]]):tasks;const card=elt('article','checklist-card');const toggle=elt('button','checklist-card-toggle');toggle.type='button';toggle.setAttribute('aria-expanded',expanded.has(cat.id)?'true':'false');toggle.setAttribute('aria-controls','prep-group-'+cat.id);toggle.append(catIcon(cat.id));const title=elt('span','checklist-card-head');title.append(elt('strong','',cat.name),elt('small','',cat.en));toggle.append(title,elt('span','checklist-card-count',done+' / '+tasks.length),elt('span','checklist-card-arrow','›'));
- toggle.addEventListener('click',()=>{expanded.has(cat.id)?expanded.delete(cat.id):expanded.add(cat.id);render();});card.append(toggle);const bar=elt('div','checklist-card-bar');bar.append(elt('span'));bar.firstChild.style.width=(tasks.length?done/tasks.length*100:0)+'%';card.append(bar);const body=elt('div','checklist-card-body');body.id='prep-group-'+cat.id;body.hidden=!expanded.has(cat.id);if(items.length===0){body.append(elt('p','checklist-empty',tasks.length?'此分類目前都已完成。':'還沒有自己的待辦事項。'));}
- for(const t of items){const label=elt('label','checklist-task');const input=elt('input');input.type='checkbox';input.checked=!!saved.done[t[0]];input.dataset.taskId=t[0];input.addEventListener('change',()=>{saved.done[t[0]]=input.checked;persist();render();});label.append(input);const cp=elt('span','checklist-task-copy');cp.append(elt('span','checklist-task-text',t[1]));if(t[2])cp.append(elt('span','checklist-task-help',t[2]));if(t[3])cp.append(elt('span','checklist-task-meta',t[3]));if(t[4]){let a=elt('a','checklist-task-link','查看官方規定 ↗');a.href=t[4];a.target='_blank';a.rel='noopener noreferrer';a.addEventListener('click',ev=>ev.stopPropagation());cp.append(a);}label.append(cp);if(cat.id==='custom'){let del=elt('button','checklist-task-remove','×');del.type='button';del.title='移除此自訂待辦';del.setAttribute('aria-label','刪除：'+t[1]);del.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();saved.custom=saved.custom.filter(x=>x.id!==t[0]);delete saved.done[t[0]];persist();render();});label.append(del);}body.append(label);}
- card.append(body);root.append(card);}
- summarize();if(focusId){const input=Array.from(root.querySelectorAll('[data-task-id]')).find(e=>e.dataset.taskId===focusId);if(input)input.focus({preventScroll:true});}
+function render(){
+ const root=$('checklistCategories');root.replaceChildren();let total=0;
+ for(const cat of categories){
+  const tasks=tasksFor(cat);total+=tasks.length;
+  const card=elt('article','checklist-card');
+  const toggle=elt('button','checklist-card-toggle');toggle.type='button';
+  toggle.setAttribute('aria-expanded',expanded.has(cat.id)?'true':'false');toggle.setAttribute('aria-controls','prep-group-'+cat.id);
+  toggle.append(catIcon(cat.id));
+  const title=elt('span','checklist-card-head');title.append(elt('strong','',cat.name),elt('small','',cat.en));
+  toggle.append(title,elt('span','checklist-card-count',tasks.length+' 項'),elt('span','checklist-card-arrow','›'));
+  toggle.addEventListener('click',()=>{expanded.has(cat.id)?expanded.delete(cat.id):expanded.add(cat.id);render();});
+  card.append(toggle);
+  const body=elt('div','checklist-card-body');body.id='prep-group-'+cat.id;body.hidden=!expanded.has(cat.id);
+  const list=elt('ul','checklist-reminders');
+  for(const t of tasks){
+   const li=elt('li','checklist-task checklist-reminder');
+   const cp=elt('span','checklist-task-copy');
+   cp.append(elt('span','checklist-task-text',t[1]));
+   if(t[2])cp.append(elt('span','checklist-task-help',t[2]));
+   if(t[3])cp.append(elt('span','checklist-task-meta',t[3]));
+   if(t[4]){let a=elt('a','checklist-task-link','查看官方規定 ↗');a.href=t[4];a.target='_blank';a.rel='noopener noreferrer';cp.append(a);}
+   li.append(cp);list.append(li);
+  }
+  body.append(list);card.append(body);root.append(card);
+ }
+ $('checklistCount').textContent=total+' 項';
 }
 function countdown(){const diff=new Date('2027-06-11T00:00:00+09:00')-Date.now();const days=Math.ceil(diff/86400000);$('checklistCountdown').textContent=days>0?String(days).padStart(3,'0'):days===0?'TODAY':'✓';$('checklistCountdownText').textContent=days>0?'天後出發 · DAYS TO GO':days===0?'今天出發！':'旅行日期已過';}
-$('checklistIncomplete').addEventListener('click',()=>{onlyPending=!onlyPending;$('checklistIncomplete').setAttribute('aria-pressed',onlyPending?'true':'false');if(onlyPending)categories.forEach(c=>expanded.add(c.id));render();});
-$('checklistCustomForm').addEventListener('submit',ev=>{ev.preventDefault();const i=$('checklistCustomInput'),v=i.value.trim();if(!v)return;const id='u_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,9);saved.custom.push({id,text:v.slice(0,90)});i.value='';expanded.add('custom');persist();render();i.focus();});
-$('checklistReset').addEventListener('click',()=>{if(!confirm('要清除所有已勾選的完成紀錄嗎？自訂待辦文字會保留。'))return;saved.done={};persist();render();});
-$('checklistExport').addEventListener('click',()=>{const payload={format:'sapporo-checklist',version:1,trip:'2027-06-11',created:new Date().toISOString(),done:saved.done,custom:saved.custom};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='札幌2027_行前準備清單.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-$('checklistImportBtn').addEventListener('click',()=>$('checklistImport').click());
-$('checklistImport').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>1000000)throw new Error('檔案過大');const obj=JSON.parse(await f.text());if(obj.format!=='sapporo-checklist'||obj.version!==1||!obj.done||typeof obj.done!=='object'||!Array.isArray(obj.custom))throw new Error('不是此網站的清單檔案');if(!confirm('要用匯入紀錄覆蓋目前清單勾選與自訂事項嗎？'))return;const allowed=new Set(categories.flatMap(c=>c.tasks.map(t=>t[0])));saved.custom=obj.custom.filter(x=>x&&typeof x.id==='string'&&x.id.startsWith('u_')&&typeof x.text==='string').slice(0,100).map(x=>({id:x.id.slice(0,80),text:x.text.slice(0,90)}));saved.custom.forEach(x=>allowed.add(x.id));saved.done={};Object.entries(obj.done).forEach(([id,v])=>{if(allowed.has(id)&&v===true)saved.done[id]=true;});persist();render();alert('行前準備清單已匯入。');}catch(err){alert('無法匯入：'+err.message);}finally{e.target.value='';}});
 window.addEventListener('hokkaido:routechange',event=>{
  route=event.detail;
  render();
 });
-countdown();persist();render();
+countdown();render();
 })();
