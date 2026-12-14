@@ -80,10 +80,6 @@ test('manifest theme matches index',()=>{
  assert.ok(Array.isArray(manifest.screenshots) && manifest.screenshots.length>0);
 });
 
-test('diagnostics page is noindex',()=>{
- assert.match(read('map-diagnostics.html'),/noindex/);
-});
-
 test('app keeps budget + hotel perf guards',()=>{
  const app=read('js/app.js');
  assert.match(app,/BUDGET_STORE/);

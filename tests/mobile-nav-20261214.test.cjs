@@ -10,7 +10,7 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 test('mobile nav files are linked and precached', () => {
   const html = read('index.html');
   const sw = read('sw.js');
-  for (const f of ['./css/mobile-nav.css?v=', './js/mobile-nav.js?v=']) {
+  for (const f of ['./css/layout-ux.css?v=', './js/mobile-nav.js?v=']) {
     const m = html.match(new RegExp(f.replace(/[.?]/g, '\\$&') + '[^"]+'));
     assert.ok(m, f + ' linked in index.html');
     assert.ok(sw.includes('"' + m[0] + '"'), m[0] + ' precached in sw.js');
@@ -38,7 +38,7 @@ test('menu follows page order and includes 當日美食', () => {
 });
 
 test('folds respect print, focus and touch-size rules', () => {
-  const css = read('css/mobile-nav.css');
+  const css = read('css/layout-ux.css');
   const js = read('js/mobile-nav.js');
   assert.match(css, /@media print[\s\S]*\.mfold\s*\{[^}]*max-height:\s*none/);
   assert.match(css, /\.mfold-toggle\s*\{[^}]*min-height:\s*48px/);
@@ -48,9 +48,11 @@ test('folds respect print, focus and touch-size rules', () => {
 });
 
 test('desktop readability rules stay scoped to >= 768px', () => {
-  const css = read('css/desktop-ux.css');
+  const all = read('css/layout-ux.css');
+  const css = all.slice(all.indexOf('/* ===== desktop-ux ===== */'), all.indexOf('/* ===== trip-summary ===== */'));
+  assert.ok(css.length > 100, 'desktop section found');
   const html = read('index.html');
-  assert.match(html, /href="\.\/css\/desktop-ux\.css\?v=[\w-]+"/);
+  assert.match(html, /href="\.\/css\/layout-ux\.css\?v=[\w-]+"/);
   // Every rule sits inside a media query, so phones are untouched.
   const outside = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@media[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '').trim();
   assert.equal(outside, '');

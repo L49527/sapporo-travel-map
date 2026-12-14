@@ -5,7 +5,11 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const read=(file)=>fs.readFileSync(path.join(root,file),'utf8');
 const html=read('index.html');
-const motionCss=read('css/interaction-effects.css');
+// interaction-effects.css was merged into site.css (2026-12-14); test only that section.
+const siteCss=read('css/site.css');
+const motionStart=siteCss.indexOf('/* ===== merged from css/interaction-effects.css');
+const motionCss=siteCss.slice(motionStart,siteCss.indexOf('/* ===== merged from',motionStart+10));
+if(motionStart<0)throw new Error('motion section missing from site.css');
 const motionJs=read('js/interaction-effects.js');
 const sw=read('sw.js');
 const app=read('js/app.js');
@@ -53,9 +57,9 @@ test('Reveal covers section headings, timeline and preparation blocks',()=>{
 });
 
 test('Page and service worker load the current motion build',()=>{
- assert.match(html,/interaction-effects\.css\?v=[\w-]+/);
+ assert.match(html,/site\.css\?v=[\w-]+/);
  assert.match(html,/interaction-effects\.js\?v=[\w-]+/);
- assert.match(sw,/interaction-effects\.css\?v=[\w-]+/);
+ assert.match(sw,/site\.css\?v=[\w-]+/);
  assert.match(sw,/interaction-effects\.js\?v=[\w-]+/);
  const version=sw.match(/sapporo-travel-shell-v(\d+)/);
  assert.ok(version,'Cache name missing');

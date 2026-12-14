@@ -681,4 +681,474 @@ button,input,select,textarea { font-family:var(--font)!important;}
 @media(max-width:720px){.dd-photo-authentic-pending{margin:-17px -17px 17px;padding:22px!important;min-height:150px!important}}
 @media(prefers-reduced-motion:reduce){.hotel-photo.is-rotating::after{animation:none;transform:scaleX(1)}}
 
+/* ===== merged from css/responsive-fixes.css (responsive fixes) ===== */
+/* Responsive stabilization for HOKKAIDO / Sapporo 2027.
+   Loaded after site.css to resolve legacy cascade conflicts.
+   Keep itinerary, image sources, and map providers unchanged. */
 
+/* Navigation: one consistent breakpoint for the eight primary links. */
+@media (max-width: 1250px) {
+  .topnav .main-links {
+    position: absolute;
+    z-index: 110;
+    background: var(--paper);
+    padding: 12px clamp(18px, 4vw, 38px) 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 18px 30px #17372b24;
+}
+  
+  .topnav .main-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+    white-space: normal;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .topnav .menu-toggle {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+  }
+  .topnav .nav-actions .btn { display: none; }
+}
+@media (max-width: 840px) {
+  .topnav .main-links { max-height: calc(100dvh - 68px); }
+}
+
+/* Tablets: give tour descriptions adequate width instead of three cramped cards. */
+
+
+/* Phones: never clip longer translated copy or enlarged accessibility text. */
+
+
+/* Narrow phones: stack the image, so content keeps a useful text width. */
+
+
+/* Polished interaction without making content depend on JavaScript animation. */
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 1250px) {
+  .topnav .main-links.open {
+    animation: hokkaido-menu-enter 180ms ease-out both;
+  }
+}
+@keyframes hokkaido-menu-enter {
+  from { opacity: 0; transform: translateY(-7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+.day-share { max-width: 100%; }
+.day-share-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.day-share-status:not(:empty) { display: block; margin-top: 6px; font-size: .875rem; }
+.day-share-url{
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--c-line);
+  padding: 10px;
+  font: inherit;
+  background: #fff;
+  color: var(--br-forest);
+}
+.day-share-url { margin-top: 6px; }
+
+.pwa-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 14px;
+  background: var(--br-forest);
+  color: #fff;
+  font-size: .875rem;
+  line-height: 1.5;
+  box-shadow: 0 6px 20px rgba(0,0,0,.25);
+}
+.pwa-toast[hidden] { display: none; }
+.pwa-toast button {
+  flex: none;
+  border: 1px solid #fff;
+  background: transparent;
+  color: #fff;
+  padding: 4px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.pwa-toast button:focus-visible { outline: 2px solid #8ed2d2; outline-offset: 2px; }
+.pwa-offline { bottom: 64px; background: #5a4a1f; }
+
+/* Closed-day labels in the daily food guide */
+.dd-closed-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 6px;
+  border: 1px solid #a5432a;
+  color: #a5432a;
+  font-size: 12px;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+.dd-closed-tag.is-maybe { border-color: #8a6a1f; color: #8a6a1f; }
+.dd-pick.is-closed { opacity: .62; }
+
+/* Departure flight switch on 6/18 */
+.flight-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 16px; }
+.flight-switch[hidden] { display: none; }
+.flight-switch-label { font-size: 13px; font-weight: 700; color: var(--br-forest); margin-right: 4px; }
+.flight-switch button {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid #9fb5ad;
+  background: #fff;
+  color: var(--br-forest);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.flight-switch button.active { background: var(--br-forest); border-color: var(--br-forest); color: #fff; }
+.flight-switch button:focus-visible { outline: 2px solid #176b88; outline-offset: 2px; }
+
+/* "Today" shortcut during the trip */
+.today-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9998;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  background: #a5432a;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  cursor: pointer;
+}
+.today-btn[hidden] { display: none; }
+.today-btn:focus-visible { outline: 3px solid #8ed2d2; outline-offset: 2px; }
+
+/* Day navigation: keep the date and the title on separate lines */
+.day-nav .day-nav-date { display: block; }
+.day-nav small { display: block; }
+
+/* Mobile: show the timetable sooner, fold the long hotel list */
+
+@media (max-width: 768px) {
+  .day-content .day-img { height: 120px;}
+  
+  
+  .pwa-offline { bottom: 72px; }
+}
+
+/* Readability: raise the smallest text people read on the road.
+   Photo credits stay small on purpose. */
+.dd-pick-kicker,.dd-pick-en,.dd-shop-hours,.dd-shop-hours > span,.dd-shop-hours strong,.dd-shop-hours a,.dd-pick-foot a,.dd-pick-foot .dd-actual-photo-link,.dd-map-action,.hotel .area,.hotel .en,.hotel .facilities,.hotel .facilities b,.checklist-task-meta,.checklist-card-head small,.checklist-task-link,.eyebrow,.budget-field label,.budget-field small,.day-tag,.time-step time{ font-size: 12px !important;}
+.dd-pick-detail,.checklist-task-help,.time-step p,.selector-bar p{ font-size: 13px; line-height: 1.65;}
+.day-nav small { font-size: 12px;}
+
+/* Touch targets: at least 40px tall for actions inside cards and lists */
+.dd-pick-foot a,.dd-pick-foot .dd-actual-photo-link,.dd-map-action,.dd-shop-hours a,.transit-resource-links a,.checklist-official a,.checklist-task-link,.dd-overview-link,.map-external-link,.day-actions .text-link{
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+.flight-switch:not([hidden]) {
+  display: grid;
+  justify-items: start;
+  margin-bottom: 20px;
+}
+.flight-presets, .flight-time-controls, .flight-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.flight-time-controls label { font-weight: 650; }
+.flight-time-controls input {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid #9fb5ad;
+  color: var(--br-forest);
+  background: #fff;
+  font: inherit;
+}
+#flightHelp { margin: 0; font-size: 13px; }
+.flight-links a { color: #176b79; text-decoration: underline; }
+.day-content .day-img { position: relative; margin: 0; }
+#dayImageCaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 7px 12px;
+  background: #172b25e8;
+  color: #fff;
+  font-size: 13px;
+}
+#people[aria-invalid="true"] { border-color: #a13f39; }
+#peopleError { color: #a13f39; }
+#peopleError[hidden] { display: none; }
+
+/* ===== merged from css/interaction-effects.css (interaction effects) ===== */
+/* HOKKAIDO motion system — lightweight, no React or animation dependency.
+   Motion only runs when interaction-effects.js adds .motion-on to <html>,
+   so content can never be hidden by CSS alone. */
+
+/* Smooth compact-menu opening and closing, not display:none toggling. */
+@media (max-width: 1250px) {
+  .topnav .main-links,
+  .topnav .main-links.open {
+    top: 100%;
+    left: 0;
+    right: 0;}
+  .topnav .main-links {
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-12px);
+    clip-path: inset(0 0 100% 0);
+    transform-origin: top center;
+    transition: opacity 320ms ease, transform 320ms cubic-bezier(.22, 1, .36, 1),
+      clip-path 320ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 320ms;
+  }
+  .topnav .main-links.open {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+    animation: none !important; /* replaces the old 180ms entrance animation */
+    transition: opacity 320ms ease, transform 320ms cubic-bezier(.22, 1, .36, 1),
+      clip-path 320ms cubic-bezier(.22, 1, .36, 1), visibility 0s;
+  }
+}
+
+/* Clip horizontal entrances at the page boundary without blocking vertical scroll. */
+main#top { overflow-x: clip; }
+
+/* Enter viewport once. 'backwards' does not pin the final transform,
+   therefore subsequent hover and touch interactions can still work.
+   Gated on html.motion-on instead of the prefers-reduced-motion media query:
+   every browser that supports IntersectionObserver then animates, and
+   interaction-effects.js removes the class when the user asks for less motion. */
+html.motion-on .reveal-pending {
+  opacity: 0 !important;
+  transform: translate3d(var(--reveal-x, 0px), var(--reveal-y, 80px), 0) !important;
+  will-change: opacity, transform;}
+html.motion-on .reveal-visible {
+  animation: hokkaido-card-reveal var(--reveal-duration, 550ms) cubic-bezier(.22, 1, .36, 1) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+@keyframes hokkaido-card-reveal {
+  from { opacity: 0; transform: translate3d(var(--reveal-x, 0px), var(--reveal-y, 80px), 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Desktop: key travel cards, hotels and daily dining cards lift on hover. */
+@media (hover: hover) and (pointer: fine) {
+  html.motion-on .tour-card, html.motion-on .highlight-card, html.motion-on .hotel,
+  html.motion-on .dd-pick, html.motion-on .fg-card, html.motion-on .dd-overview-item {
+    transition: transform 220ms cubic-bezier(.22, 1, .36, 1),
+      box-shadow 220ms ease, border-color 220ms ease;
+  }
+  html.motion-on .tour-card:not(.reveal-pending):hover,
+  html.motion-on .highlight-card:not(.reveal-pending):hover,
+  html.motion-on .hotel:not(.reveal-pending):hover,
+  html.motion-on .dd-pick:not(.reveal-pending):hover,
+  html.motion-on .fg-card:not(.reveal-pending):hover,
+  html.motion-on .dd-overview-item:not(.reveal-pending):hover {
+    transform: translateY(-6px) !important;
+    box-shadow: 0 14px 30px rgba(22, 54, 43, .16) !important;
+  }
+}
+
+/* Touch screens: show immediate press feedback without a fake navigation. */
+@media (hover: none), (pointer: coarse) {
+  .tour-card, .car-btn, .day-nav, .hotel-filter,
+  .hotel, .highlight-card, .dd-pick, .fg-card,
+  .dd-expand, .fg-tab, .menu-toggle {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tour-card.is-pressing, .car-btn.is-pressing,
+  .day-nav.is-pressing, .hotel-filter.is-pressing,
+  .hotel.is-pressing, .highlight-card.is-pressing,
+  .dd-pick.is-pressing, .fg-card.is-pressing,
+  .dd-expand.is-pressing, .fg-tab.is-pressing,
+  .menu-toggle.is-pressing {
+    transform: scale(.975) !important;
+    filter: brightness(.94);
+    transition: transform 110ms ease, filter 110ms ease !important;
+  }
+}
+
+/* Always respect accessibility settings and keep content visible. */
+@media (prefers-reduced-motion: reduce) {
+  html.motion-on .reveal-pending, html.motion-on .reveal-visible,
+  .reveal-pending, .reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .topnav .main-links, .topnav .main-links.open {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ===== merged from css/cover-layout.css (cover layout) ===== */
+/* Cover layout, verified against Backroads Hero.tsx (2026-11-04).
+   This is the final authority for cover sizing and alignment. */
+:root { --cover-nav-height: 64px; }
+html { scroll-padding-top: calc(var(--cover-nav-height) + 16px); }
+body > .topnav {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  height: var(--cover-nav-height);
+  background: #fff;
+  border: 0;
+  box-shadow: 0 2px 12px #163d4220;
+}
+.topnav .nav-wrap { width: min(1170px, calc(100% - 40px)); }
+.topnav .logo { min-width: 0; gap: 10px !important;}
+.topnav .logo strong { font-size: 18px; }
+.topnav .logo small { font-size: 12px; }
+.topnav .logo svg { width: 34px; height: 34px; }
+main#top { padding-top: 0; }
+.hero.hero-sapporo {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  max-height: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #58aab3;
+}
+.hero.hero-sapporo .hero-shade {
+  background: linear-gradient(rgba(44, 174, 186, .54), rgba(0, 0, 0, .65)) !important;}
+.hero.hero-sapporo .hero-content {
+  width: min(720px, calc(100% - 48px));
+  height: auto;
+  min-height: inherit;
+  padding: calc(var(--cover-nav-height) + 72px) 0 100px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin: 0 auto;}
+.hero.hero-sapporo .hero-kicker {
+  margin: 0 0 20px;
+  font-size: 12px;
+  letter-spacing: .3em !important;
+  color: #fff !important;}
+.hero.hero-sapporo h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  gap: 12px;
+  line-height: 1.2;
+  text-shadow: 0 2px 20px #123d3f38;
+}
+.hero.hero-sapporo h1 .title-kanji {
+  font-family: 'PingFang TC', 'Noto Sans TC', system-ui, sans-serif !important;
+  font-size: clamp(52px, 6vw, 80px) !important;
+  font-weight: 600 !important;
+  letter-spacing: .18em !important;
+  padding-left: .18em;
+  line-height: 1.2;}
+.hero.hero-sapporo h1 .title-romaji {
+  font-family: system-ui, sans-serif !important;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 600 !important;
+  letter-spacing: .14em !important;
+  padding-left: .14em;
+  margin-top: 0;
+  line-height: 1.3;}
+.hero.hero-sapporo .hero-dates {
+  margin: 20px 0 30px;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.8;
+  letter-spacing: .12em;
+}
+.hero.hero-sapporo .hero-scroll {
+  position: static;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 54px;
+  padding: 12px 26px;
+  gap: 14px;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  background: #fff;
+  color: #287e89;
+  font: 500 16px/1.5 system-ui, sans-serif;
+  letter-spacing: .06em;
+  box-shadow: 0 4px 8px #0002;
+  transition: background 250ms ease, color 250ms ease, transform 250ms ease;
+}
+.hero.hero-sapporo .hero-scroll:hover {
+  color: #fff;
+  background: transparent;
+  transform: scale(1.03);
+}
+.hero.hero-sapporo .hero-scroll span { font-size: 20px; }
+.hero.hero-sapporo .cover-pagination {
+  inset: auto 24px 28px !important;
+  width: min(430px, calc(100% - 48px)) !important;
+  margin: 0 auto;
+  gap: 8px !important;}
+@media (max-width: 580px) {
+  .topnav .nav-wrap { width: calc(100% - 32px); }
+  .topnav .logo strong { font-size: 16px; }
+  .hero.hero-sapporo .hero-content {
+    width: calc(100% - 40px);
+    padding-top: calc(var(--cover-nav-height) + 40px);
+    padding-bottom: 80px;
+  }
+  .hero.hero-sapporo .hero-kicker { font-size: 12px;}
+  .hero.hero-sapporo .hero-dates { font-size: 12px; letter-spacing: .08em; }
+  .hero.hero-sapporo .hero-visual img { object-position: 58% center;}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero.hero-sapporo .hero-kicker,
+  .hero.hero-sapporo h1,
+  .hero.hero-sapporo .hero-dates,
+  .hero.hero-sapporo .hero-scroll {
+    animation: hokkaido-hero-enter 500ms ease-out backwards;
+  }
+  .hero.hero-sapporo h1 { animation-delay: 200ms; }
+  .hero.hero-sapporo .hero-dates { animation-delay: 350ms; }
+  .hero.hero-sapporo .hero-scroll { animation-delay: 500ms; }
+  @keyframes hokkaido-hero-enter {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero.hero-sapporo .hero-scroll { transition: none; }
+}
+@media print {
+  body > .topnav { display: none !important; }
+  .hero.hero-sapporo { min-height: 0 !important; height: 230px !important; }
+  .hero.hero-sapporo .hero-content { min-height: 0; padding: 24px 0; }
+  .hero.hero-sapporo .hero-scroll { display: none; }
+}

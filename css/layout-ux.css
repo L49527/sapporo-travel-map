@@ -1,0 +1,396 @@
+/* Layout & UX additions (2026-12-14): phone navigation and folding, desktop readability, journey line.
+   Order matters: phone rules, then >=768px rules, then the route journey line. */
+
+/* ===== mobile-nav ===== */
+/* Mobile navigation and long-section folding (2026-12-14).
+   Patterns: bottom tab bar with 5 items (Wanderlog / ui-ux-pro-max: bottom nav <= 5),
+   "today" first (TripIt), folded long blocks with a clear expand button,
+   sticky sub-tabs for long sections (common on Klook / KKday product pages).
+   Only active at <= 767px, except the fold styles, which the JS only applies on mobile. */
+
+.bottom-nav { display: none; }
+
+@media (max-width: 767px) {
+  :root { --bnav-h: 62px; }
+
+  body { padding-bottom: calc(var(--bnav-h) + env(safe-area-inset-bottom, 0px)); }
+
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: calc(var(--bnav-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: rgba(255, 254, 250, .97);
+    border-top: 1px solid var(--c-line, #d8dfd9);
+    box-shadow: 0 -6px 20px rgba(16, 34, 29, .08);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    backdrop-filter: saturate(1.4) blur(10px);
+  }
+
+  .bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 48px;
+    color: var(--c-text-3, #5a6762);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color .18s ease;
+  }
+  .bottom-nav svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .bottom-nav a[aria-current="true"] { color: var(--br-terracotta, #a1503c); }
+  .bottom-nav a[aria-current="true"] svg { stroke-width: 2.2; }
+  .bottom-nav a:focus-visible { outline: 3px solid var(--br-terracotta, #a1503c); outline-offset: -3px; }
+
+  /* The "今天" tab replaces the floating today button on phones. */
+  .today-btn { display: none; }
+  .back-to-top,
+  .back-to-top.has-today-btn { bottom: calc(var(--bnav-h) + 14px + env(safe-area-inset-bottom, 0px)); }
+  /* PWA update / offline notices sit above the tab bar, left of the back-to-top button. */
+  .pwa-toast {
+    bottom: calc(var(--bnav-h) + 12px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    right: 68px;
+    transform: none;
+    max-width: none;
+  }
+
+  /* Anchors land below the fixed header. */
+  section[id], [id].hub-panel, #tax-refund-2027, #cts-duty-free-guide, #day-discover { scroll-margin-top: 76px; }
+
+  /* Payment tabs: one compact row that stays on screen while the long panel scrolls. */
+  .pay-tabs {
+    position: sticky;
+    top: 68px;
+    z-index: 20;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-inline: -4px;
+    padding: 8px 4px;
+    background: var(--c-surface, #f6f4ee);
+  }
+  .pay-tab { min-block-size: 48px; padding: 8px 6px; align-items: center; justify-content: center; text-align: center; }
+  .pay-tab span { display: none; }
+  .pay-tab strong { font-size: 13px; line-height: 1.3; letter-spacing: 0; }
+}
+
+/* Folded long blocks (class added by js/mobile-nav.js on phones only). */
+.mfold {
+  max-height: var(--mfold-h, 720px);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 110px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 110px), transparent);
+}
+.mfold-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  margin: 10px 0 18px;
+  padding: 10px 16px;
+  border: 1px solid var(--br-forest, #253f35);
+  background: var(--c-card, #fff);
+  color: var(--br-forest, #253f35);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mfold-toggle[hidden] { display: none; }
+.mfold-toggle::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .18s ease;
+}
+.mfold-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+.mfold-toggle:focus-visible { outline: 3px solid var(--br-terracotta, #a1503c); outline-offset: 2px; }
+
+/* Touch and reading baseline (ui-ux-pro-max: targets >= 44px, body copy >= 14px on phones). */
+@media (max-width: 767px), (pointer: coarse) {
+  /* Link rows that rendered at 40px. */
+  .dd-pick-foot a,
+  .dd-shop-hours a,
+  .checklist-official a,
+  .transit-resource-links a,
+  .pay-note a,
+  .logo { min-height: 44px; display: inline-flex; align-items: center; }
+  /* Inline text links: an invisible 44px-tall hit area that never moves the text. */
+  p a:not([class]), figcaption a, .weather-sources a, .refund-artwork-actions a { position: relative; }
+  p a:not([class])::before,
+  figcaption a::before,
+  .weather-sources a::before,
+  .refund-artwork-actions a::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    right: -4px;
+    top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+  .leaflet-control-zoom a,
+  .maplibregl-ctrl-group button { width: 44px !important; height: 44px !important; line-height: 44px !important; }
+}
+@media (max-width: 767px) {
+  .prep-article p,
+  .map-route p { font-size: 14px; line-height: 1.7; }
+  /* Small English kickers and labels: never below 12px. */
+  .logo small,
+  .gallery-eyebrow,
+  .dd-eyebrow,
+  .stay-card-kicker span,
+  .budget-summary .sub,
+  .refund-readable-title { font-size: 12px; }
+}
+
+@media print {
+  .bottom-nav, .mfold-toggle { display: none !important; }
+  .mfold { max-height: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav a, .mfold-toggle::after { transition: none; }
+}
+
+/* ===== desktop-ux ===== */
+/* Desktop / tablet readability (2026-12-14). Phones are handled in mobile-nav.css.
+   - Body copy >= 14px; menu 14px.
+   - Long paragraphs capped near 46 CJK characters per line.
+   - Pre-departure checklist packs into balanced columns; the two refund images sit side by side.
+   - Department-store choices stack full width with shops in a grid until the screen is wide. */
+
+@media (min-width: 768px) {
+  /* 1. Reading size: main copy to 14px. Status lines, sources and disclaimers stay small. */
+  .prep-article p,
+  .map-route p,
+  .dept-time-cell p,
+  .refund-rules p,
+  .dd-pick-detail,
+  .dd-pick-feature,
+  .stay-card-more p,
+  .pay-coupon p,
+  .pay-rules li,
+  .pay-note,
+  .route-map-head p,
+  .transit-info p,
+  .dd-summary,
+  .dd-head p { font-size: 14px; line-height: 1.75; }
+
+  /* 2. Line length: about 46 characters, then wrap. */
+  .route-map-head p,
+  .transit-info p,
+  .gallery-foot,
+  .dept-map-status,
+  .pay-note,
+  .pay-disclaimer,
+  .pay-callout p,
+  .dd-summary,
+  .section-head p { max-width: 46em; }
+  .gallery-foot { margin-inline: auto; }
+
+  /* 3a. Checklist cards: balanced columns, so a closed card no longer leaves a tall blank row. */
+  .checklist-categories {
+    display: block;
+    columns: 2;
+    column-gap: 14px;
+  }
+  .checklist-categories > .checklist-card {
+    break-inside: avoid;
+    margin-bottom: 14px;
+  }
+  .checklist-categories > .checklist-card:last-child { margin-bottom: 0; }
+
+  /* 3b. Refund diagram and airport shopping map side by side. */
+  #tax-refund-2027 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    align-items: start;
+  }
+  #tax-refund-2027 > * { grid-column: 1 / -1; }
+  #tax-refund-2027 > .refund-artwork:not(#cts-duty-free-guide) { grid-column: 1; grid-row: 2; }
+  #tax-refund-2027 > #cts-duty-free-guide { grid-column: 2; grid-row: 2; margin-top: 0 !important; }
+}
+
+/* 4. Department stores: 3 narrow columns only on wide screens. */
+@media (min-width: 981px) and (max-width: 1399px) {
+  .dept-choice-grid { grid-template-columns: 1fr; }
+  .dept-choice-head {
+    flex-direction: row;
+    align-items: center;
+  }
+  .dept-shop-list {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    align-items: start;
+  }
+}
+
+/* 5. Menu text 14px where the menu is a single row. */
+@media (min-width: 1121px) {
+  .topnav .main-links a { font-size: 14px; }
+}
+
+/* ===== trip-summary ===== */
+/* Journey line under "山湖海環狀路線" (2026-12-14).
+   One ordered line: outbound flight → 5 stays (8 nights) → return flight.
+   >= 860px: horizontal track. Smaller: vertical timeline. */
+
+#routes .trip-summary-lead { margin-top: 8px; }
+
+.trip-line {
+  --node: 22px;
+  --plane: 36px;
+  --track: var(--c-line, #d8dfd9);
+  position: relative;
+  margin: 6px 0 38px;
+  padding: 0;
+  list-style: none;
+}
+
+.trip-step { position: relative; }
+
+.trip-node {
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  border: 3px solid var(--br-terracotta, #a1503c);
+  border-radius: 50%;
+  background: var(--c-surface, #f6f4ee);
+}
+.is-flight .trip-node {
+  width: var(--plane);
+  height: var(--plane);
+  border: 0;
+  background: var(--br-forest, #253f35);
+  color: #fff;
+}
+.is-flight .trip-node svg { width: 20px; height: 20px; fill: currentColor; }
+.is-out .trip-node svg { transform: rotate(45deg); }
+.is-back .trip-node svg { transform: rotate(135deg); }
+
+.trip-copy { display: grid; gap: 2px; }
+.trip-copy small {
+  color: var(--c-text-3, #5a6762);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.trip-copy strong {
+  color: var(--c-text, #183630);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.trip-copy em {
+  margin-left: 6px;
+  color: var(--br-terracotta, #a1503c);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+}
+.is-flight .trip-copy strong { font-size: 16px; }
+.is-flight .trip-copy strong span:first-child { display: block; }
+.trip-arrow { color: var(--br-terracotta, #a1503c); }
+
+/* Horizontal track. */
+@media (min-width: 860px) {
+  .trip-line {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(5, 1fr) 1.5fr;
+    gap: 0 8px;
+    padding: 26px 22px 22px;
+    border: 1px solid var(--c-line, #d8dfd9);
+    background: var(--c-card, #fff);
+  }
+  /* The line runs through the centre of the nodes, from first to last. */
+  .trip-line::before {
+    content: "";
+    position: absolute;
+    top: calc(26px + var(--plane) / 2 - 1.5px);
+    left: calc(22px + var(--plane) / 2);
+    right: calc(22px + var(--plane) / 2);
+    height: 3px;
+    background: var(--track);
+  }
+  .trip-step {
+    display: grid;
+    grid-template-rows: var(--plane) auto;
+    justify-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+  .trip-node { position: relative; z-index: 1; align-self: center; }
+  .is-out { justify-items: start; text-align: left; }
+  .is-back { justify-items: end; text-align: right; }
+  .is-stay .trip-copy { justify-items: center; }
+  .trip-copy em { display: block; margin: 2px 0 0; }
+}
+
+/* Vertical timeline (phones and narrow tablets). */
+@media (max-width: 859px) {
+  .trip-line { padding-left: calc(var(--plane) + 14px); }
+  .trip-line::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--plane) / 2);
+    bottom: calc(var(--plane) / 2);
+    left: calc(var(--plane) / 2 - 1.5px);
+    width: 3px;
+    background: var(--track);
+  }
+  .trip-step {
+    min-height: 44px;
+    padding: 6px 0;
+    display: flex;
+    align-items: center;
+  }
+  .trip-step + .trip-step { margin-top: 4px; }
+  .trip-node {
+    position: absolute;
+    left: calc(-1 * (var(--plane) + 14px) + (var(--plane) - var(--node)) / 2);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+  }
+  .is-flight .trip-node { left: calc(-1 * (var(--plane) + 14px)); }
+  .is-stay .trip-copy {
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .is-stay .trip-copy strong { font-size: 16px; }
+  .is-flight { padding: 10px 0; }
+  .is-flight .trip-copy strong span:first-child { display: inline; }
+  .is-flight .trip-copy strong span:first-child::after { content: " "; }
+}
+
+@media print {
+  .trip-line { border: 1px solid #999; background: none; }
+  .trip-node, .is-flight .trip-node { background: none; color: #000; border: 2px solid #000; }
+}
