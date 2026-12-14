@@ -1,15 +1,12 @@
-/* Page fallbacks (merged 2026-12-14): photo error states, story photo choice,
+/* Page fallbacks (merged 2026-12-14): photo error states,
    local-file and slow-map notices. Each block runs on its own events. */
 
-// --- photo error state on hero / story / day images (was js/photo-loader.js)
+// --- photo error state on hero / day images (was js/photo-loader.js)
 (()=>{
-function mark(e){let img=e.target;if(!img||img.tagName!=='IMG')return;img.closest('.hero-panel,.hero,.tour-card,.story-layout,.day-photo,.day-img')?.classList.add('photo-missing');}
-function ok(e){let img=e.target;if(!img||img.tagName!=='IMG')return;img.closest('.hero-panel,.hero,.tour-card,.story-layout,.day-photo,.day-img')?.classList.remove('photo-missing');}
+function mark(e){let img=e.target;if(!img||img.tagName!=='IMG')return;img.closest('.hero-panel,.hero,.tour-card,.day-photo,.day-img')?.classList.add('photo-missing');}
+function ok(e){let img=e.target;if(!img||img.tagName!=='IMG')return;img.closest('.hero-panel,.hero,.tour-card,.day-photo,.day-img')?.classList.remove('photo-missing');}
 document.addEventListener('error',mark,true);document.addEventListener('load',ok,true);
 })();
-
-// --- story section photo (was js/embedded-photo.js)
-document.addEventListener("DOMContentLoaded",()=>{const p="./assets/photos/sapporo-odori-backup.webp";for(const id of ["tourC","storyImg"]){const e=document.getElementById(id);if(e){e.src=p;e.alt="使用者提供的札幌大通公園與電視塔實景照片";e.closest(".tour-card,.story-layout")?.classList.remove("photo-missing")}}});
 
 // --- opened as file:// notice (was js/map-local-advice.js)
 (function(){

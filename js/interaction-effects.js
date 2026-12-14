@@ -55,7 +55,7 @@
       '.section-head',
       '.tour-card', '.highlight-card', '.hotel',
       '.dd-pick', '.fg-card', '.dd-overview-item',
-      '.gallery-shot', '.story-photo', '.story-copy',
+      '.gallery-shot',
       '.prep-article', '.budget-field', '.brief-item', '.fact',
       '.refund-step', '.checklist-timeline-row', '.time-step'
     ];
@@ -90,12 +90,6 @@
     };
 
     const motionFor = (element) => {
-      if (element.matches('.story-photo')) {
-        return { direction: 'left', x: -120, y: 0, duration: 600, delay: 0 };
-      }
-      if (element.matches('.story-copy')) {
-        return { direction: 'right', x: 120, y: 0, duration: 600, delay: 0 };
-      }
       if (element.matches('.section-head')) {
         return { direction: 'bottom', x: 0, y: 44, duration: 620, delay: 0 };
       }
