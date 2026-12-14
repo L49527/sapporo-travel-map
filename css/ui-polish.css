@@ -1551,7 +1551,6 @@ a.checklist-task-link {
 
 /* Backroads section rhythm: neighbouring sections never share a background.
    surface #f6f4ee → tint #eeede6 → paper #fffefa, alternating down the page. */
-main > section.story { background: var(--c-tint); }
 main > section.pay-guide#payment-2027 { background: var(--white, #fffefa); }
 main > section.prep#dataReview { background: var(--white, #fffefa); }
 .prep-article a { color: var(--clay); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }

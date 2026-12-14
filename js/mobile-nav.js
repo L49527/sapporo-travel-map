@@ -20,9 +20,9 @@
   // Label, target and the page blocks that count as "inside" this tab.
   const TABS = [
     { key: 'today', label: '今天', href: '#days', sections: ['#days'] },
-    { key: 'trip', label: '行程', href: '#routes', sections: ['#routes', '.story', '#realGallery'] },
+    { key: 'trip', label: '行程', href: '#routes', sections: ['#routes'] },
     { key: 'shop', label: '購物', href: '#discover-hub', sections: ['#discover-hub'] },
-    { key: 'pay', label: '支付', href: '#payment-2027', sections: ['#payment-2027', '#budget'] },
+    { key: 'pay', label: '支付', href: '#payment-2027', sections: ['#payment-2027', '#realGallery', '#budget'] },
     { key: 'prep', label: '準備', href: '#checklist', sections: ['#checklist', '.section.prep'] }
   ];
 

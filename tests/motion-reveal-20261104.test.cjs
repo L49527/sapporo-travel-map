@@ -41,8 +41,6 @@ test('Entrance directions mirror Tour.tsx, Tours.tsx and About.tsx',()=>{
  assert.match(motionJs,/y:\s*direction === 'bottom' \? 80/);
  assert.match(motionJs,/duration:\s*550/);
  assert.match(motionJs,/delay:\s*100 \+ \(index % 3\) \* 150/);
- assert.match(motionJs,/story-photo'\)[\s\S]{0,200}direction: 'left'/);
- assert.match(motionJs,/story-copy'\)[\s\S]{0,200}direction: 'right'/);
 });
 
 test('Reveal covers section headings, timeline and preparation blocks',()=>{

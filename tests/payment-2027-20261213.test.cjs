@@ -24,7 +24,7 @@ test('payment tabs point to existing panels and only the first is visible',()=>{
 
 test('payment page focuses on June 2027 confirmed offers and Q2 tracking without 2026-end expired tables',()=>{
  const html=read('index.html');
- const sec=html.slice(html.indexOf('id="payment-2027"'),html.indexOf('id="budget"'));
+ const sec=html.slice(html.indexOf('id="payment-2027"'),html.indexOf('id="realGallery"'));
  assert.match(sec,/查核基準日 2026\/12\/13/);
  assert.equal((sec.match(/pay-card is-ok/g)||[]).length,7);
  assert.match(sec,/Richart 卡「玩旅刷」/);
