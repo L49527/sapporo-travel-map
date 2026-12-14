@@ -18,14 +18,6 @@ test('HITOHANA is booked for 6/13–15 and counted in budget',()=>{
  assert.match(app,/富良野 HITOHANA 2 晚分攤/);
 });
 
-test('replaced route data is archived',()=>{
- const archive=read('archive/2026-12-12-pre-hitohana-routes.md');
- assert.match(archive,/富田農場・精靈露台・前往支笏湖/);
- assert.match(archive,/旭川租車・美瑛丘陵/);
- assert.match(archive,/支笏湖溫泉畔旅館/);
- assert.match(read('archive/README.md'),/2026-12-12-pre-hitohana-routes\.md/);
-});
-
 test('OMO5 Otaru is booked for 6/16–17 in plan A and counted in budget',()=>{
  const app=read('js/app.js');
  const html=read('index.html');
@@ -34,19 +26,15 @@ test('OMO5 Otaru is booked for 6/16–17 in plan A and counted in budget',()=>{
  assert.match(html,/id="roomBooked3"[^>]*value="5470"/);
  assert.match(app,/value\('roomBooked'\)\+value\('roomBooked2'\)\+value\('roomBooked3'\)/);
  assert.match(app,/小樽 OMO5 1 晚分攤/);
- assert.match(read('js/checklist.js'),/hotelOtaru/);
+ assert.doesNotMatch(read('js/checklist.js'),/hotelOtaru/); // booked stays are no longer checklist reminders
 });
 
-test('plan B is archived and no longer offered',()=>{
+test('plan B is no longer offered',()=>{
  const app=read('js/app.js');
  const html=read('index.html');
  assert.doesNotMatch(html,/data-plan="B"/);
  assert.doesNotMatch(app,/\n B:\[/);
  assert.match(app,/state\.plan='A';/);
- const archive=read('archive/2026-12-12-plan-b.md');
- assert.match(archive,/減少自駕版/);
- assert.match(archive,/STAY_SCHEDULES\.B/);
- assert.match(read('archive/README.md'),/2026-12-12-plan-b\.md/);
 });
 
 test('cover slide 5 is the self-taken Lake Toya fireworks photo',()=>{

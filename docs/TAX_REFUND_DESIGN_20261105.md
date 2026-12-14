@@ -39,4 +39,4 @@
 - 圖片：PNG 2,478,168 bytes；網頁用 WebP 296,116 bytes。
 - 圖卡文字已人工逐項檢視；圖像由內建 image_gen 生成及定向修正。
 
-完整生成提示詞另見 `docs/TAX_REFUND_IMAGE_PROMPTS_20261105.txt`。
+完整生成提示詞已移除（2026-12-14），需要時從 Git 提交 `f61785b` 取回。

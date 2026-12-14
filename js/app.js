@@ -533,7 +533,6 @@ function goToday(){
  selectDay(i);
  $('#days').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function renderHighlights(){const x=[['札幌・YOSAKOI 索朗祭','CITY & FESTIVAL','6/11–12 連住 THE GATE HOTEL 札幌，步行直達大通公園參與初夏最熱血祭典。','festival','大通公園 札幌'],['美瑛・青池與富良野花田','HILLS & FLOWERS','6/13 富田農場，6/14 美瑛四季彩之丘、白金青池與白鬚瀑布，連住富良野 2 晚。','bluepond','白金青池'],['支笏湖・登別與洞爺湖','LAKES & ONSEN','6/15 住洞爺湖溫泉看湖上煙火；支笏湖與登別地獄谷可順路一遊。','shikotsu','洞爺湖温泉'],['小樽運河・積丹神威岬','COAST & HARBOR','6/16 住小樽運河旁一晚，隔天探訪積丹藍神威岬。','shakotan','神威岬 北海道']];$('#highlightGrid').innerHTML=x.map(a=>`<article class="highlight-card"><img loading="lazy" src="${PHOTOS[a[3]]}" alt="${a[0]}"><div><div class="k">${a[1]}</div><h3>${a[0]}</h3><p>${a[2]}</p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a[4])}" target="_blank" rel="noopener noreferrer">查看目的地 ↗</a></div></article>`).join('')}
 function value(id){return Math.max(0,Number($('#'+id).value)||0)}
 
 function updateRoomFields(threePeople){
@@ -648,7 +647,6 @@ function init(){
   todayBtn.textContent='今天 Day '+(tripDayIndex()+1);
   todayBtn.onclick=goToday;
  }
- renderHighlights();
  renderControls();
 }
 document.addEventListener('DOMContentLoaded',()=>{
