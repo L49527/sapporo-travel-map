@@ -8,8 +8,8 @@ test('payment page is linked, styled and precached',()=>{
  const html=read('index.html');
  assert.match(html,/<a href="#payment-2027">支付優惠<\/a>/);
  assert.match(html,/id="payment-2027"/);
- assert.match(html,/href="\.\/css\/payment\.css\?v=20261213b"/);
- assert.match(read('sw.js'),/"\.\/css\/payment\.css\?v=20261213b"/);
+ assert.match(html,/href="\.\/css\/payment\.css\?v=\w+"/);
+ assert.match(read('sw.js'),/"\.\/css\/payment\.css\?v=\w+"/);
  assert.match(read('js/ui-polish.js'),/wireTablist\(document\.getElementById\('pay-tabs'\)\)/);
 });
 

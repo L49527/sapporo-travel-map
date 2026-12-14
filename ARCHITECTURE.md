@@ -13,9 +13,15 @@
 - `js/map-local-advice.js`、`js/map-status.js`：地圖提示與載入狀態。
 - `js/pwa-register.js`：Service Worker 註冊。
 - `js/food-guide.js`：每日美食、名產與位置資料及渲染。
+- `js/mobile-nav.js` + `css/mobile-nav.css`：手機（≤767px）底部 5 格導覽（今天／行程／購物／支付／準備）、長區塊收合（「展開…」按鈕）、支付分頁 sticky、觸控 44px 與字級基準。收合清單在 `FOLDS`，導覽分組在 `TABS`。
+- `css/desktop-ux.css`：≥768px 的閱讀性調整：內文 14px、選單 14px、長段落限寬 46em、行前清單改兩欄平衡排列、退稅圖與機場購物圖並排、百貨選擇在 981–1399px 改為整列＋店家格狀。
 - `assets/photos/**/*.webp`：本地照片一律 WebP。原 15 張 PNG 已轉 WebP（約 7MB→0.6MB）；6 張截斷 PNG 已刪除（Git 提交 `50ce819` 可取回）。
-- `sw.js`：PWA 快取（`CACHE_NAME` 單一來源，現為 v49）。Shell（HTML/CSS/JS/manifest/icons/封面）進 `sapporo-travel-shell-v49`；餐廳/特產照片進 `sapporo-travel-photos-v49` 於 install 後背景補齊，另有 fetch 時按需回填。新增照片時同步加進 `PHOTO_PRECACHE` 並往後加快取版本。
+- `sw.js`：PWA 快取（`CACHE_NAME` 單一來源）。Shell（HTML/CSS/JS/manifest/icons/封面）進 `sapporo-travel-shell-v49`；餐廳/特產照片進 `sapporo-travel-photos-v49` 於 install 後背景補齊，另有 fetch 時按需回填。新增照片時同步加進 `PHOTO_PRECACHE` 並往後加快取版本。
 - `manifest.webmanifest`、`icons/`：原有 PWA 與 Logo 素材。
+
+## 改版號
+
+改了 CSS/JS 後執行 `npm run bump -- css/site.css js/app.js`：同時更新 `index.html` 與 `sw.js` 的 `?v=`，並把 `sw.js` 快取名稱 +1。`tests/precache-consistency.test.cjs` 會檢查兩邊版本一致，其他測試不再寫死版本號。
 
 ## 開發與部署
 

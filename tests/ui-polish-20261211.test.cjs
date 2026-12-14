@@ -69,12 +69,13 @@ test('index.html aligns default static copy, dual-route comparison, Gate Hotel, 
   assert.doesNotMatch(html, /download="日本免稅新制_2026\.png"/);
   assert.match(html, /class="read-progress"/);
   assert.match(html, /id="backToTop"/);
-  assert.match(html, /href="\.\/css\/ui-polish\.css\?v=20261214p10"/);
-  assert.match(html, /src="\.\/js\/ui-polish\.js\?v=20261214r11"/);
+  // Exact ?v= values are checked against sw.js in precache-consistency.test.cjs.
+  assert.match(html, /href="\.\/css\/ui-polish\.css\?v=\w+"/);
+  assert.match(html, /src="\.\/js\/ui-polish\.js\?v=\w+"/);
   assert.ok(html.indexOf('./css/ui-polish.css') < html.indexOf('./css/print.css'));
 });
 
-test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches v155', () => {
+test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches the shell', () => {
   const css = read('css/ui-polish.css');
   const js = read('js/ui-polish.js');
   const sw = read('sw.js');
@@ -88,9 +89,9 @@ test('ui-polish.css enforces reduced-motion & print safeguards and sw.js caches 
   assert.match(js, /hokkaido:daychange/);
   assert.doesNotMatch(food, /showOverview/);
   assert.match(food, /if\(!dayRoot\)return;/);
-  assert.match(sw, /sapporo-travel-shell-v155/);
-  assert.match(sw, /"\.\/css\/ui-polish\.css\?v=20261214p10"/);
-  assert.match(sw, /"\.\/js\/ui-polish\.js\?v=20261214r11"/);
+  assert.match(sw, /const CACHE_NAME='sapporo-travel-shell-v\d+'/);
+  assert.match(sw, /"\.\/css\/ui-polish\.css\?v=\w+"/);
+  assert.match(sw, /"\.\/js\/ui-polish\.js\?v=\w+"/);
   assert.match(sw, /gate-hotel-sapporo-exterior\.webp/);
   assert.match(sw, /gate-hotel-sapporo-room\.webp/);
 });
