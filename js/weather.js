@@ -144,7 +144,27 @@
   const delta=(Date.parse(date)-Date.parse(japanDate(now)))/86400000;
   return {kind:delta>=16?'future':'unavailable',row:null};
  }
- const api={LOCATIONS,locationsFor,tripDate,japanDate,wmo,iconSVG,quickTips,SEASONAL_LINE,normalize,advice,forecastURL,selectForecast,usable};
+ // Days spent at a stay: check-in date up to the day before check-out.
+ function stayDates(from,to){
+  const out=[];
+  for(let t=Date.parse(from);t<Date.parse(to);t+=86400000)out.push(new Date(t).toISOString().slice(0,10));
+  return out;
+ }
+ // True when at least one stay day is today or within the 16-day forecast window.
+ function stayInWindow(from,to,now=Date.now()){
+  const today=Date.parse(japanDate(now));
+  return stayDates(from,to).some(d=>{const delta=(Date.parse(d)-today)/86400000;return delta>=0&&delta<16;});
+ }
+ // Forecast summary for one stay: first day's sky, lowest low, highest high, highest rain chance.
+ function stayForecast(entry,from,to,now=Date.now()){
+  if(!usable(entry,now))return null;
+  const today=japanDate(now);
+  const rows=stayDates(from,to).filter(d=>d>=today).map(d=>entry.days.find(x=>x.date===d)).filter(Boolean);
+  if(!rows.length)return null;
+  const pick=(key,fn)=>{const v=rows.map(r=>r[key]).filter(v=>v!==null);return v.length?fn(...v):null;};
+  return {date:rows[0].date,code:rows[0].code,low:pick('low',Math.min),high:pick('high',Math.max),rain:pick('rain',Math.max),days:rows.length};
+ }
+ const api={LOCATIONS,locationsFor,tripDate,japanDate,wmo,iconSVG,quickTips,SEASONAL_LINE,normalize,advice,forecastURL,selectForecast,usable,stayDates,stayInWindow,stayForecast};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
  if(!root.document)return;
 
@@ -246,14 +266,36 @@
   $('weatherPlace').innerHTML=ids.map(id=>`<option value="${id}">${LOCATIONS[id].name}</option>`).join('');
   update();
  }
+ // Route line: each stay shows past-years averages (static HTML) until its dates enter the forecast window.
+ async function updateTripLine(){
+  const steps=[...document.querySelectorAll('.trip-step[data-wx]')];
+  let live=0;
+  await Promise.all(steps.map(async step=>{
+   const id=step.dataset.wx,from=step.dataset.from,to=step.dataset.to,box=step.querySelector('.trip-wx');
+   if(!box||!Object.hasOwn(LOCATIONS,id)||!stayInWindow(from,to))return;
+   const {entry}=await load(id);
+   const f=stayForecast(entry,from,to);
+   if(!f)return;
+   live++;
+   const [,label,kind]=wmo(f.code);
+   const temp=f.low!==null&&f.high!==null?`${Math.round(f.low)}–${Math.round(f.high)}°C`:label;
+   const rain=f.rain!==null?` · 降雨 ${Math.round(f.rain)}%`:'';
+   box.dataset.kind='forecast';
+   box.innerHTML=`<b>${iconSVG(kind)}<span class="sr-only">${escape(label)} </span>${escape(temp)}</b><span>預報${rain}</span>`;
+   box.title=`${LOCATIONS[id].name}：${label}，${f.date} 起 ${f.days} 天的預報`;
+  }));
+  const note=$('tripWxNote');
+  if(note&&live)note.textContent='標示「預報」的站為 Open-Meteo 最新預報（住宿期間的最低–最高溫與最高降雨機率）；其他站仍是 2016–2025 年同期平均。';
+ }
  root.addEventListener('hokkaido:daychange',event=>change(event.detail));
  document.addEventListener('DOMContentLoaded',()=>{
   if(!$('weatherPanel'))return;
   $('weatherPlace').addEventListener('change',event=>{place=event.target.value;update();});
   $('weatherRefresh').addEventListener('click',()=>update(true));
   if(!selection)change({day:0,plan:'A',car:5});
+  updateTripLine();
  });
- root.addEventListener('online',()=>update());
+ root.addEventListener('online',()=>{update();updateTripLine();});
  root.addEventListener('offline',()=>{if(selection){notice='目前離線；以下為已儲存資料。';render(cached(place));}});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)update();});
  setInterval(()=>{if(!document.hidden)update();},FRESH);

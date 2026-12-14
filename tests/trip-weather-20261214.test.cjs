@@ -1,0 +1,34 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const w=require('../js/weather.js');
+const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const payload=(time,hi,lo,rain)=>({daily_units:{temperature_2m_max:'°C',temperature_2m_min:'°C',wind_speed_10m_max:'m/s'},daily:{time,temperature_2m_max:hi,temperature_2m_min:lo,weather_code:time.map(()=>61),precipitation_probability_max:rain,wind_speed_10m_max:time.map(()=>3),uv_index_max:time.map(()=>4)}});
+test('every stay on the route line has a place, dates and past-years weather',()=>{
+ const stays=[...html.matchAll(/data-wx="(\w+)" data-from="([\d-]+)" data-to="([\d-]+)"/g)];
+ assert.equal(stays.length,5);
+ for(const [,id,from,to] of stays){assert(w.LOCATIONS[id]);assert(from<to);}
+ assert.equal((html.match(/class="trip-wx" data-kind="normal"/g)||[]).length,5);
+ const icons=[...html.matchAll(/data-kind="normal"[^>]*><b><svg class="weather-icon weather-icon--(\w+)"[^]*?雨天 (\d+)%/g)];
+ assert.equal(icons.length,5);
+ for(const [,kind,rain] of icons)assert.equal(kind,+rain>=60?'rain':+rain>=45?'drizzle':'cloud');
+});
+test('stay days run from check-in to the day before check-out',()=>{
+ assert.deepEqual(w.stayDates('2027-06-11','2027-06-13'),['2027-06-11','2027-06-12']);
+ assert.deepEqual(w.stayDates('2027-06-15','2027-06-16'),['2027-06-15']);
+});
+test('no forecast request until the stay is within 16 days',()=>{
+ assert.equal(w.stayInWindow('2027-06-11','2027-06-13',Date.parse('2026-12-14T03:00:00Z')),false);
+ assert.equal(w.stayInWindow('2027-06-11','2027-06-13',Date.parse('2027-05-27T03:00:00Z')),true);
+ assert.equal(w.stayInWindow('2027-06-17','2027-06-19',Date.parse('2027-05-27T03:00:00Z')),false);
+ assert.equal(w.stayInWindow('2027-06-11','2027-06-13',Date.parse('2027-06-14T03:00:00Z')),false);
+});
+test('stay forecast takes lowest low, highest high and highest rain',()=>{
+ const now=Date.parse('2027-06-05T03:00:00Z');
+ const entry={fetchedAt:now,days:w.normalize(payload(['2027-06-11','2027-06-12','2027-06-13'],[19,23,25],[11,14,9],[30,60,90]))};
+ const f=w.stayForecast(entry,'2027-06-11','2027-06-13',now);
+ assert.deepEqual([f.low,f.high,f.rain,f.days,f.date],[11,23,60,2,'2027-06-11']);
+ assert.equal(w.stayForecast(entry,'2027-06-20','2027-06-21',now),null);
+ assert.equal(w.stayForecast(null,'2027-06-11','2027-06-13',now),null);
+});
