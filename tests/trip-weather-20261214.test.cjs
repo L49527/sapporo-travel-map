@@ -6,12 +6,13 @@ const w=require('../js/weather.js');
 const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
 const payload=(time,hi,lo,rain)=>({daily_units:{temperature_2m_max:'°C',temperature_2m_min:'°C',wind_speed_10m_max:'m/s'},daily:{time,temperature_2m_max:hi,temperature_2m_min:lo,weather_code:time.map(()=>61),precipitation_probability_max:rain,wind_speed_10m_max:time.map(()=>3),uv_index_max:time.map(()=>4)}});
 test('every stay on the route line has a place, dates and past-years weather',()=>{
- const stays=[...html.matchAll(/data-wx="(\w+)" data-from="([\d-]+)" data-to="([\d-]+)"/g)];
- assert.equal(stays.length,5);
+ const stays=[...html.matchAll(/data-wx="(\w+)"(?: data-wx-label="[^"]+")? data-from="([\d-]+)" data-to="([\d-]+)"/g)];
+ assert.equal(stays.length,7);
+ assert.equal(stays.filter(x=>x[1]==='chitose').length,2);
  for(const [,id,from,to] of stays){assert(w.LOCATIONS[id]);assert(from<to);}
- assert.equal((html.match(/class="trip-wx" data-kind="normal"/g)||[]).length,5);
+ assert.equal((html.match(/class="trip-wx" data-kind="normal"/g)||[]).length,7);
  const icons=[...html.matchAll(/data-kind="normal"[^>]*><b><svg class="weather-icon weather-icon--(\w+)"[^]*?雨天 (\d+)%/g)];
- assert.equal(icons.length,5);
+ assert.equal(icons.length,7);
  for(const [,kind,rain] of icons)assert.equal(kind,+rain>=60?'rain':+rain>=45?'drizzle':'cloud');
 });
 test('stay days run from check-in to the day before check-out',()=>{
