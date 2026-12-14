@@ -281,11 +281,11 @@
    const temp=f.low!==null&&f.high!==null?`${Math.round(f.low)}–${Math.round(f.high)}°C`:label;
    const rain=f.rain!==null?` · 降雨 ${Math.round(f.rain)}%`:'';
    box.dataset.kind='forecast';
-   box.innerHTML=`<b>${iconSVG(kind)}<span class="sr-only">${escape(label)} </span>${escape(temp)}</b><span>預報${rain}</span>`;
+   box.innerHTML=`<b>${iconSVG(kind)}<span class="sr-only">${escape(label)} </span>${escape(temp)}</b><span>${step.dataset.wxLabel?escape(step.dataset.wxLabel)+' · ':''}預報${rain}</span>`;
    box.title=`${LOCATIONS[id].name}：${label}，${f.date} 起 ${f.days} 天的預報`;
   }));
   const note=$('tripWxNote');
-  if(note&&live)note.textContent='標示「預報」的站為 Open-Meteo 最新預報（住宿期間的最低–最高溫與最高降雨機率）；其他站仍是 2016–2025 年同期平均。';
+  if(note&&live)note.textContent='標示「預報」的站與航班為 Open-Meteo 最新預報（住宿期間的最低–最高溫與最高降雨機率）；其他站仍是 2016–2025 年同期平均。';
  }
  root.addEventListener('hokkaido:daychange',event=>change(event.detail));
  document.addEventListener('DOMContentLoaded',()=>{

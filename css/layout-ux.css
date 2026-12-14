@@ -345,6 +345,8 @@
 .trip-wx b .weather-icon { width: 18px; height: 18px; }
 .trip-wx span { color: var(--c-text-3, #5a6762); font-size: 12px; font-weight: 600; }
 .trip-wx[data-kind="forecast"] span { color: var(--br-terracotta, #a1503c); }
+.is-out .trip-wx b { justify-content: flex-start; }
+.is-back .trip-wx b { justify-content: flex-end; }
 
 /* Horizontal track. */
 @media (min-width: 860px) {
@@ -427,6 +429,17 @@
     white-space: nowrap;
   }
   .is-stay .trip-wx b { font-size: 13px; }
+  .is-flight .trip-wx {
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+  }
+  .is-flight .trip-wx b { font-size: 13px; justify-content: flex-start; }
   .is-flight { padding: 10px 0; }
   .is-flight .trip-copy strong span:first-child { display: inline; }
   .is-flight .trip-copy strong span:first-child::after { content: " "; }

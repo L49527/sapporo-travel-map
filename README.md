@@ -58,6 +58,11 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-14｜去程、回程航班也顯示新千歲機場天氣
+
+- **航班**：兩段航班顯示新千歲機場往年天氣（6/11 取 6/8–6/14、6/19 取 6/16–6/22，2016–2025 年平均）：去程 11–19°C、雨天 44%；回程 13–20°C、雨天 46%。單日只有 10 筆資料、波動太大，所以取前後 3 天。
+- **預報**：航班日進入 16 天預報範圍後同樣自動改顯示預報，標示「新千歲 · 預報」（`data-wx-label`）。
+
 ### 2026-12-14（二）｜新增薄野「ESPRESSO D WORKS ココノススキノ店」極上布丁
 - **新增點心候選（`js/dining-catalog.js`）**：依 Instagram Reel（`https://www.instagram.com/reel/DgpqGz5S0sC/`，`@fourshark_foodie`）於 `catalog` 新增 `sweetEspressoDWorksSusukino`（**ESPRESSO D WORKS ココノススキノ店**，COCONO SUSUKINO 1F・薄野站 4 號出口直結），收錄極上布丁（牛奶／焙茶／咖啡，¥540 含稅）、營業時間（08:00–24:00；日・祝 –23:00）與官方來源，並加入札幌住宿日（Day 0、1A、6A、7）的 `sweets` 分頁清單。
 - **購物指南補充（`js/ui-polish.js`）**：於 `COCONO SUSUKINO` 卡片說明補上 1F「ESPRESSO D WORKS」可外帶極上布丁。
