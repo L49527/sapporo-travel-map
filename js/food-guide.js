@@ -323,6 +323,7 @@ USER_RESTAURANT_PHOTOS.sweetCtsCalbee='calbeePlusNewChitose.jpg';
 USER_RESTAURANT_PHOTOS.sweetCtsKinotoya='kinotoyaNewChitose.jpg';
 USER_RESTAURANT_PHOTOS.lateParfaitPal='parfaiteriaPal.jpg';
 USER_RESTAURANT_PHOTOS.lateTorikizokuSusukino='torikizokuSusukino.jpg';
+USER_RESTAURANT_PHOTOS.sweetEspressoDWorksSusukino='espressoDWorksCoconoSusukino.jpg';
 const USER_RESTAURANT_PHOTO_CREDITS={l5:'圖片由使用者提供 · booji.com／小布少爺'};
 function suppliedPhotoMarkup(p){
  const file=USER_RESTAURANT_PHOTOS[p.id];

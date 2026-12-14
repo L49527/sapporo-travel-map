@@ -58,6 +58,12 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-14（二）｜新增薄野「ESPRESSO D WORKS ココノススキノ店」極上布丁
+- **新增點心候選（`js/dining-catalog.js`）**：依 Instagram Reel（`https://www.instagram.com/reel/DgpqGz5S0sC/`，`@fourshark_foodie`）於 `catalog` 新增 `sweetEspressoDWorksSusukino`（**ESPRESSO D WORKS ココノススキノ店**，COCONO SUSUKINO 1F・薄野站 4 號出口直結），收錄極上布丁（牛奶／焙茶／咖啡，¥540 含稅）、營業時間（08:00–24:00；日・祝 –23:00）與官方來源，並加入札幌住宿日（Day 0、1A、6A、7）的 `sweets` 分頁清單。
+- **購物指南補充（`js/ui-polish.js`）**：於 `COCONO SUSUKINO` 卡片說明補上 1F「ESPRESSO D WORKS」可外帶極上布丁。
+- **店家照片（`js/food-guide.js`、`sw.js`）**：加入使用者提供的極上布丁實拍照片 `assets/photos/restaurants/espressoDWorksCoconoSusukino.jpg` 並納入 `PHOTO_PRECACHE`。
+- **快取與測試**：執行 `npm run bump` 更新 `index.html` 與 `sw.js` 版本號。
+
 ### 2026-12-14｜「山湖海環狀路線」各住宿站加上天氣
 
 - **現在**：每站顯示 2016–2025 年同日期的平均低溫–高溫，以及日雨量 ≥1 mm 的天數比例（Open-Meteo 歷史資料，數值寫在 `index.html`）。圖示依雨天比例：未滿 45% 陰天、45–59% 陰時有雨、60% 以上雨天（與歷史天氣代碼最常見類型大致相符）。
