@@ -60,7 +60,7 @@
   .bottom-nav a[aria-current="true"] svg { stroke-width: 2.2; }
   .bottom-nav a:focus-visible { outline: 3px solid var(--br-terracotta, #a1503c); outline-offset: -3px; }
 
-  /* The "今天" tab replaces the floating today button on phones. */
+  /* The day button (bottom bar) and its day list replace the floating today button on phones. */
   .today-btn { display: none; }
   .back-to-top,
   .back-to-top.has-today-btn { bottom: calc(var(--bnav-h) + 14px + env(safe-area-inset-bottom, 0px)); }
@@ -167,8 +167,257 @@
   .refund-readable-title { font-size: 12px; }
 }
 
+/* ===== day-nav (2026-12-16) =====
+   Phone day section and the trip-day bottom bar, checked against ui-ux-pro-max
+   (bottom-nav-limit, navigation-consistency, nav-hierarchy, chip-collection-reflow,
+   consistency, focus-not-obscured, state-transition).
+   One visual language: selected = filled pill (radius 8px); places use forest green,
+   meals use terracotta. Icons are 24px stroke SVGs like the bottom bar. */
+
+/* Timeline meal links ("看午餐選擇", js/app.js): the site's text-link look, all widths. */
+.time-meal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin-top: 2px;
+  color: var(--clay, #a1503c);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.time-meal-link svg,
+.dd-map-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.time-meal-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.time-meal-link:focus-visible { outline: 3px solid var(--br-terracotta, #a1503c); outline-offset: 2px; border-radius: 4px; }
+
+/* Meal tab counts (js/ui-polish.js): "早餐 · 3 選" on desktop. */
+.dd-meal-count { font-variant-numeric: tabular-nums; }
+
+.dd-map-toggle[hidden] { display: none !important; }
+
+@media (max-width: 767px) {
+  /* The header slides away on scroll down, back on scroll up (js/mobile-nav.js). */
+  body > .topnav,
+  .read-progress { transition: transform .24s ease, opacity .24s ease; }
+  body.header-hidden > .topnav { transform: translateY(-100%); }
+  body.header-hidden .read-progress { opacity: 0; }
+
+  /* Bottom bar, first item: the day. Tapping it opens the day list. */
+  .bottom-nav .bnav-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--br-forest, #253f35);
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bnav-day-n {
+    display: grid;
+    place-items: center;
+    min-width: 34px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 8px;
+    background: var(--br-forest, #253f35);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .bnav-day.is-today .bnav-day-n { background: var(--br-terracotta, #a1503c); }
+  .bnav-day-d { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .bottom-nav .bnav-day:focus-visible { outline: 3px solid var(--br-terracotta, #a1503c); outline-offset: -3px; }
+
+  /* Day list: a bottom sheet (<dialog>, so focus stays inside and Esc closes it). */
+  .day-sheet {
+    position: fixed;
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: min(80svh, 640px);
+    margin: 0;
+    padding: 8px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    border: 0;
+    border-radius: 16px 16px 0 0;
+    background: var(--c-surface, #f6f4ee);
+    color: var(--ink, #1d2b26);
+    box-shadow: 0 -10px 30px rgba(16, 34, 29, .18);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .day-sheet[open] { animation: day-sheet-in .24s ease-out; }
+  .day-sheet::backdrop { background: rgba(16, 34, 29, .45); }
+  .day-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 0 8px;
+  }
+  .day-sheet-head h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: .04em; }
+  .day-sheet-close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    border: 0;
+    background: transparent;
+    color: var(--br-forest, #253f35);
+    cursor: pointer;
+  }
+  .day-sheet-close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .day-sheet-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .day-sheet-list button {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    padding: 8px 12px;
+    border: 1px solid var(--c-line, #d8dfd9);
+    border-radius: 12px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .day-sheet-n { font-size: 15px; font-weight: 800; color: var(--br-forest, #253f35); font-variant-numeric: tabular-nums; }
+  .day-sheet-text { display: grid; gap: 2px; min-width: 0; }
+  .day-sheet-text strong { font-size: 14px; font-weight: 800; }
+  .day-sheet-text small { overflow: hidden; color: var(--c-text-3, #5a6762); font-size: 13px; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+  .day-sheet-today {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--br-terracotta, #a1503c);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .day-sheet-list button[aria-current="date"] { border-color: var(--br-forest, #253f35); background: var(--br-forest, #253f35); color: #fff; }
+  .day-sheet-list button[aria-current="date"] .day-sheet-n,
+  .day-sheet-list button[aria-current="date"] .day-sheet-text small { color: #e4ede8; }
+  .day-sheet-list button:focus-visible { outline: 3px solid var(--br-terracotta, #a1503c); outline-offset: 2px; }
+
+  /* focus-not-obscured: keep focused controls clear of the header and the bottom bar. */
+  html { scroll-padding-bottom: calc(var(--bnav-h, 62px) + 8px); }
+  html:has(body.header-hidden) { scroll-padding-top: 16px; }
+
+  /* 3. 當日美食／購物／超市: a segmented control in the day bar's style. */
+  #day-discover .dd-primary-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    margin: 12px 0 14px;
+    padding: 4px;
+    border: 1px solid var(--br-forest, #253f35);
+    border-radius: 12px;
+    background: var(--c-surface, #f6f4ee);
+  }
+  #day-discover .dd-primary-tab {
+    min-block-size: 44px;
+    padding: 6px 4px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--br-forest, #253f35);
+    font-size: 14px;
+    letter-spacing: .02em;
+  }
+  #day-discover .dd-primary-tab.is-active { background: var(--br-forest, #253f35); color: #fff; }
+  #day-discover .dd-tab-more { display: none; }
+  #day-discover .dd-summary,
+  #dd-panel-food > .dd-collection > .dd-collection-heading,
+  #dd-panel-food .dd-meal-title { display: none; }
+
+  /* 4. All five meal tabs in one row, no sideways scrolling. */
+  #day-discover .dd-meal-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    width: 100%;
+    margin: 0 0 14px;
+  }
+  #day-discover .dd-meal-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 6px 2px;
+    border-radius: 8px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  #day-discover .dd-meal-count-sep,
+  #day-discover .dd-meal-count-unit { display: none; }
+  #day-discover .dd-meal-count { margin-left: 3px; font-size: 12px; }
+
+  /* 2. Day map folded behind a button (js/mobile-nav.js setupMapFold). */
+  .dd-map-panel.is-map-folded .dd-local-map,
+  .dd-map-panel.is-map-folded .dd-map-status,
+  .dd-map-panel.is-map-folded .dd-map-disclaimer { display: none; }
+  .dd-map-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 48px;
+    margin: 10px 0 0;
+    border: 1px solid var(--br-forest, #253f35);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--br-forest, #253f35);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .dd-map-toggle svg { transition: transform .24s ease; }
+  .dd-map-toggle[aria-expanded="true"] { margin-bottom: 10px; }
+  .dd-map-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .dd-map-toggle:focus-visible { outline: 3px solid var(--br-terracotta, #a1503c); outline-offset: 2px; }
+  /* 6. state-transition: the map fades in when opened (opacity/transform only). */
+  .dd-map-panel.is-map-opening .dd-local-map { animation: dd-map-in .28s ease-out; }
+}
+
+@keyframes day-sheet-in {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes dd-map-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body > .topnav,
+  .read-progress,
+  .dd-map-toggle svg { transition: none !important; }
+  .dd-map-panel.is-map-opening .dd-local-map,
+  .day-sheet[open] { animation: none; }
+}
+
 @media print {
-  .bottom-nav, .mfold-toggle { display: none !important; }
+  .bottom-nav, .day-sheet, .mfold-toggle, .time-meal-link, .dd-map-toggle { display: none !important; }
   .mfold { max-height: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -183,6 +432,11 @@
    - Department-store choices stack full width with shops in a grid until the screen is wide. */
 
 @media (min-width: 768px) {
+  /* Section titles (當日美食, 當日逛街・百貨清單 …) stay on one line; the note beside them wraps instead. */
+  .dd-collection-heading > div { flex: none; }
+  .dd-collection-heading h4 { white-space: nowrap; }
+  .dd-collection-heading > span { flex: 1 1 auto; min-width: 0; max-width: 46em; }
+
   /* 1. Reading size: main copy to 14px. Status lines, sources and disclaimers stay small. */
   .prep-article p,
   .map-route p,

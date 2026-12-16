@@ -366,7 +366,7 @@
         lng: 141.0068,
         walk: '小樽運河旁',
         hours: '09:00–18:00（多數傍晚打烊）',
-        desc: '北一硝子、小樽音樂盒堂、LeTAO 本店與六花亭／北菓樓石造倉庫集中，注意多數店家 18:00 收店。',
+        desc: '北一硝子、小樽音樂盒堂、LeTAO 本店、六花亭／北菓樓與銀の鐘 1号館（可帶走 Hello Kitty 杯）集中於此，注意多數店家 18:00 收店（銀の鐘 2F 喫茶 L.O. 17:00）。',
         query: '小樽堺町通り商店街'
       },
       asahikawaAeon: {
@@ -521,7 +521,7 @@
         lng: 141.6813,
         walk: '報到前先買 70%',
         hours: '08:00–20:00（部分店鋪 07:30 起）',
-        desc: '全日本最強機場土產街！美瑛選果玉米麵包、札幌農學校現烤餅乾、六花亭、北菓樓、海產全在國內線 2F。',
+        desc: '全日本最強機場土產街！美瑛選果玉米麵包、札幌農學校現烤餅乾、六花亭、北菓樓、雨は、やさしく No.2 料理包與海產全在國內線 2F。',
         floor: 'https://www.hokkaido-airports.com/ja/new-chitose/spend/shop/',
         query: '新千歳空港 国内線ターミナル 2F ショッピング'
       },
@@ -1303,12 +1303,20 @@
         const countEl = document.getElementById(countId);
         if (!tab) continue;
         const countText = countEl ? countEl.textContent.trim() : '';
-        tab.textContent = countText ? `${label} ${countText}` : label;
+        const n = (countText.match(/\d+/) || [''])[0];
+        // Desktop reads "早餐 · 3 選"; phones hide " · " and " 選" so all five tabs fit one row.
+        tab.innerHTML = n
+          ? `${label}<span class="dd-meal-count"><span class="dd-meal-count-sep"> · </span>${n}<span class="dd-meal-count-unit"> 選</span></span>`
+          : label;
+        if (n) tab.setAttribute('aria-label', `${label} ${n} 選`);
+        else tab.removeAttribute('aria-label');
       }
     };
     window.addEventListener('hokkaido:daychange', () => {
       window.requestAnimationFrame(() => {
-        if (ddMealCtrl) ddMealCtrl.activateById('dd-meal-tab-breakfast');
+        // food-guide.js picks the meal (by the clock on today's trip day, else 早餐).
+        const meal = typeof window.hokkaidoDefaultMeal === 'function' ? window.hokkaidoDefaultMeal() : 'breakfast';
+        if (ddMealCtrl) ddMealCtrl.activateById('dd-meal-tab-' + meal);
         syncMealTabLabels();
       });
     });
