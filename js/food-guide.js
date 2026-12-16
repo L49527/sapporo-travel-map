@@ -249,6 +249,8 @@ function googleRestaurantURL(p){
 const USER_SPECIALTY_PHOTOS={"s8":"bieiCornBread.webp","s11":"furanoLavenderCandle.webp","s12":"farmTomitaSouvenirs.webp","s13":"北海道哈密瓜果凍.webp","s9":"薯條三兄弟.webp","s14":"神宮の梅.webp","gx-furano":"furanoLavenderOil.jpg","gx-toya-wakasaimo":"wakasaimoToya.jpg","gx-niseko-milk":"nisekoMilkKobo.jpg"};
 USER_SPECIALTY_PHOTOS.sweetNisekoMilk='nisekoMilkKobo.jpg';
 USER_SPECIALTY_PHOTOS.sweetWakasaimo='wakasaimoToya.jpg';
+USER_SPECIALTY_PHOTOS.s15='ameWaYasashikuNo2Kit.jpg';
+USER_SPECIALTY_PHOTOS['gx-otaru-kitty']='ginNoKaneHelloKittyCup.jpg';
 function suppliedSpecialtyPhotoMarkup(p){
  const file=USER_SPECIALTY_PHOTOS[p.id];
  if(!file)return null;
@@ -324,6 +326,14 @@ USER_RESTAURANT_PHOTOS.sweetCtsKinotoya='kinotoyaNewChitose.jpg';
 USER_RESTAURANT_PHOTOS.lateParfaitPal='parfaiteriaPal.jpg';
 USER_RESTAURANT_PHOTOS.lateTorikizokuSusukino='torikizokuSusukino.jpg';
 USER_RESTAURANT_PHOTOS.sweetEspressoDWorksSusukino='espressoDWorksCoconoSusukino.jpg';
+USER_RESTAURANT_PHOTOS.cityAmeNo2='ameWaYasashikuNo2.jpg';
+USER_RESTAURANT_PHOTOS.citySamaOdori='samaSapporoOdori.jpg';
+USER_RESTAURANT_PHOTOS.cityToritonMaruyama='toritonMaruyama.jpg';
+USER_RESTAURANT_PHOTOS.b10='marusanMikamiShoten.jpg';
+USER_RESTAURANT_PHOTOS.sapporoMikami='marusanMikamiShoten.jpg';
+USER_RESTAURANT_PHOTOS.bo4='otaruRinyuAsaichi.jpg';
+USER_RESTAURANT_PHOTOS.otaruRinyu='otaruRinyuAsaichi.jpg';
+USER_RESTAURANT_PHOTOS.sweetOtaruGinnokane='ginNoKaneOtaru.jpg';
 const USER_RESTAURANT_PHOTO_CREDITS={l5:'圖片由使用者提供 · booji.com／小布少爺'};
 function suppliedPhotoMarkup(p){
  const file=USER_RESTAURANT_PHOTOS[p.id];

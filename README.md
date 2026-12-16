@@ -60,6 +60,8 @@ python3 -m http.server 8000
 
 ### 2026-12-16｜新增 Threads 美食與伴手禮口袋名單（拉麵、湯咖哩、迴轉壽司、市場與小樽 Kitty 杯）
 
+- **補上實拍照片**：新增 `assets/photos/restaurants/ameWaYasashikuNo2.jpg` 對應 `cityAmeNo2`（`雨は、やさしく No,2`）、`assets/photos/restaurants/samaSapporoOdori.jpg` 對應 `citySamaOdori`（`スープカレー SAMA 札幌大通店`）、`assets/photos/restaurants/toritonMaruyama.jpg` 對應 `cityToritonMaruyama`（`回転寿し トリトン 円山店`）、`assets/photos/restaurants/marusanMikamiShoten.jpg` 對應 `b10`／`sapporoMikami`（`マルサン三上商店`）、`assets/photos/restaurants/otaruRinyuAsaichi.jpg` 對應 `bo4`／`otaruRinyu`（`小樽 鱗友朝市`）、`assets/photos/restaurants/ginNoKaneOtaru.jpg` 對應 `sweetOtaruGinnokane`（`銀の鐘 1号館`）、`assets/photos/specialties/ginNoKaneHelloKittyCup.jpg` 對應 `gx-otaru-kitty`（`銀の鐘 1号館 Hello Kitty 紀念咖啡杯`）、`assets/photos/specialties/ameWaYasashikuNo2Kit.jpg` 對應 `s15`（`雨は、やさしく No.2 帆立雞白湯拉麵禮盒`），並全數加入 `sw.js` `PHOTO_PRECACHE`。
+
 - **札幌美食與市場（`js/dining-catalog.js`、`js/food-guide.js`）**：
   - 新增 **《雨は、やさしく No,2》**（`cityAmeNo2`，札幌站北口東區・百名店帆立雞白湯拉麵，納入 Day 0／Day 1A／Day 7；含直連食べログ頁）。
   - 新增 **スープカレー SAMA 札幌大通店**（`citySamaOdori`，狸小路 5 丁目，納入 Day 0／Day 1A／Day 6A／Day 7；奧芝商店與根室花丸原已收錄）。
