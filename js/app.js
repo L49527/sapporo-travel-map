@@ -142,7 +142,7 @@ const PLAN_DAYS={
     ['09:15–10:30','順路備選｜有珠山纜車・昭和新山','退房後往南開約 15 分鐘；纜車約 6 分鐘登山頂，看火口原與洞爺湖全景'],
     ['11:15–13:30','二世谷高橋牧場・午餐與霜淇淋','可選 PRATIVO 蔬菜自助餐廳或 MANDRIANO 窯烤披薩，再吃泡芙與霜淇淋賞羊蹄山'],
     ['13:30–15:30','自駕前往小樽・OMO5 入住','約 69 km、約 1 小時；入住 15:00 起，停車場請事先向飯店確認'],
-    ['15:30–18:00','先逛小樽堺町通商店街（18:00 前）','LeTAO、北菓樓、六花亭、音樂盒堂與北一硝子多在 17:30–18:00 打烊，趁入住後先逛老街！'],
+    ['15:30–18:00','先逛小樽堺町通商店街（18:00 前）','LeTAO、北菓樓、六花亭、音樂盒堂與北一硝子多在 17:30–18:00 打烊；想喝「銀の鐘 1号館」帶走 Hello Kitty 紀念杯建議 17:00 前入座 2F 喫茶！'],
     ['18:00–20:30','小樽壽司／炸雞晚餐・19:15 運河日落點燈夜景','6 月小樽日落約 19:18，飯後或傍晚散步看藍調時段的小樽運河點燈']
    ],note:'天鵝船、有珠山纜車是順路備選：去有珠山的話約 10:30 才離開洞爺湖。小樽市區單行道多、運河周邊停車位緊湊，請事先向 OMO5 確認停車方式。今日週三（6/16），政壽司本店與伊勢鮨駅中店公休，請留意下方營業標記。'},
   {title:'積丹半島・神威岬・返回札幌還車',desc:'趁早探訪夢幻「積丹藍」神威岬與搶吃週四有營業的海膽名店，傍晚回札幌先至飯店卸行李再還車，完成約 730 km 環狀壯遊。',image:'shakotan',transport:'自駕第 5 天',stay:'札幌｜THE GATE HOTEL 札幌 by HULIC（已選定）',drive:'174 km · 約 3 小時 27 分',geo:'神威岬 北海道',
@@ -467,6 +467,18 @@ function selectDay(day){
  syncTripUrl();
  renderDays();
 }
+// Timeline stops that are a meal get a link to that meal's tab in 當日美食.
+// "採買隔日早餐" is shopping for tomorrow, not a meal stop.
+const MEAL_LINK_LABEL={breakfast:'早餐',lunch:'午餐',dinner:'晚餐',latenight:'宵夜'};
+function timelineMeal(title){
+ const t=String(title||'');
+ if(/隔日早餐/.test(t))return '';
+ if(/早(午)?餐/.test(t))return 'breakfast';
+ if(/午餐/.test(t))return 'lunch';
+ if(/晚餐/.test(t))return 'dinner';
+ if(/宵夜/.test(t))return 'latenight';
+ return '';
+}
 function renderDays(){
  $('#shareDayUrl').hidden=true;
  $('#shareDayStatus').textContent='';
@@ -487,8 +499,11 @@ function renderDays(){
  $('#dayTitle').textContent=day.title;
  $('#dayDesc').textContent=day.desc;
  renderDayPhoto(day.image);
- $('#dayTimeline').innerHTML=day.stops.map(([time,title,detail])=>
-  `<div class="time-step"><time>${clean(time)}</time><div><strong>${clean(title)}</strong><p>${clean(detail)}</p></div></div>`).join('');
+ $('#dayTimeline').innerHTML=day.stops.map(([time,title,detail])=>{
+  const meal=timelineMeal(title);
+  const link=meal?`<a class="time-meal-link" href="#day-discover" data-goto-meal="${meal}">看${MEAL_LINK_LABEL[meal]}選擇<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg></a>`:'';
+  return `<div class="time-step"><time>${clean(time)}</time><div><strong>${clean(title)}</strong><p>${clean(detail)}</p>${link}</div></div>`;
+ }).join('');
  $('#dayNotice').textContent='注意事項｜'+day.note;
  $('#prevDay').disabled=state.day===0;
  $('#nextDay').disabled=state.day===dates.length-1;

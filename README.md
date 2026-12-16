@@ -58,6 +58,18 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-16｜新增 Threads 美食與伴手禮口袋名單（拉麵、湯咖哩、迴轉壽司、市場與小樽 Kitty 杯）
+
+- **札幌美食與市場（`js/dining-catalog.js`、`js/food-guide.js`）**：
+  - 新增 **《雨は、やさしく No,2》**（`cityAmeNo2`，札幌站北口東區・百名店帆立雞白湯拉麵，納入 Day 0／Day 1A／Day 7；含直連食べログ頁）。
+  - 新增 **スープカレー SAMA 札幌大通店**（`citySamaOdori`，狸小路 5 丁目，納入 Day 0／Day 1A／Day 6A／Day 7；奧芝商店與根室花丸原已收錄）。
+  - 新增 **回転寿し トリトン 円山店**（`cityToritonMaruyama`，納入 Day 1A／Day 6A／Day 7，附注常見別稱「Toriton／TOTORI」與直連食べログ頁）。
+  - 新增 **マルサン三上商店（札幌市場めし まるさん亭）**（`sapporoMikami`／`b10`，明確標註位於札幌場外市場非小樽，納入 Day 1A／Day 7 午間與 Day 7 早餐）。
+  - 新增 **小樽 鱗友朝市（朝市食堂）**（`otaruRinyu`／`bo4`，納入 Day 5A 午間與 Day 6A 早市早餐，三角市場原已收錄；函館朝市因不在本趟 9 日札幌–富良野–洞爺–小樽動線而未列入）。
+- **小樽 Kitty 杯與機場拉麵伴手禮（`js/dining-catalog.js`、`js/food-guide.js`、`js/app.js`、`js/ui-polish.js`）**：
+  - 新增 **銀の鐘 1号館（可帶走 Hello Kitty 紀念杯）** 至 Day 5A（6/16）點心（`sweetOtaruGinnokane`）、伴手禮（`gx-otaru-kitty`）、堺町通購物說明與當日時間軸提示。
+  - 新增 **雨は、やさしく No.2 帆立雞白湯拉麵禮盒（2食入）** 至 Day 8（6/19）機場伴手禮（`s15`）與新千歲國內線 2F 購物提示。
+
 ### 2026-12-14｜刪除「BEYOND THE CITY」故事區，實景圖庫移到預算前
 
 - **刪除故事區**：照片與封面第 1 張重複，文字與路線區重複。HTML、`css/site.css`、`css/ui-polish.css`、`js/app.js`、`js/interaction-effects.js`、`js/page-fallbacks.js`（含已失效的 `#tourC` 換圖）一併清除。

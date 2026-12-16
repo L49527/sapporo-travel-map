@@ -1,6 +1,9 @@
-/* Mobile bottom navigation + long-section folding (2026-12-14).
-   - Bottom tab bar (5 items) that marks the current group while scrolling.
-   - "今天" jumps to today's itinerary during the trip (reuses #todayBtn from app.js).
+/* Mobile bottom navigation + long-section folding (2026-12-14, bottom bar reworked 2026-12-16).
+   - Bottom bar (5 items) for the trip day: the date (opens a list of the nine days) and
+     時程／地圖／美食／購物 of that day. The bar never changes, wherever the reader is
+     (ui-ux-pro-max: bottom-nav-limit, navigation-consistency, nav-hierarchy).
+     Pre-trip pages (支付、準備、路線、市區百貨) are in the ☰ menu.
+   - The header slides away while scrolling down and comes back on scroll up.
    - On phones, very long blocks are folded with an "展開" button. Focus, anchor links
      and printing always reveal the full content. */
 (() => {
@@ -9,21 +12,21 @@
   const MOBILE = window.matchMedia('(max-width: 767px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  const svg = (body) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${body}</svg>`;
   const ICONS = {
-    today: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6"/>',
-    trip: '<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/>',
+    plan: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    map: '<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/>',
+    food: '<path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M9 4.5c0 1.5 1 1.5 1 3M13 4.5c0 1.5 1 1.5 1 3"/>',
     shop: '<path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
-    pay: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
-    prep: '<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17"/>'
+    close: '<path d="M6 6l12 12M18 6 6 18"/>'
   };
 
-  // Label, target and the page blocks that count as "inside" this tab.
+  // The four parts of the day. "href" is the part's anchor; "tab" opens a 當日探索 tab.
   const TABS = [
-    { key: 'today', label: '今天', href: '#days', sections: ['#days'] },
-    { key: 'trip', label: '行程', href: '#routes', sections: ['#routes'] },
-    { key: 'shop', label: '購物', href: '#discover-hub', sections: ['#discover-hub'] },
-    { key: 'pay', label: '支付', href: '#payment-2027', sections: ['#payment-2027', '#realGallery', '#budget'] },
-    { key: 'prep', label: '準備', href: '#checklist', sections: ['#checklist', '.section.prep'] }
+    { key: 'plan', label: '時程', href: '#dayTimeline' },
+    { key: 'map', label: '地圖', href: '#dd-map-panel' },
+    { key: 'food', label: '美食', href: '#dd-primary-tabs', tab: 'dd-tab-food' },
+    { key: 'shop', label: '購物', href: '#dd-primary-tabs', tab: 'dd-tab-shopping' }
   ];
 
   // Blocks folded on phones: selector, folded height (px), what the button names.
@@ -36,57 +39,6 @@
     ['#checklistCategories', 1000, '完整行前清單'],
     ['#dayStayCard', 520, '住宿詳細資訊']
   ];
-
-  function buildBottomNav() {
-    const nav = document.createElement('nav');
-    nav.className = 'bottom-nav';
-    nav.setAttribute('aria-label', '手機快速導覽');
-    nav.innerHTML = TABS.map((t) =>
-      `<a href="${t.href}" data-bnav="${t.key}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[t.key]}</svg><span>${t.label}</span></a>`
-    ).join('');
-    document.body.appendChild(nav);
-
-    const links = Array.from(nav.querySelectorAll('a'));
-    const todayBtn = document.getElementById('todayBtn');
-
-    nav.querySelector('[data-bnav="today"]').addEventListener('click', (event) => {
-      // During the trip, app.js shows #todayBtn: reuse it to select today and scroll there.
-      if (todayBtn && !todayBtn.hidden) {
-        event.preventDefault();
-        todayBtn.click();
-      }
-    });
-
-    const groups = TABS.map((t) => ({
-      key: t.key,
-      els: t.sections.flatMap((s) => Array.from(document.querySelectorAll(s)))
-    }));
-
-    let current = '';
-    let tick = 0;
-    const sync = () => {
-      tick = 0;
-      const probe = window.innerHeight * 0.35;
-      let found = '';
-      for (const g of groups) {
-        if (g.els.some((el) => {
-          const r = el.getBoundingClientRect();
-          return r.height > 0 && r.top <= probe && r.bottom > probe;
-        })) { found = g.key; break; }
-      }
-      if (found === current) return;
-      current = found;
-      for (const a of links) {
-        if (a.dataset.bnav === found) a.setAttribute('aria-current', 'true');
-        else a.removeAttribute('aria-current');
-      }
-    };
-    const schedule = () => { if (!tick) tick = requestAnimationFrame(sync); };
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule, { passive: true });
-    window.addEventListener('hokkaido:daychange', schedule);
-    sync();
-  }
 
   const folds = [];
 
@@ -165,8 +117,286 @@
     if (!open) refresh(fold);
   }
 
+  // ---- Header, jumps and the trip-day bottom bar (2026-12-16) ----
+  const scrollBehavior = () => (reducedMotion.matches ? 'auto' : 'smooth');
+
+  // While a jump is scrolling, the header stays hidden (an upward jump must not bring it back).
+  let jumping = 0;
+  let setHeaderHidden = () => {};
+  const endJump = () => { clearTimeout(jumping); jumping = 0; };
+  window.addEventListener('scrollend', () => { if (jumping) setTimeout(endJump, 50); });
+  for (const type of ['touchstart', 'wheel', 'keydown']) {
+    window.addEventListener(type, () => { if (jumping) endJump(); }, { passive: true });
+  }
+
+  // The header slides away on scroll down and comes back on scroll up (phones only).
+  function setupHeaderHide() {
+    const menu = document.getElementById('mainLinks');
+    let hidden = false;
+    let lastY = window.scrollY;
+    let tick = 0;
+    setHeaderHidden = (value) => {
+      if (value && (!MOBILE.matches || window.scrollY < 120 || (menu && menu.classList.contains('open')))) value = false;
+      if (value === hidden) return;
+      hidden = value;
+      document.body.classList.toggle('header-hidden', value);
+    };
+    const sync = () => {
+      tick = 0;
+      const y = window.scrollY;
+      const dy = y - lastY;
+      lastY = y;
+      if (jumping) setHeaderHidden(true);
+      else if (dy > 4) setHeaderHidden(true);
+      else if (dy < -12 || y < 120) setHeaderHidden(false);
+    };
+    window.addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(sync); }, { passive: true });
+    MOBILE.addEventListener('change', () => setHeaderHidden(false));
+    document.getElementById('menuBtn')?.addEventListener('click', () => setHeaderHidden(false));
+  }
+
+  // Scroll so the target sits near the top (the header hides during the jump on phones).
+  function scrollBelowBars(el) {
+    if (!el) return;
+    let offset = 12;
+    if (MOBILE.matches) {
+      clearTimeout(jumping);
+      jumping = setTimeout(endJump, 3000);
+      setHeaderHidden(true);
+    } else {
+      const header = document.querySelector('body > .topnav');
+      if (header) offset += header.getBoundingClientRect().height;
+    }
+    const top = el.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior() });
+  }
+
+  // Open a 當日探索 tab (and a meal tab), then bring it into view.
+  function showDiscover(tabId, meal) {
+    const tab = document.getElementById(tabId);
+    if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
+    let target = document.getElementById('dd-primary-tabs');
+    if (meal) {
+      const mealTab = document.getElementById('dd-meal-tab-' + meal);
+      if (mealTab && !mealTab.hidden) {
+        if (mealTab.getAttribute('aria-selected') !== 'true') mealTab.click();
+        target = document.getElementById('dd-meal-tabs') || target;
+      }
+    }
+    scrollBelowBars(target);
+  }
+
+  // Trip data lives in js/app.js (classic script globals).
+  const dayIndex = () => ((typeof state !== 'undefined' && Number.isInteger(state.day)) ? state.day : 0);
+  const dayCount = () => ((typeof dates !== 'undefined' && dates.length) || 9);
+  const dayDate = (i) => ((typeof dates !== 'undefined' && dates[i]) ? dates[i] : '');
+  const dayTitle = (i) => { try { return typeof getDay === 'function' ? getDay(i).title : ''; } catch (_) { return ''; } };
+  const todayIndex = () => (typeof tripDayIndex === 'function' ? tripDayIndex() : -1);
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // Which part of the day is on screen: plan / map / food / shop, or '' outside #days.
+  function currentPart() {
+    const probe = Math.min(160, window.innerHeight * 0.3);
+    const inside = (el) => {
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      return r.height > 0 && r.top <= probe && r.bottom > probe;
+    };
+    if (inside(document.getElementById('dd-map-panel'))) return 'map';
+    if (inside(document.getElementById('day-discover'))) {
+      const food = document.getElementById('dd-tab-food');
+      return food && food.getAttribute('aria-selected') === 'true' ? 'food' : 'shop';
+    }
+    if (inside(document.getElementById('days'))) return 'plan';
+    return '';
+  }
+
+  function buildDaySheet() {
+    const sheet = document.createElement('dialog');
+    sheet.className = 'day-sheet';
+    sheet.id = 'daySheet';
+    sheet.setAttribute('aria-labelledby', 'daySheetTitle');
+    sheet.innerHTML =
+      '<div class="day-sheet-head"><h2 id="daySheetTitle">選擇日期</h2>' +
+      '<button type="button" class="day-sheet-close" aria-label="關閉日期清單">' + svg(ICONS.close) + '</button></div>' +
+      '<ol class="day-sheet-list"></ol>';
+    document.body.appendChild(sheet);
+    const list = sheet.querySelector('.day-sheet-list');
+
+    const close = () => { if (sheet.open) sheet.close(); else sheet.removeAttribute('open'); };
+    sheet.querySelector('.day-sheet-close').addEventListener('click', close);
+    // A tap on the dimmed area outside the panel closes it.
+    sheet.addEventListener('click', (event) => { if (event.target === sheet) close(); });
+
+    list.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-sheet-day]');
+      if (!button) return;
+      const i = Number(button.dataset.sheetDay);
+      const part = currentPart();
+      close();
+      if (i !== dayIndex() && typeof selectDay === 'function') selectDay(i);
+      // Inside the day the reader keeps their place; elsewhere, go to the day's 時程.
+      if (!part) scrollBelowBars(document.getElementById('dayTimeline'));
+    });
+
+    return {
+      open(opener) {
+        const today = todayIndex();
+        const current = dayIndex();
+        let html = '';
+        for (let i = 0; i < dayCount(); i++) {
+          html += `<li><button type="button" data-sheet-day="${i}"${i === current ? ' aria-current="date"' : ''}>` +
+            `<span class="day-sheet-n">D${i + 1}</span>` +
+            `<span class="day-sheet-text"><strong>${esc(dayDate(i))}</strong><small>${esc(dayTitle(i))}</small></span>` +
+            (i === today ? '<span class="day-sheet-today">今天</span>' : '') +
+            '</button></li>';
+        }
+        list.innerHTML = html;
+        sheet.returnFocusTo = opener;
+        if (typeof sheet.showModal === 'function') sheet.showModal();
+        else sheet.setAttribute('open', '');
+        const selected = list.querySelector('[aria-current]');
+        if (selected) {
+          selected.focus();
+          selected.scrollIntoView({ block: 'nearest' });
+        }
+      },
+      sheet
+    };
+  }
+
+  function buildBottomNav() {
+    const nav = document.createElement('nav');
+    nav.className = 'bottom-nav';
+    nav.setAttribute('aria-label', '當日行程導覽');
+    nav.innerHTML =
+      '<button type="button" class="bnav-day" aria-haspopup="dialog" aria-controls="daySheet">' +
+        '<span class="bnav-day-n"></span><span class="bnav-day-d"></span></button>' +
+      TABS.map((t) => `<a href="${t.href}" data-bnav="${t.key}">${svg(ICONS[t.key])}<span>${t.label}</span></a>`).join('');
+    document.body.appendChild(nav);
+
+    const dayButton = nav.querySelector('.bnav-day');
+    const links = Array.from(nav.querySelectorAll('[data-bnav]'));
+    const daySheet = buildDaySheet();
+
+    const syncDay = () => {
+      const i = dayIndex();
+      const date = dayDate(i).split(' ')[0];
+      dayButton.querySelector('.bnav-day-n').textContent = 'D' + (i + 1);
+      dayButton.querySelector('.bnav-day-d').textContent = date;
+      dayButton.setAttribute('aria-label', `第 ${i + 1} 天 ${date}${i === todayIndex() ? '（今天）' : ''}，選擇日期`);
+      dayButton.classList.toggle('is-today', i === todayIndex());
+    };
+    dayButton.addEventListener('click', () => daySheet.open(dayButton));
+    daySheet.sheet.addEventListener('close', () => dayButton.focus());
+
+    nav.addEventListener('click', (event) => {
+      const a = event.target.closest('[data-bnav]');
+      if (!a) return;
+      event.preventDefault();
+      const item = TABS.find((t) => t.key === a.dataset.bnav);
+      if (item.tab) showDiscover(item.tab);
+      else {
+        if (item.key === 'map') openDayMap();
+        scrollBelowBars(document.querySelector(item.href));
+      }
+    });
+
+    let current = null;
+    let tick = 0;
+    const sync = () => {
+      tick = 0;
+      const found = currentPart();
+      if (found === current) return;
+      current = found;
+      for (const a of links) {
+        if (a.dataset.bnav === found) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      }
+    };
+    const schedule = () => { if (!tick) tick = requestAnimationFrame(sync); };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    document.getElementById('dd-primary-tabs')?.addEventListener('click', schedule);
+    window.addEventListener('hokkaido:daychange', () => { syncDay(); schedule(); });
+    syncDay();
+    sync();
+  }
+
+  // ---- Day map fold (2026-12-16) ----
+  // On phones the day map (~590px) starts folded behind one button. Anything that needs
+  // the map (bottom bar 地圖, "回到當日地圖", "在當日地圖查看", shop locate) opens it first.
+  let openDayMap = () => {};
+
+  function setupMapFold() {
+    const panel = document.getElementById('dd-map-panel');
+    const heading = panel && panel.querySelector('.dd-map-heading');
+    if (!heading) return;
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'dd-map-toggle';
+    button.setAttribute('aria-controls', 'fg-local-map');
+    heading.after(button);
+
+    let open = false;
+    const apply = () => {
+      const folded = MOBILE.matches && !open;
+      panel.classList.toggle('is-map-folded', folded);
+      button.hidden = !MOBILE.matches;
+      button.setAttribute('aria-expanded', String(!folded));
+      button.innerHTML = '<span>' + (folded ? '展開當日地圖' : '收合地圖') + '</span>' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9.5 6 6 6-6"/></svg>';
+    };
+    const setOpen = (value) => {
+      const was = open;
+      open = value;
+      apply();
+      if (open && !was) {
+        // Short fade-in (opacity/transform only; none with reduced motion, see CSS).
+        panel.classList.remove('is-map-opening');
+        void panel.offsetWidth;
+        panel.classList.add('is-map-opening');
+        setTimeout(() => panel.classList.remove('is-map-opening'), 400);
+        // Leaflet measured a hidden box: let it measure again and fit the day.
+        if (typeof window.hokkaidoRefreshDayMap === 'function') window.hokkaidoRefreshDayMap();
+      }
+    };
+    openDayMap = () => { if (MOBILE.matches && !open) setOpen(true); };
+
+    button.addEventListener('click', () => {
+      setOpen(!open);
+      if (!open) scrollBelowBars(panel);
+    });
+    MOBILE.addEventListener('change', apply);
+    apply();
+
+    // Open before the click reaches food-guide.js, so it measures and scrolls to a visible map.
+    document.addEventListener('click', (event) => {
+      const t = event.target.closest && event.target.closest('a[href="#dd-map-panel"], [data-dd-place]');
+      if (t) openDayMap();
+    }, true);
+    const focus = window.hokkaidoFocusDayMap;
+    if (typeof focus === 'function') {
+      window.hokkaidoFocusDayMap = (spot) => { openDayMap(); return focus(spot); };
+    }
+  }
+
+  // Timeline "看午餐選擇 →" links (rendered by app.js) open that meal's tab.
+  function setupMealLinks() {
+    document.addEventListener('click', (event) => {
+      const a = event.target.closest && event.target.closest('[data-goto-meal]');
+      if (!a) return;
+      event.preventDefault();
+      showDiscover('dd-tab-food', a.dataset.gotoMeal);
+    });
+  }
+
   function init() {
+    setupHeaderHide();
     buildBottomNav();
+    setupMapFold();
+    setupMealLinks();
     setupFolds();
   }
 
