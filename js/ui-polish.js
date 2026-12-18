@@ -585,30 +585,6 @@
         floor: 'https://www.hokkaido-airports.com/ja/new-chitose/spend/shop/83',
         query: 'カルビープラス 新千歳空港店'
       },
-      ctsSnowShop: {
-        id: 'ctsSnowShop',
-        name: 'スノーショップ 出發賣店（六花亭・ISHIYA）',
-        tag: '國內線 2F',
-        lat: 42.7875,
-        lng: 141.6813,
-        walk: '國內線 2F・安檢前',
-        hours: '07:15–20:30',
-        desc: '綜合伴手禮店：六花亭奶油葡萄夾心餅、ISHIYA 白色戀人等定番一次買齊。',
-        floor: 'https://www.hokkaido-airports.com/ja/new-chitose/spend/shop/14/',
-        query: 'スノーショップ 出発売店 新千歳空港'
-      },
-      ctsAnaFesta: {
-        id: 'ctsAnaFesta',
-        name: 'ANA FESTA 千歲大廳店（ROYCE’ 生巧克力）',
-        tag: '國內線 2F',
-        lat: 42.7875,
-        lng: 141.6813,
-        walk: '國內線 2F・安檢前',
-        hours: '07:15–20:30',
-        desc: '可買 ROYCE’ 生巧克力等熱門品項；生巧克力需冷藏，最後一站買再放保冷袋。',
-        floor: 'https://www.hokkaido-airports.com/ja/new-chitose/spend/shop/',
-        query: 'ANA FESTA 千歳ロビー店'
-      },
       ctsRoyceWorld: {
         id: 'ctsRoyceWorld',
         name: 'ROYCE’ Chocolate World',
@@ -671,7 +647,7 @@
       '8': {
         hint: '新千歲機場黃金法則：先在「國內線 2F」買齊 70% 北海道限定甜點與海產放入託運，過安檢後再去「國際線免稅店」補生巧克力與酒類！',
         guide: { href: '#cts-duty-free-guide', label: '查看新千歲購物＆免稅攻略圖 →' },
-        ids: ['ctsDomestic', 'ctsKitakaro', 'ctsLetao', 'ctsKinotoya', 'ctsBieiSenka', 'ctsCalbee', 'ctsSnowShop', 'ctsAnaFesta', 'ctsRoyceWorld', 'ctsDutyFree', 'daimaru']
+        ids: ['ctsDomestic', 'ctsKitakaro', 'ctsLetao', 'ctsKinotoya', 'ctsBieiSenka', 'ctsCalbee', 'ctsRoyceWorld', 'ctsDutyFree', 'daimaru']
       }
     };
 
@@ -710,14 +686,12 @@
       alpenKosei: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/SPORTS_DEPO_in_the_Port_of_Sendai.JPG/960px-SPORTS_DEPO_in_the_Port_of_Sendai.JPG', credit: 'https://commons.wikimedia.org/wiki/File:SPORTS_DEPO_in_the_Port_of_Sendai.JPG', author: '広瀬川', license: '公眾領域', label: 'SPORTS DEPO 門市外觀（非指定分店）' },
       alpenTsukisamu: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Sports_Depo_Barajima_20260607.jpg/960px-Sports_Depo_Barajima_20260607.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Sports_Depo_Barajima_20260607.jpg', author: '掬茶', license: 'CC BY-SA 4.0', label: 'SPORTS DEPO 門市外觀（非指定分店）' },
       ctsDomestic: { src: './assets/photos/specialties/ctsDomesticTop10.jpg', credit: '', author: '使用者提供', license: '旅伴整理', label: '新千歲機場必買 TOP 10 伴手禮圖卡' },
-      ctsKitakaro: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '店舖所在的新千歲機場國內線航廈外觀（非店面照）' },
+      ctsKitakaro: { src: './assets/photos/restaurants/kitakaroNewChitose.jpg', credit: '', author: '使用者提供', license: '門市實拍', label: '北菓楼 新千歲機場店 門市實景' },
       ctsLetao: { src: './assets/photos/specialties/ctsLetaoNouvelleVague.jpg', credit: '', author: '使用者提供', license: '官方商品照', label: 'LeTAO ヌーベルバーグ ショコラティエ 新千歲機場店' },
       ctsKinotoya: { src: './assets/photos/restaurants/kinotoyaNewChitose.jpg', credit: '', author: '使用者提供', license: '門市實拍', label: 'きのとや 新千歲機場店 門市實景' },
       ctsBieiSenka: { src: './assets/photos/specialties/ctsBieiSenka.jpg', credit: '', author: '使用者提供', license: '門市實拍', label: '美瑛選果 新千歲機場店 門市實景' },
-      ctsCalbee: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '店舖所在的新千歲機場國內線航廈外觀（非店面照）' },
-      ctsSnowShop: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '店舖所在的新千歲機場國內線航廈外觀（非店面照）' },
-      ctsAnaFesta: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '店舖所在的新千歲機場國內線航廈外觀（非店面照）' },
-      ctsRoyceWorld: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg/960px-130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130725_New_Chitose_Airport_Hokkaido_Japan04s5.jpg', author: '663highland', license: 'CC BY 2.5', label: '新千歲機場航廈外觀；Chocolate World 在國內線與國際線之間的連絡施設 3F（非店面照）' },
+      ctsCalbee: { src: './assets/photos/restaurants/calbeePlusNewChitose.jpg', credit: '', author: '使用者提供', license: '門市實拍', label: 'Calbee+ 新千歲機場店 門市實景' },
+      ctsRoyceWorld: { src: './assets/photos/restaurants/royceChocolateWorld.jpg', credit: '', author: '使用者提供', license: '門市實拍', label: 'ROYCE’ Chocolate World 門市實景' },
       ctsDutyFree: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/New_Chitose_Airport_outside_%28International%29.jpg/960px-New_Chitose_Airport_outside_%28International%29.jpg', credit: 'https://commons.wikimedia.org/wiki/File:New_Chitose_Airport_outside_(International).jpg', author: '欅 (Keyaki)', license: 'CC BY-SA 3.0', label: '新千歲機場國際線航廈外觀' },
       // Supermarkets & convenience stores (17)
       gateSeicoNissei: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Nissay_Sapporo_Building_202507.jpg/960px-Nissay_Sapporo_Building_202507.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Nissay_Sapporo_Building_202507.jpg', author: '掬茶', license: 'CC BY-SA 4.0', label: '日本生命札幌ビル外觀（1F 門市）' },

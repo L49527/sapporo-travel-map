@@ -60,6 +60,7 @@ python3 -m http.server 8000
 
 ### 2026-12-18｜新增 Threads 伴手禮推薦（札幌農學校起司蛋糕、千秋庵生ノースマン、SNOW CHEESE）
 
+- **機場逛街清單改用本機實拍圖並精簡（`js/ui-polish.js`）**：將 `ctsKitakaro`（北菓楼）、`ctsCalbee`（Calbee+）、`ctsRoyceWorld`（ROYCE' Chocolate World）改接既有本機門市實拍圖，並移除無門市實拍之 `ctsSnowShop` 與 `ctsAnaFesta`。
 - **明確區分「點心」與「伴手禮」邊界（`index.html`、`css/site.css`、`js/dining-catalog.js`、`js/food-guide.js`）**：
   - 確立「點心＝旅途中享用（現做／3 日內）」、「伴手禮＝帶回台灣（常溫／非食品／6/18–19 返台前保冷名產）」準則，並於頁面補上副標說明與特產卡片攜帶徽章（`常溫好帶`／`須保冷・返台前買`／`3日內・返台前買`／`非食品・托運`）。
   - 將 `s5`（KINOTOYA 起司塔）與 `s17`（千秋庵 生ノースマン）從 Day 0／Day 1A 伴手禮移除，改列於 Day 7／Day 8 返台前伴手禮（前段仍留於「點心」）；將 `s19` 拆清為常溫牛奶餅乾禮盒；將純現吃冰品 `メメール・支笏湖義式冰淇淋` 移至 Day 4A 點心（`sweetShikotsuMemere`），並將美瑛玉米麵包同步補入 Day 8 點心（`sweetCtsBieiCornBread`）。
