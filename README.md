@@ -58,6 +58,18 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-18｜新增 Threads 伴手禮推薦（札幌農學校起司蛋糕、千秋庵生ノースマン、SNOW CHEESE）
+
+- **明確區分「點心」與「伴手禮」邊界（`index.html`、`css/site.css`、`js/dining-catalog.js`、`js/food-guide.js`）**：
+  - 確立「點心＝旅途中享用（現做／3 日內）」、「伴手禮＝帶回台灣（常溫／非食品／6/18–19 返台前保冷名產）」準則，並於頁面補上副標說明與特產卡片攜帶徽章（`常溫好帶`／`須保冷・返台前買`／`3日內・返台前買`／`非食品・托運`）。
+  - 將 `s5`（KINOTOYA 起司塔）與 `s17`（千秋庵 生ノースマン）從 Day 0／Day 1A 伴手禮移除，改列於 Day 7／Day 8 返台前伴手禮（前段仍留於「點心」）；將 `s19` 拆清為常溫牛奶餅乾禮盒；將純現吃冰品 `メメール・支笏湖義式冰淇淋` 移至 Day 4A 點心（`sweetShikotsuMemere`），並將美瑛玉米麵包同步補入 Day 8 點心（`sweetCtsBieiCornBread`）。
+  - 新增 `tests/sweets-vs-gifts-boundary.test.cjs` 並更新 Memere 相關測試。
+- **短效期甜點同步列入點心分頁（`js/dining-catalog.js`、`js/food-guide.js`）**：將 3 日內須食用的 **札幌農學校 JR 札幌站店（現烤紅豆奶油夾心餅乾）**（`sweetSapporoNougakkouJr`）與 **札幌千秋庵 生ノースマン**（`sweetSenshuanNamaNorthman`）同步納入 Day 0／Day 1A／Day 7 點心分頁，沿用既有實拍圖。
+- **多圖輪換機制（`js/food-guide.js`、`sw.js`）**：新增 `PHOTO_ROTATIONS` 支援同品項／同店家多張照片自動輪換（預設 `s7` かま栄魚板、`s16`／`sweetCtsSapporoNougakkou` 札幌農學校現烤酪農起司蛋糕輪換雙圖，支援 `prefers-reduced-motion` 與點擊切換）。
+- **新千歲機場點心與伴手禮（`js/dining-catalog.js`、`js/food-guide.js`、`sw.js`）**：新增 **札幌農学校 新千歲機場ファクトリー店**（`sweetCtsSapporoNougakkou`／`s16`，現烤酪農起司蛋糕，納入 Day 8 點心與伴手禮，並補上 `assets/photos/specialties/sapporoNougakkouCheeseCake.jpg` 預快取）。
+- **札幌市區伴手禮（`js/food-guide.js`、`sw.js`）**：新增 **札幌千秋庵 生ノースマン**（`s17`，納入 Day 0／Day 1A／Day 7，註記須冷藏＋保冷袋，並補上 `assets/photos/specialties/senshuanNamaNorthman.jpg` 預快取）與 **SNOW CHEESE**（`s18`，大丸札幌店 B1F，納入 Day 1A／Day 7，並補上 `assets/photos/specialties/snowCheeseDaimaru.jpg` 預快取）、**札幌農學校 JR 札幌站店**（`s19` 現烤紅豆奶油夾心餅乾・牛奶餅乾，補上 `assets/photos/specialties/sapporoNougakkouAnButter.jpg` 預快取）與 **大丸札幌店酪農ベイクドチーズケーキ**（`s20` 常溫盒裝替代版，補上 `assets/photos/specialties/sapporoNougakkouBakedCheeseCake.jpg` 預快取）；同步於 `s7`（かま栄魚板）補充避開含豬肉口味提醒並更新為 `assets/photos/restaurants/kamaeiKamaboko.webp` 實拍、`s5`（KINOTOYA 現烤起司塔）更新為 `assets/photos/specialties/kinotoyaCheeseTart.jpg`。
+- **北海道神宮點心（`js/dining-catalog.js`、`js/food-guide.js`、`sw.js`）**：新增 **六花亭 神宮茶屋（判官さま／福レ餅）**（`sweetRokkateiJingu`，納入 Day 1A 點心，並補上 `assets/photos/restaurants/rokkateiJinguChaya.jpg` 預快取）。
+
 ### 2026-12-16｜新增 Threads 美食與伴手禮口袋名單（拉麵、湯咖哩、迴轉壽司、市場與小樽 Kitty 杯）
 
 - **補上實拍照片**：新增 `assets/photos/restaurants/ameWaYasashikuNo2.jpg` 對應 `cityAmeNo2`（`雨は、やさしく No,2`）、`assets/photos/restaurants/samaSapporoOdori.jpg` 對應 `citySamaOdori`（`スープカレー SAMA 札幌大通店`）、`assets/photos/restaurants/toritonMaruyama.jpg` 對應 `cityToritonMaruyama`（`回転寿し トリトン 円山店`）、`assets/photos/restaurants/marusanMikamiShoten.jpg` 對應 `b10`／`sapporoMikami`（`マルサン三上商店`）、`assets/photos/restaurants/otaruRinyuAsaichi.jpg` 對應 `bo4`／`otaruRinyu`（`小樽 鱗友朝市`）、`assets/photos/restaurants/ginNoKaneOtaru.jpg` 對應 `sweetOtaruGinnokane`（`銀の鐘 1号館`）、`assets/photos/specialties/ginNoKaneHelloKittyCup.jpg` 對應 `gx-otaru-kitty`（`銀の鐘 1号館 Hello Kitty 紀念咖啡杯`）、`assets/photos/specialties/ameWaYasashikuNo2Kit.jpg` 對應 `s15`（`雨は、やさしく No.2 帆立雞白湯拉麵禮盒`），並全數加入 `sw.js` `PHOTO_PRECACHE`。
