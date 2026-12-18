@@ -796,6 +796,29 @@ button,input,select,textarea { font-family:var(--font)!important;}
 }
 .dd-closed-tag.is-maybe { border-color: #8a6a1f; color: #8a6a1f; }
 .dd-pick.is-closed { opacity: .62; }
+.dd-group-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--c-text-2);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.dd-carry-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px solid #357d72;
+  color: #275e56;
+  background: rgba(53, 125, 114, .08);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  vertical-align: middle;
+}
+.dd-carry-badge.is-chill { border-color: #2a5f8f; color: #1f4c75; background: rgba(42, 95, 143, .08); }
+.dd-carry-badge.is-short { border-color: #a5432a; color: #8d351f; background: rgba(165, 67, 42, .08); }
+.dd-carry-badge.is-nonfood { border-color: #6b5b47; color: #544636; background: rgba(107, 91, 71, .08); }
 
 /* Departure flight switch on 6/18 */
 .flight-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 16px; }
