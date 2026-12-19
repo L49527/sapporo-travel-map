@@ -58,6 +58,10 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-19｜新增札幌圓山和牛燒肉「ワインとヤキニク 円山JIN」
+
+- **札幌市區晚餐備選（`js/dining-catalog.js`、`js/food-guide.js`、`sw.js`）**：新增 **ワインとヤキニク 円山JIN（Maruyama JIN）**（`cityMaruyamaJin`，A5 北海道白老牛「あべ牛」與自然派葡萄酒，納入 Day 0／Day 1A／Day 6A／Day 7 晚餐備選，補上食べログ直連頁與實拍照片 `assets/photos/restaurants/maruyamaJin.jpg` 預快取）。
+
 ### 2026-12-18｜新增 Threads 伴手禮推薦（札幌農學校起司蛋糕、千秋庵生ノースマン、SNOW CHEESE）
 
 - **機場逛街清單改用本機實拍圖並精簡（`js/ui-polish.js`）**：將 `ctsKitakaro`（北菓楼）、`ctsCalbee`（Calbee+）、`ctsRoyceWorld`（ROYCE' Chocolate World）改接既有本機門市實拍圖，並移除無門市實拍之 `ctsSnowShop` 與 `ctsAnaFesta`。
