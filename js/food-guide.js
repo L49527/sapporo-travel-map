@@ -358,6 +358,7 @@ USER_RESTAURANT_PHOTOS.otaruRinyu='otaruRinyuAsaichi.jpg';
 USER_RESTAURANT_PHOTOS.sweetOtaruGinnokane='ginNoKaneOtaru.jpg';
 USER_RESTAURANT_PHOTOS.sweetRokkateiJingu='rokkateiJinguChaya.jpg';
 USER_RESTAURANT_PHOTOS.cityMaruyamaJin='maruyamaJin.jpg';
+USER_RESTAURANT_PHOTOS.cityGrazieSusukino='grazieSusukino.jpg';
 const USER_RESTAURANT_PHOTO_CREDITS={l5:'圖片由使用者提供 · booji.com／小布少爺'};
 function suppliedPhotoMarkup(p){
  const file=USER_RESTAURANT_PHOTOS[p.id];

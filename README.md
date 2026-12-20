@@ -58,6 +58,10 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-20｜新增札幌薄野義式酒場「ニューイタメシ酒場 grazie すすきの南4条店」
+
+- **札幌市區晚餐與宵夜備選（`js/dining-catalog.js`、`js/food-guide.js`、`sw.js`）**：新增 **ニューイタメシ酒場 grazie すすきの南4条店**（`cityGrazieSusukino`，低溫熟成烤羊排、焦糖炙燒義式麵疙瘩、窯烤披薩與義大利麵），納入 Day 0／Day 1A／Day 6A／Day 7 晚餐與宵夜備選，並補上實拍照片 `assets/photos/restaurants/grazieSusukino.jpg` 預快取。
+
 ### 2026-12-19｜新增札幌圓山和牛燒肉「ワインとヤキニク 円山JIN」
 
 - **札幌市區晚餐備選（`js/dining-catalog.js`、`js/food-guide.js`、`sw.js`）**：新增 **ワインとヤキニク 円山JIN（Maruyama JIN）**（`cityMaruyamaJin`，A5 北海道白老牛「あべ牛」與自然派葡萄酒，納入 Day 0／Day 1A／Day 6A／Day 7 晚餐備選，補上食べログ直連頁與實拍照片 `assets/photos/restaurants/maruyamaJin.jpg` 預快取）。
