@@ -4,6 +4,7 @@
 
 ## 檔案分工
 
+- `DESIGN.md`：視覺設計系統規範（依 `VoltAgent/awesome-design-md` 格式撰寫，定義森林綠／暖米白／陶土橘語意色票、字體層級、元件規則與 Do/Don't）；新增或修改 UI 前請先查閱。
 - `index.html`：HTML 語意結構；不再嵌入大量 CSS / JS / WebP。
 - `css/site.css`：原來的 23 段 CSS，**依原始順序**合併；檔尾再依載入順序接上原 `responsive-fixes`、`interaction-effects`、`cover-layout`（2026-12-14 合併）。
 - `css/layout-ux.css`：手機導覽與收合、桌機閱讀性、路線旅程線（trip-summary 段）。
