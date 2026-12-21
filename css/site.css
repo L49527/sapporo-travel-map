@@ -1208,6 +1208,14 @@ main#top { padding-top: 0; }
   padding: 10px 10px 24px;
   background: #fff;
 }
+.dd-drink-card[data-dd-card="dr-goryo"] .dd-photo {
+  background: #0d0d0d;
+}
+.dd-drink-card[data-dd-card="dr-goryo"] .dd-photo img {
+  object-fit: cover;
+  padding: 0;
+  background: #0d0d0d;
+}
 .dd-drink-badges {
   display: flex;
   flex-wrap: wrap;

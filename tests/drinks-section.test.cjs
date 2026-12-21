@@ -66,4 +66,6 @@ test('limited drinks highlight on matching itinerary days', () => {
   assert.ok(kamikawa.todayDays.includes('8'));
   const kokushi = DRINKS.find((d) => d.id === 'dr-kokushi');
   assert.ok(kokushi.todayDays.includes('8'));
+  assert.match(fg, /function drinkVisibleForAll\(d,ctx\)/);
+  assert.match(fg, /hideAirportBadge/);
 });
