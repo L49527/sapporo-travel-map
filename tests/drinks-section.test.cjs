@@ -22,6 +22,8 @@ const DRINKS = extract('const DRINKS=');
 const DRINK_CHANNELS = extract('const DRINK_CHANNELS=');
 
 test('drinks section markup and grocery shortcut are wired', () => {
+  assert.match(html, /id="dd-tab-drinks"/);
+  assert.match(html, /id="dd-panel-drinks"/);
   assert.match(html, /id="dd-drinks-collection"/);
   assert.match(html, /id="dd-drink-filters"/);
   assert.match(html, /id="dd-drinks"/);
@@ -62,10 +64,6 @@ test('drinks catalog contains all 10 verified Hokkaido picks', () => {
 test('limited drinks highlight on matching itinerary days', () => {
   const jingu = DRINKS.find((d) => d.id === 'dr-jingu-ume');
   assert.deepEqual([...jingu.todayDays], ['1A']);
-  const kamikawa = DRINKS.find((d) => d.id === 'dr-kamikawa');
-  assert.ok(kamikawa.todayDays.includes('8'));
-  const kokushi = DRINKS.find((d) => d.id === 'dr-kokushi');
-  assert.ok(kokushi.todayDays.includes('8'));
+  assert.ok(!DRINK_CHANNELS.some((c) => c.id === 'airport'), 'airport filter removed');
   assert.match(fg, /function drinkVisibleForAll\(d,ctx\)/);
-  assert.match(fg, /hideAirportBadge/);
 });

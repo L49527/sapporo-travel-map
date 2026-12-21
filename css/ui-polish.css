@@ -683,7 +683,7 @@ html.motion-on .dd-meal-group:not([hidden]) {
 
 .dd-primary-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   margin: 18px 0 20px;
 }

@@ -1169,7 +1169,7 @@ main#top { padding-top: 0; }
   .hero.hero-sapporo .hero-content { min-height: 0; padding: 24px 0; }
   .hero.hero-sapporo .hero-scroll { display: none; }
 }
-/* Hokkaido Drinks Pocket List */
+/* Hokkaido Drinks Pocket List — Editorial UI polish */
 .dd-drinks-shortcut {
   margin: 0 0 12px;
   font-size: 13px;
@@ -1191,62 +1191,118 @@ main#top { padding-top: 0; }
   cursor: pointer;
 }
 .dd-inline-link:hover { opacity: 0.78; }
-#dd-drinks-collection { margin-top: 28px; }
+#dd-drinks-collection { margin-top: 4px; }
+#dd-drink-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+#dd-drink-filters .dd-shop-tag {
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--c-line, #dcd7cb);
+  background: transparent;
+  color: var(--c-text-2, #3c4a42);
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+#dd-drink-filters .dd-shop-tag:hover {
+  border-color: var(--deep, #1f3b2e);
+  color: var(--deep, #1f3b2e);
+}
+#dd-drink-filters .dd-shop-tag.active {
+  background: var(--deep, #1f3b2e);
+  border-color: var(--deep, #1f3b2e);
+  color: #f6f4ee;
+}
+.dd-pick.dd-drink-card {
+  display: flex;
+  flex-direction: column;
+}
 .dd-pick.dd-drink-card.is-today {
   border-color: var(--accent, #b65336);
-  box-shadow: 0 0 0 1px rgba(182, 83, 54, 0.25);
+  box-shadow: 0 6px 18px -12px rgba(182, 83, 54, 0.35), 0 0 0 1px rgba(182, 83, 54, 0.25);
+}
+.dd-drink-card .dd-photo.dd-drink-media {
+  background: radial-gradient(circle at 50% 42%, #faf8f3 0%, #efebe2 100%);
+  border-bottom: 1px solid rgba(31, 59, 46, 0.06);
+}
+.dd-drink-card .dd-photo.dd-drink-media img {
+  object-fit: contain;
+  padding: 16px;
+  background: transparent;
+  mix-blend-mode: multiply;
+}
+.dd-drink-card[data-dd-card="dr-goryo"] .dd-photo.dd-drink-media {
+  background: #0d0d0d;
+  border-bottom: 0;
+}
+.dd-drink-card[data-dd-card="dr-goryo"] .dd-photo.dd-drink-media img {
+  object-fit: cover;
+  padding: 0;
+  mix-blend-mode: normal;
+}
+.dd-drink-card[data-dd-card="dr-jingu-ume"] .dd-photo.dd-drink-media img,
+.dd-drink-card[data-dd-card="dr-kunimare"] .dd-photo.dd-drink-media img {
+  object-fit: cover;
+  padding: 0;
+  mix-blend-mode: normal;
 }
 .dd-drink-placeholder {
   height: 100%;
   background: linear-gradient(135deg, #f3efe6, #e8e2d4 65%, #dfe5dd);
 }
-.dd-drink-card .dd-photo {
-  background: #fff;
-}
-.dd-drink-card .dd-photo img {
-  object-fit: contain;
-  padding: 10px 10px 24px;
-  background: #fff;
-}
-.dd-drink-card[data-dd-card="dr-goryo"] .dd-photo {
-  background: #0d0d0d;
-}
-.dd-drink-card[data-dd-card="dr-goryo"] .dd-photo img {
-  object-fit: cover;
-  padding: 0;
-  background: #0d0d0d;
-}
-.dd-drink-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0 0 10px;
-}
-.dd-drink-badge {
+.dd-drink-today {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
+  margin-left: 8px;
+  padding: 1px 8px;
   border-radius: 999px;
+  background: var(--accent, #b65336);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+}
+.dd-drink-buyrow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 9px 0;
+  margin: 6px 0 8px;
+  border-top: 1px solid var(--c-line, #e2ddd2);
+  border-bottom: 1px solid var(--c-line, #e2ddd2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.dd-drink-buy-label {
+  flex: 0 0 auto;
   font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--c-text-3, #6a746e);
+}
+.dd-drink-buy-val {
+  color: var(--c-text, #1f2b24);
+  font-weight: 600;
+}
+.dd-drink-submeta {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--c-text-3, #637068);
   letter-spacing: 0.02em;
-  line-height: 1.4;
 }
-.dd-drink-today {
-  background: #b65336;
-  color: #fff;
-  margin-left: 6px;
-}
-.dd-drink-channel {
-  background: #f5efe6;
-  color: #6b4c2a;
-}
-.dd-drink-carry {
-  background: #eef1f5;
-  color: #34495e;
+.dd-drink-card .dd-pick-foot {
+  margin-top: auto;
+  padding-top: 12px;
 }
 .dd-drinks-note {
-  margin-top: 12px;
+  margin-top: 16px;
 }
 @media print {
   .dd-drinks-shortcut,

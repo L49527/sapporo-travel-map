@@ -470,21 +470,20 @@ const DRINK_CHANNELS=[
  {id:'all',label:'全部'},
  {id:'grocery',label:'超商・超市'},
  {id:'liquor',label:'百貨酒專'},
- {id:'jingu',label:'神宮限定'},
- {id:'airport',label:'機場限定'}
+ {id:'jingu',label:'神宮限定'}
 ];
-const DRINK_CHANNEL_LABEL={grocery:'超商・超市',liquor:'百貨酒專',jingu:'神宮限定',airport:'機場限定'};
+const DRINK_CHANNEL_LABEL={grocery:'超商・超市',liquor:'百貨酒專',jingu:'神宮限定'};
 const DRINKS_FEATURED=4;
 const DRINKS=[
- {id:'dr-kamikawa',name:'上川大雪',en:'KAMIKAWA TAISETSU',type:'日本酒（清酒）',brewery:'上川大雪酒造',channels:['liquor','airport'],carry:'託運防撞・機場免稅',hot:'Threads 4 人推薦・1 人附和',todayDays:['8'],buyAt:'新千歲機場（限定特殊款）／百貨酒專',note:'網友評價「唯一」「真的很好喝」「超好喝」；新千歲機場也可買到，有限定特殊款必帶。',photo:'./assets/photos/specialties/kamikawaTaisetsu.jpg',source:'https://kamikawa-taisetsu.co.jp/'},
- {id:'dr-sapporo-classic',name:'Sapporo Classic Beer',en:'SAPPORO CLASSIC',type:'北海道限定啤酒',brewery:'サッポロビール',channels:['grocery','airport'],carry:'當地現喝・託運防撞',hot:'22 讚（原 PO 推「房間冰箱必備」）',todayDays:[],buyAt:'各大超商・超市・免稅店',note:'北海道限定麥芽啤酒，逛完回飯店冰箱必備；機場也有盒裝或限定罐。',photo:'./assets/photos/specialties/sapporoClassicBeer.jpg',source:'https://www.sapporobeer.jp/classic/'},
+ {id:'dr-kamikawa',name:'上川大雪',en:'KAMIKAWA TAISETSU',type:'日本酒（清酒）',brewery:'上川大雪酒造',channels:['liquor'],carry:'託運防撞',hot:'Threads 4 人推薦・1 人附和',todayDays:[],buyAt:'百貨酒專／大型超市（機場也可補貨）',note:'網友評價「唯一」「真的很好喝」「超好喝」；市區酒專／超市看到可先比價入手，機場也有特殊款可補貨。',photo:'./assets/photos/specialties/kamikawaTaisetsu.jpg',source:'https://kamikawa-taisetsu.co.jp/'},
+ {id:'dr-sapporo-classic',name:'Sapporo Classic Beer',en:'SAPPORO CLASSIC',type:'北海道限定啤酒',brewery:'サッポロビール',channels:['grocery'],carry:'當地現喝・託運防撞',hot:'22 讚（原 PO 推「房間冰箱必備」）',todayDays:[],buyAt:'各大超商・超市（通常比機場划算）',note:'北海道限定麥芽啤酒，逛完回飯店冰箱必備；超市買整組通常最划算。',photo:'./assets/photos/specialties/sapporoClassicBeer.jpg',source:'https://www.sapporobeer.jp/classic/'},
  {id:'dr-jingu-ume',name:'神宮の梅（北海道神宮梅酒）',en:'JINGU NO UME / UMESHU',type:'梅酒',brewery:'札幌酒精工業（北海道神宮限定）',channels:['jingu'],carry:'託運防撞',hot:'Threads 2 人推薦（6 讚）',todayDays:['1A'],buyAt:'北海道神宮境內授與所（360ml 約 ¥1,000）',note:'6/12（六）上午參拜北海道神宮時順買；神門右側授與所限定瓶身設計極具紀念價值。',photo:'./assets/photos/specialties/神宮の梅.webp',source:'https://www.sapporo-shusei.jp/'},
- {id:'dr-kokushi',name:'國士無雙',en:'KOKUSHI MUSO',type:'日本酒（清酒）',brewery:'高砂酒造（旭川）',channels:['grocery','liquor','airport'],carry:'託運防撞・機場免稅',hot:'Threads 2 人推薦',todayDays:['8'],buyAt:'新千歲機場／百貨酒專／大型超市',note:'建議挑「北海道限定」或「機場限定」款。備註：網友提及更喜歡同酒造的「一夜雫」，但該款已停產。',photo:'./assets/photos/specialties/kokushiMusoHokkaido.jpg',source:'https://takasagoshuzo.com/'},
+ {id:'dr-kokushi',name:'國士無雙',en:'KOKUSHI MUSO',type:'日本酒（清酒）',brewery:'高砂酒造（旭川）',channels:['grocery','liquor'],carry:'託運防撞',hot:'Threads 2 人推薦',todayDays:[],buyAt:'大型超市・百貨酒專（機場亦可補貨）',note:'建議挑「北海道限定」款，超市／酒專常比機場划算。備註：網友提及更喜歡同酒造的「一夜雫」，但該款已停產。',photo:'./assets/photos/specialties/kokushiMusoHokkaido.jpg',source:'https://takasagoshuzo.com/'},
  {id:'dr-michizakura',name:'三千櫻',en:'MICHIZAKURA',type:'日本酒（清酒）',brewery:'三千櫻酒造（東川町）',channels:['liquor'],carry:'託運防撞',hot:'Threads 1 人推薦（9 讚同則）',todayDays:[],buyAt:'札幌百貨地下酒專／地酒專賣店',note:'由岐阜遷至北海道東川町的話題酒造，與上川大雪、男山並列推薦。',photo:'./assets/photos/specialties/michizakuraSake.jpg',source:'https://michizakura.jp/'},
- {id:'dr-otokoyama',name:'男山',en:'OTOKOYAMA',type:'日本酒（清酒）',brewery:'男山酒造（旭川）',channels:['grocery','liquor','airport'],carry:'託運防撞・機場免稅',hot:'Threads 1 人推薦（9 讚同則）',todayDays:[],buyAt:'大型超市・百貨酒專・新千歲機場',note:'旭川代表性名酒，淡麗辛口經典款，流通廣、較容易入手。',photo:'./assets/photos/specialties/otokoyamaSake.jpg',source:'https://www.otokoyama.com/'},
- {id:'dr-goryo',name:'五稜',en:'GORYO',type:'日本酒（清酒）',brewery:'五稜乃藏（函館）',channels:['liquor','airport'],carry:'託運防撞',hot:'Threads 1 人推薦',todayDays:[],buyAt:'百貨酒專／機場特產酒區',note:'上川大雪酒造於函館設立的姐妹藏「五稜乃藏」代表銘柄。',photo:'./assets/photos/specialties/goryoSake.jpg',source:'https://kamikawa-taisetsu.co.jp/'},
+ {id:'dr-otokoyama',name:'男山',en:'OTOKOYAMA',type:'日本酒（清酒）',brewery:'男山酒造（旭川）',channels:['grocery','liquor'],carry:'託運防撞',hot:'Threads 1 人推薦（9 讚同則）',todayDays:[],buyAt:'大型超市・百貨酒專',note:'旭川代表性名酒，淡麗辛口經典款，超市與酒專都容易入手。',photo:'./assets/photos/specialties/otokoyamaSake.jpg',source:'https://www.otokoyama.com/'},
+ {id:'dr-goryo',name:'五稜',en:'GORYO',type:'日本酒（清酒）',brewery:'五稜乃藏（函館）',channels:['liquor'],carry:'託運防撞',hot:'Threads 1 人推薦',todayDays:[],buyAt:'百貨酒專／地酒專賣店',note:'上川大雪酒造於函館設立的姐妹藏「五稜乃藏」代表銘柄。',photo:'./assets/photos/specialties/goryoSake.jpg',source:'https://kamikawa-taisetsu.co.jp/'},
  {id:'dr-kunimare',name:'北海鬼殺し・國稀',en:'HOKKAI ONIGOROSHI / KUNIMARE',type:'日本酒（清酒・超辛口）',brewery:'國稀酒造（增毛町）',channels:['grocery','liquor'],carry:'託運防撞',hot:'Threads 1 人推薦（原文「北海鬼國稀」）',todayDays:[],buyAt:'Seicomart・大型超市・百貨酒專',note:'日本最北酒造「國稀酒造」經典超辛口酒款，口感俐落清爽。',photo:'./assets/photos/specialties/kunimareOnigoroshi.jpg',source:'https://www.kunimare.co.jp/'},
- {id:'dr-tokachi',name:'十勝',en:'TOKACHI / HEKIUN-GURA',type:'日本酒（清酒）',brewery:'上川大雪酒造 碧雲蔵（帶廣）',channels:['liquor','airport'],carry:'託運防撞',hot:'Threads 1 人推薦（原文「十勝大雪」）',todayDays:[],buyAt:'百貨酒專／地酒專賣店',note:'上川大雪酒造於帶廣畜產大學內設立的碧雲蔵所釀，使用札內川水系與十勝產酒米。',photo:'./assets/photos/specialties/tokachiKamikawa.webp',source:'https://kamikawa-taisetsu.co.jp/'},
+ {id:'dr-tokachi',name:'十勝',en:'TOKACHI / HEKIUN-GURA',type:'日本酒（清酒）',brewery:'上川大雪酒造 碧雲蔵（帶廣）',channels:['liquor'],carry:'託運防撞',hot:'Threads 1 人推薦（原文「十勝大雪」）',todayDays:[],buyAt:'百貨酒專／地酒專賣店',note:'上川大雪酒造於帶廣畜產大學內設立的碧雲蔵所釀，使用札內川水系與十勝產酒米。',photo:'./assets/photos/specialties/tokachiKamikawa.webp',source:'https://kamikawa-taisetsu.co.jp/'},
  {id:'dr-tokachimuhai',name:'十勝無敗',en:'TOKACHI MUHAI',type:'本格麥燒酎',brewery:'さほろ酒造（佐幌酒造・新得町）',channels:['grocery','liquor'],carry:'託運防撞',hot:'Threads 1 人推薦',todayDays:[],buyAt:'大型超市・百貨酒專・地酒專賣店',note:'大雪山系伏流水釀造的大麥燒酎，香氣清爽，「無敗」寓意吉祥適合送禮。',photo:'./assets/photos/specialties/tokachiMuhaiShochu.jpg',source:'https://www.sake-nishizawa.com/'}
 ];
 const drinkGrid=document.getElementById('dd-drinks');
@@ -501,23 +500,21 @@ function drinkMatchesDay(d,ctx){
 }
 function drinkCard(d,ctx){
  const isToday=drinkMatchesDay(d,ctx);
- const isAirportDay=Boolean(ctx&&ctx.day===8);
- const hideAirportBadge=activeDrinkChannel==='all'&&!isAirportDay;
- const visibleChannels=hideAirportBadge?d.channels.filter(c=>c!=='airport'):d.channels;
  const media=d.photo
-  ?'<figure class="dd-photo"><img src="'+safe(d.photo)+'" alt="'+safe(d.name)+'" loading="lazy" decoding="async"><figcaption class="dd-photo-credit"><span>'+safe(d.type)+'</span></figcaption></figure>'
-  :'<figure class="dd-photo"><div class="dd-photo-placeholder dd-drink-placeholder"><span>'+safe(d.type)+'</span><small>'+safe(d.brewery)+'</small></div></figure>';
- const todayTag=isToday?'<span class="dd-drink-badge dd-drink-today">今天順買</span>':'';
- const channelBadges=visibleChannels.map(c=>'<span class="dd-drink-badge dd-drink-channel">'+safe(DRINK_CHANNEL_LABEL[c]||c)+'</span>').join('');
- const sourceLink=d.source?'<a href="'+safe(d.source)+'" target="_blank" rel="noopener noreferrer">官方／參考資料 ↗</a>':'';
+  ?'<figure class="dd-photo dd-drink-media"><img src="'+safe(d.photo)+'" alt="'+safe(d.name)+'" loading="lazy" decoding="async"></figure>'
+  :'<figure class="dd-photo dd-drink-media"><div class="dd-photo-placeholder dd-drink-placeholder"><span>'+safe(d.type)+'</span><small>'+safe(d.brewery)+'</small></div></figure>';
+ const todayTag=isToday?'<span class="dd-drink-today">今天順買</span>':'';
+ const channelText=d.channels.map(c=>DRINK_CHANNEL_LABEL[c]||c).join('・');
+ const sourceLink=d.source?'<a href="'+safe(d.source)+'" target="_blank" rel="noopener noreferrer">官方資料 ↗</a>':'';
  const mapLink='<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d.name+' '+d.brewery+' 北海道')+'" target="_blank" rel="noopener noreferrer">查購買點 ↗</a>';
  return '<article class="dd-pick dd-drink-card'+(isToday?' is-today':'')+'" role="listitem" data-dd-card="'+safe(d.id)+'">'+
   media+
-  '<div class="dd-pick-kicker">'+safe(d.type)+' / '+safe(d.brewery)+todayTag+'</div>'+
-  '<h5>'+safe(d.name)+'</h5><div class="dd-pick-en">'+safe(d.en)+'</div>'+
+  '<div class="dd-pick-kicker">'+safe(d.type)+' · '+safe(d.brewery)+todayTag+'</div>'+
+  '<h5>'+safe(d.name)+'</h5>'+
+  '<div class="dd-pick-en">'+safe(d.en)+'</div>'+
   '<p class="dd-pick-feature">'+safe(d.hot)+'</p>'+
-  '<div class="dd-drink-badges">'+channelBadges+'<span class="dd-drink-badge dd-drink-carry">'+safe(d.carry)+'</span></div>'+
-  '<p class="dd-pick-detail"><strong>購買：</strong>'+safe(d.buyAt)+'</p>'+
+  '<div class="dd-drink-buyrow"><span class="dd-drink-buy-label">購買</span><span class="dd-drink-buy-val">'+safe(d.buyAt)+'</span></div>'+
+  '<p class="dd-drink-submeta">'+safe(channelText)+' · '+safe(d.carry)+'</p>'+
   '<p class="dd-pick-detail">'+safe(d.note)+'</p>'+
   '<div class="dd-pick-foot">'+mapLink+sourceLink+'</div></article>';
 }
@@ -528,8 +525,6 @@ function drinkVisibleForAll(d,ctx){
  if(d.channels.length===1&&d.channels[0]==='jingu'){
   return Array.isArray(d.todayDays)&&(d.todayDays.includes(planKey)||d.todayDays.includes(String(ctx.day)));
  }
- // 機場返程日（Day 8）預設僅顯示機場可購酒款
- if(ctx.day===8)return d.channels.includes('airport');
  return true;
 }
 function renderDrinks(ctx){
@@ -573,8 +568,8 @@ if(drinkMore){
 const drinkShortcutBtn=document.getElementById('dd-drinks-shortcut-btn');
 if(drinkShortcutBtn){
  drinkShortcutBtn.addEventListener('click',()=>{
-  const shopTab=document.getElementById('dd-tab-shopping');
-  if(shopTab)shopTab.click();
+  const drinksTab=document.getElementById('dd-tab-drinks');
+  if(drinksTab)drinksTab.click();
   activeDrinkChannel='grocery';
   drinksExpanded=true;
   renderDrinks();
