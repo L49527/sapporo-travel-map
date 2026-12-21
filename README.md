@@ -51,12 +51,17 @@ python3 -m http.server 8000
 
 查核日期的依據為 餐廳分店連結查核紀錄（`docs/archive/TABELOG_AUDIT_20261104.md`，已移除，見 Git 提交 `50ce819`） 與 [退稅制度核對紀錄](docs/TAX_REFUND_DESIGN_20261105.md)。只有實際核對來源並留下日期與範圍紀錄後，才更新 `index.html` 的 `dataReview` 區塊；一般排版、程式修改或發布不更新資料查核日期。
 
+- [設計系統規範](DESIGN.md)
 - [天氣 API、穿搭規則與維護](docs/WEATHER.md)
 - [網站結構](ARCHITECTURE.md)
 - [照片來源與授權](PHOTO_SOURCES.md)
 - 歷史維護紀錄：`docs/archive/` 已移除，需要時從 Git 提交 `50ce819` 取回
 
 ## 修改紀錄
+
+### 2026-12-21｜建立設計系統文件 `DESIGN.md`（森林綠・暖米白編輯雜誌風）
+
+- **全站視覺統一（`css/site.css`）**：依 `DESIGN.md` 將全站舊版深藍／青藍色碼（`--navy`、`--aqua`、`--orange`、`#0c7790`、`#176b79`、`#22798a`、`#24516b`、`#247370` 等）統一收斂為森林綠（`--br-forest` `#253f35`）、暖米白（`--br-paper` `#f6f4ee`）與陶土橘（`--br-terracotta` `#a1503c`）；統一按鈕與卡片圓角（`8px`／`10px`）、細線邊框、柔和 hover 浮起、連結底線互動與 `accent-color` 核取方塊。
 
 ### 2026-12-21｜新增北海道酒品口袋清單（跨日單一清單＋購買管道篩選）
 
