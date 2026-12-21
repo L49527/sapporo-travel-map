@@ -61,7 +61,7 @@ python3 -m http.server 8000
 
 ### 2026-12-21｜建立設計系統文件 `DESIGN.md`（森林綠・暖米白編輯雜誌風）
 
-- **設計規範（`DESIGN.md`、`ARCHITECTURE.md`、`README.md`）**：參考 [VoltAgent/awesome-design-md](https://github.com/voltagent/awesome-design-md) 格式建立專案專屬 `DESIGN.md`，收斂既有 `--br-*`／`--c-*` 語意色票（森林綠 `#253f35`、暖米白 `#f6f4ee`、陶土橘 `#a1503c`），並結合 Notion 閱讀層級與 Airbnb 篩選／卡片規範，明確定義 Do/Don't 與 AI 協作檢查清單。
+- **全站視覺統一（`css/site.css`）**：依 `DESIGN.md` 將全站舊版深藍／青藍色碼（`--navy`、`--aqua`、`--orange`、`#0c7790`、`#176b79`、`#22798a`、`#24516b`、`#247370` 等）統一收斂為森林綠（`--br-forest` `#253f35`）、暖米白（`--br-paper` `#f6f4ee`）與陶土橘（`--br-terracotta` `#a1503c`）；統一按鈕與卡片圓角（`8px`／`10px`）、細線邊框、柔和 hover 浮起、連結底線互動與 `accent-color` 核取方塊。
 
 ### 2026-12-21｜新增北海道酒品口袋清單（跨日單一清單＋購買管道篩選）
 
