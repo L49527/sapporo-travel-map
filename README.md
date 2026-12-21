@@ -58,6 +58,18 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-21｜新增北海道酒品口袋清單（跨日單一清單＋購買管道篩選）
+
+- **酒品區（`index.html`、`css/site.css`、`js/food-guide.js`）**：於「購物・百貨與特產」分頁的特產下方新增 `#dd-drinks-collection`，改採與美食／特產完全一致的 `.dd-pick` 方格卡片結構（含統一高度的 `.dd-photo`／`.dd-photo-placeholder` 頂圖框、`.dd-pick-kicker`、`.dd-pick-feature`、`.dd-pick-foot`），採**不綁特定日期的全程清單**＋**購買管道篩選**（`全部`／`超商・超市`／`百貨酒專`／`神宮限定`／`機場限定`），並於「超市・便利商店」分頁加上一鍵切換至 `超商・超市` 酒品的快捷連結（`#dd-drinks-shortcut-btn`）。
+- **收錄 10 款酒品**：依 Threads 網友討論並查核酒造資訊，納入 **上川大雪**、**Sapporo Classic Beer**、**神宮の梅（沿用 `assets/photos/specialties/神宮の梅.webp`）**、**國士無雙（備註「一夜雫」已停產）**、**三千櫻**、**男山**、**五稜（五稜乃藏）**、**北海鬼殺し・國稀（國稀酒造）**、**十勝（上川大雪酒造 碧雲蔵）**、**十勝無敗（さほろ酒造・麥燒酎）**；目前 9 款已補上實拍瓶身圖（含 `michizakuraSake.jpg`、`otokoyamaSake.jpg`、`kunimareOnigoroshi.jpg`、`tokachiKamikawa.webp`、`tokachiMuhaiShochu.jpg`），僅剩 **五稜** 待補圖，採白底 `object-fit: contain` 避免裁切瓶身。限定款於對應當天自動高亮「今天順買」（Day 1A：神宮の梅；Day 8：上川大雪、國士無雙）。
+- **法規與安全提醒**：區塊底部標示台灣入境免稅酒類上限 1.5 L、玻璃瓶託運防撞與自駕期間開車不喝酒。
+- **修正（`js/food-guide.js`）**：將酒品常數與 `renderDrinks` 移至 `function draw()` 之前，修正 TDZ 導致初始渲染拋出 `ReferenceError` 而顯示空白的問題，並修正「今天順買」改以 `ctx.day` + `ctx.plan` 比對。
+- **測試**：新增 `tests/drinks-section.test.cjs`。
+
+### 2026-12-21｜新增札幌巧克力專門店「Lumière et ombre」
+
+- **札幌市區點心候選（`js/dining-catalog.js`、`js/food-guide.js`、`sw.js`）**：依 Threads（`@achifood`）推薦新增 **Lumière et ombre（リュミエール エ オンブル）**（`sweetLumiereEtOmbre`，南13条西23丁目2-3，巧克力蛋糕、袋裝巧克力與**平日限定**脆片巧克力霜淇淋，週二・三休），納入 Day 0（6/11 五）／Day 1A（6/12 六）／Day 7（6/18 五）`sweets` 分頁並補上食べログ直連頁（`1055049`）與實拍照片 `assets/photos/restaurants/lumiereEtOmbre.jpg` 預快取；特別註記 6/18（五）平日前往可吃到霜淇淋。
+
 ### 2026-12-20｜新增札幌薄野義式酒場「ニューイタメシ酒場 grazie すすきの南4条店」
 
 - **札幌市區晚餐與宵夜備選（`js/dining-catalog.js`、`js/food-guide.js`、`sw.js`）**：新增 **ニューイタメシ酒場 grazie すすきの南4条店**（`cityGrazieSusukino`，低溫熟成烤羊排、焦糖炙燒義式麵疙瘩、窯烤披薩與義大利麵），納入 Day 0／Day 1A／Day 6A／Day 7 晚餐與宵夜備選，並補上實拍照片 `assets/photos/restaurants/grazieSusukino.jpg` 預快取。
