@@ -59,6 +59,10 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-22（四）｜修正 `sapporoFactory` 外觀照 404 路徑錯誤
+- **問題**：`js/ui-polish.js` 中 `sapporoFactory` 的 Wikimedia Commons 圖片路徑誤填為 `3/3c/SapporoFactory04.jpg`（HTTP 404）。
+- **修正**：依 MD5 前綴修正為 `8/88/SapporoFactory04.jpg`（已確認 HTTP/2 200），並執行 `npm run bump -- js/ui-polish.js`。
+
 ### 2026-12-22（三）｜替換最後 7 項伴手禮官方實拍照片
 - **圖片壓縮與寫入（`assets/photos/specialties/`）**：經使用者審核 `photo_review_batch2.md` 後，以 `sips` 壓縮至長邊 1200px（JPEG 80%）並放入專案：`shiroiKoibito.jpg`（`s1`）、`maruseiButterSand.jpg`（`s2`）、`kaitakuOkaki.jpg`（`s3`）、`royceNamaChocolate.jpg`（`s4`）、`letaoDoubleFromage.jpg`（`s6`）、`otaruOrgelMuseum.jpg`（`s10`）、`shakotanSeafoodSouvenirs.jpg`（`gx-shako`）。
 - **資料綁定與快取**：更新 `js/food-guide.js`（`USER_SPECIALTY_PHOTOS`）與 `sw.js`（`PHOTO_PRECACHE`），全站餐飲（135/135）、伴手禮（34/34）、酒品（10/10）與購物超商均已使用實拍／專屬照片。
