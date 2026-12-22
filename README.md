@@ -59,6 +59,9 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-22（七）｜壓縮新增 14 張 JPG 照片降低 4G 流量
+- 將本次新增的 14 張餐廳／伴手禮照片統一以 `sips` 壓縮至長邊 `800px`、JPEG `70%`（單張由 152–382 KB 降至 67–141 KB，總量由約 3.4 MB 減至約 1.5 MB，省下約 56% 流量）。
+
 ### 2026-12-22（六）｜移除啟動時 180+ 照片預載與舊快取搬移，解決 iOS Safari 圖片卡死
 - **原因**：實測伺服器圖片皆正常且快速（`sandriaHonten.webp` 99 KB／0.33s、`sapporo-odori-cover.webp` 266 KB／1.1s），但 iOS Safari 上連首屏封面與 `Sandria 本店` 均空白逾 3 分鐘；`sw.js` 的 `activate` 180 筆快取搬移、`fillPhotos()` 全量預載與未 `event.waitUntil` 包覆的 `res.clone()` 會在 WebKit 導致 Service Worker 阻塞。
 - **修正**：
