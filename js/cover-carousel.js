@@ -58,8 +58,14 @@
  images.forEach((img,i)=>{
    img.addEventListener('load',()=>ready.add(i));
    img.addEventListener('error',()=>{failed.add(i);console.warn('[SapporoCarousel] Image unavailable',i+1,photos[i].title);});
-   if(i>0){img.loading='eager';img.src=photos[i].url;}
  });
+ const loadDeferredSlides=()=>{
+   images.forEach((img,i)=>{
+     if(i>0&&!img.src){img.loading='lazy';img.src=photos[i].url;}
+   });
+ };
+ if(document.readyState==='complete')setTimeout(loadDeferredSlides,1200);
+ else window.addEventListener('load',()=>setTimeout(loadDeferredSlides,1200),{once:true});
  function available(index){
    const img=index===8?offlineImage:images[index];
    return ready.has(index)||(img.complete&&img.naturalWidth>0);

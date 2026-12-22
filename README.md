@@ -59,6 +59,13 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-22（五）｜改善手機 4G 載入卡頓與封面照片搶頻寬問題
+- **原因**：`sw.js` 每次更新版號即清空整個舊照片快取並同時發出 180+ 個照片預下載請求（約 17 MB，含重複背景重抓）；且 `js/cover-carousel.js` 在首屏同時 `eager` 下載其餘 6 張 1280px 輪播大圖，塞爆手機 4G 頻寬。
+- **修正**：
+  - `sw.js`：`activate` 階段自動搬移舊照片快取至新版本（不再重抓 17 MB）；`fillPhotos()` 改為 4 併發佇列逐張補齊並移除強制 `cache: 'reload'`；已快取的本地圖片改為純 cache-first，不再額外背景重抓。
+  - `js/cover-carousel.js`：第 2–7 張封面輪播改為 `window.load` 後延遲 1.2 秒才載入，優先讓首張封面圖顯示。
+  - `js/pwa-register.js`：離線照片預下載延遲至頁面就緒後 4 秒才啟動，避免搶佔首屏頻寬。
+
 ### 2026-12-22（四）｜修正 `sapporoFactory` 外觀照 404 路徑錯誤
 - **問題**：`js/ui-polish.js` 中 `sapporoFactory` 的 Wikimedia Commons 圖片路徑誤填為 `3/3c/SapporoFactory04.jpg`（HTTP 404）。
 - **修正**：依 MD5 前綴修正為 `8/88/SapporoFactory04.jpg`（已確認 HTTP/2 200），並執行 `npm run bump -- js/ui-polish.js`。

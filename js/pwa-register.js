@@ -26,11 +26,18 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   status.textContent=message;
   status.hidden=false;
  }
- function prepareOffline(worker){
+ let offlineTimer=null;
+ function prepareOffline(worker,delayMs=0){
   if(!worker)return;
-  const online=navigator.onLine!==false;
-  if(online)showStatus('正在準備離線行程與照片…');
-  worker.postMessage({type:'prepare-offline',download:online});
+  const run=()=>{
+   offlineTimer=null;
+   const online=navigator.onLine!==false;
+   if(online)showStatus('正在準備離線行程與照片…');
+   worker.postMessage({type:'prepare-offline',download:online});
+  };
+  if(offlineTimer!==null){clearTimeout(offlineTimer);offlineTimer=null;}
+  if(delayMs>0)offlineTimer=setTimeout(run,delayMs);
+  else run();
  }
  navigator.serviceWorker.addEventListener('message',event=>{
   if(event.data?.type!=='offline-status')return;
@@ -40,9 +47,9 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
    :'行程可離線使用。部分照片尚未下載，可連線後重新整理。');
  });
  navigator.serviceWorker.addEventListener('controllerchange',()=>
-  prepareOffline(navigator.serviceWorker.controller));
- window.addEventListener('online',()=>prepareOffline(navigator.serviceWorker.controller));
- navigator.serviceWorker.ready.then(reg=>prepareOffline(reg.active));
+  prepareOffline(navigator.serviceWorker.controller,4000));
+ window.addEventListener('online',()=>prepareOffline(navigator.serviceWorker.controller,2000));
+ navigator.serviceWorker.ready.then(reg=>prepareOffline(reg.active,4000));
  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
  .then(reg=>{reg.update().catch(()=>{});console.info('[SapporoPWA] ready',reg.scope)})
  .catch(err=>console.warn('[SapporoPWA] unavailable',err.message)));
