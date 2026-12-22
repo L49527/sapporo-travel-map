@@ -31,9 +31,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   if(!worker)return;
   const run=()=>{
    offlineTimer=null;
-   const online=navigator.onLine!==false;
-   if(online)showStatus('正在準備離線行程與照片…');
-   worker.postMessage({type:'prepare-offline',download:online});
+   worker.postMessage({type:'prepare-offline',download:false});
   };
   if(offlineTimer!==null){clearTimeout(offlineTimer);offlineTimer=null;}
   if(delayMs>0)offlineTimer=setTimeout(run,delayMs);
@@ -41,10 +39,9 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
  }
  navigator.serviceWorker.addEventListener('message',event=>{
   if(event.data?.type!=='offline-status')return;
-  const {shell,photos}=event.data;
+  const {shell}=event.data;
   showStatus(!shell?'離線行程尚未準備完成，請在連線時重新開啟。'
-   :photos?'離線行程與預下載照片已準備完成。'
-   :'行程可離線使用。部分照片尚未下載，可連線後重新整理。');
+   :'行程可離線使用，照片會於瀏覽時自動快取。');
  });
  navigator.serviceWorker.addEventListener('controllerchange',()=>
   prepareOffline(navigator.serviceWorker.controller,4000));

@@ -59,6 +59,12 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-22（六）｜移除啟動時 180+ 照片預載與舊快取搬移，解決 iOS Safari 圖片卡死
+- **原因**：實測伺服器圖片皆正常且快速（`sandriaHonten.webp` 99 KB／0.33s、`sapporo-odori-cover.webp` 266 KB／1.1s），但 iOS Safari 上連首屏封面與 `Sandria 本店` 均空白逾 3 分鐘；`sw.js` 的 `activate` 180 筆快取搬移、`fillPhotos()` 全量預載與未 `event.waitUntil` 包覆的 `res.clone()` 會在 WebKit 導致 Service Worker 阻塞。
+- **修正**：
+  - `sw.js`：移除 `activate` 大量搬移迴圈；`prepare-offline` 不再自動觸發全量 `fillPhotos()`（改為瀏覽時按需快取）；圖片 `cache.put(req, copy)` 改以 `event.waitUntil` 安全寫入。
+  - `js/pwa-register.js`：改送 `{ type: 'prepare-offline', download: false }`，狀態文字改為「行程可離線使用，照片會於瀏覽時自動快取」。
+
 ### 2026-12-22（五）｜改善手機 4G 載入卡頓與封面照片搶頻寬問題
 - **原因**：`sw.js` 每次更新版號即清空整個舊照片快取並同時發出 180+ 個照片預下載請求（約 17 MB，含重複背景重抓）；且 `js/cover-carousel.js` 在首屏同時 `eager` 下載其餘 6 張 1280px 輪播大圖，塞爆手機 4G 頻寬。
 - **修正**：
