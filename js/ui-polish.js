@@ -353,10 +353,24 @@
         pin: '10',
         lat: 43.0641,
         lng: 141.3506,
-        walk: '飯店斜對面',
-        hours: '10:00–20:00（餐飲至 22:00）',
-        desc: '挑高景觀中庭、咖啡廳與北海道甜點集合區（BISSE SWEETS），適合逛累歇腳喝下午茶。',
+        walk: '飯店斜對面・地下街直通',
+        hours: '10:00–20:00（mont-bell 10:00–21:00／餐飲至 22:00）',
+        desc: '地下街直通免吹風，挑高景觀中庭與北海道甜點集合區（BISSE SWEETS）；B1–1F 為札幌市內最大 mont-bell（283 坪，可辦退稅），避雷提醒：週四／六晚間擁擠易缺碼、B1 與 1F 需分開結帳、往 B1 電梯在店外、退稅採 PIE VAT 須現場等驗證碼（平日下午較好逛）。3F 有「YAKINIKU BAR TAMURA」和牛燒肉。冬季正前方 Akapla（札幌北3條廣場）舉辦「札幌白色燈樹節」（2026/11/20–2027/03/14，16:30–22:00；6 月行程無燈飾）。',
         query: '赤れんが テラス 札幌'
+      },
+      sapporoFactory: {
+        id: 'sapporoFactory',
+        name: '札幌工廠（サッポロファクトリー・mont-bell）',
+        tag: '百貨',
+        tier: 'optional',
+        pin: '11',
+        lat: 43.0653,
+        lng: 141.3712,
+        walk: 'バスセンター前站步行約 3 分',
+        hours: '10:00–20:00（餐飲 11:00–22:00）',
+        desc: '紅磚酒廠改建的複合商場，館內同樣有 mont-bell 門市；據 Threads 網友實訪推薦，人潮比赤れんが テラス少、尺寸與庫存通常較齊全。',
+        floor: 'https://sapporofactory.jp/floor/',
+        query: 'サッポロファクトリー モンベル'
       },
       sakaimachi: {
         id: 'sakaimachi',
@@ -642,7 +656,7 @@
       },
       '7': {
         hint: '完整購物日核心策略：上午先掃「札幌站 3 大主力」買完走 5 分鐘提回飯店放；下午輕裝南下大通，晚餐後再掃狸小路藥妝！（點選卡片可跳轉地圖）',
-        ids: ['daimaru', 'stellar', 'tokyu', 'parco', 'moyuk', 'mitsukoshi', 'tanukikoji', 'cocono', 'apia', 'alpenKosei', 'alpenTsukisamu']
+        ids: ['daimaru', 'stellar', 'tokyu', 'parco', 'moyuk', 'mitsukoshi', 'tanukikoji', 'cocono', 'apia', 'redbrick', 'sapporoFactory', 'alpenKosei', 'alpenTsukisamu']
       },
       '8': {
         hint: '新千歲機場黃金法則：先在「國內線 2F」買齊 70% 北海道限定甜點與海產放入託運，過安檢後再去「國際線免稅店」補生巧克力與酒類！',
@@ -671,6 +685,7 @@
       cocono: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/COCONO_SUSUKINO.jpg/960px-COCONO_SUSUKINO.jpg', credit: 'https://commons.wikimedia.org/wiki/File:COCONO_SUSUKINO.jpg', author: '禁樹なずな', license: 'CC BY-SA 4.0', label: 'COCONO SUSUKINO 外觀' },
       apia: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/APIA_Main_access_to_JR_Sapporo_station_2014.jpg/960px-APIA_Main_access_to_JR_Sapporo_station_2014.jpg', credit: 'https://commons.wikimedia.org/wiki/File:APIA_Main_access_to_JR_Sapporo_station_2014.jpg', author: 'Wpcpey', license: 'CC BY-SA 4.0', label: 'APIA 地下街連通口' },
       redbrick: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/%E8%B5%A4%E3%82%8C%E3%82%93%E3%81%8C%E3%83%86%E3%83%A9%E3%82%B9%EF%BC%88Akarenga_terrace%EF%BC%89_-_panoramio.jpg/960px-%E8%B5%A4%E3%82%8C%E3%82%93%E3%81%8C%E3%83%86%E3%83%A9%E3%82%B9%EF%BC%88Akarenga_terrace%EF%BC%89_-_panoramio.jpg', credit: 'https://commons.wikimedia.org/wiki/File:%E8%B5%A4%E3%82%8C%E3%82%93%E3%81%8C%E3%83%86%E3%83%A9%E3%82%B9%EF%BC%88Akarenga_terrace%EF%BC%89_-_panoramio.jpg', author: 't-konno', license: 'CC BY-SA 3.0', label: '赤れんが テラス外觀' },
+      sapporoFactory: { src: 'https://upload.wikimedia.org/wikipedia/commons/3/3c/SapporoFactory04.jpg', credit: 'https://commons.wikimedia.org/wiki/File:SapporoFactory04.jpg', author: 'モンモン', license: '公眾領域', label: 'サッポロファクトリー外觀' },
       sakaimachi: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Otaru_Sakaimachi_Dori_Shopping_Street%2C_Otaru%2C_Hokkaido%2C_Japan%2C_%E5%B0%8F%E6%A8%BD%E5%A0%BA%E7%94%BA%E9%80%9A%E5%95%86%E5%BA%97%E8%A1%97%2C_%E5%B0%8F%E6%A8%BD%2C_%E5%8C%97%E6%B5%B7%E9%81%93%2C_%E6%97%A5%E6%9C%AC%2C_%E5%B0%8F%E6%A8%BD%E5%A0%BA%E7%94%BA%E9%80%9A%E3%82%8A%E5%95%86%E5%BA%97%E8%A1%97%2C_%E3%81%8A%E3%81%9F%E3%82%8B%E3%81%97%2C_%E3%81%BB%E3%81%A3%E3%81%8B%E3%81%84%E3%81%A9%E3%81%86%2C_%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93%2C_%E3%81%AB%E3%81%BB%E3%82%93_%2816145496863%29.jpg/960px-thumbnail.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Otaru_Sakaimachi_Dori_Shopping_Street,_Otaru,_Hokkaido,_Japan,_%E5%B0%8F%E6%A8%BD%E5%A0%BA%E7%94%BA%E9%80%9A%E5%95%86%E5%BA%97%E8%A1%97,_%E5%B0%8F%E6%A8%BD,_%E5%8C%97%E6%B5%B7%E9%81%93,_%E6%97%A5%E6%9C%AC,_%E5%B0%8F%E6%A8%BD%E5%A0%BA%E7%94%BA%E9%80%9A%E3%82%8A%E5%95%86%E5%BA%97%E8%A1%97,_%E3%81%8A%E3%81%9F%E3%82%8B%E3%81%97,_%E3%81%BB%E3%81%A3%E3%81%8B%E3%81%84%E3%81%A9%E3%81%86,_%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93,_%E3%81%AB%E3%81%BB%E3%82%93_(16145496863).jpg', author: 'bryan...', license: 'CC BY-SA 2.0', label: '小樽堺町通商店街外觀' },
       asahikawaAeon: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/AEON_MALL_Asahikawa_Station.jpg/960px-AEON_MALL_Asahikawa_Station.jpg', credit: 'https://commons.wikimedia.org/wiki/File:AEON_MALL_Asahikawa_Station.jpg', author: 'ノボホショコロトソ', license: 'CC BY 4.0', label: 'AEON Mall 旭川站前外觀' },
       bieiSenka: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Vegitable_Shop_%5E_Restaurant_JA%E3%81%B3%E3%81%88%E3%81%84%E7%BE%8E%E7%91%9B%E9%81%B8%E6%9E%9C_-_panoramio.jpg/960px-Vegitable_Shop_%5E_Restaurant_JA%E3%81%B3%E3%81%88%E3%81%84%E7%BE%8E%E7%91%9B%E9%81%B8%E6%9E%9C_-_panoramio.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Vegitable_Shop_%5E_Restaurant_JA%E3%81%B3%E3%81%88%E3%81%84%E7%BE%8E%E7%91%9B%E9%81%B8%E6%9E%9C_-_panoramio.jpg', author: 'MNRNSD', license: 'CC BY-SA 3.0', label: 'JA びえい美瑛選果外觀' },

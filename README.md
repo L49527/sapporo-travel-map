@@ -59,6 +59,28 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-22（三）｜替換最後 7 項伴手禮官方實拍照片
+- **圖片壓縮與寫入（`assets/photos/specialties/`）**：經使用者審核 `photo_review_batch2.md` 後，以 `sips` 壓縮至長邊 1200px（JPEG 80%）並放入專案：`shiroiKoibito.jpg`（`s1`）、`maruseiButterSand.jpg`（`s2`）、`kaitakuOkaki.jpg`（`s3`）、`royceNamaChocolate.jpg`（`s4`）、`letaoDoubleFromage.jpg`（`s6`）、`otaruOrgelMuseum.jpg`（`s10`）、`shakotanSeafoodSouvenirs.jpg`（`gx-shako`）。
+- **資料綁定與快取**：更新 `js/food-guide.js`（`USER_SPECIALTY_PHOTOS`）與 `sw.js`（`PHOTO_PRECACHE`），全站餐飲（135/135）、伴手禮（34/34）、酒品（10/10）與購物超商均已使用實拍／專屬照片。
+
+### 2026-12-22（二）｜補齊 7 張新增景點／餐廳已審核照片
+- **圖片壓縮與寫入（`assets/photos/`）**：經使用者審核 `photo_review.md` 後，以 `sips` 壓縮至長邊 1200px（JPEG 80%）並放入專案：
+  - `assets/photos/restaurants/`：`sushidonTanukikoji.jpg`（152 KB）、`yakinikuBarTamuraAkarenga.jpg`（215 KB）、`yamanakaFarmOtaru.jpg`（253 KB）、`otaruWarehouseNo1.jpg`（345 KB）。
+  - `assets/photos/specialties/`：`chiikawaOtaru.jpg`（314 KB）、`snoopyVillageOtaru.jpg`（382 KB）、`miffyPortTownOtaru.jpg`（278 KB）。
+- **資料綁定與快取**：更新 `js/food-guide.js`（`USER_RESTAURANT_PHOTOS`、`USER_SPECIALTY_PHOTOS`）與 `sw.js`（`PHOTO_PRECACHE`），並執行 `npm run bump -- js/food-guide.js`。
+
+### 2026-12-22｜新增 IG／Threads 札幌與小樽口袋名單（去除重複項目）
+- **餐飲與甜點（`js/dining-catalog.js`）**：新增 4 處未收錄店家：
+  - `citySushidon`：**札幌海鮮丼専門店 すしどんぶり（Sushidon）**（狸小路 5 丁目・からくさホテル札幌 1F，11:30–22:30，加入 Day `0`／`1A`／`6A`／`7` 午晚餐）。
+  - `cityYakinikuBarTamura`：**YAKINIKU BAR TAMURA 赤れんがテラス店**（3F 和牛燒肉，11:00–14:30／17:00–22:00，加入 Day `0`／`1A`／`6A`／`7` 午晚餐）。
+  - `sweetOtaruYamanaka`：**山中牧場 小樽店**（Tabelog 百名店，霜淇淋 ¥350／聖代杯 ¥400–500／鮮奶瓶 ¥460，加入 Day `5A` 甜點）。
+  - `lateOtaruWarehouseNo1`：**小樽倉庫No.1 啤酒釀造所（小樽ビール）**（港町 5-4，11:00–22:00，加入 Day `5A` 晚餐與宵夜）。
+- **小樽伴手禮／角色商店（`js/food-guide.js`）**：於 `EXTRA_GIFTS` 與 `SHOP_HOURS` 新增 3 處未收錄店家（Day `5A` 小樽堺町通）：**ちいかわもぐもぐ本舗 小樽店**（全店預約制）、**SNOOPY茶屋 小樽店**、**小樽 MIFFY PORT TOWN**；既有 7 處小樽店家（音樂盒堂、六花亭、北菓樓、Hello Kitty Cafe、LeTAO、銀の鐘、かま栄）不重複新增。
+- **札幌購物與景點備註（`js/ui-polish.js`）**：
+  - 既有 `redbrick`（赤れんが テラス）補充 **mont-bell**（B1–1F 283 坪、10:00–21:00、PIE VAT 退稅／分開結帳／B1 電梯在店外避雷）、**3F YAKINIKU BAR TAMURA** 與正前方 **Akapla（札幌北3條廣場）冬季白色燈樹節**（2026/11/20–2027/03/14，16:30–22:00）資訊。
+  - 新增 `sapporoFactory`：**札幌工廠（サッポロファクトリー・mont-bell）**（Threads 留言推薦替代門市，加入 Day `7` 購物清單與 Wikimedia Commons 公眾領域外觀照 `SapporoFactory04.jpg`）。
+- **快取版本與測試**：執行 `npm run bump` 更新 `index.html`、`sw.js` 版本戳記與快取名稱，並通過 `npm test`（166/166）。
+
 ### 2026-12-21｜建立設計系統文件 `DESIGN.md`（森林綠・暖米白編輯雜誌風）
 
 - **全站視覺統一（`css/site.css`）**：依 `DESIGN.md` 將全站舊版深藍／青藍色碼（`--navy`、`--aqua`、`--orange`、`#0c7790`、`#176b79`、`#22798a`、`#24516b`、`#247370` 等）統一收斂為森林綠（`--br-forest` `#253f35`）、暖米白（`--br-paper` `#f6f4ee`）與陶土橘（`--br-terracotta` `#a1503c`）；統一按鈕與卡片圓角（`8px`／`10px`）、細線邊框、柔和 hover 浮起、連結底線互動與 `accent-color` 核取方塊。
