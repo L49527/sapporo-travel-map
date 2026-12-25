@@ -17,15 +17,19 @@ test('6/17–19 Sapporo is booked at THE GATE and counted in budget',()=>{
  assert.doesNotMatch(read('js/checklist.js'),/hotelLoopA/); // booked stays are no longer checklist reminders
 });
 
-test('booked EVA flights drive arrival day, departure default and budget',()=>{
+test('booked STARLUX flights drive arrival day, departure default and budget',()=>{
  const app=read('js/app.js');
  const html=read('index.html');
- assert.match(app,/BOOKED_FLIGHT_TIME='16:15'/);
- assert.match(app,/\['15:00–16:00','抵達新千歲機場'/);
- assert.match(html,/id="flight"[^>]*value="25905"/);
- // Journey line on the route section shows both booked flights.
- assert.match(html,/<span>桃園 10:10<\/span><span class="trip-arrow">→ <\/span><span>新千歲 15:00<\/span>/);
- assert.match(html,/<span>新千歲 16:15<\/span><span class="trip-arrow">→ <\/span><span>桃園 19:15<\/span>/);
+ assert.match(app,/BOOKED_FLIGHT_TIME='16:25'/);
+ assert.match(app,/JX850/);
+ assert.match(app,/JX851/);
+ assert.match(app,/\['15:10–16:10','抵達新千歲機場'/);
+ assert.match(html,/id="flight"[^>]*value="24801"/);
+ // Journey line on the route section shows both booked flights with flight numbers.
+ assert.match(html,/<span>桃園 10:05<\/span><span class="trip-arrow">→ <\/span><span>新千歲 15:10<\/span>/);
+ assert.match(html,/<span>新千歲 16:25<\/span><span class="trip-arrow">→ <\/span><span>桃園 19:35<\/span>/);
+ assert.match(html,/星宇航空 JX850/);
+ assert.match(html,/星宇航空 JX851/);
 });
 
 test('ANTEPRIMA stores appear in Daimaru, Mitsukoshi and the shopping day',()=>{

@@ -15,8 +15,8 @@ const STAY_SCHEDULES={
  ]
 };
 
-// Booked flights (EVA Air): 6/11 TPE 10:10 → CTS 15:00; 6/19 CTS 16:15 → TPE 19:15.
-const BOOKED_FLIGHT_TIME='16:15';
+// Booked flights (STARLUX Airlines): 6/11 JX850 TPE 10:05 → CTS 15:10; 6/19 JX851 CTS 16:25 → TPE 19:35.
+const BOOKED_FLIGHT_TIME='16:25';
 const BOOKED_FLIGHT_FLAG='sapporo2027_flight_booked_v1';
 const FLIGHT_OPTIONS={
  early:{label:'早班｜11:00 前',title:'早班機返台',desc:'提前準備行李與伴手禮，直接前往機場。'},
@@ -53,28 +53,28 @@ function departureDay(preset,time){
  }
  stops.push(
   [beforeFlight(checkoutOffset,'起飛前 4 小時 30 分'),'退房、取行李',minutes!==null&&minutes-checkoutOffset>660?'THE GATE HOTEL 官方退房時間為 11:00 前；請先辦理退房並將行李寄放櫃檯，約 11:45 再取行李準備出發（2026/11 新制退稅查驗建議多預留 30–60 分鐘）。':'2026/11 新制退稅查驗建議多預留 30–60 分鐘；有退稅者建議提前完成退房與行李準備。'],
-  [beforeFlight(transferOffset,'起飛前 4 小時'),'離開札幌、前往新千歲機場',flight==='late'?'以 60 分鐘估算 JR 與航廈移動；11:00–11:15 搭 JR 抵國內線 B1 後，可先於 13:15 長榮開櫃前逛國內線 2F 買伴手禮／3F 吃午餐並裝入托運箱。':'以 60 分鐘估算 JR 與航廈移動；有退稅者建議提前出發，避開海關排隊。'],
-  [beforeFlight(airportOffset,'起飛前至少 3 小時'),'抵達國際線航廈','約 13:15 長榮開櫃前後轉往國際線 3F；托運前務必先依海關指示完成免稅確認（抽檢須出示商品），再交付托運行李。'],
+  [beforeFlight(transferOffset,'起飛前 4 小時'),'離開札幌、前往新千歲機場',flight==='late'?'以 60 分鐘估算 JR 與航廈移動；11:10–11:25 搭 JR 抵國內線 B1 後，可先於 13:25 星宇開櫃前逛國內線 2F 買伴手禮／3F 吃午餐並裝入托運箱。':'以 60 分鐘估算 JR 與航廈移動；有退稅者建議提前出發，避開海關排隊。'],
+  [beforeFlight(airportOffset,'起飛前至少 3 小時'),'抵達國際線航廈','約 13:25 星宇開櫃前後轉往國際線 3F；托運前務必先依海關指示完成免稅確認（抽檢須出示商品），再交付托運行李。'],
   ['起飛前','安檢、出境及登機','過安檢出境後可至國際線免稅店補 ROYCE\' 生巧克力（附保冷袋）與酒類；確認報到與登機截止時間。']
  );
- let note='以上採日本時間，基本以起飛前 3 小時抵機場倒推；因 2026/11 起採機場海關確認退稅新制，建議再提早 30–60 分鐘抵達（長榮 16:15 班機約 11:00–11:15 搭 JR）。';
+ let note='以上採日本時間，基本以起飛前 3 小時抵機場倒推；因 2026/11 起採機場海關確認退稅新制，建議再提早 30–60 分鐘抵達（星宇 JX851 16:25 班機約 11:10–11:25 搭 JR）。';
  if(flight==='early')note+=' 若清晨 JR 無法銜接，請先確認可預約的接駁車，或考慮前一晚住機場附近。';
  return {
   title:option.title, flight, flightTime:minutes===null?'':time,
-  desc:minutes===null?option.desc:time===BOOKED_FLIGHT_TIME?'長榮航空 16:15 新千歲起飛 → 19:15 桃園（已訂，經典 Standard）。'+option.desc:time+' 起飛（日本時間）。'+option.desc,
+  desc:minutes===null?option.desc:time===BOOKED_FLIGHT_TIME?'星宇航空 JX851 直飛 16:25 新千歲（CTS）起飛 → 19:35 桃園（TPE）（已訂，4 小時 10 分，經濟艙 基本）。'+option.desc:time+' 起飛（日本時間）。'+option.desc,
   image:'city',transport:'JR',stay:'—（返台）',geo:'新千歳空港',stops,note
  };
 }
 
 const arrivalDay={
  title:'抵達札幌・YOSAKOI 索朗祭',
- desc:'搭長榮 10:10 桃園起飛、15:00 抵達新千歲，搭 JR 進市區入住 THE GATE HOTEL 札幌 by HULIC，晚上直接散步感受索朗祭熱鬧氛圍。',
+ desc:'搭星宇 JX850 10:05 桃園起飛、15:10 抵達新千歲，搭 JR 進市區入住 THE GATE HOTEL 札幌 by HULIC，晚上直接散步感受索朗祭熱鬧氛圍。',
  image:'festival',transport:'JR',stay:'札幌｜THE GATE HOTEL 札幌 by HULIC（已選定）',geo:'THE GATE HOTEL 札幌 by HULIC',
  stops:[
-  ['10:10','長榮航空 桃園 T2 起飛','經濟艙基本 Basic；建議 07:40 前到桃園機場報到'],
-  ['15:00–16:00','抵達新千歲機場','入境、領取行李；國際線航廈走到 JR 站約 10 分鐘'],
-  ['16:00–17:00','JR 快速 Airport 前往札幌站','最快約 33–39 分鐘，從南口步行或走地下步行空間即可抵達飯店'],
-  ['17:00–18:00','入住 THE GATE HOTEL 札幌 by HULIC','豪華三人房 34 m²・3 單人床，稍作休息並可體驗住客貴賓廳'],
+  ['10:05','星宇航空 JX850 桃園 TPE 起飛','直飛 4 小時 5 分・經濟艙 超值；建議 07:35 前到桃園機場報到'],
+  ['15:10–16:10','抵達新千歲機場','抵達 CTS（國際線）；入境、領取行李，走到 JR 站約 10 分鐘'],
+  ['16:10–17:10','JR 快速 Airport 前往札幌站','最快約 33–39 分鐘，從南口步行或走地下步行空間即可抵達飯店'],
+  ['17:10–18:10','入住 THE GATE HOTEL 札幌 by HULIC','豪華三人房 34 m²・3 單人床，稍作休息並可體驗住客貴賓廳'],
   ['18:30–21:00','大通公園 YOSAKOI 索朗祭與薄野晚餐','步行至大通會場感受祭典，晚餐推薦薄野成吉思汗烤肉或湯咖哩']
  ],
  note:'6/11 週五適逢 YOSAKOI 索朗祭期間，大通與薄野晚餐尖峰人潮多，熱門餐廳建議提前訂位。'

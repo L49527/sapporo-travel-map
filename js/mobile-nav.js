@@ -382,6 +382,52 @@
     }
   }
 
+  // ---- Route overview map fold (Option D mobile) ----
+  // On phones, #route-map starts collapsed behind a clear toggle button to keep
+  // above-the-fold focused on the trip strip and daily itinerary.
+  function setupRouteMapFold() {
+    const block = document.getElementById('route-map');
+    const heading = block && block.querySelector('.route-map-head');
+    if (!heading) return;
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'route-map-toggle';
+    button.setAttribute('aria-controls', 'liveHokkaidoMap');
+    heading.after(button);
+
+    let open = false;
+    const apply = () => {
+      const folded = MOBILE.matches && !open;
+      block.classList.toggle('is-route-map-folded', folded);
+      button.hidden = !MOBILE.matches;
+      button.setAttribute('aria-expanded', String(!folded));
+      button.innerHTML = '<span>' + (folded ? '展開北海道旅程地圖（4 區域互動視角）' : '收合北海道旅程地圖') + '</span>' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9.5 6 6 6-6"/></svg>';
+    };
+    const setOpen = (value) => {
+      const was = open;
+      open = value;
+      apply();
+      if (open && !was) {
+        window.dispatchEvent(new Event('resize'));
+        requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+      }
+    };
+
+    button.addEventListener('click', () => {
+      setOpen(!open);
+      if (!open) scrollBelowBars(block);
+    });
+    MOBILE.addEventListener('change', apply);
+    window.addEventListener('beforeprint', () => { if (MOBILE.matches && !open) setOpen(true); });
+    document.addEventListener('click', (event) => {
+      const a = event.target.closest && event.target.closest('a[href="#route-map"]');
+      if (a && MOBILE.matches && !open) setOpen(true);
+    }, true);
+    apply();
+  }
+
   // Timeline "看午餐選擇 →" links (rendered by app.js) open that meal's tab.
   function setupMealLinks() {
     document.addEventListener('click', (event) => {
@@ -395,6 +441,7 @@
   function init() {
     setupHeaderHide();
     buildBottomNav();
+    setupRouteMapFold();
     setupMapFold();
     setupMealLinks();
     setupFolds();
