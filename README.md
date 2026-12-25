@@ -59,6 +59,17 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-26（三）｜移除重複導覽膠囊，改為倒數狀態＋六月穿搭與配件圖示列
+- **`index.html`**：移除與桌機 `.topnav` 及手機 `.bottom-nav` 重複的 6 顆快捷導覽膠囊（`.brief-actions`），保留左側動態倒數／行中 `DAY N` 入口（`#briefStatusLink`），右側改為 `11–21°C 穿搭` 資訊列（`.brief-pack`），以內嵌 SVG 圖示呈現 6 項六月建議穿著與配件：短袖／薄長袖、防風薄外套、長褲、折疊傘、好走步行鞋、遮陽防曬。
+- **`css/ui-polish.css`／`css/layout-ux.css`**：將 `.brief-actions`／`.brief-pill` 樣式替換為 `.brief-pack`／`.brief-pack-title`／`.brief-pack-list`／`.brief-chip`／`.brief-icon` 響應式樣式，移除觸控裝置上的 `.brief-pill` 最小高度規則。
+- **快取同步與測試**：執行 `npm run bump -- css/ui-polish.css css/layout-ux.css` 同步 `index.html` 與 `sw.js`，`npm test` 通過。
+
+### 2026-12-26（二）｜將封面下摘要卡改為操作型快捷工具列
+- **`index.html`**：移除與封面及 `#routes` 重複的四欄摘要文案（`.brief-leading` / `.brief-item`，亦移除「3 人」），改為左側動態倒數／旅程當日快捷入口（`#briefStatusLink`），右側六顆區塊跳轉膠囊（九日行程、當日美食、市區百貨、支付退稅、預算試算、行前清單）。
+- **`js/checklist.js`**：擴充 `countdown()`，依日本時間（支援 `?today=YYYY-MM-DD` 預覽）同步驅動頂部倒數／行中 `DAY N` 入口與 `#checklistCountdown`，行中點擊直接觸發 `#todayBtn`。
+- **`css/ui-polish.css`／`css/layout-ux.css`**：將 `.brief-grid` 樣式替換為單列 `.brief-bar`／`.brief-status`／`.brief-actions`／`.brief-pill` 響應式樣式，保留外層 `.journey-brief` 供列印隱藏與版面間距使用；保留 `js/interaction-effects.js` 的 `.brief-item` 以相容既有動畫測試。
+- **快取同步與測試**：執行 `npm run bump -- css/ui-polish.css css/layout-ux.css js/checklist.js` 同步 `index.html` 與 `sw.js`，`npm test` 通過。
+
 ### 2026-12-26（一）｜移除多餘「已訂」狀態字樣與重整封面／摘要層級
 - **`index.html`**：移除封面右上角 `8 晚全部已訂` 膠囊、`#routes` 副標「八晚住宿、來回機票都已訂好。」、`#stays` 的「全部已訂 ·」、`<meta>` 敘述中的「已訂」，以及 `#budget` 五家飯店與機票欄位的重複「已訂」前綴；`.ed-command-brief` 第三欄改為 `4 座停留城市`。
 - **`css/ui-polish.css`**：移除 `.hero-status-pill` 與 `.brief-item:last-child b` 特殊橘色，統一三項摘要指標字色層級；`#routes .section-head` 改為標題與 `ⓘ 氣溫與降雨說明` 並排對齊。
