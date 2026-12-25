@@ -89,7 +89,10 @@
     }, true);
     window.addEventListener('hashchange', () => revealHash(location.hash));
     revealHash(location.hash);
-    window.addEventListener('beforeprint', () => folds.forEach((f) => setOpen(f, true)));
+    window.addEventListener('beforeprint', () => {
+      folds.forEach((f) => setOpen(f, true));
+      document.querySelectorAll('details.ed-disclosure').forEach((d) => { d.open = true; });
+    });
   }
 
   function refresh(fold) {
