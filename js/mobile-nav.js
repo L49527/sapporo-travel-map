@@ -405,7 +405,7 @@
       block.classList.toggle('is-route-map-folded', folded);
       button.hidden = !MOBILE.matches;
       button.setAttribute('aria-expanded', String(!folded));
-      button.innerHTML = '<span>' + (folded ? '展開北海道旅程地圖（4 區域互動視角）' : '收合北海道旅程地圖') + '</span>' +
+      button.innerHTML = '<span>' + (folded ? '展開北海道旅程地圖' : '收合北海道旅程地圖') + '</span>' +
         '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9.5 6 6 6-6"/></svg>';
     };
     const setOpen = (value) => {

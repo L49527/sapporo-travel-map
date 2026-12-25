@@ -627,7 +627,7 @@
 
     const DAY_SHOPS = {
       '0': {
-        hint: '抵達首晚以熟悉飯店地下通道、大通祭典散步與薄野／超市補給為主；點選卡片可直接定位到下方當日地圖。',
+        hint: '首晚熟悉地下通道、大通祭典散步與超市補給。',
         ids: ['stellar', 'cocono', 'tanukikoji']
       },
       '1A': {
@@ -655,11 +655,11 @@
         ids: ['yoichiShop', 'alpenMiyanosawa', 'cocono', 'tanukikoji']
       },
       '7': {
-        hint: '完整購物日核心策略：上午先掃「札幌站 3 大主力」買完走 5 分鐘提回飯店放；下午輕裝南下大通，晚餐後再掃狸小路藥妝！（點選卡片可跳轉地圖）',
+        hint: '上午掃札幌站 3 大主力回飯店卸貨，下午輕裝逛大通，晚餐後狸小路掃藥妝。',
         ids: ['daimaru', 'stellar', 'tokyu', 'parco', 'moyuk', 'mitsukoshi', 'tanukikoji', 'cocono', 'apia', 'redbrick', 'sapporoFactory', 'alpenKosei', 'alpenTsukisamu']
       },
       '8': {
-        hint: '新千歲機場黃金法則：先在「國內線 2F」買齊 70% 北海道限定甜點與海產放入託運，過安檢後再去「國際線免稅店」補生巧克力與酒類！',
+        hint: '先在國內線 2F 買齊 70% 伴手禮託運，出境後再赴國際線免稅店補生巧與酒類。',
         guide: { href: '#cts-duty-free-guide', label: '查看新千歲購物＆免稅攻略圖 →' },
         ids: ['ctsDomestic', 'ctsKitakaro', 'ctsLetao', 'ctsKinotoya', 'ctsBieiSenka', 'ctsCalbee', 'ctsRoyceWorld', 'ctsDutyFree', 'daimaru']
       }
@@ -1073,7 +1073,7 @@
         return deptMap;
       }).catch(() => {
         if (deptMapStatus) {
-          deptMapStatus.textContent = '互動地圖需連網載入；您仍可點選各卡片的「Google Maps ↗」查看位置。';
+          deptMapStatus.textContent = '地圖需連網載入，可改點卡片「Google Maps ↗」。';
         }
         return null;
       });
@@ -1171,7 +1171,7 @@
           });
         }
         if (deptMapStatus) {
-          deptMapStatus.textContent = '已顯示全區：札幌站 → THE GATE HOTEL 札幌 → 大通 → 狸小路 → 薄野地下連通軸線。';
+          deptMapStatus.textContent = '已顯示全區：札幌站 → 飯店 → 大通 → 狸小路 → 薄野。';
         }
       });
     }

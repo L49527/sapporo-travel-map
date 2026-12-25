@@ -59,6 +59,12 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-25（六）｜全站編輯文案精簡與贅字清理（`tmp/hybrid-v3-copy`）
+- **文案降噪（`index.html`、`js/mobile-nav.js`、`js/ui-polish.js`）**：
+  - 精簡 `#routes`、`#route-map`、`#days`、`#day-discover`、`#sapporo-shopping`、`#payment-2027`、`#realGallery`、`#budget`、`#checklist`、`#dataReview` 的冗長導言、重複副標、操作教學句與 `<details class="ed-disclosure">` 摘要／內文。
+  - 收斂 `js/mobile-nav.js` 手機地圖展開按鈕與 `js/ui-polish.js` 購物提示及地圖狀態文字，完整保留所有行程事實、價格、營業時間、官方連結、退稅與酒類安全提醒（1.5 L 上限、開車不喝酒）及 DOM ID／測試斷言。
+- **快取同步與測試**：執行 `npm run bump -- js/mobile-nav.js js/ui-polish.js` 同步 `index.html` 與 `sw.js`，`npm test` 全部通過。
+
 ### 2026-12-25（五）｜Option D 全站編輯雜誌風深度改版與資訊收納（`tmp/hybrid-v2-full`）
 - **結構與資訊降噪（`index.html`、`js/mobile-nav.js`）**：
   - 於 `<body>` 加入 `ed-hybrid` 語意標記，將封面重組為 `.hero-top`（`HOKKAIDO / 2027` + `8 晚全部已訂`）與 `.hero-bottom`（襯線標題、日期膠囊與紙感 CTA）。
