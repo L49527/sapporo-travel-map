@@ -65,6 +65,18 @@
   const name=Object.hasOwn(ICONS,kind)?kind:'none';
   return `<svg class="weather-icon weather-icon--${name}" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
  }
+ const WEAR_ICONS={
+  shirt:'<path d="M8 4h8l4 4-3 2.5-1.5-1.5V20H8.5V9L7 10.5 4 8l4-4Z"/><path d="M9.5 4a2.5 2.5 0 0 0 5 0"/>',
+  jacket:'<path d="M7 4h10l3 5-2.5 1.5L16 8.5V20H8V8.5l-1.5 2L4 9l3-5Z"/><path d="M12 7v13"/><path d="M9 4l3 3 3-3"/>',
+  umbrella:'<path d="M4 12a8 8 0 0 1 16 0Z"/><path d="M12 4v14a2 2 0 0 1-4 0"/>',
+  raincoat:'<path d="M12 3a3.5 3.5 0 0 1 3.5 3.5V8L20 12l-2.5 1.5-1.5-2V20H8v-8.5l-1.5 2L4 12l4.5-4V6.5A3.5 3.5 0 0 1 12 3Z"/><path d="M12 8v12"/>',
+  shoe:'<path d="M3 16.5V12l3-3 3 2.5 3.5-1 5.5 2.5c1.2.5 2 1.6 2 2.9V18H3v-1.5Z"/><path d="M3 18h17"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+ };
+ function wearSVG(kind){
+  const name=Object.hasOwn(WEAR_ICONS,kind)?kind:'shirt';
+  return `<svg class="trip-wear-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${WEAR_ICONS[name]}</svg>`;
+ }
  // Two or three short words for the one-line summary; the full advice stays in advice().
  function quickTips(row){
   const {high,low,rain,wind,code}=row,tips=[];
@@ -155,16 +167,41 @@
   const today=Date.parse(japanDate(now));
   return stayDates(from,to).some(d=>{const delta=(Date.parse(d)-today)/86400000;return delta>=0&&delta<16;});
  }
- // Forecast summary for one stay: first day's sky, lowest low, highest high, highest rain chance.
+ // Forecast summary for one stay: first day's sky, lowest low, highest high, highest rain/wind/UV.
  function stayForecast(entry,from,to,now=Date.now()){
   if(!usable(entry,now))return null;
   const today=japanDate(now);
   const rows=stayDates(from,to).filter(d=>d>=today).map(d=>entry.days.find(x=>x.date===d)).filter(Boolean);
   if(!rows.length)return null;
   const pick=(key,fn)=>{const v=rows.map(r=>r[key]).filter(v=>v!==null);return v.length?fn(...v):null;};
-  return {date:rows[0].date,code:rows[0].code,low:pick('low',Math.min),high:pick('high',Math.max),rain:pick('rain',Math.max),days:rows.length};
+  return {date:rows[0].date,code:rows[0].code,low:pick('low',Math.min),high:pick('high',Math.max),rain:pick('rain',Math.max),
+   wind:pick('wind',Math.max),uv:pick('uv',Math.max),
+   snow:rows.some(r=>SNOW_CODES.includes(r.code)||ICE_CODES.includes(r.code)),
+   wet:rows.some(r=>RAIN_CODES.includes(r.code)),days:rows.length};
  }
- const api={LOCATIONS,locationsFor,tripDate,japanDate,wmo,iconSVG,quickTips,SEASONAL_LINE,normalize,advice,forecastURL,selectForecast,usable,stayDates,stayInWindow,stayForecast};
+ // Clothing & accessory items for a stay card from its stayForecast() summary.
+ function stayWear(f,loc={}){
+  const items=[],windy=Boolean(loc.exposed)||(f.wind!==null&&f.wind>=8);
+  const heavyRain=Boolean(f.wet)||(f.rain!==null&&f.rain>=60),rainy=heavyRain||(f.rain!==null&&f.rain>=40);
+  if(f.high===null)items.push({icon:'shirt',label:'分層穿搭'});
+  else if(f.high<=10)items.push({icon:'shirt',label:'保暖內層＋刷毛'});
+  else if(f.high<=18)items.push({icon:'shirt',label:'薄長袖'});
+  else if(f.high<26)items.push({icon:'shirt',label:f.high>=21?'短袖／薄長袖':'薄長袖／短袖'});
+  else items.push({icon:'shirt',label:'透氣短袖'});
+  const hotNight=f.high!==null&&f.high>=28&&(f.low===null||f.low>=20)&&!(f.wind!==null&&f.wind>=8);
+  if(!hotNight){
+   if(f.high!==null&&f.high<=10)items.push({icon:'jacket',label:'厚保暖外套'});
+   else if((f.low!==null&&f.low<10)||(f.high!==null&&f.high<=18))items.push({icon:'jacket',label:windy?'防風保暖外套':'保暖外套'});
+   else items.push({icon:'jacket',label:heavyRain&&windy?'防風防水外套':windy?'防風薄外套':'薄外套'});
+  }
+  if(!f.snow&&rainy)items.push(f.wind!==null&&f.wind>=8?{icon:'raincoat',label:'有帽防水雨衣'}:{icon:'umbrella',label:'折疊傘'});
+  if(f.snow)items.push({icon:'shoe',label:'防水防滑鞋'});
+  else if(heavyRain)items.push({icon:'shoe',label:'防潑水步行鞋'});
+  else if(f.uv!==null&&f.uv>=5)items.push({icon:'sun',label:'遮陽防曬'});
+  if(items.length<3)items.push({icon:'shoe',label:'好走步行鞋'});
+  return items.slice(0,4);
+ }
+ const api={LOCATIONS,locationsFor,tripDate,japanDate,wmo,iconSVG,wearSVG,quickTips,SEASONAL_LINE,normalize,advice,forecastURL,selectForecast,usable,stayDates,stayInWindow,stayForecast,stayWear};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
  if(!root.document)return;
 
@@ -283,6 +320,11 @@
    box.dataset.kind='forecast';
    box.innerHTML=`<b>${iconSVG(kind)}<span class="sr-only">${escape(label)} </span>${escape(temp)}</b><span>${step.dataset.wxLabel?escape(step.dataset.wxLabel)+' · ':''}預報${rain}</span>`;
    box.title=`${LOCATIONS[id].name}：${label}，${f.date} 起 ${f.days} 天的預報`;
+   const wear=step.querySelector('.trip-wear');
+   if(wear){
+    wear.dataset.kind='forecast';
+    wear.innerHTML=stayWear(f,LOCATIONS[id]).map(item=>`<li>${wearSVG(item.icon)}<span>${escape(item.label)}</span></li>`).join('');
+   }
   }));
   const note=$('tripWxNote');
   if(note&&live)note.textContent='「預報」為 Open-Meteo 最新資料；其餘為 2016–2025 年同期平均。';

@@ -33,3 +33,17 @@ test('stay forecast takes lowest low, highest high and highest rain',()=>{
  assert.equal(w.stayForecast(entry,'2027-06-20','2027-06-21',now),null);
  assert.equal(w.stayForecast(null,'2027-06-11','2027-06-13',now),null);
 });
+test('stayWear adapts clothing and accessory icons to live stay forecast',()=>{
+ assert.equal((html.match(/class="trip-wear"/g)||[]).length,5);
+ const mild=w.stayWear({low:13,high:21,rain:20,wind:3,uv:4,snow:false,wet:false},w.LOCATIONS.sapporo);
+ assert.deepEqual(mild.map(x=>x.label),['短袖／薄長袖','薄外套','好走步行鞋']);
+ const hotSunny=w.stayWear({low:16,high:27,rain:10,wind:3,uv:7,snow:false,wet:false},w.LOCATIONS.furano);
+ assert.deepEqual(hotSunny.map(x=>x.label),['透氣短袖','防風薄外套','遮陽防曬']);
+ const stormCoast=w.stayWear({low:9,high:15,rain:80,wind:9,uv:2,snow:false,wet:true},w.LOCATIONS.otaru);
+ assert.deepEqual(stormCoast.map(x=>x.label),['薄長袖','防風保暖外套','有帽防水雨衣','防潑水步行鞋']);
+ const snowy=w.stayWear({low:1,high:8,rain:70,wind:5,uv:2,snow:true,wet:false},w.LOCATIONS.toyako);
+ assert.deepEqual(snowy.map(x=>x.label),['保暖內層＋刷毛','厚保暖外套','防水防滑鞋']);
+ for(const item of [...mild,...hotSunny,...stormCoast,...snowy]){
+  assert.match(w.wearSVG(item.icon),/^<svg class="trip-wear-icon"/);
+ }
+});

@@ -59,6 +59,11 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-26（五）｜五張住宿卡的建議穿著與配件自動隨即時天氣預報連動
+- **`js/weather.js`**：新增 `stayWear()` 與 `wearSVG()`，擴充 `stayForecast()` 彙整住宿期間最大風速、最高 UV 與雨／雪代碼；進入出發前 16 天預報範圍時，`updateTripLine()` 除了更新 `.trip-wx` 天氣框，也同步依預報高低溫、降雨機率、風速與 UV 自動切換 `.trip-wear` 的衣服與配件圖示（例如高溫晴朗改為透氣短袖＋遮陽防曬、強風降雨改為防風保暖外套＋有帽防水雨衣＋防潑水步行鞋、低溫降雪改為厚保暖外套＋防水防滑鞋）。
+- **`tests/trip-weather-20261214.test.cjs`**：新增 `stayWear` 與 `wearSVG` 單元測試，驗證溫和、炎熱高 UV、強風大雨與低溫降雪四種預報情境的圖示與建議切換。
+- **快取同步與測試**：執行 `npm run bump -- js/weather.js` 同步 `index.html` 與 `sw.js`，`npm test` 通過。
+
 ### 2026-12-26（四）｜移除頂部倒數／摘要條，將建議穿著與配件移入五張住宿卡
 - **`index.html`**：移除整個 `.journey-brief.ed-command-brief` 區塊（含倒數列），使封面直接銜接「山湖海環狀路線」；改在 `.trip-line` 五張住宿卡（札幌 2 晚、富良野 2 晚、洞爺湖 1 晚、小樽 1 晚、札幌 2 晚）的日期與天氣框之間加入 `.trip-wear` 建議穿著與配件圖示清單（依各地 6 月均溫與降雨率客製）。
 - **`js/checklist.js`**：移除 `countdown()` 對 `#briefStatusLink` 的更新邏輯，僅保留 `#checklist` 的出發倒數。
