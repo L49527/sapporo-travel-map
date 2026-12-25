@@ -1,8 +1,8 @@
 /* Japan tax-refund field guide — uses the site's existing editorial palette. */
 #tax-refund-2027 {
   --refund-paper: var(--c-surface);
-  --refund-forest: #253f35;
-  --refund-clay: #a1503c;
+  --refund-forest: var(--br-forest, #253f35);
+  --refund-clay: var(--br-terracotta, #a1503c);
   margin-block: 36px;
   border-color: var(--c-line);
   background: var(--refund-paper) !important;}

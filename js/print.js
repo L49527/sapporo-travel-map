@@ -15,8 +15,8 @@
  }
 
  function budgetMarkup(){
-  const perPerson=document.getElementById('perCost').textContent;
-  const total=document.getElementById('allCost').textContent;
+  const perPerson=document.getElementById('perCost')?.textContent||'';
+  const total=document.getElementById('allCost')?.textContent||'';
   const parts=[...document.querySelectorAll('#budgetParts > div')].map(row=>{
    const [label,amount]=[...row.children].map(child=>clean(child.textContent));
    return `<li><span>${label}</span><b>${amount}</b></li>`;
@@ -42,14 +42,14 @@
   content.innerHTML=`<header class="print-cover">
    <h1>札幌・北海道旅行手帖</h1>
    <p>2027/06/11–06/19 · ${scope} · ${clean(variations[state.plan].label)} · ${rental}</p>
-   <p class="print-cover-note">行程與金額為規劃參考，請於出發前確認營業時間、交通與訂房。</p>
+   <p class="print-cover-note">規劃參考，出發前請確認營業、交通與訂房。</p>
   </header>${indexes.map(dayMarkup).join('')}${allDays?budgetMarkup():''}`;
   document.body.append(content);
   document.body.dataset.printMode='trip';
   window.print();
  }
 
- document.getElementById('printPage').addEventListener('click',()=>printTrip(false));
- document.getElementById('printAllPage').addEventListener('click',()=>printTrip(true));
+ document.getElementById('printPage')?.addEventListener('click',()=>printTrip(false));
+ document.getElementById('printAllPage')?.addEventListener('click',()=>printTrip(true));
  window.addEventListener('afterprint',removePrintDocument);
 })();

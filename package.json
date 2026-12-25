@@ -2,7 +2,7 @@
   "name": "sapporo-travel-map",
   "version": "1.0.0",
   "private": true,
-  "description": "札幌・北海道 2027 七日旅行地圖（純靜態網站）",
+  "description": "札幌・北海道 2027 九日旅行地圖（純靜態網站）",
   "engines": {
     "node": ">=18"
   },

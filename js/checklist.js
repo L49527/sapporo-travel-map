@@ -72,7 +72,7 @@ const CAT_ICONS={booking:'M3 7a2 2 0 0 0 0 4v6h18v-6a2 2 0 0 1 0-4V5H3zM14 5v12'
 function catIcon(id){const span=elt('span','checklist-card-icon');span.setAttribute('aria-hidden','true');span.innerHTML=`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="${CAT_ICONS[id]||CAT_ICONS.booking}"/></svg>`;return span}
 function elt(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function render(){
- const root=$('checklistCategories');root.replaceChildren();let total=0;
+ const root=$('checklistCategories');if(!root)return;root.replaceChildren();let total=0;
  for(const cat of categories){
   const tasks=tasksFor(cat);total+=tasks.length;
   const card=elt('article','checklist-card');
@@ -96,9 +96,16 @@ function render(){
   }
   body.append(list);card.append(body);root.append(card);
  }
- $('checklistCount').textContent=total+' 項';
+ const countEl=$('checklistCount');if(countEl)countEl.textContent=total+' 項';
 }
-function countdown(){const diff=new Date('2027-06-11T00:00:00+09:00')-Date.now();const days=Math.ceil(diff/86400000);$('checklistCountdown').textContent=days>0?String(days).padStart(3,'0'):days===0?'TODAY':'✓';$('checklistCountdownText').textContent=days>0?'天後出發 · DAYS TO GO':days===0?'今天出發！':'旅行日期已過';}
+function countdown(){
+ const numEl=$('checklistCountdown'),txtEl=$('checklistCountdownText');
+ if(!numEl||!txtEl)return;
+ const diff=new Date('2027-06-11T00:00:00+09:00')-Date.now();
+ const days=Math.ceil(diff/86400000);
+ numEl.textContent=days>0?String(days).padStart(3,'0'):days===0?'TODAY':'✓';
+ txtEl.textContent=days>0?'天後出發 · DAYS TO GO':days===0?'今天出發！':'旅行日期已過';
+}
 window.addEventListener('hokkaido:routechange',event=>{
  route=event.detail;
  render();

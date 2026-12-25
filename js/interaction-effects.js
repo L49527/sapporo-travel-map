@@ -33,7 +33,7 @@
       }
       document.addEventListener('pointerdown', (event) => {
         if (!compactMenu.matches || !menu.classList.contains('open')) return;
-        if (event.target.closest('.topnav')) return;
+        if (event.target.closest?.('.topnav')) return;
         menu.classList.remove('open');
         synchronizeMenu();
       });
@@ -129,7 +129,7 @@
     inspectNode(document.body);
     // Keyboard navigation must never leave focus on a transparent pending card.
     document.addEventListener('focusin', (event) => {
-      const element = event.target.closest('.reveal-pending');
+      const element = event.target.closest?.('.reveal-pending');
       if (!element) return;
       element.classList.remove('reveal-pending', 'reveal-visible');
       if (observer) observer.unobserve(element);
@@ -172,7 +172,7 @@
     };
     document.addEventListener('pointerdown', (event) => {
       if (event.pointerType === 'mouse') return;
-      const target = event.target.closest(touchTargets);
+      const target = event.target.closest?.(touchTargets);
       if (!target) return;
       release();
       pressed = target;

@@ -262,12 +262,12 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .12em;
-  color: var(--br-forest, var(--br-forest));
+  color: var(--br-forest);
 }
 .stay-strip-label span + span {
   letter-spacing: .02em;
   font-weight: 600;
-  color: var(--br-muted, var(--br-muted));
+  color: var(--br-muted);
 }
 .stay-strip {
   list-style: none;
@@ -287,17 +287,17 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
   padding: 12px 14px;
   text-align: left;
   background: #fff;
-  border: 1px solid var(--br-border, var(--br-border));
+  border: 1px solid var(--br-border);
   border-radius: 0;
-  color: var(--br-ink, var(--br-ink));
+  color: var(--br-ink);
   transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
 }
 .stay-pill:hover {
-  border-color: var(--br-forest, var(--br-forest));
-  background: var(--br-surface, var(--br-surface));
+  border-color: var(--br-forest);
+  background: var(--br-surface);
 }
 .stay-pill.is-current {
-  border: 2px solid var(--br-forest, var(--br-forest));
+  border: 2px solid var(--br-forest);
   padding: 11px 13px;
   background: var(--c-surface);
   box-shadow: 0 6px 18px rgba(37, 63, 53, .1);
@@ -315,13 +315,13 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
 .stay-pill-top span {
   font-size: 12px;
   font-weight: 700;
-  color: var(--br-terracotta, var(--br-terracotta));
+  color: var(--br-terracotta);
 }
 .stay-pill-dates {
   font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--br-muted, var(--br-muted));
+  color: var(--br-muted);
 }
 .stay-pill-hotel {
   font-size: 13px;
@@ -335,9 +335,9 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   margin-top: 26px;
-  background: var(--br-surface, var(--br-surface));
-  border: 1px solid var(--br-border, var(--br-border));
-  border-top: 3px solid var(--br-forest, var(--br-forest));
+  background: var(--br-surface);
+  border: 1px solid var(--br-border);
+  border-top: 3px solid var(--br-forest);
   scroll-margin-top: 96px;
 }
 .stay-card.is-continued,
@@ -358,7 +358,7 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .18em;
-  color: var(--br-forest, var(--br-forest));
+  color: var(--br-forest);
 }
 .stay-icon {
   width: 20px;
@@ -367,7 +367,7 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
 }
 .stay-card-night {
   padding: 2px 8px;
-  background: var(--br-terracotta, var(--br-terracotta));
+  background: var(--br-terracotta);
   color: #fff;
   font-size: 12px;
   letter-spacing: .04em;
@@ -380,11 +380,11 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
 .stay-card-en {
   margin: 4px 0 0;
   font-size: 13px;
-  color: var(--br-muted, var(--br-muted));
+  color: var(--br-muted);
 }
 .stay-card-facts {
   margin: 16px 0 0;
-  border-top: 1px solid var(--br-border, var(--br-border));
+  border-top: 1px solid var(--br-border);
 }
 .stay-card-facts > div {
   display: grid;
@@ -396,13 +396,13 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
 .stay-card-facts dt {
   font-size: 12px;
   font-weight: 700;
-  color: var(--br-muted, var(--br-muted));
+  color: var(--br-muted);
 }
 .stay-card-facts dd {
   margin: 0;
   font-size: 14px;
   line-height: 1.55;
-  color: var(--br-ink, var(--br-ink));
+  color: var(--br-ink);
 }
 .stay-card-note {
   margin: 14px 0 0;
@@ -422,15 +422,15 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
   gap: 6px;
   min-height: 44px;
   padding: 0 16px;
-  border: 1px solid var(--br-forest, var(--br-forest));
+  border: 1px solid var(--br-forest);
   background: #fff;
-  color: var(--br-forest, var(--br-forest));
+  color: var(--br-forest);
   font-size: 13px;
   font-weight: 700;
   transition: background-color .18s ease, color .18s ease;
 }
 .stay-card-actions a:first-child {
-  background: var(--br-forest, var(--br-forest));
+  background: var(--br-forest);
   color: #fff;
 }
 .stay-card-actions a:hover {
@@ -439,7 +439,7 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
 }
 .stay-card details {
   margin-top: 14px;
-  border-top: 1px solid var(--br-border, var(--br-border));
+  border-top: 1px solid var(--br-border);
 }
 .stay-card summary {
   display: flex;
@@ -448,7 +448,7 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
   cursor: pointer;
   font-size: 14px;
   font-weight: 700;
-  color: var(--br-forest, var(--br-forest));
+  color: var(--br-forest);
   list-style: none;
 }
 .stay-card summary::-webkit-details-marker { display: none; }
@@ -472,7 +472,7 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
 .stay-card details p + p { margin-top: 8px; }
 .stay-card details ul { margin: 10px 0 0; padding-left: 20px; }
 .stay-card details a {
-  color: var(--br-forest, var(--br-forest));
+  color: var(--br-forest);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -481,7 +481,7 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
   background: var(--c-surface);
   padding: 0 14px 14px;
   border-top: 0 !important;
-  border-left: 3px solid var(--br-gold, var(--br-gold));}
+  border-left: 3px solid var(--br-gold);}
 .stay-card .stay-card-photo {
   margin: 0;
   min-height: 100%;
@@ -497,18 +497,16 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
   left: 10px;
   right: auto;
   bottom: 16px;
+  align-items: center;
   flex-wrap: wrap;
+  gap: 4px 10px;
   max-width: calc(100% - 20px);
+  padding: 4px;
+  background: rgba(19, 43, 39, .82);
   font-size: 12px;
   line-height: 1.4;
 }
 .stay-card .stay-card-photo figcaption a { text-decoration: underline; }
-.stay-card .stay-card-photo figcaption {
-  align-items: center;
-  gap: 4px 10px;
-  padding: 4px;
-  background: rgba(19, 43, 39, .82);
-}
 .stay-card .stay-card-photo figcaption > a { padding: 0 6px; }
 .stay-photo-tabs {
   display: flex;
@@ -530,7 +528,7 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
 .stay-photo-tabs button:hover { background: rgba(255, 255, 255, .16); }
 .stay-photo-tabs button[aria-pressed="true"] {
   background: #fff;
-  color: var(--br-forest, var(--br-forest));
+  color: var(--br-forest);
 }
 .stay-photo-tabs button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .stay-card .stay-card-photo.is-rotating::before,
@@ -547,7 +545,7 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
     max-width: none;
     justify-content: space-between;
     flex-wrap: nowrap;
-    background: var(--br-forest, var(--br-forest));
+    background: var(--br-forest);
   }
   .stay-photo-tabs { flex-wrap: nowrap; overflow-x: auto; }
   .stay-photo-tabs button { white-space: nowrap; padding: 0 10px; }
@@ -571,7 +569,7 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
   width: 30px;
   height: 30px;
   border: 2px solid #fff;
-  background: var(--br-forest, var(--br-forest));
+  background: var(--br-forest);
   color: #fff;
   box-shadow: 0 3px 9px rgba(36, 62, 64, .35);
 }
@@ -895,13 +893,7 @@ html.motion-on .dd-meal-group:not([hidden]) {
   border-bottom: 1px solid var(--c-line);
 }
 
-.dept-route-header h3 {
-  font-size: 17px;
-  color: var(--br-ink);
-  margin: 0;
-  text-align: right;
-}
-
+.dept-route-header h3,
 .dept-choice-head h3 {
   font-size: 17px;
   color: var(--br-ink);
@@ -1418,7 +1410,7 @@ a.checklist-task-link {
   .main-links a { min-height: 44px; display: inline-flex; align-items: center; }
 }
 .menu-toggle svg { display: block; }
-.checklist-card-icon { display: grid; place-items: center; color: var(--br-forest, var(--br-forest)); }
+.checklist-card-icon { display: grid; place-items: center; color: var(--br-forest); }
 .checklist-card-icon svg { width: 24px; height: 24px; }
 .checklist-countdown .checklist-kicker { color: #c9b98f !important;}
 .weather-day small { font-size: 12px; }
@@ -1519,10 +1511,6 @@ a.checklist-task-link {
   }
 }
 @media (max-width: 720px) {
-  .dd-shop-card .dd-exterior-photo,
-  .dept-shop-item .dd-exterior-photo {
-    margin: -15px -16px 11px;
-  }
   .dd-shop-card .dd-exterior-photo,
   .dd-shop-card .dd-exterior-photo img {
     height: 184px;

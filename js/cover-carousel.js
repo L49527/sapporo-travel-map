@@ -68,7 +68,7 @@
  else window.addEventListener('load',()=>setTimeout(loadDeferredSlides,1200),{once:true});
  function available(index){
    const img=index===8?offlineImage:images[index];
-   return ready.has(index)||(img.complete&&img.naturalWidth>0);
+   return Boolean(img)&&(ready.has(index)||(img.complete&&img.naturalWidth>0));
  }
  function updateProgress(){
    dots.forEach(button=>button.classList.remove('is-current'));
@@ -103,6 +103,8 @@
    if(!document.hidden&&!reduced.matches)timer=setInterval(advance,INTERVAL_MS);
  }
  function select(index){
+   if(!images[index])return;
+   if(index>0&&!images[index].src){images[index].src=photos[index].url;}
    if(!show(index)&&!failed.has(index)){
      images[index].addEventListener('load',()=>{show(index);scheduleNext();},{once:true});
    }
@@ -119,6 +121,7 @@
  },{passive:true});
  hero.addEventListener('touchend',event=>{
    if(touchStart===null)return;
+   if(!event.changedTouches||!event.changedTouches.length){touchStart=null;return;}
    const distance=event.changedTouches[0].clientX-touchStart;
    touchStart=null;
    if(Math.abs(distance)>55){

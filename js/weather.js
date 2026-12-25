@@ -185,8 +185,8 @@
   const old=cached(id),now=Date.now();
   if(!force&&usable(old,now)&&now-old.fetchedAt<FRESH&&old.days.some(x=>x.date===japanDate(now)))return {entry:old};
   if(pending.has(id))return pending.get(id);
-  if(root.navigator.onLine===false)return {entry:old,error:'目前離線；保留的預報會標明擷取時間。'};
-  if(now-(attempts.get(id)??-Infinity)<60000)return {entry:old,error:'請稍後再更新；兩次請求至少間隔一分鐘。'};
+  if(root.navigator.onLine===false)return {entry:old,error:'目前離線，顯示已存預報。'};
+  if(now-(attempts.get(id)??-Infinity)<60000)return {entry:old,error:'更新間隔至少 1 分鐘。'};
   const job=(async()=>{
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
    attempts.set(id,now);
@@ -198,7 +198,7 @@
     const entry={data,days,fetchedAt:Date.now()};memory.set(id,entry);
     try{localStorage.setItem(storageKey(id),JSON.stringify({data,fetchedAt:entry.fetchedAt}));}catch(_){}
     return {entry};
-   }catch(_){return {entry:old,error:'天氣暫時無法更新。可稍後重試，或查看氣象廳預報。'};}
+   }catch(_){return {entry:old,error:'暫時無法更新，請稍後重試。'};}
    finally{clearTimeout(timer);}
   })();
   pending.set(id,job);
@@ -231,9 +231,9 @@
    $('weatherLine').textContent=SEASONAL_LINE;
   }
   $('weatherTripBadge').textContent=result.row?(old?'已儲存預報':'當日預報'):'六月行前參考';
-  const messages={future:'尚未提供當日預報：此旅行日期尚未進入最長 16 天的預報範圍。以下為六月穿搭參考。',
-   past:'此旅行日期已過，不以近期預報代替當日天氣。以下保留六月穿搭參考。',
-   unavailable:'尚未取得這一天的完整預報日期資料，以下先提供六月穿搭參考。'};
+  const messages={future:'尚未進入 16 天預報範圍，先提供六月穿搭參考。',
+   past:'旅行日期已過，僅保留六月穿搭參考。',
+   unavailable:'暫無當日預報資料，先提供六月穿搭參考。'};
   $('weatherTrip').innerHTML=result.row?summary(result.row)+packing(result.row):`<p>${messages[result.kind]}</p>`+packing(null,true);
   const forecastStatus=[notice,hasCache?`${old?'已儲存資料':'資料擷取'}：${stamp(entry.fetchedAt)}（日本時間）`:'尚無可用的天氣資料。',busy?'正在更新…':''].filter(Boolean).join(' ');
   $('weatherStatus').textContent=result.row?forecastStatus:'六月穿搭參考來源查核：2026/11/25。';
@@ -249,7 +249,7 @@
     const [,label,kind]=wmo(row.code);
     return `<div class="weather-day"><time datetime="${row.date}">${row.date.slice(5).replace('-','/')}</time>${iconSVG(kind)}<b>${label}</b><span>${metric(row.low,'°')} ～ ${metric(row.high,'°')}</span><small>降雨 ${metric(row.rain,'%')}</small></div>`;
    }).join('')}</div><details><summary>查看 ${recent[0].date} 的近期穿搭建議（與旅行日分開）</summary>${packing(recent[0])}</details>`
-   :'<p>近期預報暫時無法顯示；六月行前穿搭參考仍可使用。</p>';
+   :'<p>暫無近期預報；六月穿搭參考仍可用。</p>';
  }
  async function update(force=false){
   if(!selection)return;
@@ -285,7 +285,7 @@
    box.title=`${LOCATIONS[id].name}：${label}，${f.date} 起 ${f.days} 天的預報`;
   }));
   const note=$('tripWxNote');
-  if(note&&live)note.textContent='標示「預報」的站與航班為 Open-Meteo 最新預報（住宿期間的最低–最高溫與最高降雨機率）；其他站仍是 2016–2025 年同期平均。';
+  if(note&&live)note.textContent='「預報」為 Open-Meteo 最新資料；其餘為 2016–2025 年同期平均。';
  }
  root.addEventListener('hokkaido:daychange',event=>change(event.detail));
  document.addEventListener('DOMContentLoaded',()=>{
@@ -296,7 +296,7 @@
   updateTripLine();
  });
  root.addEventListener('online',()=>{update();updateTripLine();});
- root.addEventListener('offline',()=>{if(selection){notice='目前離線；以下為已儲存資料。';render(cached(place));}});
+ root.addEventListener('offline',()=>{if(selection){notice='目前離線，顯示已存資料。';render(cached(place));}});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)update();});
  setInterval(()=>{if(!document.hidden)update();},FRESH);
 })(typeof window!=='undefined'?window:globalThis);

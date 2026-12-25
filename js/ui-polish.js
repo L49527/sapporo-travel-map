@@ -27,7 +27,6 @@
       }
       if (backToTop) {
         const show = y > 500;
-        backToTop.hidden = false;
         backToTop.classList.toggle('is-visible', show);
         backToTop.setAttribute('aria-hidden', String(!show));
         backToTop.tabIndex = show ? 0 : -1;
@@ -43,6 +42,7 @@
       }
     };
 
+    if (backToTop) backToTop.hidden = false;
     window.addEventListener('scroll', scheduleScrollUI, { passive: true });
     window.addEventListener('resize', scheduleScrollUI, { passive: true });
     syncScrollUI();
@@ -924,7 +924,7 @@
             `</div>` +
           `</div>` +
         `</li>`;
-      }).join('') || '<li class="dd-empty">當天以機場與移動為主，沒有住宿旁補給點。</li>';
+      }).join('') || '<li class="dd-empty">當日以移動為主，無住宿旁補給點。</li>';
     };
     if (groceryListEl) {
       groceryListEl.addEventListener('click', (event) => {
@@ -981,8 +981,8 @@
           const script = document.createElement('script');
           script.src = urls[idx];
           script.async = true;
-          script.onload = () => (window.L ? resolve(window.L) : reject(new Error('Leaflet 未就緒')));
-          script.onerror = () => reject(new Error('Leaflet 下載失敗'));
+          script.onload = () => (window.L ? resolve(window.L) : (script.remove(), reject(new Error('Leaflet 未就緒'))));
+          script.onerror = () => { script.remove(); reject(new Error('Leaflet 下載失敗')); };
           document.head.appendChild(script);
         }).catch(() => tryLoad(idx + 1));
       };
@@ -1073,7 +1073,7 @@
         return deptMap;
       }).catch(() => {
         if (deptMapStatus) {
-          deptMapStatus.textContent = '地圖需連網載入，可改點卡片「Google Maps ↗」。';
+          deptMapStatus.textContent = '地圖需連網載入，可先點「Google Maps ↗」。';
         }
         return null;
       });
@@ -1138,7 +1138,7 @@
           const label = document.createElement('span');
           label.textContent = 'HOKKAIDO / EXTERIOR';
           const msg = document.createElement('small');
-          msg.textContent = '外觀照片暫時無法載入，可點來源查看';
+          msg.textContent = '照片載入失敗，請點來源查看';
           placeholder.append(label, msg);
           figure.prepend(placeholder);
         }
@@ -1171,7 +1171,7 @@
           });
         }
         if (deptMapStatus) {
-          deptMapStatus.textContent = '已顯示全區：札幌站 → 飯店 → 大通 → 狸小路 → 薄野。';
+          deptMapStatus.textContent = '全區：札幌站 → 飯店 → 大通 → 狸小路 → 薄野。';
         }
       });
     }

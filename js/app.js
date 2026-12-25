@@ -57,8 +57,8 @@ function departureDay(preset,time){
   [beforeFlight(airportOffset,'起飛前至少 3 小時'),'抵達國際線航廈','約 13:25 星宇開櫃前後轉往國際線 3F；托運前務必先依海關指示完成免稅確認（抽檢須出示商品），再交付托運行李。'],
   ['起飛前','安檢、出境及登機','過安檢出境後可至國際線免稅店補 ROYCE\' 生巧克力（附保冷袋）與酒類；確認報到與登機截止時間。']
  );
- let note='以上採日本時間，基本以起飛前 3 小時抵機場倒推；因 2026/11 起採機場海關確認退稅新制，建議再提早 30–60 分鐘抵達（星宇 JX851 16:25 班機約 11:10–11:25 搭 JR）。';
- if(flight==='early')note+=' 若清晨 JR 無法銜接，請先確認可預約的接駁車，或考慮前一晚住機場附近。';
+ let note='採日本時間，以起飛前 3 小時抵機場倒推；因應 2026/11 退稅新制，建議再提早 30–60 分（星宇 JX851 16:25 約 11:10–11:25 搭 JR）。';
+ if(flight==='early')note+=' 清晨 JR 若無法銜接，可改訂接駁車或前晚住機場旁。';
  return {
   title:option.title, flight, flightTime:minutes===null?'':time,
   desc:minutes===null?option.desc:time===BOOKED_FLIGHT_TIME?'星宇航空 JX851 直飛 16:25 新千歲（CTS）起飛 → 19:35 桃園（TPE）（已訂，4 小時 10 分，經濟艙 基本）。'+option.desc:time+' 起飛（日本時間）。'+option.desc,
@@ -194,7 +194,7 @@ function updateTransitLinks(){
   ['北海道高速公路周遊券（HEP）','https://www.driveplaza.com/en/trip/drawari/hokkaido_expass/']
  ];
  sources.push(['日本自駕駕照譯本規定（JAF）','https://english.jaf.or.jp/driving-in-japan/drive-in-japan/switch-to-japanese-license']);
- $('#transitNote').textContent='請事先確認 HEP 高速公路周遊券；旭川取車要再確認異地還車費。';
+ $('#transitNote').textContent='請確認 HEP 高速公路周遊券；旭川取車另留意異地還車費。';
  $('#transitResources').innerHTML=sources.map(([label,url])=>
   `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('');
 }
@@ -282,6 +282,7 @@ function tripShareUrl(){
 async function shareDay(){
  const field=$('#shareDayUrl');
  const status=$('#shareDayStatus');
+ if(!field||!status)return;
  const url=tripShareUrl();
  try{
   await navigator.clipboard.writeText(url);
@@ -311,7 +312,8 @@ function restoreBudget(){
   if(id==='people'&&!isValidPeople(Number(data[id])))continue;
   if(field&&data[id]!=null&&data[id]!=='')field.value=String(data[id]).slice(0,12);
  }
- if(data.railEdited)$('#rail').dataset.manuallyEdited='yes';
+ const rail=$('#rail');
+ if(data.railEdited&&rail)rail.dataset.manuallyEdited='yes';
 }
 const hotelPhotoTimers=[];
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
@@ -379,7 +381,7 @@ function renderStayCard(day){
  const found=stayForDay(day);
  if(!found||!found.hotel){
   host.className='stay-card is-none';
-  host.innerHTML=`<div class="stay-card-copy"><p class="stay-card-kicker">${BED_ICON}<span>TONIGHT'S STAY</span></p><h4 id="stayCardTitle">返台，無住宿</h4><p class="stay-card-note">今天退房後前往新千歲機場，晚上回到台灣。</p></div>`;
+  host.innerHTML=`<div class="stay-card-copy"><p class="stay-card-kicker">${BED_ICON}<span>TONIGHT'S STAY</span></p><h4 id="stayCardTitle">返台，無住宿</h4><p class="stay-card-note">今日退房前往新千歲機場返台。</p></div>`;
   return;
  }
  const {stay,hotel:h,night}=found;
@@ -402,8 +404,11 @@ function renderStayCard(day){
 function startStayPhotos(root){
  root.querySelectorAll('.hotel-photo img').forEach(img=>img.addEventListener('error',()=>{const fallback=img.dataset.fallback;if(fallback&&img.src!==fallback){img.src=fallback;return}img.closest('.hotel-photo')?.classList.add('photo-missing')}));
  root.querySelectorAll('.hotel-photo.is-rotating').forEach(figure=>{
-  const img=figure.querySelector('img'),slides=JSON.parse(figure.dataset.slides||'[]'),labels=JSON.parse(figure.dataset.labels||'[]'),buttons=[...figure.querySelectorAll('[data-photo-index]')];
-  if(slides.length<2)return;
+  const img=figure.querySelector('img');
+  let slides=[],labels=[];
+  try{slides=JSON.parse(figure.dataset.slides||'[]');labels=JSON.parse(figure.dataset.labels||'[]');}catch(_){return;}
+  const buttons=[...figure.querySelectorAll('[data-photo-index]')];
+  if(!img||slides.length<2)return;
   const name=(img.alt||'').split('：')[0];
   let index=0,visible=false,timer=null;
   const show=next=>{index=(next+slides.length)%slides.length;buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));img.classList.add('is-fading');window.setTimeout(()=>{img.src=slides[index];img.alt=name+'：'+(labels[index]||'');img.classList.remove('is-fading')},240)};
@@ -515,6 +520,7 @@ function renderDays(){
 function renderDayPhoto(key){
  const image=$('#dayImage');
  const caption=$('#dayImageCaption');
+ if(!image||!caption)return;
  const src=key==='city'?'./assets/photos/sapporo-odori-cover.webp':PHOTOS[key];
  if(image.getAttribute('src')===src)return;
  caption.hidden=true;
@@ -577,7 +583,7 @@ function renderBudget(){
  $('#budgetLabel').textContent=planInfo.label+' · '+planInfo.shortLabel;
  if(!valid){
   $('#perCost').textContent='—';
-  $('#allCost').textContent='請輸入 1～15 的整數後試算。';
+  $('#allCost').textContent='請輸入 1～15 整數。';
   $('#budgetParts').replaceChildren();
   return;
  }
@@ -593,7 +599,7 @@ function renderBudget(){
  const lodgingPerPerson=lodging===null?null:lodging/people;
 
  $('#perCost').textContent=lodging===null?'—':money(total/people);
- $('#allCost').textContent=lodging===null?'輸入三人房每晚房價後顯示全團預算':`${people} 人全團總預算　${money(total)}`;
+ $('#allCost').textContent=lodging===null?'輸入房價後顯示全團預算':`${people} 人全團總預算　${money(total)}`;
  const parts=people===3
   ?[
    ['機票',flight],
@@ -613,8 +619,8 @@ function renderBudget(){
  $('#budgetParts').innerHTML=parts.map(([label,amount])=>`<div><span>${label}</span><b>${amount===null?'待輸入房價':money(amount)}</b></div>`).join('');
  saveBudget();
 }
-function copyDay(){let d=getDay(state.day),t=`2027/6/${11+state.day} ${d.title}\n交通：${d.transport}${d.drive?'（'+d.drive+'）':''}\n住宿：${d.stay||'—'}\n`+d.stops.map(a=>a.join('｜')).join('\n')+'\n注意：'+d.note;const cb=()=>{let btn=$('#copyDay');btn.textContent='已複製 ✓';setTimeout(()=>btn.textContent='複製當日行程　⧉',1500)};if(navigator.clipboard?.writeText){navigator.clipboard.writeText(t).then(cb).catch(()=>fallback(t,cb))}else fallback(t,cb)}function fallback(t,cb){let inp=document.createElement('textarea');document.body.appendChild(inp);inp.value=t;inp.select();document.execCommand('copy');inp.remove();cb()}
-function exportJson(){const ds=dates.map((date,i)=>({day:i+1,date,...getDay(i)}));let content=JSON.stringify({destination:'札幌・北海道',dates:'2027/06/11 - 2027/06/19',plan:state.plan,planName:variations[state.plan].label,carRentalDays:state.car,stays:STAY_SCHEDULES[state.plan],days:ds,hotels,notice:'規劃參考，非即時房價、班次或活動預約資訊'},null,2);let url=URL.createObjectURL(new Blob([content],{type:'application/json;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='Sapporo-2027-9D8N-'+state.plan+'-'+state.car+'day.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
+function copyDay(){let d=getDay(state.day),t=`2027/6/${11+state.day} ${d.title}\n交通：${d.transport}${d.drive?'（'+d.drive+'）':''}\n住宿：${d.stay||'—'}\n`+d.stops.map(a=>a.join('｜')).join('\n')+'\n注意：'+d.note;const cb=()=>{let btn=$('#copyDay');if(!btn)return;btn.textContent='已複製 ✓';setTimeout(()=>{if(btn)btn.textContent='複製當日行程　⧉';},1500)};if(navigator.clipboard?.writeText){navigator.clipboard.writeText(t).then(cb).catch(()=>fallback(t,cb))}else fallback(t,cb)}function fallback(t,cb){let inp=document.createElement('textarea');document.body.appendChild(inp);inp.value=t;inp.select();document.execCommand('copy');inp.remove();cb()}
+function exportJson(){const ds=dates.map((date,i)=>({day:i+1,date,...getDay(i)}));let content=JSON.stringify({destination:'札幌・北海道',dates:'2027/06/11 - 2027/06/19',plan:state.plan,planName:variations[state.plan].label,carRentalDays:state.car,stays:STAY_SCHEDULES[state.plan],days:ds,hotels,notice:'規劃參考，非即時資訊'},null,2);let url=URL.createObjectURL(new Blob([content],{type:'application/json;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='Sapporo-2027-9D8N-'+state.plan+'-'+state.car+'day.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
 function init(){
  readTripUrl();
  for(const button of $$('[data-plan]')){
@@ -663,16 +669,18 @@ function init(){
 document.addEventListener('DOMContentLoaded',()=>{
  const image=$('#dayImage');
  const caption=$('#dayImageCaption');
- image.addEventListener('error',()=>{
-  caption.hidden=false;
-  if(image.getAttribute('src')===DAY_FALLBACK_PHOTO){
-   image.hidden=true;
-   caption.textContent='景點照片暫時無法載入。';
-   return;
-  }
-  caption.textContent='景點照片暫時無法載入，目前顯示札幌大通公園備援照片。';
-  image.alt='札幌大通公園與電視塔實景';
-  image.src=DAY_FALLBACK_PHOTO;
- });
+ if(image&&caption){
+  image.addEventListener('error',()=>{
+   caption.hidden=false;
+   if(image.getAttribute('src')===DAY_FALLBACK_PHOTO){
+    image.hidden=true;
+    caption.textContent='照片載入失敗。';
+    return;
+   }
+   caption.textContent='照片載入失敗，顯示札幌大通公園備援圖。';
+   image.alt='札幌大通公園與電視塔實景';
+   image.src=DAY_FALLBACK_PHOTO;
+  });
+ }
  init();
 });

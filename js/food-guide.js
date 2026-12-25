@@ -96,7 +96,7 @@ function dayContext(){
  const zones=zoneMap[key]||zoneMap[String(day)]||['station'];
  const itinerary=typeof getDay==='function'?getDay(day):null;
  const label=itinerary?.title||LABELS[day];
- let detail='與九日旅行時間軸連動；點一下名店就能在下方地圖查看所在區域。';
+ let detail='點選店家可在下方地圖定位。';
  if(day===2&&plan==='A')detail='札幌或旭川取車後到富田農場；下方提供中富良野、富良野午餐與晚餐候選，旭川店家為旭川取車備選。';
  else if(day===3&&plan==='A')detail='續住富良野 HITOHANA（不含早餐），下方提供美瑛午餐、富良野晚餐與伴手禮候選。';
  else if(day===4&&plan==='A')detail='6/15 為週二；若順路去登別，部分餐廳週二公休已自動標示。洞爺湖晚餐可優先安排溫泉飯店一泊二食。';
@@ -396,7 +396,7 @@ function verifiedRestaurantPhoto(p){
     '<div class="dd-authentic-symbol">HOKKAIDO / FOOD JOURNAL</div>'+
     '<div class="dd-authentic-name">'+safe(p.name)+'</div>'+
     '<a class="dd-authentic-link" href="'+safe(tabelogPhotoLink(p).url)+'" target="_blank" rel="noopener noreferrer" aria-label="前往食べログ查看'+safe(p.name)+'的照片或搜尋結果">在食べログ查看實拍　↗</a>'+
-    '<small>連至食べログ'+(tabelogPhotoLink(p).direct?'店家頁':'搜尋結果')+'；未獲授權的照片不複製到本站</small></div>';
+    '<small>連至食べログ'+(tabelogPhotoLink(p).direct?'店家頁':'搜尋')+'</small></div>';
  }
  const file=photo.file.replace(/ /g,'_');
  const src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=900';
@@ -474,6 +474,7 @@ function giftCard(p){
  '<p class="dd-pick-feature">'+safe(p.pick)+'</p>'+photoNote+placeDetails+'</article>';
 }
 function updateMore(btn,name,length,limit){
+ if(!btn)return;
  const remainder=Math.max(0,length-limit),open=expanded[name];
  btn.hidden=!remainder;
  btn.textContent=open?'收起精選':'探索更多 · +'+remainder;
@@ -552,7 +553,7 @@ function renderDrinks(ctx){
  const sorted=[...filtered].sort((a,b)=>(drinkMatchesDay(b,lastDrinkCtx)?1:0)-(drinkMatchesDay(a,lastDrinkCtx)?1:0));
  const showAll=drinksExpanded||activeDrinkChannel!=='all';
  const visible=showAll?sorted:sorted.slice(0,DRINKS_FEATURED);
- drinkGrid.innerHTML=visible.map(d=>drinkCard(d,lastDrinkCtx)).join('')||'<p class="dd-empty">此管道暫無收錄酒品。</p>';
+ drinkGrid.innerHTML=visible.map(d=>drinkCard(d,lastDrinkCtx)).join('')||'<p class="dd-empty">此管道暫無酒品。</p>';
  if(drinkCount)drinkCount.textContent=' · '+filtered.length+' 款';
  if(drinkMore){
   const hasMore=activeDrinkChannel==='all'&&filtered.length>DRINKS_FEATURED;
@@ -634,22 +635,22 @@ function draw(){
   const tabEl=document.getElementById('dd-meal-tab-'+meal);
   if(tabEl)tabEl.hidden=options.length===0&&!keepEmpty;
   mealGrids[meal].innerHTML=(expanded[meal]?options:options.slice(0,limit)).map(foodCard).join('')||
-   (keepEmpty?'<p class="dd-empty">'+(meal==='latenight'?'這一晚附近幾乎沒有開到深夜的店；晚餐後想吃東西，請看「超市・便利商店」分頁。':'這天沒有順路的甜點店，可在晚餐或購物時順便買。')+'</p>':'');
+   (keepEmpty?'<p class="dd-empty">'+(meal==='latenight'?'附近無深夜店家；宵夜可改逛「超市・便利商店」。':'當日無順路甜點店。')+'</p>':'');
   mealCounts[meal].textContent=' · '+options.length+' 選';
   updateMore(mealMore[meal],meal,options.length,limit);
   numbers[meal]=options.length;
  }
  giftGrid.innerHTML=(expanded.gifts?gifts:gifts.slice(0,FEATURED.gifts)).map(giftCard).join('')||
- '<p class="dd-empty">當天暫無順路特產，可安排最後一天集中採買。</p>';
+ '<p class="dd-empty">當日無順路特產，可於最後一天採買。</p>';
  if(giftCount)giftCount.textContent=' · '+gifts.length+' 項';
  updateMore(giftMore,'gifts',gifts.length,FEATURED.gifts);
  if(typeof renderDrinks==='function')renderDrinks(ctx);
- counts.textContent='午餐 '+numbers.lunch+' 間備選 · 晚餐 '+numbers.dinner+' 間備選 · 點心 '+numbers.sweets+' · 宵夜 '+numbers.latenight+' · 地方特產 '+gifts.length+' 項｜餐廳與特產都是候選，不必全部排入行程。';
+ counts.textContent='午餐 '+numbers.lunch+' 間備選 · 晚餐 '+numbers.dinner+' 間備選 · 點心 '+numbers.sweets+' · 宵夜 '+numbers.latenight+' · 地方特產 '+gifts.length+' 項（皆為候選）';
  if(localMap)refreshMap(ctx);
 }
 
 function popupHTML(name,zone,detail){
- return '<strong>'+safe(name)+'</strong><p>'+safe(detail||zone.name)+'<br>地圖標記為區域示意，非精準店門位置。</p>';
+ return '<strong>'+safe(name)+'</strong><p>'+safe(detail||zone.name)+'<br>區域示意，非精準地址。</p>';
 }
 function refreshMap(ctx){
  if(!localMap||!markerLayer)return;
@@ -659,12 +660,12 @@ function refreshMap(ctx){
  for(const id of zoneIds){
   const z=ZONES[id],list=currentPlaces.filter(x=>x.zone===id);
   const marker=window.L.marker([z.lat,z.lng],{icon:window.L.divIcon({className:'dd-map-pin-wrap',html:'<span class="dd-map-pin">'+list.length+'</span>',iconSize:[32,32],iconAnchor:[16,16]})});
-  marker.bindPopup('<strong>'+safe(z.name)+'一帶</strong><p>此標記為區域中心，非個別店家門牌。</p><ul>'+list.map(x=>'<li>'+safe(x.name)+'</li>').join('')+'</ul>');
+  marker.bindPopup('<strong>'+safe(z.name)+'一帶</strong><p>區域中心，非個別門牌。</p><ul>'+list.map(x=>'<li>'+safe(x.name)+'</li>').join('')+'</ul>');
   markerLayer.addLayer(marker);markers[id]=marker;bounds.push([z.lat,z.lng]);
  }
  for(const [name,lat,lng] of dayLandmarks(ctx)){
   const m=window.L.marker([lat,lng],{icon:window.L.divIcon({className:'dd-map-landmark-wrap',html:'<span class="dd-map-landmark">◆</span>',iconSize:[22,22],iconAnchor:[11,11]})});
-  m.bindPopup('<strong>'+safe(name)+'</strong><p>當日行程景點方位示意；非道路導航。</p>');
+  m.bindPopup('<strong>'+safe(name)+'</strong><p>景點方位示意（非導航）。</p>');
   markerLayer.addLayer(m);bounds.push([lat,lng]);
  }
  const stayPin=STAY_PINS[ctx.day];
@@ -686,7 +687,7 @@ function focusPlace(place,scroll){
  dayRoot.querySelectorAll('[data-dd-card]').forEach(el=>el.classList.toggle('is-selected',el.dataset.ddCard===(place.cardId||place.id)));
  if(!localMap){
   pendingFocus={id:place.id,kind:place.kind};
-  mapStatus.textContent='已選取 '+place.name+'｜'+z.name+'。地圖尚在載入，請參考區域方位。';
+  mapStatus.textContent='已選 '+place.name+'（'+z.name+'），地圖載入中。';
  }else{
   localMap.invalidateSize();
   const latlng=[z.lat,z.lng];
@@ -696,7 +697,7 @@ function focusPlace(place,scroll){
    markers[place.zone].setPopupContent(popupHTML(place.name,z,place.address||place.area));
    markers[place.zone].openPopup();
   }
-  mapStatus.textContent='已聚焦 '+place.name+'（'+z.name+'一帶）。標記為區域中心，建議以店家地址核對實際位置。';
+  mapStatus.textContent='已定位 '+place.name+'（'+z.name+'），實際位置請核對店址。';
  }
  if(scroll)mapPanel.scrollIntoView({behavior:'smooth',block:'center'});
 }
@@ -711,8 +712,8 @@ function loadLeaflet(){
   if(i>=candidates.length)return Promise.reject(new Error('互動地圖程式載入失敗'));
   return new Promise((resolve,reject)=>{
    const s=document.createElement('script');s.src=candidates[i];s.async=true;
-   s.onload=()=>window.L?resolve():reject(new Error('Leaflet 尚未啟動'));
-   s.onerror=()=>reject(new Error('Leaflet 下載失敗'));
+   s.onload=()=>window.L?resolve():(s.remove(),reject(new Error('Leaflet 尚未啟動')));
+   s.onerror=()=>{s.remove();reject(new Error('Leaflet 下載失敗'));};
    document.head.appendChild(s);
   }).catch(()=>attempt(i+1));
  }
@@ -725,11 +726,11 @@ async function initLocalMap(){
   window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:18}).addTo(localMap);
   markerLayer=window.L.layerGroup().addTo(localMap);
   window.L.control.scale({imperial:false}).addTo(localMap);
-  mapStatus.textContent='◆ 當日景點　● 當地美食與選物　▣ 今晚住宿；點選上方推薦即可在這張地圖看方位（非路線導航）。';
+  mapStatus.textContent='◆ 景點 ● 美食／選物 ▣ 住宿；點卡片定位（非導航）。';
   refreshMap(dayContext());
  }catch(error){
   console.warn('[SapporoDayDiscovery] 地圖載入失敗',error);
-  mapStatus.textContent='無法載入互動底圖；推薦卡片仍保留所在區域與店家官方資料。';
+  mapStatus.textContent='底圖載入失敗，卡片資訊仍可使用。';
  }
 }
 
@@ -749,7 +750,7 @@ function photoErrorFallback(event){
   const label=document.createElement('span');
   label.textContent='HOKKAIDO / LOCAL TASTE';
   const message=document.createElement('small');
-  message.textContent='照片暫時無法載入，可點來源查看';
+  message.textContent='照片載入失敗，請點來源查看';
   placeholder.append(label,message);
   figure.prepend(placeholder);
  }
@@ -875,7 +876,7 @@ draw();
  observer.observe(panel);
  // Fallback: focusPlace before map loads already queues pendingFocus; also load
  // on first card interaction so clicking a place never waits for scroll.
- dayRoot.addEventListener('click',()=>{if(!localMapStarting){localMapStarting=true;observer.disconnect();initLocalMap().then(()=>{if(pendingCustomSpot){const s=pendingCustomSpot;pendingCustomSpot=null;applyCustomSpot(s,false);}});}},{once:false});
+ dayRoot.addEventListener('click',()=>{if(!localMapStarting){localMapStarting=true;observer.disconnect();initLocalMap().then(()=>{if(pendingCustomSpot){const s=pendingCustomSpot;pendingCustomSpot=null;applyCustomSpot(s,false);}});}},{once:true});
 })();
 function stepRotatingPhoto(fig){
  const imgs=fig.querySelectorAll('img');
@@ -889,11 +890,13 @@ function stepRotatingPhoto(fig){
  if(badge)badge.textContent=(next+1)+'/'+imgs.length;
 }
 dayRoot.addEventListener('click',e=>{
- const fig=e.target.closest('figure[data-photo-rotate="true"]');
+ const fig=e.target.closest?.('figure[data-photo-rotate="true"]');
  if(fig)stepRotatingPhoto(fig);
 });
-if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+const motionPref=window.matchMedia('(prefers-reduced-motion: reduce)');
+if(!motionPref.matches){
  setInterval(()=>{
+  if(document.hidden||motionPref.matches)return;
   dayRoot.querySelectorAll('figure[data-photo-rotate="true"]').forEach(fig=>{
    if(!fig.matches(':hover'))stepRotatingPhoto(fig);
   });

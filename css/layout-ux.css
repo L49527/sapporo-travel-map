@@ -412,7 +412,9 @@
 @media (prefers-reduced-motion: reduce) {
   body > .topnav,
   .read-progress,
-  .dd-map-toggle svg { transition: none !important; }
+  .dd-map-toggle svg,
+  .bottom-nav a,
+  .mfold-toggle::after { transition: none !important; }
   .dd-map-panel.is-map-opening .dd-local-map,
   .day-sheet[open] { animation: none; }
 }
@@ -420,9 +422,6 @@
 @media print {
   .bottom-nav, .day-sheet, .mfold-toggle, .time-meal-link, .dd-map-toggle { display: none !important; }
   .mfold { max-height: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bottom-nav a, .mfold-toggle::after { transition: none; }
 }
 
 /* ===== desktop-ux ===== */

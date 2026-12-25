@@ -19,10 +19,11 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
  navigator.serviceWorker.addEventListener('controllerchange',()=>{
   if(!hadController||notified)return;
   notified=true;
-  toast('pwaUpdateToast','網站已更新到新版本。',{label:'重新整理',run:()=>location.reload()});
+  toast('pwaUpdateToast','網站已更新。',{label:'重新整理',run:()=>location.reload()});
  });
  const status=document.getElementById('offlineStatus');
  function showStatus(message){
+  if(!status)return;
   status.textContent=message;
   status.hidden=false;
  }
@@ -40,8 +41,8 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
  navigator.serviceWorker.addEventListener('message',event=>{
   if(event.data?.type!=='offline-status')return;
   const {shell}=event.data;
-  showStatus(!shell?'離線行程尚未準備完成，請在連線時重新開啟。'
-   :'行程可離線使用，照片會於瀏覽時自動快取。');
+  showStatus(!shell?'離線行程尚未備妥，連線後請重新開啟。'
+   :'行程已可離線，照片於瀏覽時自動快取。');
  });
  navigator.serviceWorker.addEventListener('controllerchange',()=>
   prepareOffline(navigator.serviceWorker.controller,4000));
@@ -55,7 +56,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
  const show=()=>{
   if(navigator.onLine!==false){const el=document.getElementById('pwaOfflineBanner');if(el)el.hidden=true;return;}
   let el=document.getElementById('pwaOfflineBanner');
-  if(!el){el=document.createElement('div');el.id='pwaOfflineBanner';el.className='pwa-toast pwa-offline';el.setAttribute('role','status');el.textContent='目前離線：已快取的行程與照片仍可使用，線上地圖與外部連結需要網路。';document.body.appendChild(el);}
+  if(!el){el=document.createElement('div');el.id='pwaOfflineBanner';el.className='pwa-toast pwa-offline';el.setAttribute('role','status');el.textContent='目前離線：已快取內容可用，地圖與外部連結需連網。';document.body.appendChild(el);}
   el.hidden=false;
  };
  window.addEventListener('online',show);window.addEventListener('offline',show);

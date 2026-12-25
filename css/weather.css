@@ -22,7 +22,7 @@
 .weather-controls select,.weather-controls button{min-height:44px;max-width:100%;border:1px solid #a4b8aa;border-radius:4px;padding:8px 12px;font:inherit;font-size:14px;background:#fff;color:var(--c-text)}
 .weather-controls button{cursor:pointer}
 .weather-controls button:disabled{opacity:.65;cursor:wait}
-.weather-panel :is(button,select,summary,a):focus-visible{outline:3px solid #b45332;outline-offset:3px}
+.weather-panel :is(button,select,summary,a):focus-visible{outline:3px solid var(--br-terracotta,#a1503c);outline-offset:3px}
 .weather-panel p,.weather-panel li{font-size:14px;line-height:1.75}
 .weather-panel p{margin:8px 0}
 .weather-summary{display:flex;gap:6px 16px;flex-wrap:wrap;margin:10px 0;font-size:14px}
@@ -30,7 +30,7 @@
 .weather-packing{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:10px 0}
 .weather-packing h5{margin-bottom:6px}
 .weather-packing ul{padding-left:20px;margin:0}
-.weather-panel .weather-alert{padding:8px 12px;border-left:3px solid #b45332;background:#f4e9dc}
+.weather-panel .weather-alert{padding:8px 12px;border-left:3px solid var(--br-terracotta,#a1503c);background:#f4e9dc}
 .weather-panel .weather-note,.weather-panel .weather-status{font-size:12px;color:var(--c-text-3);overflow-wrap:anywhere}
 .weather-panel .weather-status:empty{display:none}
 .weather-sub{margin-top:8px;border-top:1px solid var(--c-line)}
@@ -52,4 +52,5 @@
  .weather-controls{width:100%}
  .weather-controls select{flex:1;min-width:0}
 }
+@media (prefers-reduced-motion:reduce){.weather-bar::after{transition:none}}
 @media print{.weather-controls,.weather-recent,.weather-about{display:none!important}.weather-panel{break-inside:avoid}}

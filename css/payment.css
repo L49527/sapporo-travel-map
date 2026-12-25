@@ -249,6 +249,10 @@ html.motion-on .pay-panel:not([hidden]) { animation: ui-tab-reveal 190ms cubic-b
   .pay-rate b { font-size: 30px; }
   .pay-table tbody th { white-space: normal; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .pay-tab { transition: none; }
+  html.motion-on .pay-panel:not([hidden]) { animation: none; }
+}
 @media print {
   .pay-panel[hidden] { display: block !important; }
   .pay-tabs { display: none; }

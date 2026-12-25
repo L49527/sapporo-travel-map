@@ -4,13 +4,19 @@
 const host=document.querySelector('.map-card');
 if(location.protocol==='file:'){return;}
 const notice=document.getElementById('sapporoMapNotice');
-const status=(kind, message)=>{if(!notice)return;notice.dataset.state=kind;notice.querySelector('strong').textContent=kind==='ready'?'':'互動地圖未載入';notice.querySelector('span').textContent=message||'';};
+const status=(kind, message)=>{
+ if(!notice)return;
+ notice.dataset.state=kind;
+ const b=notice.querySelector('strong'),t=notice.querySelector('span');
+ if(b)b.textContent=kind==='ready'?'':'互動地圖未載入';
+ if(t)t.textContent=message||'';
+};
 const retry=document.getElementById('sapporoMapRetry');if(retry)retry.addEventListener('click',()=>location.reload());
 let ready=false;
 const toolbar=document.getElementById('liveMapToolbar');
 const mapElement=document.getElementById('liveHokkaidoMap');
 if(!host||!mapElement||!toolbar)return;
-const timeout=setTimeout(()=>{if(!ready){host.classList.remove('is-live-loading','has-live-map');toolbar.hidden=true;status('error','互動地圖 15 秒內未完成渲染，已切回行程示意圖。請在開發者工具查看 [SapporoMap] 訊息。')}},15000);
+const timeout=setTimeout(()=>{if(!ready){host.classList.remove('is-live-loading','has-live-map');toolbar.hidden=true;status('error','互動地圖載入逾時，已顯示示意圖。')}},15000);
 
 host.classList.add('is-live-loading');
 const PLACES={
@@ -73,7 +79,7 @@ function highlightRoutes(){
 }
 function applyChoice(plan,car){
  params.plan='A';params.car=Number(car)||5;
- if(!ready)return;
+ if(!ready||!map?.getSource('trip-paths'))return;
  map.getSource('trip-paths').setData(routeData(params.plan));
  redrawMarkers();view();highlightRoutes();
 }
@@ -135,14 +141,14 @@ try{
   try{visibleBasemap=map.queryRenderedFeatures().some(f=>f.source!=='trip-paths')}catch(e){return}
   if(!visibleBasemap)return;
   console.info('[SapporoMap] Basemap rendered; tilesLoaded=',map.areTilesLoaded());
-  ready=true;clearTimeout(timeout);
+  ready=true;clearTimeout(timeout);if(typeof poll!=='undefined')clearInterval(poll);
   redrawMarkers();view();highlightRoutes();status('ready','');
   host.classList.remove('is-live-loading');toolbar.hidden=false;host.classList.add('has-live-map');
-  const fallbackLabel=host.querySelector('.map-label');if(fallbackLabel)fallbackLabel.textContent='景點順序連線，非實際道路導航｜OpenFreeMap © OpenStreetMap';
+  const fallbackLabel=host.querySelector('.map-label');if(fallbackLabel)fallbackLabel.textContent='順序連線（非道路導航）｜OpenFreeMap © OpenStreetMap';
   map.resize();
  }
  map.on('idle',verifyAndShow);
  let polls=0;const poll=setInterval(()=>{polls++;if(ready||polls>18){clearInterval(poll);return}verifyAndShow()},850);
- map.on('error',event=>{if(!ready){console.warn('OpenFreeMap 載入失敗，保留離線示意圖',event.error);status('error','外部地圖資源載入失敗。離線示意圖仍可使用；請確認網路或瀏覽器封鎖設定。')}});
-}catch(err){console.warn('互動地圖未啟用，仍可查看原有離線示意地圖：',err.message);host.classList.remove('is-live-loading','has-live-map');toolbar.hidden=true;status('error','地圖外部資源載入失敗：'+String(err.message||err).slice(0,125)+'。離線示意圖已保留，無須上傳 GitHub。')}
+ map.on('error',event=>{if(!ready){console.warn('OpenFreeMap 載入失敗，保留離線示意圖',event.error);status('error','地圖載入失敗，已顯示示意圖；請確認網路連線。')}});
+}catch(err){console.warn('互動地圖未啟用，仍可查看原有離線示意地圖：',err.message);host.classList.remove('is-live-loading','has-live-map');toolbar.hidden=true;status('error','地圖載入失敗：'+String(err.message||err).slice(0,100)+'。已顯示示意圖。')}
 })();
