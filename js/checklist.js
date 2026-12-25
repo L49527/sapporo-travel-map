@@ -104,37 +104,9 @@ function countdown(){
  const ymd=new Date(now.getTime()+9*3600000).toISOString().slice(0,10);
  const daysUntil=Math.round((Date.parse('2027-06-11')-Date.parse(ymd))/86400000);
  const numEl=$('checklistCountdown'),txtEl=$('checklistCountdownText');
- if(numEl&&txtEl){
-  numEl.textContent=daysUntil>0?String(daysUntil).padStart(3,'0'):daysUntil===0?'TODAY':'✓';
-  txtEl.textContent=daysUntil>0?'天後出發 · DAYS TO GO':daysUntil===0?'今天出發！':'旅行日期已過';
- }
- const bLink=$('briefStatusLink'),bLabel=$('briefCountdownLabel'),bNum=$('briefCountdownNum');
- if(bLink&&bLabel&&bNum){
-  if(daysUntil>0){
-   bLabel.textContent='距離出發';
-   bNum.textContent=daysUntil+' 天';
-   bLink.setAttribute('href','#checklist');
-   bLink.classList.remove('is-live');
-  }else if(daysUntil>-9){
-   const dayNum=1-daysUntil;
-   bLabel.textContent='旅程進行中 · 前往今日';
-   bNum.textContent='DAY '+dayNum;
-   bLink.setAttribute('href','#days');
-   bLink.classList.add('is-live');
-   if(!bLink.dataset.liveBound){
-    bLink.dataset.liveBound='1';
-    bLink.addEventListener('click',e=>{
-     const todayBtn=$('todayBtn');
-     if(todayBtn&&!todayBtn.hidden){e.preventDefault();todayBtn.click();}
-    });
-   }
-  }else{
-   bLabel.textContent='2027 北海道九日旅程';
-   bNum.textContent='已完成';
-   bLink.setAttribute('href','#days');
-   bLink.classList.remove('is-live');
-  }
- }
+ if(!numEl||!txtEl)return;
+ numEl.textContent=daysUntil>0?String(daysUntil).padStart(3,'0'):daysUntil===0?'TODAY':'✓';
+ txtEl.textContent=daysUntil>0?'天後出發 · DAYS TO GO':daysUntil===0?'今天出發！':'旅行日期已過';
 }
 window.addEventListener('hokkaido:routechange',event=>{
  route=event.detail;

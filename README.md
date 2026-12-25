@@ -59,6 +59,12 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-26（四）｜移除頂部倒數／摘要條，將建議穿著與配件移入五張住宿卡
+- **`index.html`**：移除整個 `.journey-brief.ed-command-brief` 區塊（含倒數列），使封面直接銜接「山湖海環狀路線」；改在 `.trip-line` 五張住宿卡（札幌 2 晚、富良野 2 晚、洞爺湖 1 晚、小樽 1 晚、札幌 2 晚）的日期與天氣框之間加入 `.trip-wear` 建議穿著與配件圖示清單（依各地 6 月均溫與降雨率客製）。
+- **`js/checklist.js`**：移除 `countdown()` 對 `#briefStatusLink` 的更新邏輯，僅保留 `#checklist` 的出發倒數。
+- **`css/ui-polish.css`／`css/layout-ux.css`**：清理已移除的 `.ed-command-brief`／`.brief-*` 樣式，新增 `.trip-wear`／`.trip-wear-icon` 桌機與手機樣式。
+- **快取同步與測試**：執行 `npm run bump -- css/ui-polish.css css/layout-ux.css js/checklist.js` 同步 `index.html` 與 `sw.js`，`npm test` 通過。
+
 ### 2026-12-26（三）｜移除重複導覽膠囊，改為倒數狀態＋六月穿搭與配件圖示列
 - **`index.html`**：移除與桌機 `.topnav` 及手機 `.bottom-nav` 重複的 6 顆快捷導覽膠囊（`.brief-actions`），保留左側動態倒數／行中 `DAY N` 入口（`#briefStatusLink`），右側改為 `11–21°C 穿搭` 資訊列（`.brief-pack`），以內嵌 SVG 圖示呈現 6 項六月建議穿著與配件：短袖／薄長袖、防風薄外套、長褲、折疊傘、好走步行鞋、遮陽防曬。
 - **`css/ui-polish.css`／`css/layout-ux.css`**：將 `.brief-actions`／`.brief-pill` 樣式替換為 `.brief-pack`／`.brief-pack-title`／`.brief-pack-list`／`.brief-chip`／`.brief-icon` 響應式樣式，移除觸控裝置上的 `.brief-pill` 最小高度規則。
