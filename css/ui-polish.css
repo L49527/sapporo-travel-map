@@ -1659,18 +1659,6 @@ body.ed-hybrid .hero.hero-sapporo .hero-kicker {
   letter-spacing: .24em !important;
   line-height: 1.4;
 }
-body.ed-hybrid .hero-status-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 13px;
-  border-radius: 999px;
-  background: var(--br-terracotta);
-  color: var(--br-paper);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  line-height: 1.4;
-}
 body.ed-hybrid .hero-bottom {
   display: flex;
   align-items: flex-end;
@@ -1799,9 +1787,6 @@ body.ed-hybrid .brief-item b {
   font-variant-numeric: tabular-nums;
   color: var(--br-ink);
 }
-body.ed-hybrid .brief-item:last-child b {
-  color: var(--br-terracotta);
-}
 body.ed-hybrid .brief-item small {
   display: block;
   color: var(--c-text-3);
@@ -1823,10 +1808,23 @@ body.ed-hybrid .ed-command-strip {
 body.ed-hybrid #routes .section-head {
   margin-bottom: 16px;
 }
+body.ed-hybrid #routes .section-head > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+body.ed-hybrid #routes .section-head .eyebrow {
+  flex: 1 0 100%;
+  margin: 0;
+}
 body.ed-hybrid #routes .section-head h2 {
   font-size: clamp(24px, 2.4vw, 32px) !important;
-  margin: 4px 0 6px;
+  margin: 0;
   color: var(--br-ink);
+}
+body.ed-hybrid #routes .ed-wx-disclosure {
+  margin: 0;
 }
 body.ed-hybrid #routes .trip-summary-lead {
   margin-top: 2px;

@@ -59,6 +59,11 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-26（一）｜移除多餘「已訂」狀態字樣與重整封面／摘要層級
+- **`index.html`**：移除封面右上角 `8 晚全部已訂` 膠囊、`#routes` 副標「八晚住宿、來回機票都已訂好。」、`#stays` 的「全部已訂 ·」、`<meta>` 敘述中的「已訂」，以及 `#budget` 五家飯店與機票欄位的重複「已訂」前綴；`.ed-command-brief` 第三欄改為 `4 座停留城市`。
+- **`css/ui-polish.css`**：移除 `.hero-status-pill` 與 `.brief-item:last-child b` 特殊橘色，統一三項摘要指標字色層級；`#routes .section-head` 改為標題與 `ⓘ 氣溫與降雨說明` 並排對齊。
+- **快取同步與測試**：執行 `npm run bump -- css/ui-polish.css` 同步 `index.html` 與 `sw.js`，`npm test` 166/166 通過。
+
 ### 2026-12-25（九）｜合併 `main` 21 檔文案精簡與模組優化至 Option D 改版分支（`tmp/hybrid-v4-merged`）
 - **直接移植（13 檔）**：合入 `css/payment.css`、`css/tax-refund.css`、`css/weather.css`、`js/checklist.js`、`js/cover-carousel.js`、`js/food-guide.js`、`js/interaction-effects.js`、`js/map.js`、`js/page-fallbacks.js`、`js/print.js`、`js/pwa-register.js`、`js/weather.js`、`package.json`（`tests/flights-gate-anteprima-20261213.test.cjs` 已一致）。
 - **三方合併（6 檔）**：在完整保留 Option D 全頁改版結構與樣式下，合入 `index.html`、`js/app.js`、`js/ui-polish.js`、`css/ui-polish.css`、`css/layout-ux.css`、`README.md` 的文案精簡、HTML 註解／頁尾清理、DOM／`JSON.parse` 防護與 CSS token／`prefers-reduced-motion` 整理。
