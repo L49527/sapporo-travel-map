@@ -59,6 +59,15 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-25（五）｜Option D 全站編輯雜誌風深度改版與資訊收納（`tmp/hybrid-v2-full`）
+- **結構與資訊降噪（`index.html`、`js/mobile-nav.js`）**：
+  - 於 `<body>` 加入 `ed-hybrid` 語意標記，將封面重組為 `.hero-top`（`HOKKAIDO / 2027` + `8 晚全部已訂`）與 `.hero-bottom`（襯線標題、日期膠囊與紙感 CTA）。
+  - 將全站冗長補充說明（氣溫統計、地圖說明、自駕里程／JR 查詢、餐別分類、保冷／酒類免稅與圖庫授權）改為原生 `<details class="ed-disclosure">` 內聯 `ⓘ` 展開膠囊，100% 保留原有文字、ID 與連結，並於 `beforeprint` 自動展開列印。
+- **全站視覺升級（`css/ui-polish.css`、`css/layout-ux.css`）**：
+  - **框景編輯封面 & Bento 指令列**：以暖米紙底（`--br-paper`）包覆 `20px` 圓角框景封面（桌機 `380–420px`／手機 `192px`），搭配圓角白色 `.ed-command-brief` 摘要卡與 `12px` 圓角 7 欄航班／8 晚住宿天氣矩陣（去程 `--br-forest`、回程 `--br-terracotta` 頂邊強調、內嵌柔底天氣條）；修正平板斷點 `.brief-item:nth-of-type(2)` 邊框選擇器。
+  - **Map-First 工作台與下方全站統一**：`#route-map` 採 `16px` 圓角地圖框與右側檢視卡、懸浮圓角區域膠囊列；下方 `#days`、`#day-discover`、`#discover-hub`、`#payment-2027`、`#realGallery`、`#budget`、`#checklist` 統一採 `--br-paper`／`--br-surface` 交替節奏、`1px solid var(--c-line)` 細線圓角卡片、側欄日期卡選取態（`--br-forest` + 左側 `--br-terracotta` 標記線）與 `16:10` `.dd-pick` 圖片框；手機折疊當日地圖時同步隱藏 `.ed-map-disclaimer-disclosure`。
+- **快取同步與測試**：執行 `npm run bump -- css/ui-polish.css css/layout-ux.css js/mobile-nav.js` 同步 `index.html` 與 `sw.js`，並確認 `npm test` 全部通過。
+
 ### 2026-12-25（四）｜Option D 混合推薦版首頁改版（`feat/hybrid-homepage-redesign`）
 - **桌機版（≥1024px）**：
   - 將全螢幕封面收斂為精簡編輯雜誌風 Hero（`clamp(340px, 42svh, 420px)`，保留 `#heroImage` 輪播與 `.cover-pagination`），使首屏直接露出淺米紙底的 `.journey-brief` 摘要列與 `#routes` 7 欄航班／8 晚住宿天氣矩陣卡片（去程卡採 `--br-forest` 強調、回程以 `--br-terracotta` 區分）。
