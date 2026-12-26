@@ -57,12 +57,11 @@ test('stay card renders photo, source link and booking facts',()=>{
 function loadStayCard(){
   const vm=require('node:vm');
   const host={className:'',innerHTML:'',querySelectorAll:()=>[]};
-  const strip={innerHTML:''};
   const context=vm.createContext({
     hotels:parseHotels(),
     state:{plan:'A',day:0},
     hotelPhotoTimers:[],
-    $:selector=>selector==='#dayStayCard'?host:selector==='#stayTimeline'?strip:null,
+    $:selector=>selector==='#dayStayCard'?host:null,
     $$:()=>[],
     clean:s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
     window:{},
@@ -76,11 +75,11 @@ function loadStayCard(){
   const end=app.indexOf('function renderControls(',start);
   assert.ok(start>0&&end>start,'stay card helpers are present');
   vm.runInContext(app.slice(start,end),context);
-  return {context,host,strip};
+  return {context,host};
 }
 
 test('each trip day shows tonight’s stay inside the daily itinerary',()=>{
-  const {context,host,strip}=loadStayCard();
+  const {context,host}=loadStayCard();
   const expected=['THE GATE HOTEL 札幌 by HULIC','THE GATE HOTEL 札幌 by HULIC','Winery Hotel and Condominium HITOHANA','Winery Hotel and Condominium HITOHANA','洞爺湖萬世閣飯店 Lakeside Terrace','OMO5 Otaru by Hoshino Resorts','THE GATE HOTEL 札幌 by HULIC','THE GATE HOTEL 札幌 by HULIC'];
   expected.forEach((name,day)=>{
     context.state.day=day;
@@ -102,11 +101,6 @@ test('each trip day shows tonight’s stay inside the daily itinerary',()=>{
   context.renderStayCard(8);
   assert.equal(host.className,'stay-card is-none');
   assert.match(host.innerHTML,/返台，無住宿/);
-  context.state.day=2;
-  context.renderStayStrip();
-  assert.equal((strip.innerHTML.match(/data-stay-start=/g)||[]).length,5);
-  assert.equal((strip.innerHTML.match(/aria-current="true"/g)||[]).length,1);
-  assert.match(strip.innerHTML,/is-current" data-stay-start="2"/);
 });
 
 test('booked hotels rotate real exterior and room photos stored locally',()=>{

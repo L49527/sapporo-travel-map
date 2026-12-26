@@ -194,6 +194,14 @@
   const dayCount = () => ((typeof dates !== 'undefined' && dates.length) || 9);
   const dayDate = (i) => ((typeof dates !== 'undefined' && dates[i]) ? dates[i] : '');
   const dayTitle = (i) => { try { return typeof getDay === 'function' ? getDay(i).title : ''; } catch (_) { return ''; } };
+  const dayStay = (i) => {
+    try {
+      const s = typeof getDay === 'function' ? (getDay(i).stay || '').split('｜')[0] : '';
+      return s && s !== '—（返台）' ? '住' + s : (i === dayCount() - 1 ? '返台' : '');
+    } catch (_) {
+      return '';
+    }
+  };
   const todayIndex = () => (typeof tripDayIndex === 'function' ? tripDayIndex() : -1);
   const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -248,10 +256,13 @@
         const current = dayIndex();
         let html = '';
         for (let i = 0; i < dayCount(); i++) {
+          const stayTag = dayStay(i);
+          const meta = (stayTag ? `<span class="day-sheet-stay">${esc(stayTag)}</span>` : '') +
+            (i === today ? '<span class="day-sheet-today">今天</span>' : '');
           html += `<li><button type="button" data-sheet-day="${i}"${i === current ? ' aria-current="date"' : ''}>` +
             `<span class="day-sheet-n">D${i + 1}</span>` +
             `<span class="day-sheet-text"><strong>${esc(dayDate(i))}</strong><small>${esc(dayTitle(i))}</small></span>` +
-            (i === today ? '<span class="day-sheet-today">今天</span>' : '') +
+            `<span class="day-sheet-meta">${meta}</span>` +
             '</button></li>';
         }
         list.innerHTML = html;

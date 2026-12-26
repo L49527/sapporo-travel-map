@@ -139,7 +139,7 @@
         }
       }
 
-      if (window.innerWidth <= 840) {
+      if (window.innerWidth > 767 && window.innerWidth <= 859) {
         const activeNav = document.querySelector('#dayNav .day-nav.active');
         if (activeNav && typeof activeNav.scrollIntoView === 'function') {
           activeNav.scrollIntoView({

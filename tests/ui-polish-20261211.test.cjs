@@ -46,7 +46,7 @@ test('index.html aligns default static copy, dual-route comparison, Gate Hotel, 
   assert.match(html, /id="budgetLabel">山湖海環狀路線 · 自駕 5 天 · 約 730 km</);
   assert.doesNotMatch(html, /id="planComparison"/);
   assert.doesNotMatch(html, /id="driveTableWrap"/);
-  assert.match(html, /id="stayTimeline"/);
+  assert.doesNotMatch(html, /id="stayTimeline"/);
   assert.match(html, /id="dd-primary-tabs"/);
   assert.match(html, /id="dd-meal-tabs"/);
   assert.match(html, /id="discover-hub"/);

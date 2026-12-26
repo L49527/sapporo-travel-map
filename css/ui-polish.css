@@ -248,89 +248,7 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
 
 
 
-/* 7b. Stays inside the daily itinerary (Backroads editorial, ui-ux-pro-max a11y) */
-.stay-strip-wrap {
-  margin: 0 0 26px;
-  scroll-margin-top: 96px;
-}
-.stay-strip-label {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 16px;
-  margin: 0 0 10px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  color: var(--br-forest);
-}
-.stay-strip-label span + span {
-  letter-spacing: .02em;
-  font-weight: 600;
-  color: var(--br-muted);
-}
-.stay-strip {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-}
-.stay-pill {
-  width: 100%;
-  min-height: 44px;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 14px;
-  text-align: left;
-  background: #fff;
-  border: 1px solid var(--br-border);
-  border-radius: 0;
-  color: var(--br-ink);
-  transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
-}
-.stay-pill:hover {
-  border-color: var(--br-forest);
-  background: var(--br-surface);
-}
-.stay-pill.is-current {
-  border: 2px solid var(--br-forest);
-  padding: 11px 13px;
-  background: var(--c-surface);
-  box-shadow: 0 6px 18px rgba(37, 63, 53, .1);
-}
-.stay-pill-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-}
-.stay-pill-top b {
-  font-size: 17px;
-  color: var(--c-text);
-}
-.stay-pill-top span {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--br-terracotta);
-}
-.stay-pill-dates {
-  font-size: 12px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--br-muted);
-}
-.stay-pill-hotel {
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.4;
-  color: var(--c-text);
-}
-
-/* Tonight's stay card */
+/* 7b. Tonight's stay card inside the daily itinerary (Backroads editorial, ui-ux-pro-max a11y) */
 .stay-card {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -533,9 +451,6 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
 .stay-photo-tabs button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .stay-card .stay-card-photo.is-rotating::before,
 .stay-card .stay-card-photo.is-rotating::after { top: 0; bottom: auto; left: 0; right: 0; width: 100%; height: 3px; }
-@media (max-width: 900px) {
-  .stay-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 @media (max-width: 760px) {
   .stay-card { grid-template-columns: 1fr; }
   .stay-card .stay-card-photo { order: -1; }
@@ -554,14 +469,6 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
   .stay-card h4 { font-size: 17px; }
   .stay-card-facts > div { grid-template-columns: 76px minmax(0, 1fr); }
 }
-@media (max-width: 520px) {
-  .stay-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .stay-pill { padding: 8px 9px; gap: 2px; }
-  .stay-pill.is-current { padding: 7px 8px; }
-  .stay-pill-top b { font-size: 15px; }
-  .stay-pill-hotel { display: none; }
-  .stay-strip-label span + span { display: none; }
-}
 .dd-map-hotel-wrap { border: 0; background: transparent; }
 .dd-map-hotel {
   display: grid;
@@ -575,7 +482,7 @@ html.motion-on #offlineHokkaidoMap #mapRoutes[stroke-dasharray="8 10"] {
 }
 .dd-map-hotel svg { width: 18px; height: 18px; }
 @media print {
-  .stay-strip-wrap, .stay-card-actions { display: none !important; }
+  .stay-card-actions { display: none !important; }
   .stay-card { grid-template-columns: 1fr; break-inside: avoid; }
   .stay-card .stay-card-photo { display: none; }
   .stay-card details > *:not(summary) { display: block; }
@@ -2065,27 +1972,7 @@ body.ed-hybrid .section-head {
   margin-bottom: 32px;
 }
 
-/* ---- 12.7 9-Day Timeline & Stay Strip (#days) ---- */
-body.ed-hybrid .stay-strip {
-  gap: 10px;
-}
-body.ed-hybrid .stay-pill {
-  border-radius: 12px;
-  background: var(--c-card);
-  border: 1px solid var(--c-line);
-  padding: 13px 15px;
-}
-body.ed-hybrid .stay-pill:hover {
-  border-color: var(--br-forest);
-  background: var(--br-paper);
-}
-body.ed-hybrid .stay-pill.is-current {
-  border: 2px solid var(--br-forest);
-  padding: 12px 14px;
-  background: var(--br-paper);
-  box-shadow: 0 10px 22px -16px rgba(24, 54, 48, .28);
-}
-
+/* ---- 12.7 9-Day Timeline (#days) ---- */
 body.ed-hybrid .day-row {
   grid-template-columns: 224px minmax(0, 1fr);
   gap: 24px;
@@ -2358,11 +2245,32 @@ body.ed-hybrid .checklist-timeline {
     grid-template-columns: 1fr;
     gap: 16px;
   }
+  body.ed-hybrid .day-info {
+    padding: 24px 22px 26px;
+  }
+}
+
+@media (max-width: 859px) {
   body.ed-hybrid .day-row {
     grid-template-columns: 1fr;
   }
-  body.ed-hybrid .day-info {
-    padding: 24px 22px 26px;
+}
+
+@media (min-width: 768px) and (max-width: 859px) {
+  body.ed-hybrid .day-sidebar {
+    flex-direction: row;
+    overflow-x: auto;
+    position: static;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+  body.ed-hybrid .day-nav {
+    width: 164px;
+    flex: 0 0 164px;
+    scroll-snap-align: center;
   }
 }
 

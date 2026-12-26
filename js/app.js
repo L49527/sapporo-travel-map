@@ -272,22 +272,10 @@ function getDay(i){
  if(i===8)return departureDay();
  return PLAN_DAYS[state.plan][i];
 }
-function renderPlanInsights(){
- renderStayStrip();
-}
 function stayForDay(day){
  const stay=STAY_SCHEDULES[state.plan].find(s=>day>=s.start&&day<s.start+s.count);
  if(!stay)return null;
  return {stay,hotel:hotels.find(h=>h.name===stay.hotel)||null,night:day-stay.start+1};
-}
-function renderStayStrip(){
- const host=$('#stayTimeline');
- if(!host)return;
- host.innerHTML=STAY_SCHEDULES[state.plan].map(s=>{
-  const current=state.day>=s.start&&state.day<s.start+s.count;
-  return `<li><button type="button" class="stay-pill${current?' is-current':''}" data-stay-start="${s.start}"${current?' aria-current="true"':''} aria-label="${clean(s.dates+' '+s.city+' '+s.nights+'：'+s.hotel+'，跳到第一天')}"><span class="stay-pill-top"><b>${clean(s.city)}</b><span>${clean(s.nights)}</span></span><span class="stay-pill-dates">${clean(s.dates)}</span><span class="stay-pill-hotel">${clean(s.hotel)}</span></button></li>`;
- }).join('');
- for(const button of $$('[data-stay-start]'))button.onclick=()=>selectDay(Number(button.dataset.stayStart));
 }
 const BED_ICON='<svg class="stay-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function stayFacts(h,s){
@@ -364,7 +352,6 @@ function renderControls(){
  const plan=variations[state.plan];
  $('#planNotice').textContent=plan.notice;
  $('#modeExplainer').textContent=plan.modeExplainer;
- renderPlanInsights();
  updateTransitLinks();
  adjustRailEstimate();
  renderMap();
@@ -447,7 +434,6 @@ function renderDays(){
  $('#nextDay').disabled=state.day===dates.length-1;
  renderFlightSwitch();
  renderStayCard(state.day);
- renderStayStrip();
  window.dispatchEvent(new CustomEvent('hokkaido:daychange',{detail:{day:state.day,plan:state.plan,car:state.car}}));
 }
 function renderDayPhoto(key){

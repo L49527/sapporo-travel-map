@@ -6,7 +6,7 @@
 
 ## 開始規劃
 
-1. 在「九日旅行時間軸」點選日期或八晚住宿條，查看時間表、住宿、距離、天氣穿搭、公休提示與特產。
+1. 在「九日旅行時間軸」點選日期（桌機使用左側日期列、手機點左下角日期按鈕開啟清單），查看時間表、住宿、距離、天氣穿搭、公休提示與特產。
 2. 在「當日路線總覽地圖」與「北海道旅程地圖」查看路線、景點、餐廳、購物點與住宿位置。
 3. 在「旅費預算試算」核對機票、8 晚房價與租車／餐飲分攤，於「行前準備清單」追蹤待辦。
 4. 按「分享這一天」，產生的連結包含目前日期與回程航班設定。
@@ -57,6 +57,11 @@ python3 -m http.server 8000
 - 歷史維護紀錄：`docs/archive/` 已移除，需要時從 Git 提交 `50ce819` 取回
 
 ## 修改紀錄
+
+### 2026-12-26（十二）｜精簡重複住宿條與手機橫向日期列，統一單一主導覽與三段式斷點
+- **移除重複上欄 `#stays` 與殘留呼叫（`index.html`、`js/app.js`、`css/ui-polish.css`）**：刪除 `#days` 上方重複的「八晚住宿一覽」（`#stays` / `#stayTimeline`）、`renderStayStrip()`、`renderPlanInsights()` 與廢棄的 `.stay-strip*`／`.stay-pill*` 樣式；主選單「住宿」錨點改指 `#dayStayCard`，並在第一區 `.trip-line` 五張住宿卡補上靜態飯店簡稱（`.trip-hotel`）。
+- **統一 `#days` 三段響應式斷點架構（`css/ui-polish.css`、`css/layout-ux.css`、`js/mobile-nav.js`、`js/ui-polish.js`）**：對齊 `≥860px` 桌面雙欄（左欄直排 sticky `#dayNav`）、`768–859px` 平板單欄橫滑 `#dayNav`（修正原本 `841–1023px` 單欄直排 sticky 遮擋內容的斷點錯位）、`≤767px` 手機隱藏 `#dayNav` 並統一由左下角常駐 `D1–D9` 按鈕切換日期（`#daySheet` 清單每列補上 `.day-sheet-stay` 住宿地標籤）。
+- **測試與快取**：更新 `tests/ui-polish-20261211.test.cjs`、`tests/hotel-exterior-photos.test.cjs`，並於 `tests/mobile-nav-20261214.test.cjs` 新增完整 `app.js` `DOMContentLoaded` → `init()` 端到端回歸測試；執行 `bump-version.cjs` 同步更新 `index.html` 與 `sw.js` 版本戳（`20261226t2231`）。
 
 ### 2026-12-26（十一）｜定案後清理 19 項規劃期遺留項目與過時文案
 - **保留不動**：B3（`plan`/`car` 與 `1A`–`6A` 結構）、C1（洞爺湖乃之風備選住宿與 3 張 `.webp`）、E1（Day 4–6 順路備選與登別／余市照片）、E2（Day 8 順路百貨與沿線 Alpen／10 家市區優惠券）、E3（2027 Q2 待公告支付檔期、ORIX 優惠與神威岬強風提醒）。
