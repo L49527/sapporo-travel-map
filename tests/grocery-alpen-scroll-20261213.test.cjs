@@ -62,13 +62,14 @@ test('every night has at least two stores near the stay, within the distance lim
 });
 
 test('Alpen stores appear on the matching itinerary days',()=>{
- const expect={'2A':'alpenAsahikawa','4A':'alpenChitose','5A':'alpenOtaru','6A':'alpenMiyanosawa','7':'alpenKosei'};
+ const expect={'5A':'alpenOtaru','6A':'alpenMiyanosawa','7':'alpenKosei'};
  for(const [day,id] of Object.entries(expect)){
   const block=ui.slice(ui.indexOf("'"+day+"': {"),ui.indexOf('}',ui.indexOf("'"+day+"': {")));
   assert.match(block,new RegExp("'"+id+"'"),id+' missing on '+day);
   assert.match(ui,new RegExp(id+": \\{[\\s\\S]*?tag: 'Alpen 戶外'"));
  }
  assert.match(ui,/'alpenTsukisamu'\]/);
+ assert.doesNotMatch(ui,/alpenAsahikawa|alpenChitose/);
 });
 
 test('collapsing featured cards returns to the meal tabs',()=>{

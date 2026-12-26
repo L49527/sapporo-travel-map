@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Tsuruha Drug">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#E60012"/>
+  <!-- Stylized white crane (Tsuru) emblem -->
+  <circle cx="32" cy="27" r="18" fill="#FFFFFF"/>
+  <path d="M17 31 C22 24, 28 22, 33 25 C37 21, 42 15, 47 16 C44 21, 41 26, 36 30 C41 31, 45 34, 47 37 C40 37, 34 35, 30 33 C25 36, 20 36, 17 31 Z" fill="#E60012"/>
+  <path d="M23 23 C26 16, 31 13, 35 14 C32 18, 30 21, 29 24 Z" fill="#E60012"/>
+  <text x="32" y="55" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="9.2" letter-spacing="0.4" fill="#FFFFFF">TSURUHA</text>
+</svg>

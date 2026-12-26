@@ -24,14 +24,15 @@ test('payment tabs point to existing panels and only the first is visible',()=>{
 
 test('payment page focuses on June 2027 confirmed offers and Q2 tracking without 2026-end expired tables',()=>{
  const html=read('index.html');
- const sec=html.slice(html.indexOf('id="payment-2027"'),html.indexOf('id="realGallery"'));
+ const sec=html.slice(html.indexOf('id="payment-2027"'),html.indexOf('id="budget"'));
  assert.match(sec,/查核基準日 2026\/12\/13/);
  assert.equal((sec.match(/pay-card is-ok/g)||[]).length,7);
  assert.match(sec,/Richart 卡「玩旅刷」/);
  assert.match(sec,/台新雙幣卡（日圓）/);
  assert.match(sec,/聯邦 LINE Bank 聯名卡/);
  assert.match(sec,/Alpen \/ Sports DEPO/);
- assert.match(sec,/三井 Outlet 札幌北廣島/);
+ assert.doesNotMatch(sec,/三井 Outlet 札幌北廣島/);
+ assert.doesNotMatch(sec,/EDION 愛電王/);
  assert.match(sec,/鎖定 2027 年 Q2（4–6 月）PayPay 跨境檔期/);
  assert.match(sec,/全支付/);
  assert.match(sec,/台新 Pay\+/);

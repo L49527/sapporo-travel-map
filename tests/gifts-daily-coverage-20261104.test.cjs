@@ -18,9 +18,9 @@ const HOURS=val('const SHOP_HOURS=');
 const dayPlanZones={
  '0':['station','susukino','odori'],
  '1A':['station','maruyama','odori','nijo','susukino'],
- '2A':['tomita','furano','asahikawa'],
+ '2A':['tomita','furano'],
  '3A':['biei','furano','tomita'],
- '4A':['toyako','noboribetsu','shikotsu'],
+ '4A':['toyako','noboribetsu'],
  '5A':['toyako','niseko','otaru','sakaimachi','yoichi'],
  '6A':['otaru','sakaimachi','yoichi','shakotan','station','susukino'],
  '7':['station','odori','nijo','susukino'],
@@ -62,7 +62,7 @@ test('Every gift candidate has concrete opening hours and a source',()=>{
 test('Gift shop photos referenced by users are precached',()=>{
  const mappings=val('const USER_RESTAURANT_PHOTOS=');
  const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
- for(const id of ['s7','sweetShikotsuMemere']){
+ for(const id of ['s7']){
   assert.ok(mappings[id],'photo mapping for '+id);
   assert.ok(sw.includes('./assets/photos/restaurants/'+mappings[id]),mappings[id]+' not precached');
  }

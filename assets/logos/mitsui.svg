@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Mitsui Outlet Park">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#1C1C1C"/>
+  <!-- Classic Mitsui Igeta (well-crib) diamond lattice + 三 bars -->
+  <g stroke="#D4AF37" stroke-width="2.8" stroke-linecap="square" fill="none">
+    <line x1="20" y1="15" x2="38" y2="33"/>
+    <line x1="26" y1="9" x2="44" y2="27"/>
+    <line x1="44" y1="15" x2="26" y2="33"/>
+    <line x1="38" y1="9" x2="20" y2="27"/>
+  </g>
+  <!-- Center 三 bars -->
+  <rect x="27.5" y="16.5" width="9" height="2" rx="0.8" fill="#FFFFFF"/>
+  <rect x="28.5" y="20" width="7" height="2" rx="0.8" fill="#FFFFFF"/>
+  <rect x="27" y="23.5" width="10" height="2" rx="0.8" fill="#FFFFFF"/>
+  <text x="32" y="46.5" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="9.5" letter-spacing="1.2" fill="#FFFFFF">MITSUI</text>
+  <text x="32" y="56" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="6.8" letter-spacing="0.9" fill="#D4AF37">OUTLET PARK</text>
+</svg>

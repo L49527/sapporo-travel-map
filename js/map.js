@@ -20,15 +20,13 @@ const timeout=setTimeout(()=>{if(!ready){host.classList.remove('is-live-loading'
 
 host.classList.add('is-live-loading');
 const PLACES={
-  sapporo:{name:'札幌',point:[141.3508,43.0618],tag:'6/11–13 已選定 THE GATE HOTEL 札幌・6/17–19 札幌'},
-  asahikawa:{name:'旭川',point:[142.3650,43.7632],tag:'6/13 備選：JR 到旭川取車（主案在札幌取車）'},
+  sapporo:{name:'札幌',point:[141.3508,43.0618],tag:'6/11–13 THE GATE HOTEL 札幌・6/17–19 札幌'},
   biei:{name:'美瑛・白金青池',point:[142.6141,43.4939],tag:'6/14 四季彩之丘、白金青池與白鬚瀑布'},
   furano:{name:'富良野・富田農場',point:[142.4400,43.4144],tag:'6/13 富田農場・HITOHANA 連住 2 晚・精靈露台為順路備選'},
-  shikotsu:{name:'支笏湖',point:[141.3141,42.7586],tag:'6/15 順路備選（繞行多約 70 km）'},
   noboribetsu:{name:'登別地獄谷',point:[141.1649,42.4911],tag:'6/15 順路備選：地獄谷步道與溫泉街午餐'},
   toyako:{name:'洞爺湖・有珠山',point:[140.8220,42.5653],tag:'6/15 住 1 晚・6 月湖上煙火；6/16 早上有珠山纜車為備選'},
   niseko:{name:'二世谷高橋牧場',point:[140.7254,42.8494],tag:'6/16 牧場午餐與霜淇淋，沿途看羊蹄山'},
-  otaru:{name:'小樽',point:[140.9954,43.1907],tag:'6/16 已選定 OMO5 小樽 1 晚'},
+  otaru:{name:'小樽',point:[140.9954,43.1907],tag:'6/16 OMO5 小樽 1 晚'},
   shakotan:{name:'積丹神威岬',point:[140.3440,43.3281],tag:'6/17 積丹藍海岸（強風時步道可能關閉）'}
 };
 const params={plan:'A',car:5};
@@ -38,19 +36,19 @@ const routeFeatures=(plan)=>{
   const key=(arr)=>arr.map(k=>PLACES[k].point);
   const paths=[
     {names:['sapporo','furano','biei','furano'],id:'biei',color:'#be8054',type:'6/13–14 札幌取車・富田農場・美瑛（富良野 2 晚）'},
-    {names:['furano','toyako'],id:'onsen',color:'#357d72',type:'6/15 富良野→洞爺湖（支笏湖・登別為順路備選）'},
+    {names:['furano','toyako'],id:'onsen',color:'#357d72',type:'6/15 富良野→洞爺湖（登別為順路備選）'},
     {names:['toyako','niseko','otaru','shakotan','sapporo'],id:'coast',color:'#718f96',type:'6/16–17 二世谷高橋牧場・小樽・積丹神威岬'}
   ];
   return paths.map(x=>({type:'Feature',properties:{id:x.id,color:x.color,transport:x.type},geometry:{type:'LineString',coordinates:key(x.names)}}));
 };
 const routeData=(p)=>({type:'FeatureCollection',features:routeFeatures(p)});
 function placesFor(p){
-  return ['sapporo','asahikawa','biei','furano','shikotsu','noboribetsu','toyako','niseko','otaru','shakotan'];
+  return ['sapporo','biei','furano','noboribetsu','toyako','niseko','otaru','shakotan'];
 }
 function redrawMarkers(){
  markers.forEach(m=>m.remove());markers=[];
  for(const id of placesFor(params.plan)){
-  const p=PLACES[id];const el=document.createElement('button');el.type='button';el.className='hokkaido-pin '+(id==='sapporo'?'main ':['shakotan','noboribetsu','toyako','shikotsu','asahikawa'].includes(id)?'excursion':'');
+  const p=PLACES[id];const el=document.createElement('button');el.type='button';el.className='hokkaido-pin '+(id==='sapporo'?'main ':['shakotan','noboribetsu','toyako'].includes(id)?'excursion':'');
   el.setAttribute('aria-label','查看 '+p.name+' 的景點資訊');
   const dot=document.createElement('span');dot.className='p-dot';dot.setAttribute('aria-hidden','true');
   const label=document.createElement('span');label.className='p-text';label.textContent=p.name;
@@ -67,8 +65,8 @@ function boundsFor(keys){
 }
 function view(){
  if(!ready || !map)return;
- const ids=focus==='biei'?['asahikawa','biei','furano']
-  :focus==='onsen'?['shikotsu','noboribetsu','toyako']
+ const ids=focus==='biei'?['biei','furano']
+  :focus==='onsen'?['noboribetsu','toyako']
   :focus==='coast'?['niseko','otaru','shakotan','sapporo']
   :placesFor(params.plan);
  map.fitBounds(boundsFor(ids),{padding:{left:42,right:92,top:78,bottom:48},maxZoom:focus==='all'?7.8:9.8,duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:650});

@@ -44,7 +44,7 @@ test('Entrance directions mirror Tour.tsx, Tours.tsx and About.tsx',()=>{
 });
 
 test('Reveal covers section headings, timeline and preparation blocks',()=>{
- for(const selector of ['.section-head','.gallery-shot','.budget-field','.prep-article',
+ for(const selector of ['.section-head','.budget-field','.prep-article',
    '.checklist-timeline-row','.time-step','.refund-step','.brief-item','.fact']){
   assert.ok(motionJs.includes(`'${selector}'`),`${selector} missing from the reveal selector list`);
  }

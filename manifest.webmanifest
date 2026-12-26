@@ -1,7 +1,7 @@
 {
   "name": "HOKKAIDO | EXPLORE SAPPORO",
   "short_name": "HOKKAIDO",
-  "description": "札幌七日旅遊行程、交通切換、互動地圖、飯店預算及行前準備",
+  "description": "北海道九天八夜旅遊行程（札幌、富良野、洞爺湖、小樽）、互動地圖、已訂預算與行前準備",
   "id": "./",
   "start_url": "./",
   "scope": "./",

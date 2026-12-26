@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Satudora">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#0075C2"/>
+  <!-- Minimalist Hokkaido pharmacy cross + S ribbon -->
+  <rect x="26" y="10" width="12" height="28" rx="3" fill="#FFFFFF"/>
+  <rect x="18" y="18" width="28" height="12" rx="3" fill="#FFFFFF"/>
+  <circle cx="32" cy="24" r="3.4" fill="#38BDF8"/>
+  <text x="32" y="51.5" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="9.2" letter-spacing="0.5" fill="#FFFFFF">SATUDORA</text>
+</svg>

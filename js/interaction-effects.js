@@ -55,7 +55,6 @@
       '.section-head',
       '.tour-card', '.highlight-card', '.hotel',
       '.dd-pick', '.fg-card', '.dd-overview-item',
-      '.gallery-shot',
       '.prep-article', '.budget-field', '.brief-item', '.fact',
       '.refund-step', '.checklist-timeline-row', '.time-step'
     ];

@@ -46,61 +46,30 @@ function loadItinerary(url='/',saved={}){
  return ctx;
 }
 
-test('6/19 has four departure periods and keeps city shopping for late flights',()=>{
+test('6/19 is fixed to booked STARLUX JX851 at 16:25 with airport and tax-refund schedule',()=>{
  const ctx=loadItinerary();
- const titles={};
- for(const f of ['early','noon','afternoon','late']){ctx.state.flight=f;titles[f]=ctx.getDay(8);}
- assert.equal(titles.early.flight,'early');
- assert.equal(titles.noon.flight,'noon');
- assert.equal(titles.afternoon.flight,'afternoon');
- assert.equal(titles.late.flight,'late');
- assert.ok(!titles.early.stops.some(s=>/購物/.test(s[1])),'early flight should not schedule shopping');
- assert.ok(!titles.afternoon.stops.some(s=>/購物/.test(s[1])));
- assert.ok(titles.late.stops.some(s=>/購物/.test(s[1])));
+ const day=ctx.getDay(8);
+ assert.equal(day.flight,'late');
+ assert.equal(day.flightTime,'16:25');
+ assert.match(day.desc,/JX851/);
+ assert.equal(day.stops.find(s=>s[1]==='抵達國際線航廈')[0],'13:25 前');
+ assert.equal(day.stops.find(s=>s[1]==='離開札幌、前往新千歲機場')[0],'11:10–11:25');
+ assert.ok(day.stops.some(s=>/購物/.test(s[1])));
 });
 
-test('departure time determines local airport targets, including previous-day travel',()=>{
- const ctx=loadItinerary();
- const cases=[
-  ['10:00','early','07:00 前','06:00 前'],
-  ['11:00','noon','08:00 前','07:00 前'],
-  ['14:00','afternoon','11:00 前','10:00 前'],
-  ['16:00','late','13:00 前','12:00 前'],
-  ['01:10','early','6/18 22:10 前','6/18 21:10 前']
- ];
- for(const [time,preset,arrival,transfer] of cases){
-  ctx.state.flightTime=time;
-  const day=ctx.getDay(8);
-  assert.equal(day.flight,preset);
-  assert.equal(day.stops.find(s=>s[1]==='抵達國際線航廈')[0],arrival);
-  assert.equal(day.stops.find(s=>s[1]==='離開札幌、前往新千歲機場')[0],transfer);
- }
- ctx.state.flightTime='';
- assert.equal(ctx.getDay(8).stops.find(s=>s[1]==='抵達國際線航廈')[0],'起飛前至少 3 小時');
-});
-
-test('shared flight choices override the recipient’s previously saved time',()=>{
+test('share URLs omit legacy flight parameters and fall back cleanly',()=>{
  const sender=loadItinerary();
- Object.assign(sender.state,{day:8,flight:'late'});
- const saved={sapporo2027_flight_v1:'early',sapporo2027_flight_time:'10:00'};
- const late=loadItinerary(sender.tripShareUrl(),saved);
- late.readTripUrl();
- assert.equal(late.state.flight,'late');
- assert.equal(late.state.flightTime,'');
+ sender.state.day=8;
+ const share=new URL(sender.tripShareUrl());
+ assert.equal(share.searchParams.has('flight'),false);
+ assert.equal(share.searchParams.has('flightTime'),false);
+ assert.equal(share.searchParams.get('day'),'9');
 
- Object.assign(sender.state,{flight:'afternoon',flightTime:'15:20'});
- const exact=loadItinerary(sender.tripShareUrl(),saved);
- exact.readTripUrl();
- assert.equal(exact.state.flight,'afternoon');
- assert.equal(exact.state.flightTime,'15:20');
- assert.equal(exact.state.day,8);
-
- const legacy=loadItinerary('?plan=C&car=0&day=9',saved);
+ const legacy=loadItinerary('?plan=C&car=0&day=9&flight=early&flightTime=10:00');
  legacy.readTripUrl();
  assert.equal(legacy.state.flight,'late');
- const unshared=loadItinerary('?day=9',saved);
- unshared.readTripUrl();
- assert.equal(unshared.state.flightTime,'10:00');
+ assert.equal(legacy.state.flightTime,'16:25');
+ assert.equal(legacy.state.day,8);
 });
 
 test('Plan A covers the 5-day 730 km loop and archived plan B links fall back to A',()=>{

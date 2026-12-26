@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Sugi Pharmacy">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#183883"/>
+  <!-- Stylized Sugi (Japanese cedar) emblem -->
+  <polygon points="32,8 21,22 27,22 18,34 46,34 37,22 43,22" fill="#22C55E"/>
+  <rect x="29.5" y="34" width="5" height="6" rx="1" fill="#FFFFFF"/>
+  <!-- Red accent bar & bold SUGI -->
+  <rect x="11" y="42" width="42" height="2.4" rx="1.2" fill="#E60012"/>
+  <text x="32" y="55.5" text-anchor="middle" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-weight="900" font-size="11.5" letter-spacing="1.2" fill="#FFFFFF">SUGI</text>
+</svg>

@@ -8,8 +8,8 @@ const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 test('HITOHANA is booked for 6/13–15 and counted in budget',()=>{
  const app=read('js/app.js');
  const html=read('index.html');
- const stays=app.slice(app.indexOf('const STAY_SCHEDULES'),app.indexOf('const FLIGHT_OPTIONS'));
- assert.equal((stays.match(/dates:'6\/13–6\/15',nights:'2 晚',city:'富良野',hotel:'Winery Hotel and Condominium HITOHANA',selected:true/g)||[]).length,1);
+ const stays=app.slice(app.indexOf('const STAY_SCHEDULES'),app.indexOf('const BOOKED_FLIGHT_TIME'));
+ assert.equal((stays.match(/dates:'6\/13–6\/15',nights:'2 晚',city:'富良野',hotel:'Winery Hotel and Condominium HITOHANA'/g)||[]).length,1);
  assert.doesNotMatch(stays,/支笏湖溫泉畔旅館|旭川站前飯店/);
  assert.match(app,/name:"Winery Hotel and Condominium HITOHANA"/);
  assert.match(html,/id="roomBooked2"[^>]*value="15940"/);
@@ -21,7 +21,7 @@ test('HITOHANA is booked for 6/13–15 and counted in budget',()=>{
 test('OMO5 Otaru is booked for 6/16–17 in plan A and counted in budget',()=>{
  const app=read('js/app.js');
  const html=read('index.html');
- assert.match(app,/dates:'6\/16–6\/17',nights:'1 晚',city:'小樽',hotel:'OMO5 Otaru by Hoshino Resorts',selected:true/);
+ assert.match(app,/dates:'6\/16–6\/17',nights:'1 晚',city:'小樽',hotel:'OMO5 Otaru by Hoshino Resorts'/);
  assert.match(app,/name:"OMO5 Otaru by Hoshino Resorts"/);
  assert.match(html,/id="roomBooked3"[^>]*value="5470"/);
  assert.match(app,/value\('roomBooked'\)\+value\('roomBooked2'\)\+value\('roomBooked3'\)/);

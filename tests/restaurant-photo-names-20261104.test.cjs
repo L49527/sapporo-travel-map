@@ -8,7 +8,7 @@ const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 function parse(prefix){const at=food.indexOf(prefix);assert.ok(at>=0,prefix);return JSON.parse(food.slice(at+prefix.length,food.indexOf(';',at+prefix.length)));}
 const photos=parse('const USER_RESTAURANT_PHOTOS=');
 test('New restaurant photos use readable store-name filenames',()=>{
- const expected={b4:'northernTerraceDiner.webp','x-shik':'lakesideKitchenTonton.webp',noboDaio:'ajinoDaioNoboribetsu.webp'};
+ const expected={b4:'northernTerraceDiner.webp',noboDaio:'ajinoDaioNoboribetsu.webp'};
  for(const [id,file] of Object.entries(expected)){
   assert.equal(photos[id],file);
   const target=path.join(root,'assets/photos/restaurants',file);

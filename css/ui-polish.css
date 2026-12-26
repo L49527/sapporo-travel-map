@@ -1062,6 +1062,7 @@ html.motion-on .dd-meal-group:not([hidden]) {
 .dd-shop-locate {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-block-size: 32px;
   padding: 4px 12px;
   background: var(--br-forest);
@@ -1070,6 +1071,8 @@ html.motion-on .dd-meal-group:not([hidden]) {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .02em;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   touch-action: manipulation;
   transition: background 180ms ease, border-color 180ms ease;
@@ -1245,7 +1248,14 @@ html.motion-on .dd-meal-group:not([hidden]) {
 }
 .dd-shop-actions {
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.dd-shop-actions button,
+.dd-shop-actions a {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .dd-shop-actions a {
   display: inline-flex;
@@ -1283,6 +1293,20 @@ html.motion-on .dd-meal-group:not([hidden]) {
   .dept-choice-card,
   .dept-plan-tip {
     padding: 18px 16px;
+  }
+  .dd-shop-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .dd-shop-actions {
+    width: 100%;
+    gap: 8px 10px;
+  }
+  .dd-shop-actions .coupon-inline-btn,
+  .dd-shop-actions .dd-shop-locate,
+  .dd-shop-actions a {
+    min-block-size: 40px;
   }
 }
 
@@ -1843,24 +1867,6 @@ details.ed-disclosure.ed-transit-disclosure > .ed-disclosure-body {
 details.ed-disclosure.ed-footnote-disclosure {
   margin-top: 14px;
 }
-.photo-gallery details.ed-disclosure > summary {
-  background: rgba(246, 244, 238, .10);
-  border-color: rgba(246, 244, 238, .24);
-  color: var(--br-paper);
-}
-.photo-gallery details.ed-disclosure > summary::before {
-  color: var(--br-paper);
-}
-.photo-gallery details.ed-disclosure > summary:hover,
-.photo-gallery details.ed-disclosure[open] > summary {
-  background: rgba(246, 244, 238, .18);
-  border-color: rgba(246, 244, 238, .48);
-}
-.photo-gallery details.ed-disclosure > :not(summary) {
-  background: rgba(246, 244, 238, .08);
-  border-color: rgba(246, 244, 238, .20);
-  color: var(--br-paper);
-}
 
 /* ---- 12.5 Split Map-First Workbench (#route-map) ---- */
 body.ed-hybrid .route-map-block.ed-map-workbench {
@@ -2309,11 +2315,6 @@ body.ed-hybrid .pay-card,
 body.ed-hybrid .pay-coupon,
 body.ed-hybrid .pay-callout {
   border-radius: 12px;
-}
-
-body.ed-hybrid .photo-gallery .gallery-shot {
-  border-radius: 12px;
-  overflow: hidden;
 }
 
 body.ed-hybrid .budget-field input,

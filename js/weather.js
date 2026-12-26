@@ -9,18 +9,16 @@
   furano:{name:'富良野・富田農場',lat:43.4186,lon:142.4272,exposed:true},
   biei:{name:'美瑛・青池',lat:43.4935,lon:142.614,exposed:true},
   noboribetsu:{name:'登別溫泉・地獄谷',lat:42.4975,lon:141.1455,exposed:true,onsen:true},
-  shikotsu:{name:'支笏湖',lat:42.772,lon:141.403,exposed:true,onsen:true},
   shakotan:{name:'積丹・神威岬',lat:43.333,lon:140.351,exposed:true},
-  asahikawa:{name:'旭川',lat:43.7706,lon:142.3649},
   toyako:{name:'洞爺湖・有珠山',lat:42.5653,lon:140.822,exposed:true,onsen:true},
   niseko:{name:'羊蹄山・二世谷',lat:42.8048,lon:140.6874,exposed:true}
  };
  function locationsFor({day=0,plan='A'}){
   if(day===0)return ['sapporo','chitose'];
   if(day===1)return ['sapporo'];
-  if(day===2)return ['furano','sapporo','asahikawa'];
+  if(day===2)return ['furano','sapporo'];
   if(day===3)return ['biei','furano'];
-  if(day===4)return ['toyako','shikotsu','noboribetsu'];
+  if(day===4)return ['toyako','noboribetsu'];
   if(day===5)return ['toyako','niseko','otaru'];
   if(day===6)return ['shakotan','otaru','sapporo'];
   return day===8?['chitose','sapporo']:['sapporo'];

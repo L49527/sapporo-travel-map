@@ -26,7 +26,8 @@ test('9-day itinerary runs 6/11 Fri through 6/19 Sat and calculates 8-night / 9-
   assert.equal(ctx.getDay(8).geo, '新千歳空港');
 
   const appSource = read('js/app.js');
-  assert.match(appSource, /Math\.ceil\(people\/2\)\*8\*firstRoom/);
+  assert.match(appSource, /const people=3;/);
+  assert.doesNotMatch(appSource, /Math\.ceil\(people\/2\)\*8\*firstRoom/);
   assert.match(appSource, /value\('food'\)\*9/);
   assert.match(appSource, /八晚住宿分攤/);
   assert.match(appSource, /9 天餐飲/);

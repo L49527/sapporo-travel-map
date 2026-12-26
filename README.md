@@ -15,18 +15,17 @@
 
 | 功能 | 內容 |
 | --- | --- |
-| 每日行程 | 時間表、交通提醒、備選行程；支援複製當日、匯出 JSON、列印當日或全九天。Day 9 可輸入日本時間起飛時間倒推抵達機場時刻。 |
+| 每日行程 | 時間表、交通提醒、順路備選；支援複製當日、分享連結、匯出 JSON、列印當日或全九天。Day 9 固定顯示星宇 JX851（16:25）倒推抵機場與退稅查驗時刻。 |
 | 互動地圖 | 北海道旅程路線與當日景點；餐廳或伴手禮卡可一鍵定位建議區域。 |
 | 天氣與穿搭 | 依日期與目的地顯示預報與穿搭裝備；無預報時顯示六月參考。近期 7 天預設收合。 |
-| 實景照片 | 北海道景點與體驗照片，附來源與授權連結。 |
 | 餐廳與伴手禮 | 依日期查詢餐廳、購買地點與營業時間，附 Google Maps 連結與照片。 |
-| 札幌住宿 | 比較 3 位成人、≥27 m² 房型，含設施、洗衣方式與照片。 |
-| 旅費預算 | 依人數與項目試算新台幣總額與每人分攤；3 人同行可比較一間三人房與兩間房。 |
-| 行前準備 | 依路線與交通方案列待辦、支援勾選／新增／匯出匯入，並附日本免稅資訊與官方連結。 |
+| 已訂住宿 | 8 晚實付住宿資訊（THE GATE HOTEL 札幌前後 4 晚、富良野 HITOHANA 2 晚、洞爺湖萬世閣 1 晚、OMO5 小樽 1 晚），含房型、入住退房時間與照片。 |
+| 旅費預算 | 固定 3 位成人、全程 1 間三人房，依機票、8 晚實付房價與租車／餐飲項目試算新台幣總額與每人分攤。 |
+| 行前準備 | 依主題與建議時間列出待辦提醒（僅供檢視），並附日本免稅新制與官方連結。 |
 
 營業時間、班次、房價與空房以業者公告為準，出發或預訂前請透過來源連結確認。
 
-「資料最後查核日期」分項標示：餐廳分店連結 `2026/11/04`、退稅制度 `2026/11/05`、天氣與六月穿搭來源 `2026/11/25`（預報擷取時間另顯示）。其餘未完整紀錄者明確標示，不以發布日期替代。
+「資料最後查核日期」分項標示：餐廳分店連結 `2026/11/04`、退稅制度 `2026/12/26`、天氣與六月穿搭來源 `2026/11/25`（預報擷取時間另顯示）。其餘未完整紀錄者明確標示，不以發布日期替代。
 
 ## 儲存與離線使用
 
@@ -58,6 +57,70 @@ python3 -m http.server 8000
 - 歷史維護紀錄：`docs/archive/` 已移除，需要時從 Git 提交 `50ce819` 取回
 
 ## 修改紀錄
+
+### 2026-12-26（十一）｜定案後清理 19 項規劃期遺留項目與過時文案
+- **保留不動**：B3（`plan`/`car` 與 `1A`–`6A` 結構）、C1（洞爺湖乃之風備選住宿與 3 張 `.webp`）、E1（Day 4–6 順路備選與登別／余市照片）、E2（Day 8 順路百貨與沿線 Alpen／10 家市區優惠券）、E3（2027 Q2 待公告支付檔期、ORIX 優惠與神威岬強風提醒）。
+- **修正舊 7 日日期、時間與跟團殘留文案（A1–A9）**：
+  - `manifest.webmanifest`：描述改為北海道九天八夜（移除七日與交通切換）。
+  - `index.html`：酒品說明 `Day 1A` → `Day 2（6/12）`；行前時間建議移除「觀光巴士」並改為確認已訂機票／住宿憑證。
+  - `js/food-guide.js`：依 9 日定案更新 `MEALS` `day` 欄位；`bo1` 出發時間 `08:30` → `08:00`；`BREAKFAST_ROSTER` 調整 `'2'`/`'5'`（新增洞爺湖順路 `bt4` 筒倉展望台輕食）並移除廢鍵 `'6C'`；修正 `EXTRA_MEALS` 舊日期並移除巴士團／參團字眼及廢碼。
+  - `js/dining-catalog.js`：清除 7 間餐廳（`furanoYuiga`/`Kodamaya`/`Natural`/`Fukuzushi`、`shakotanNakamuraya`/`Fuji`、`otaruWaraku`）的巴士團／參團／回札幌 JR 敘述。
+- **移除多餘切換器（B1–B2）**：
+  - `index.html`、`js/app.js`、`js/food-guide.js`、`js/ui-polish.js`：移除 Day 9 回程航班時段／時間切換器，固定顯示星宇 `JX851`（6/19 16:25）倒推時程。
+  - `index.html`、`js/app.js`：移除 `#budget` 人數輸入（1–15 人）與雙人房／兩間房比較欄位，固定 3 位成人套用 8 晚實付房價。
+- **移除未定案備案與多餘地點（C2–C5）**：
+  - 跨檔移除旭川取車／異地還車費／JR 特急備案與旭川商場／Alpen 門市（`index.html`、`js/app.js`、`js/checklist.js`、`js/map.js`、`js/weather.js`、`js/food-guide.js`、`js/ui-polish.js`、`js/coupons.js`）。
+  - 跨檔移除支笏湖點位、比較文字、`x-shik`、`sweetShikotsuMemere` 與 `sw.js` 兩張支笏湖預快取圖。
+  - 移除定山溪（`PHOTO_SOURCES.md`）、`6/15 千歲`（Alpen 說明與 `alpenChitose`）、三井 Outlet 札幌北廣島與 EDION 愛電王（`index.html`、`js/coupons.js`、`sw.js`）。
+  - `js/checklist.js`：`layer` 由「大件行李宅配」改為向 THE GATE HOTEL 確認 6/13–17 寄放大行李箱。
+- **贅字清理與文件同步（D1–D4）**：
+  - `js/app.js`、`js/map.js`：移除 `STAY_SCHEDULES.A` 的 `selected:true` 與各處 `（已選定）` 贅字。
+  - `index.html`：統一 `#budget` 五筆飯店房價註記口徑（日圓原價、換算新台幣、現場另付宿泊稅／入湯稅、3 人分攤）。
+  - `js/ui-polish.js`：精簡 `redbrick.desc` 冬季白色燈樹節說明。
+  - 同步更新 `README.md`、`ARCHITECTURE.md`、`PHOTO_SOURCES.md`，並執行 `npm run bump` 與同步更新受影響之 `tests/*.test.cjs`。
+
+### 2026-12-26（十）｜移除「北海道實景圖」重複區塊
+- **`index.html`**：移除頂部導覽列 `<a href="#realGallery">實景圖庫</a>` 連結與整段 `<section id="realGallery">`（「北海道實景圖」）區塊；保留 `#payment-2027` 與 `#budget` 既有背景階層。
+- **`css/site.css`／`css/layout-ux.css`／`css/ui-polish.css`**：移除 `.photo-gallery`、`#realGallery`、`.gallery-shot`、`.gallery-heading` 等已無使用的圖庫樣式規則（保留 `css/site.css` 內的 `.topnav` 響應式規則）。
+- **`js/interaction-effects.js`**：從 `revealGroups` 移除 `.gallery-shot` 選擇器。
+- **`sw.js`**：執行 `node scripts/bump-version.cjs css/site.css css/layout-ux.css css/ui-polish.css js/interaction-effects.js` 同步 `index.html` 與 `sw.js` 版本號並遞增快取版本。
+- **測試更新**：同步更新 `tests/gallery-move-20261214.test.cjs`（改驗證圖庫與樣式已移除）、`tests/payment-2027-20261213.test.cjs`（區塊邊界改為 `id="budget"`）、`tests/motion-reveal-20261104.test.cjs`（移除 `.gallery-shot`）、`tests/photo-clean-captions-20261226.test.cjs`（移除 `#realGallery` 測試）與 `tests/performance-pwa-20261107.test.cjs`（`index.html` 不再要求包含 Wikimedia 縮圖）。
+
+### 2026-12-26（九）｜移除圖片上的「圖片由使用者提供」與作者授權署名文字
+- **`index.html`**：移除 `#realGallery .gallery-label` 內所有 `<small>` 作者／授權／圖庫署名標籤，每張照片僅保留簡潔的 `<strong>標題</strong>`；保留連結、`<img>` 與底部「授權與離線說明」折疊區。
+- **`js/food-guide.js`**：`rotatingPhotoMarkup`、`verifiedRestaurantPhoto`、`photoHTML` 的 `<figcaption>` 移除 `captionCredit`（「圖片由使用者提供」）與 `© author · license ↗` 署名文字，僅保留標題與多圖輪播 `1/N` 標記（保留資料端 `USER_RESTAURANT_PHOTO_CREDITS` 常數）。
+- **`js/ui-polish.js`**：`renderExteriorPhoto` 的 `<figcaption>` 移除「圖片由使用者提供」與 `© author · license ↗` 署名文字，僅保留店名／標籤（保留 `EXTERIOR_PHOTOS` 物件中繼資料）。
+- **`sw.js`**：執行 `node scripts/bump-version.cjs js/food-guide.js js/ui-polish.js` 同步 `index.html` 與 `sw.js` 快取版本號。
+- **`tests/photo-clean-captions-20261226.test.cjs`**：新增測試確認 `#realGallery`、`js/food-guide.js`、`js/ui-polish.js` 渲染的圖片說明不含 `<small>` 署名、「圖片由使用者提供」或 `© ` 文字。
+
+### 2026-12-26（八）｜隨身優惠券夾 12 商店升級品牌商標 Logo
+- **`assets/logos/*`**：新增 12 家商店的自包含向量 `.svg` 商標（`biccamera`、`donki`、`satudora`、`tsuruha`、`matsumoto`、`sundrug`、`cocokara`、`sugi`、`daimaru`、`alpen`、`edion`、`mitsui`），無外部網址、無 `.png` 檔案。
+- **`js/coupons.js`／`css/coupons.css`**：12 筆 `HOKKAIDO_COUPONS` 補上 `logo` 欄位，`renderCard()` 於有 `logo` 時改繪製 `.coupon-brand-logo` 圖片（保留 `icon` 退路）；`.coupon-brand-icon.has-logo` 採 42×42px 白底圓角徽章樣式，符合 `DESIGN.md` 色彩規範。
+- **`sw.js`**：將 12 張 `./assets/logos/*.svg` 加入 `PHOTO_PRECACHE`，並執行 `node scripts/bump-version.cjs js/coupons.js css/coupons.css` 同步 `index.html`／`sw.js` 版本號。
+- **`tests/coupons-20261226.test.cjs`**：新增測試確認 12 店皆有本機存在的 `./assets/logos/*.svg|webp` 路徑，且 `renderCard()` 輸出 `<img class="coupon-brand-logo">`。
+
+### 2026-12-26（七）｜補充 2026/11–12 日本退稅新制與新千歲機場實務細節（保留原圖卡）
+- **`index.html`**：
+  - `#tax-refund-2027` 保留兩張既有 `.webp` 圖卡（`japan-tax-refund-2026-v1.webp`、`new-chitose-duty-free-guide-v2.webp`）及下載連結不變。
+  - `#refund-readable` 步驟 02 補上 `J-TaxRefund`／`Global Blue`／`PIE VAT`；步驟 04 補上信用卡／電支手續費（約 1.5%–3%）與新千歲 3F 現金櫃檯 `Cash Japan`（免事先註冊、捨去百圓以下尾數並扣手續費）。
+  - `.refund-airport` 與 `.refund-rules` 補充新千歲國際線 3F KIOSK、專用 Wi-Fi「`Customs_WiFi_For_TaxRefund`」搭配 Visit Japan Web 線上確認、綠燈直行託運／紅燈帶同筆收據全部實物海關查驗、約 07:00–20:00 服務時間，以及境內即食／即穿商品「分單」提醒。
+  - `.refund-feature-links` 與 `#dataReview` 查核基準日更新為 `2026-12-26`／`2026/12/26`。
+- **`js/checklist.js`**：同步更新 `taxrefundmethod`、`taxgoods`（分單、缺一件整筆無法退稅）、`taxbeforecheckin`（3F KIOSK、`Customs_WiFi_For_TaxRefund`、綠燈／紅燈）。
+- **`js/coupons.js`**：檢查 12 家商店 `tip`，將 `sundrug` 舊用語「免稅櫃檯」更新為「結帳並辦理退稅登記時出示手機條碼掃描」，其餘 ID、品牌色、連結與 `TAX_REFUND_NOTE` 不變。
+- **`tests/tax-refund-20261226.test.cjs`**：新增回歸測試驗證原圖卡保留、新千歲實務關鍵字、`#dataReview` 日期、`js/checklist.js` 更新及 `js/coupons.js` 無舊版「免稅櫃檯」字樣。
+- **`sw.js`**：執行 `node scripts/bump-version.cjs js/checklist.js js/coupons.js` 同步 `?v=` 與快取版本號（`20261226t1430`）。
+
+### 2026-12-26（六）｜重建 12 店品牌色票券式優惠券夾（`js/coupons.js`、`css/coupons.css`）
+- **實測 HTTP 200 連結與店家調整**：全面改採實測 HTTP 200 的 LikeJapan／唐吉訶德動態條碼／JCB 官方頁面；移除僅有線上券的大國藥妝（`daikoku`），改納入狸小路實體可用的 **Cocokara Fine（`cocokara`）** 與 **杉藥局 Sugi Pharmacy（`sugi`）**，共 12 店（東急 BicCamera、唐吉訶德、札幌藥妝 Satudora、鶴羽藥妝、松本清、尚都樂客 Sundrug、Cocokara Fine、杉藥局、大丸札幌店、Alpen / Sports DEPO、EDION 愛電王、三井 Outlet 札幌北廣島）。
+- **互動與視覺改版**：改採品牌代表色標題列票券卡片（大字折扣、單行說明、暖米底提示框、滿版 `領取優惠券 ↗` CTA、全卡可點），並將 2026/11 退稅新制提示統一收斂為視窗頂部單行橫幅。單店點擊改為統一開啟 12 店 `<dialog id="couponDialog">`、平滑捲動至 `#coupon-card-<id>` 並加上 `.is-highlighted` 陶土橘外框高亮（切換篩選或關閉時自動清除）；多店點擊維持限定視窗；`css/coupons.css` 維持 `DESIGN.md` token 規範並支援 `prefers-reduced-motion`。
+- **`index.html`**：
+  - 載入 `./css/coupons.css` 與 `./js/coupons.js`（`defer`）。
+  - `#payment-2027` 商店優惠券區新增「開啟隨身優惠券夾（含離線條碼）」按鈕，各商店券卡加上「查看優惠券」並可點擊開啟並高亮對應卡片（保留既有 `pay-card is-ok` 計數、查核基準日與 `rel="noopener noreferrer"`）。
+  - `#sapporo-shopping` 大丸（`daimaru`）、東急（`biccamera`）、PARCO（`cocokara`）加上 `優惠券` 按鈕，狸小路改為 `優惠券（7 家）`（`satudora,donki,matsumoto,sundrug,cocokara,tsuruha,sugi`）。
+  - `#dd-shopping-collection` 頂部新增 `#dd-day-coupons-btn`「當日可用優惠券」按鈕。
+- **`js/ui-polish.js`**：於 `renderDailyShopping()` 依 `window.getCouponIdsForShop(item.id)` 自動在對應商店卡掛上單一「優惠券」／「優惠券（N 家）」按鈕（透過 `window.openCouponAction()` 單店捲動高亮、多店開啟篩選視窗）；依 `window.getCouponIdsForDay()` 動態顯示／隱藏 `#dd-day-coupons-btn`（美瑛 Day 4、返台機場 Day 9 自動隱藏）；以委派監聽處理 `[data-open-coupon]` 與 `[data-open-day-coupons]`。
+- **`sw.js`**：將 `css/coupons.css` 與 `js/coupons.js` 加入 `SHELL_PRECACHE`（無新增本機 `.webp` 條碼圖，未變更 `PHOTO_PRECACHE`）。
+- **`css/ui-polish.css`**：修正手機版（`≤560px`）`.dd-shop-foot`／`.dd-shop-actions` 換行，加上 `flex-wrap: wrap`、`white-space: nowrap` 與觸控高度 `≥40px`，避免 `優惠券`、`地圖定位 ↓` 與 `Google Maps ↗` 箭頭折成兩行。
 
 ### 2026-12-26（五）｜五張住宿卡的建議穿著與配件自動隨即時天氣預報連動
 - **`js/weather.js`**：新增 `stayWear()` 與 `wearSVG()`，擴充 `stayForecast()` 彙整住宿期間最大風速、最高 UV 與雨／雪代碼；進入出發前 16 天預報範圍時，`updateTripLine()` 除了更新 `.trip-wx` 天氣框，也同步依預報高低溫、降雨機率、風速與 UV 自動切換 `.trip-wear` 的衣服與配件圖示（例如高溫晴朗改為透氣短袖＋遮陽防曬、強風降雨改為防風保暖外套＋有帽防水雨衣＋防潑水步行鞋、低溫降雪改為厚保暖外套＋防水防滑鞋）。

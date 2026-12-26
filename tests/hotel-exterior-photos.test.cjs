@@ -70,7 +70,7 @@ function loadStayCard(){
     selectDay(){}
   });
   const stayStart=app.indexOf('const STAY_SCHEDULES');
-  const stayEnd=app.indexOf('const FLIGHT_OPTIONS');
+  const stayEnd=app.indexOf('const BOOKED_FLIGHT_TIME');
   vm.runInContext(app.slice(stayStart,stayEnd).replace('const STAY_SCHEDULES','var STAY_SCHEDULES'),context);
   const start=app.indexOf('function stayForDay(');
   const end=app.indexOf('function renderControls(',start);

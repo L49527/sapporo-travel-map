@@ -160,7 +160,6 @@
   .map-route p { font-size: 14px; line-height: 1.7; }
   /* Small English kickers and labels: never below 12px. */
   .logo small,
-  .gallery-eyebrow,
   .dd-eyebrow,
   .stay-card-kicker span,
   .budget-summary .sub,
@@ -456,14 +455,12 @@
   /* 2. Line length: about 46 characters, then wrap. */
   .route-map-head p,
   .transit-info p,
-  .gallery-foot,
   .dept-map-status,
   .pay-note,
   .pay-disclaimer,
   .pay-callout p,
   .dd-summary,
   .section-head p { max-width: 46em; }
-  .gallery-foot { margin-inline: auto; }
 
   /* 3a. Checklist cards: balanced columns, so a closed card no longer leaves a tall blank row. */
   .checklist-categories {
@@ -958,25 +955,3 @@
   #route-map.is-route-map-folded .map-layout { display: block !important; }
 }
 
-/* ===== photo-gallery band (2026-12-14) =====
-   The gallery now sits between 支付優惠 (white) and 預算 (tint).
-   A full-width deep-green band (same --deep as the strip under the cover)
-   keeps the white / tint rhythm of the other sections intact. */
-.photo-gallery {
-  max-width: none;
-  margin: 0;
-  padding: 72px max(22px, calc((100% - 1210px) / 2 + 22px)) 64px;
-  background: var(--deep, #142b28);
-  color: #f4f3e8;
-}
-.photo-gallery .gallery-eyebrow { color: #c6a365; }
-.photo-gallery .gallery-heading h2 { color: #f4f3e8; }
-.photo-gallery .gallery-heading p,
-.photo-gallery .gallery-foot { color: #b9c8c2; }
-.photo-gallery .gallery-shot { background: #1f3a35; }
-@media (max-width: 767px) {
-  .photo-gallery { padding: 48px 16px 40px; }
-}
-@media print {
-  .photo-gallery { background: none; color: #000; padding: 20px 0; }
-}

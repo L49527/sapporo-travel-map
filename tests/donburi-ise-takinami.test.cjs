@@ -47,8 +47,7 @@ test('RESTAURANT ASPERGES uses its supplied branch-named photograph',()=>{
 
 test('new user photos use corresponding card names',()=>{
  const expected={
-  furanoYuiga:'唯我獨尊 Yuiga Doxon.webp',
-  sweetShikotsuMemere:'メメール・支笏湖義式冰淇淋.webp'
+  furanoYuiga:'唯我獨尊 Yuiga Doxon.webp'
  };
  const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
  for(const [id,file] of Object.entries(expected)){

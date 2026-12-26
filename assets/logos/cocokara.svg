@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Cocokara Fine">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#FFF5F8" stroke="#EA5480" stroke-width="2.4"/>
+  <!-- Cocokara interlocking heart / petal mark -->
+  <path d="M32 39 C22 33, 15 26, 17 18.5 C18.5 13, 25 11.5, 29.5 15.5 C31 16.8, 31.6 18.2, 32 19.5 C32.4 18.2, 33 16.8, 34.5 15.5 C39 11.5, 45.5 13, 47 18.5 C49 26, 42 33, 32 39 Z" fill="#EA5480"/>
+  <path d="M26 24.5 C26 21, 29 19, 32 21.5 C35 19, 38 21, 38 24.5 C38 28.5, 34.5 31.5, 32 33.5 C29.5 31.5, 26 28.5, 26 24.5 Z" fill="#FFFFFF" fill-opacity="0.9"/>
+  <circle cx="32" cy="25.5" r="2.6" fill="#F97316"/>
+  <text x="32" y="53" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="9.5" letter-spacing="0.2" fill="#EA5480">cocokara</text>
+</svg>

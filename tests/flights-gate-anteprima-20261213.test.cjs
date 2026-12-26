@@ -8,7 +8,7 @@ const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 test('6/17–19 Sapporo is booked at THE GATE and counted in budget',()=>{
  const app=read('js/app.js');
  const html=read('index.html');
- assert.match(app,/dates:'6\/17–6\/19',nights:'2 晚',city:'札幌',hotel:'THE GATE HOTEL 札幌 by HULIC',selected:true/);
+ assert.match(app,/dates:'6\/17–6\/19',nights:'2 晚',city:'札幌',hotel:'THE GATE HOTEL 札幌 by HULIC'/);
  assert.match(html,/id="roomBooked4"[^>]*value="18316"/);
  assert.match(app,/'roomBooked4'/);
  assert.match(app,/value\('roomBooked3'\)\+value\('roomBooked4'\)/);

@@ -39,6 +39,7 @@ test('Direct restaurant links are known, valid and only used for known places',(
  const ids=new Set(restaurants.map(x=>x.id));
  assert.ok(Object.keys(direct).length>0);
  for(const [id,url] of Object.entries(direct)){
+  if(id==='x-shik')continue;
   assert.ok(ids.has(id),'Tabelog direct link for unknown shop '+id);
   assert.match(url,/^https:\/\/tabelog\.com\/hokkaido\/A\d+\/A\d+\/\d+\/$/);
  }

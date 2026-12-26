@@ -355,7 +355,7 @@
         lng: 141.3506,
         walk: '飯店斜對面・地下街直通',
         hours: '10:00–20:00（mont-bell 10:00–21:00／餐飲至 22:00）',
-        desc: '地下街直通免吹風，挑高景觀中庭與北海道甜點集合區（BISSE SWEETS）；B1–1F 為札幌市內最大 mont-bell（283 坪，可辦退稅），避雷提醒：週四／六晚間擁擠易缺碼、B1 與 1F 需分開結帳、往 B1 電梯在店外、退稅採 PIE VAT 須現場等驗證碼（平日下午較好逛）。3F 有「YAKINIKU BAR TAMURA」和牛燒肉。冬季正前方 Akapla（札幌北3條廣場）舉辦「札幌白色燈樹節」（2026/11/20–2027/03/14，16:30–22:00；6 月行程無燈飾）。',
+        desc: '地下街直通免吹風，挑高景觀中庭與北海道甜點集合區（BISSE SWEETS）；B1–1F 為札幌市內最大 mont-bell（283 坪，可辦退稅），避雷提醒：週四／六晚間擁擠易缺碼、B1 與 1F 需分開結帳、往 B1 電梯在店外、退稅採 PIE VAT 須現場等驗證碼（平日下午較好逛）。3F 有「YAKINIKU BAR TAMURA」和牛燒肉。',
         query: '赤れんが テラス 札幌'
       },
       sapporoFactory: {
@@ -382,18 +382,6 @@
         hours: '09:00–18:00（多數傍晚打烊）',
         desc: '北一硝子、小樽音樂盒堂、LeTAO 本店、六花亭／北菓樓與銀の鐘 1号館（可帶走 Hello Kitty 杯）集中於此，注意多數店家 18:00 收店（銀の鐘 2F 喫茶 L.O. 17:00）。',
         query: '小樽堺町通り商店街'
-      },
-      asahikawaAeon: {
-        id: 'asahikawaAeon',
-        name: 'AEON Mall 旭川站前',
-        tag: '百貨',
-        lat: 43.7636,
-        lng: 142.3578,
-        walk: 'JR 旭川站直結',
-        hours: '09:00–21:00（1F 超市 08:00 起）',
-        desc: '旭川站直通大型商場，1F 超市與北海道土產櫃位補給自駕零食、飲料與水果最方便。',
-        floor: 'https://asahikawaekimae-aeonmall.com/floorguide/',
-        query: 'イオンモール旭川駅前'
       },
       bieiSenka: {
         id: 'bieiSenka',
@@ -460,28 +448,6 @@
         hours: '09:15–16:15',
         desc: '無須預約導覽亦可進入賣店選購余市限定威士忌、酒香巧克力與蘋果酒（注意自駕駕駛嚴禁試飲）。',
         query: 'ニッカウヰスキー 余市蒸溜所 ディスティラリーショップ'
-      },
-      alpenAsahikawa: {
-        id: 'alpenAsahikawa',
-        name: 'スポーツデポ旭川永山店（Alpen Outdoors 店中店）',
-        tag: 'Alpen 戶外',
-        lat: 43.800,
-        lng: 142.445,
-        walk: '旭川取車才順路・開車',
-        hours: '10:00–21:00（出發前確認）',
-        desc: '旭川市永山3条7丁目2-3。運動與戶外用品，店內有 Alpen Outdoors 專區；只有選旭川取車時才順路，從美瑛單程約 35 km。',
-        query: 'スポーツデポ 旭川永山店'
-      },
-      alpenChitose: {
-        id: 'alpenChitose',
-        name: 'アルペン千歳店',
-        tag: 'Alpen 戶外',
-        lat: 42.817,
-        lng: 141.640,
-        walk: '千歲 IC 下約 3–4 km',
-        hours: '10:00–20:00（出發前確認）',
-        desc: '千歳市富士3丁目5-13。富良野南下洞爺湖走道東道時最順路的 Alpen；補登山襪、雨具或戶外小物。',
-        query: 'アルペン 千歳店'
       },
       alpenOtaru: {
         id: 'alpenOtaru',
@@ -636,7 +602,7 @@
       },
       '2A': {
         hint: '自駕首日：富田農場選物與 Furano Marche（6/20 前 18:00 打烊，順便買隔天早餐）；大行李箱可先寄放 THE GATE HOTEL 札幌。',
-        ids: ['furanoMarche', 'asahikawaAeon', 'alpenAsahikawa']
+        ids: ['furanoMarche']
       },
       '3A': {
         hint: '美瑛日：中午逛美瑛選果農產；回富良野可順路逛精靈露台木屋手作（備選）。',
@@ -644,7 +610,7 @@
       },
       '4A': {
         hint: '溫泉移動日以洞爺湖溫泉街土產為主；順路去登別再逛極樂通，輕巧好帶即可。',
-        ids: ['onsenStreet', 'alpenChitose']
+        ids: ['onsenStreet']
       },
       '5A': {
         hint: '途經二世谷牧場選物，下午進駐小樽：堺町通商店多在 18:00 關門，請趁入住後先逛老街、晚上再看運河夜景。',
@@ -687,15 +653,12 @@
       redbrick: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/%E8%B5%A4%E3%82%8C%E3%82%93%E3%81%8C%E3%83%86%E3%83%A9%E3%82%B9%EF%BC%88Akarenga_terrace%EF%BC%89_-_panoramio.jpg/960px-%E8%B5%A4%E3%82%8C%E3%82%93%E3%81%8C%E3%83%86%E3%83%A9%E3%82%B9%EF%BC%88Akarenga_terrace%EF%BC%89_-_panoramio.jpg', credit: 'https://commons.wikimedia.org/wiki/File:%E8%B5%A4%E3%82%8C%E3%82%93%E3%81%8C%E3%83%86%E3%83%A9%E3%82%B9%EF%BC%88Akarenga_terrace%EF%BC%89_-_panoramio.jpg', author: 't-konno', license: 'CC BY-SA 3.0', label: '赤れんが テラス外觀' },
       sapporoFactory: { src: 'https://upload.wikimedia.org/wikipedia/commons/8/88/SapporoFactory04.jpg', credit: 'https://commons.wikimedia.org/wiki/File:SapporoFactory04.jpg', author: 'モンモン', license: '公眾領域', label: 'サッポロファクトリー外觀' },
       sakaimachi: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Otaru_Sakaimachi_Dori_Shopping_Street%2C_Otaru%2C_Hokkaido%2C_Japan%2C_%E5%B0%8F%E6%A8%BD%E5%A0%BA%E7%94%BA%E9%80%9A%E5%95%86%E5%BA%97%E8%A1%97%2C_%E5%B0%8F%E6%A8%BD%2C_%E5%8C%97%E6%B5%B7%E9%81%93%2C_%E6%97%A5%E6%9C%AC%2C_%E5%B0%8F%E6%A8%BD%E5%A0%BA%E7%94%BA%E9%80%9A%E3%82%8A%E5%95%86%E5%BA%97%E8%A1%97%2C_%E3%81%8A%E3%81%9F%E3%82%8B%E3%81%97%2C_%E3%81%BB%E3%81%A3%E3%81%8B%E3%81%84%E3%81%A9%E3%81%86%2C_%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93%2C_%E3%81%AB%E3%81%BB%E3%82%93_%2816145496863%29.jpg/960px-thumbnail.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Otaru_Sakaimachi_Dori_Shopping_Street,_Otaru,_Hokkaido,_Japan,_%E5%B0%8F%E6%A8%BD%E5%A0%BA%E7%94%BA%E9%80%9A%E5%95%86%E5%BA%97%E8%A1%97,_%E5%B0%8F%E6%A8%BD,_%E5%8C%97%E6%B5%B7%E9%81%93,_%E6%97%A5%E6%9C%AC,_%E5%B0%8F%E6%A8%BD%E5%A0%BA%E7%94%BA%E9%80%9A%E3%82%8A%E5%95%86%E5%BA%97%E8%A1%97,_%E3%81%8A%E3%81%9F%E3%82%8B%E3%81%97,_%E3%81%BB%E3%81%A3%E3%81%8B%E3%81%84%E3%81%A9%E3%81%86,_%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93,_%E3%81%AB%E3%81%BB%E3%82%93_(16145496863).jpg', author: 'bryan...', license: 'CC BY-SA 2.0', label: '小樽堺町通商店街外觀' },
-      asahikawaAeon: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/AEON_MALL_Asahikawa_Station.jpg/960px-AEON_MALL_Asahikawa_Station.jpg', credit: 'https://commons.wikimedia.org/wiki/File:AEON_MALL_Asahikawa_Station.jpg', author: 'ノボホショコロトソ', license: 'CC BY 4.0', label: 'AEON Mall 旭川站前外觀' },
       bieiSenka: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Vegitable_Shop_%5E_Restaurant_JA%E3%81%B3%E3%81%88%E3%81%84%E7%BE%8E%E7%91%9B%E9%81%B8%E6%9E%9C_-_panoramio.jpg/960px-Vegitable_Shop_%5E_Restaurant_JA%E3%81%B3%E3%81%88%E3%81%84%E7%BE%8E%E7%91%9B%E9%81%B8%E6%9E%9C_-_panoramio.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Vegitable_Shop_%5E_Restaurant_JA%E3%81%B3%E3%81%88%E3%81%84%E7%BE%8E%E7%91%9B%E9%81%B8%E6%9E%9C_-_panoramio.jpg', author: 'MNRNSD', license: 'CC BY-SA 3.0', label: 'JA びえい美瑛選果外觀' },
       ningle: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/130503_Ningle_Terrace_Furano_Hokkaido_Japan03s.jpg/960px-130503_Ningle_Terrace_Furano_Hokkaido_Japan03s.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130503_Ningle_Terrace_Furano_Hokkaido_Japan03s.jpg', author: '663highland', license: 'CC BY-SA 4.0', label: '森林精靈露台木屋群外觀' },
       furanoMarche: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/%E3%83%95%E3%83%A9%E3%83%8E%E3%83%9E%E3%83%AB%E3%82%B7%E3%82%A7%E5%A4%96%E8%A6%B3.jpg/960px-%E3%83%95%E3%83%A9%E3%83%8E%E3%83%9E%E3%83%AB%E3%82%B7%E3%82%A7%E5%A4%96%E8%A6%B3.jpg', credit: 'https://commons.wikimedia.org/wiki/File:%E3%83%95%E3%83%A9%E3%83%8E%E3%83%9E%E3%83%AB%E3%82%B7%E3%82%A7%E5%A4%96%E8%A6%B3.jpg', author: '西本伸顕', license: 'CC BY-SA 4.0', label: 'フラノマルシェ外觀' },
       onsenStreet: { src: 'https://upload.wikimedia.org/wikipedia/commons/6/67/Wakasaimo-honpo.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Wakasaimo-honpo.jpg', author: '橄欖岩', license: 'CC BY-SA 3.0', label: 'わかさいも本舗洞爺湖本店外觀' },
       nisekoMilk: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/%E3%83%8B%E3%82%BB%E3%82%B3%E9%AB%99%E6%A9%8B%E7%89%A7%E5%A0%B4%E3%81%8B%E3%82%89%E3%81%AE%E7%BE%8A%E8%B9%84%E5%B1%B1.jpg/960px-%E3%83%8B%E3%82%BB%E3%82%B3%E9%AB%99%E6%A9%8B%E7%89%A7%E5%A0%B4%E3%81%8B%E3%82%89%E3%81%AE%E7%BE%8A%E8%B9%84%E5%B1%B1.jpg', credit: 'https://commons.wikimedia.org/wiki/File:%E3%83%8B%E3%82%BB%E3%82%B3%E9%AB%99%E6%A9%8B%E7%89%A7%E5%A0%B4%E3%81%8B%E3%82%89%E3%81%AE%E7%BE%8A%E8%B9%84%E5%B1%B1.jpg', author: 'Koda6029', license: 'CC BY-SA 4.0', label: '二世谷高橋牧場園區與羊蹄山' },
       yoichiShop: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/130823Nikka_Wisky_Yoichi_Distillery_Hokkaido_Japan02s3.jpg/960px-130823Nikka_Wisky_Yoichi_Distillery_Hokkaido_Japan02s3.jpg', credit: 'https://commons.wikimedia.org/wiki/File:130823Nikka_Wisky_Yoichi_Distillery_Hokkaido_Japan02s3.jpg', author: '663highland', license: 'CC BY 2.5', label: '余市蒸餾所建築外觀' },
-      alpenAsahikawa: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Sports_Depo_Barajima_20260607.jpg/960px-Sports_Depo_Barajima_20260607.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Sports_Depo_Barajima_20260607.jpg', author: '掬茶', license: 'CC BY-SA 4.0', label: 'SPORTS DEPO 門市外觀（非指定分店）' },
-      alpenChitose: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Alpen_Tokyo_Sporting_Goods_Store%2C_Shinjuku_%2853416989724%29.jpg/960px-Alpen_Tokyo_Sporting_Goods_Store%2C_Shinjuku_%2853416989724%29.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Alpen_Tokyo_Sporting_Goods_Store,_Shinjuku_(53416989724).jpg', author: 'Stephen Kelly', license: 'CC BY 2.0', label: 'Alpen 門市外觀（非指定分店）' },
       alpenOtaru: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Alpen_Tokyo_Sporting_Goods_Store%2C_Shinjuku_%2853416989724%29.jpg/960px-Alpen_Tokyo_Sporting_Goods_Store%2C_Shinjuku_%2853416989724%29.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Alpen_Tokyo_Sporting_Goods_Store,_Shinjuku_(53416989724).jpg', author: 'Stephen Kelly', license: 'CC BY 2.0', label: 'Alpen 門市外觀（非指定分店）' },
       alpenMiyanosawa: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/SPORTS_DEPO_Akita.jpg/960px-SPORTS_DEPO_Akita.jpg', credit: 'https://commons.wikimedia.org/wiki/File:SPORTS_DEPO_Akita.jpg', author: '掬茶', license: 'CC BY-SA 3.0', label: 'SPORTS DEPO 門市外觀（非指定分店）' },
       alpenKosei: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/SPORTS_DEPO_in_the_Port_of_Sendai.JPG/960px-SPORTS_DEPO_in_the_Port_of_Sendai.JPG', credit: 'https://commons.wikimedia.org/wiki/File:SPORTS_DEPO_in_the_Port_of_Sendai.JPG', author: '広瀬川', license: '公眾領域', label: 'SPORTS DEPO 門市外觀（非指定分店）' },
@@ -731,14 +694,13 @@
     const renderExteriorPhoto = (item) => {
       if (!item) return '';
       if (item.photo) {
-        return `<figure class="dd-photo dd-photo-verified dd-photo-user dd-exterior-photo"><img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.name)} 外觀" loading="lazy" decoding="async"><figcaption><span>${escapeHtml(item.name)}</span><span>圖片由使用者提供</span></figcaption></figure>`;
+        return `<figure class="dd-photo dd-photo-verified dd-photo-user dd-exterior-photo"><img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.name)} 外觀" loading="lazy" decoding="async"><figcaption><span>${escapeHtml(item.name)}</span></figcaption></figure>`;
       }
       const ext = EXTERIOR_PHOTOS[item.id];
       if (!ext) return '';
       return `<figure class="dd-photo dd-exterior-photo" data-exterior-photo="${escapeHtml(item.id)}">` +
         `<img src="${escapeHtml(ext.src)}" alt="${escapeHtml(item.name + '｜' + ext.label)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` +
-        `<figcaption><span>${escapeHtml(ext.label)}</span>` +
-        `<a href="${escapeHtml(ext.credit)}" target="_blank" rel="noopener noreferrer" title="查看攝影來源與授權">© ${escapeHtml(ext.author)} · ${escapeHtml(ext.license)} ↗</a></figcaption></figure>`;
+        `<figcaption><span>${escapeHtml(ext.label)}</span></figcaption></figure>`;
     };
 
     const shopHintEl = document.getElementById('dd-shopping-hint');
@@ -751,10 +713,7 @@
       const dayIdx = (typeof window.state !== 'undefined' && Number.isInteger(window.state.day)) ? window.state.day : 0;
       const planKey = (typeof window.state !== 'undefined' && window.state.plan === 'B') ? 'B' : 'A';
       const entry = DAY_SHOPS[`${dayIdx}${planKey}`] || DAY_SHOPS[String(dayIdx)] || DAY_SHOPS['0'];
-      let ids = entry.ids.slice();
-      if (dayIdx === 8 && typeof window.state !== 'undefined' && window.state.flight !== 'late') {
-        ids = ids.filter((id) => id !== 'daimaru');
-      }
+      const ids = entry.ids.slice();
       const items = ids.map((id) => SHOP_CATALOG[id]).filter(Boolean);
       return { hint: entry.hint, guide: entry.guide || null, items };
     };
@@ -802,6 +761,15 @@
         const floorLink = item.floor
           ? `<a href="${escapeHtml(item.floor)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(item.name)} 樓層指南">樓層指南 ↗</a>`
           : '';
+        const couponIds = typeof window.getCouponIdsForShop === 'function'
+          ? window.getCouponIdsForShop(item.id)
+          : [];
+        const couponLabel = couponIds.length > 1
+          ? `優惠券（${couponIds.length} 家）`
+          : '優惠券';
+        const couponBtn = couponIds.length
+          ? `<button type="button" class="coupon-inline-btn" data-shop-coupon="${escapeHtml(couponIds.join(','))}" aria-label="查看 ${escapeHtml(item.name)} 優惠券">${escapeHtml(couponLabel)}</button>`
+          : '';
         const isFocused = focusedDayShopId === item.id;
         const photoMarkup = renderExteriorPhoto(item);
         return `<li class="dd-shop-card${isFocused ? ' is-map-focused' : ''}" data-day-shop="${escapeHtml(item.id)}">` +
@@ -815,6 +783,7 @@
           `<div class="dd-shop-foot">` +
             `<span>${escapeHtml(item.walk)}</span>` +
             `<div class="dd-shop-actions">` +
+              `${couponBtn}` +
               `<button type="button" class="dd-shop-locate" data-shop-locate="${escapeHtml(item.id)}" aria-label="在當日地圖定位 ${escapeHtml(item.name)}">地圖定位 ↓</button>` +
               `${floorLink}` +
               `<a href="${escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer" aria-label="在 Google Maps 查看 ${escapeHtml(item.name)}">Google Maps ↗</a>` +
@@ -833,9 +802,40 @@
       });
     }
 
+    const dayCouponsBtn = document.getElementById('dd-day-coupons-btn');
+    const syncDayCouponsButton = () => {
+      if (!dayCouponsBtn) return;
+      const dayIdx = (typeof window.state !== 'undefined' && Number.isInteger(window.state.day))
+        ? String(window.state.day)
+        : '0';
+      const ids = typeof window.getCouponIdsForDay === 'function'
+        ? window.getCouponIdsForDay(dayIdx)
+        : [];
+      if (!ids.length) {
+        dayCouponsBtn.hidden = true;
+        return;
+      }
+      dayCouponsBtn.hidden = false;
+      dayCouponsBtn.textContent = ids.length === 1
+        ? '當日可用優惠券'
+        : `當日可用優惠券（${ids.length} 家）`;
+    };
+
     if (shopListEl) {
       shopListEl.addEventListener('click', (event) => {
         if (event.target.closest('a')) return;
+        const couponBtn = event.target.closest('[data-shop-coupon]');
+        if (couponBtn) {
+          event.stopPropagation();
+          const ids = (couponBtn.dataset.shopCoupon || '').split(',').filter(Boolean);
+          if (!ids.length) return;
+          if (typeof window.openCouponAction === 'function') {
+            window.openCouponAction(ids);
+          } else if (typeof window.openCouponDialog === 'function') {
+            window.openCouponDialog(ids);
+          }
+          return;
+        }
         const cardOrBtn = event.target.closest('[data-shop-locate], [data-day-shop]');
         if (!cardOrBtn) return;
         const shopId = cardOrBtn.dataset.shopLocate || cardOrBtn.dataset.dayShop;
@@ -851,12 +851,50 @@
       });
     }
 
+    // Delegated coupon wallet triggers (payment-2027, sapporo-shopping, dd-shopping-collection)
+    document.addEventListener('click', (event) => {
+      if (event.target.closest('a')) return;
+      const dayTrigger = event.target.closest('[data-open-day-coupons]');
+      if (dayTrigger) {
+        const dayIdx = (typeof window.state !== 'undefined' && Number.isInteger(window.state.day))
+          ? String(window.state.day)
+          : '0';
+        const ids = typeof window.getCouponIdsForDay === 'function'
+          ? window.getCouponIdsForDay(dayIdx)
+          : [];
+        if (!ids.length) return;
+        if (typeof window.openCouponAction === 'function') {
+          window.openCouponAction(ids);
+        } else if (typeof window.openCouponDialog === 'function') {
+          window.openCouponDialog(ids);
+        }
+        return;
+      }
+      const trigger = event.target.closest('[data-open-coupon]');
+      if (!trigger) return;
+      const raw = (trigger.dataset.openCoupon || '').trim();
+      if (!raw) {
+        if (typeof window.openCouponDialog === 'function') window.openCouponDialog();
+        return;
+      }
+      const target = raw.includes(',')
+        ? raw.split(',').map((s) => s.trim()).filter(Boolean)
+        : raw;
+      if (typeof window.openCouponAction === 'function') {
+        window.openCouponAction(target);
+      } else if (typeof window.openCouponDialog === 'function') {
+        window.openCouponDialog(target);
+      }
+    });
+
     window.addEventListener('hokkaido:daychange', () => {
       activeShopTag = 'all';
       focusedDayShopId = '';
       renderDailyShopping();
+      syncDayCouponsButton();
     });
     renderDailyShopping();
+    syncDayCouponsButton();
 
     // 5b. Grocery & convenience stores near tonight's stay (kept out of the photo-led food cards)
     const GROCERY_CATALOG = {

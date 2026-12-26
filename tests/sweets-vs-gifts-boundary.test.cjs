@@ -36,9 +36,9 @@ test('early trip days (Day 0 / Day 1A) exclude 3-day short-shelf-life gifts', ()
   }
 });
 
-test('Memere lakeside gelato moved to Day 4A sweets and removed from EXTRA_GIFTS', () => {
-  assert.ok(catalog.sweetShikotsuMemere, 'missing sweetShikotsuMemere in catalog');
-  assert.ok(roster['4A'].sweets.includes('sweetShikotsuMemere'));
+test('Shikotsu Memere lakeside gelato is removed from both catalog and EXTRA_GIFTS', () => {
+  assert.equal(catalog.sweetShikotsuMemere, undefined);
+  assert.ok(!roster['4A'].sweets.includes('sweetShikotsuMemere'));
   assert.ok(!EXTRA_GIFTS.some((g) => g.id === 'gx-shik'));
 });
 

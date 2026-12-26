@@ -17,9 +17,9 @@ test('forecast uses each actual destination, Celsius, metres per second, and Jap
 });
 test('destinations follow the Plan A 5-day loop',()=>{
  assert.deepEqual(w.locationsFor({day:1,plan:'A'}),['sapporo']);
- assert.deepEqual(w.locationsFor({day:2,plan:'A'}),['furano','sapporo','asahikawa']);
+ assert.deepEqual(w.locationsFor({day:2,plan:'A'}),['furano','sapporo']);
  assert.deepEqual(w.locationsFor({day:3,plan:'A'}),['biei','furano']);
- assert.deepEqual(w.locationsFor({day:4,plan:'A'}),['toyako','shikotsu','noboribetsu']);
+ assert.deepEqual(w.locationsFor({day:4,plan:'A'}),['toyako','noboribetsu']);
  assert.deepEqual(w.locationsFor({day:5,plan:'A'}),['toyako','niseko','otaru']);
  assert.deepEqual(w.locationsFor({day:6,plan:'A'}),['shakotan','otaru','sapporo']);
  assert.equal(w.tripDate(0),'2027-06-11');
@@ -78,7 +78,7 @@ test('packing accounts for cold mornings, UV, snow and missing values',()=>{
  assert(unknown.gear.some(x=>x.includes('雨具備用')));
 });
 test('seasonal fallback contains no fabricated daily measurements',()=>{
- const a=w.advice(null,w.LOCATIONS.shikotsu,true);
+ const a=w.advice(null,w.LOCATIONS.toyako,true);
  assert(a.clothes.some(x=>x.includes('六月')));
  assert(!/[0-9]/.test(JSON.stringify(a)));
  assert(a.gear.some(x=>x.includes('防風')));
