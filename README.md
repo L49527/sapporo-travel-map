@@ -58,6 +58,30 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-26（十六）｜套用 Stitch 定案混搭版（Option A 主體＋C 手機直向軸線＋B JR 方框／地鐵圓環）
+- **Option A 主體精修（`css/ui-polish.css`、`index.html`）**：中間「`D3–D7 核心 5 天自駕`」卡片改為深森林綠滿底（`--br-forest`），呼應上方去程航班卡；札幌地下連通示意圖升級為雙材質軸線（`Chi-Ka-Ho` 深森林綠實線＋`Pole Town` 赤陶紅虛線＋`飯店` 實心標籤）。
+- **Option B 指標細節（`css/ui-polish.css`）**：`station-badge.is-jr` 改為日系 JR 圓角方框（`border-radius: 6px`），地鐵 `is-tozai`／`is-namboku` 維持圓環。
+- **Option C 手機直向軸線（`index.html`、`css/ui-polish.css`）**：新增 `.underground-vertical` 直向地下步行空間軸線（`≤767px` 自動切換顯示並隱藏橫向 SVG），保留 `data-ug-focus` 點擊高亮連動。
+- **測試與快取**：更新 `tests/ui-polish-20261211.test.cjs` 並執行 `npm run bump -- css/ui-polish.css` 同步更新版本戳與 `sw.js` 快取。
+
+### 2026-12-26（十五）｜升級交通區塊為日本車站圓章指標、地下連通 SVG 圖、三分頁抽屜與時間軸出口導航列
+- **`#routes` 交通卡片升級 1–4（`index.html`、`css/ui-polish.css`、`js/app.js`）**：
+  - 新增 `D1–D2`｜`D3–D7 核心 5 天自駕`｜`D8–D9` 九日比例刻度條，點擊可直接切換並捲動至該段首日。
+  - 展開底欄重構為三分頁抽屜（`出口速查`｜`班距與時刻`｜`自駕與官方連結`），支援鍵盤左右鍵切換，列印模式自動展開全三分頁。
+  - `出口速查` 新增札幌地下連通極簡 SVG 動線圖（JR 札幌站 ⇄ THE GATE HOTEL B1 ⇄ 大通站 ⇄ 薄野站），點擊／鍵盤操作節點可高亮對應出口卡片；6 張出口卡導入 `01`、`AP15`、`T06`、`T07`、`N07`、`N08` 車站編號圓章與細框出口牌。
+- **每日時間軸升級 5（`js/app.js`、`css/ui-polish.css`）**：維持 `day.stops` 三欄資料結構不變，於 `renderDays()` 新增 `TIMELINE_EXITS`／`timelineExit()`，為 Day 1、2、8、9 交通步驟自動渲染結構化 `.time-exit-row`（含車站圓章、出口牌、電梯／手扶梯／樓梯註記與一鍵 Google Maps「出口導航 ↗」按鈕）。
+- **配色與驗證**：全數僅使用 `DESIGN.md` 語意變數（`--br-*`／`--c-*`），於 `tests/ui-polish-20261211.test.cjs` 補齊結構化斷言，執行 `npm run bump -- css/ui-polish.css js/app.js` 同步更新版本戳與 `sw.js` 快取。
+
+### 2026-12-26（十四）｜補齊大眾運輸時刻表連結、常態班距與各站出口速查
+- **`#routes` 交通卡片展開底欄（`index.html`、`css/ui-polish.css`）**：標題更新為「時刻表・出口速查・官方查詢」，新增「大眾運輸班距與時刻重點」（JR 快速 Airport 白天約每 10 分鐘 1 班、札幌市營地鐵約每 4–7 分鐘 1 班）及 6 項「常用車站出口速查」（JR 札幌站西改札→Chi-Ka-Ho、新千歲機場國內線 B1、円山公園站 3 號／1 號、西18丁目站 1 號、大通站 34 號、薄野站 5 號／3 號）；桌機 2 欄、手機 `≤767px` 單欄，沿用 DESIGN.md 語意色票。
+- **官方直達連結與每日時間軸（`js/app.js`）**：`updateTransitLinks()` 補齊 JR 北海道時刻表查詢、即時運行狀態與札幌市營地鐵官方時刻表連結；同步在 Day 1（6/11）、Day 2（6/12）、Day 8（6/18）、Day 9（6/19）時間軸就地標註班距、改札口與出口編號。
+- **測試與快取**：於 `tests/ui-polish-20261211.test.cjs` 新增出口速查格線、官方時刻表連結與關鍵出口編號驗證；執行 `npm run bump -- css/ui-polish.css js/app.js` 更新版本戳與 `sw.js` 快取。
+
+### 2026-12-26（十三）｜重構「交通與移動節奏」區塊為三階段編輯誌卡片與整合式查詢底欄
+- **替換舊版文字牆（`index.html`、`css/ui-polish.css`、`js/app.js`）**：移除 `#routes` 底部過時的 `.selector-bar` 大字純文字段與懸空外部的查詢膠囊，改為單一整合式 `.mobility-card` 編輯誌卡片（頂部標題＋自駕核心數據摘要 `5 天 · 約 730 km · 純行車約 13.5h`、中段三階段「`6/11–6/12` 札幌大眾運輸 → `6/13–6/17` 核心 5 天自駕環線 → `6/18–6/19` 札幌大眾運輸」格線、底端收合式 `里程估算・官方查詢` 整列底欄）。
+- **響應式與保護**：`≥860px` 桌機採 `1fr / 1.85fr / 1fr` 比例呈現 2-5-2 天移動節奏，`≤859px` 自動堆疊單欄，`≤580px` 精簡底欄副提示並維持 `48px` 觸控高度；同步於 `js/app.js` 加上 `#modeExplainer`／`#planNotice` 空值保護，支援 `prefers-reduced-motion` 與列印展開。
+- **測試與快取**：於 `tests/ui-polish-20261211.test.cjs` 新增 `.mobility-card` 三階段與移除 `.selector-bar` 驗證，執行 `npm run bump -- css/ui-polish.css js/app.js` 同步更新版本戳與 `sw.js` 快取。
+
 ### 2026-12-26（十二）｜精簡重複住宿條與手機橫向日期列，統一單一主導覽與三段式斷點
 - **移除重複上欄 `#stays` 與殘留呼叫（`index.html`、`js/app.js`、`css/ui-polish.css`）**：刪除 `#days` 上方重複的「八晚住宿一覽」（`#stays` / `#stayTimeline`）、`renderStayStrip()`、`renderPlanInsights()` 與廢棄的 `.stay-strip*`／`.stay-pill*` 樣式；主選單「住宿」錨點改指 `#dayStayCard`，並在第一區 `.trip-line` 五張住宿卡補上靜態飯店簡稱（`.trip-hotel`）。
 - **統一 `#days` 三段響應式斷點架構（`css/ui-polish.css`、`css/layout-ux.css`、`js/mobile-nav.js`、`js/ui-polish.js`）**：對齊 `≥860px` 桌面雙欄（左欄直排 sticky `#dayNav`）、`768–859px` 平板單欄橫滑 `#dayNav`（修正原本 `841–1023px` 單欄直排 sticky 遮擋內容的斷點錯位）、`≤767px` 手機隱藏 `#dayNav` 並統一由左下角常駐 `D1–D9` 按鈕切換日期（`#daySheet` 清單每列補上 `.day-sheet-stay` 住宿地標籤）。

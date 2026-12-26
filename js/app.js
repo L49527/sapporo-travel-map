@@ -20,7 +20,7 @@ function departureDay(){
  const stops=[
   ['上午視時間安排','整理退稅行李・札幌站周邊短暫購物','6/19 不排外圍景點；先核對免稅收據並將免稅品集中裝箱（利於海關抽檢），有餘裕再於札幌站周邊補買。'],
   ['11:45 前','退房、取行李','THE GATE HOTEL 官方退房時間為 11:00 前；請先辦理退房並將行李寄放櫃檯，約 11:45 再取行李準備出發（2026/11 新制退稅查驗建議多預留 30–60 分鐘）。'],
-  ['11:10–11:25','離開札幌、前往新千歲機場','以 60 分鐘估算 JR 與航廈移動；11:10–11:25 搭 JR 抵國內線 B1 後，可先於 13:25 星宇開櫃前逛國內線 2F 買伴手禮／3F 吃午餐並裝入托運箱。'],
+  ['11:10–11:25','離開札幌、前往新千歲機場','白天 JR 快速 Airport 約每 10 分鐘 1 班（從飯店 B1 走 Chi-Ka-Ho 進札幌站西改札）；以 60 分鐘估算車程與移動，抵新千歲國內線 B1 出改札先上 2F 買伴手禮／3F 吃午餐並裝入托運箱，再走 3F 連絡通路往國際線 3F。'],
   ['13:25 前','抵達國際線航廈','約 13:25 星宇開櫃前後轉往國際線 3F；托運前務必先依海關指示完成免稅確認（抽檢須出示商品），再交付托運行李。'],
   ['起飛前','安檢、出境及登機','過安檢出境後可至國際線免稅店補 ROYCE\' 生巧克力（附保冷袋）與酒類；確認報到與登機截止時間。']
  ];
@@ -41,7 +41,7 @@ const arrivalDay={
  stops:[
   ['10:05','星宇航空 JX850 桃園 TPE 起飛','直飛 4 小時 5 分・經濟艙 超值；建議 07:35 前到桃園機場報到'],
   ['15:10–16:10','抵達新千歲機場','抵達 CTS（國際線）；入境、領取行李，走到 JR 站約 10 分鐘'],
-  ['16:10–17:10','JR 快速 Airport 前往札幌站','最快約 33–39 分鐘，從南口步行或走地下步行空間即可抵達飯店'],
+  ['16:10–17:10','JR 快速 Airport 前往札幌站','白天約每 10 分鐘 1 班（車程 33–39 分）；抵札幌站走西改札口往南口下 Chi-Ka-Ho，直走約 4 分左側直結 HULIC SQUARE SAPPORO B1，搭電梯至 10F 大廳'],
   ['17:10–18:10','入住 THE GATE HOTEL 札幌 by HULIC','豪華三人房 34 m²・3 單人床，稍作休息並可體驗住客貴賓廳'],
   ['18:30–21:00','大通公園 YOSAKOI 索朗祭與薄野晚餐','步行至大通會場感受祭典，晚餐推薦薄野成吉思汗烤肉或湯咖哩']
  ],
@@ -53,12 +53,12 @@ const shoppingDay={
  desc:'目標是「全程不提重物逛街」：上午先掃飯店旁 5 分鐘內的札幌站 3 大主力並提回房間放，下午輕裝走地下街往南逛大通，藥妝留到晚餐後狸小路一次買齊。',
  image:'city',transport:'地下步行＋地鐵',stay:'札幌｜THE GATE HOTEL 札幌 by HULIC',geo:'大通・狸小路 札幌',
  stops:[
-  ['09:30–10:00','飯店 B1 直入地下步行空間（或二條市場早午餐）','走 Chi-Ka-Ho 往北 4 分鐘即達札幌站南口，雨天免撐傘；早起派可先吃二條市場海鮮丼'],
+  ['09:30–10:00','飯店 B1 直入地下步行空間（或二條市場早午餐）','走 Chi-Ka-Ho 往北 4 分鐘即達札幌站南口，雨天免撐傘；早起派可先到大通站 34 號出口步行 5–7 分吃二條市場海鮮丼'],
   ['10:00–12:00','大丸札幌店（1F 美妝精品＋3F ANTEPRIMA/WIREBAG＋B1 甜點伴手禮）','趁剛開門人少先逛；3F ANTEPRIMA/WIREBAG 看鋼絲包；想吃根室花丸建議 11:00 前先到隔壁 Stellar Place 6F 抽號碼牌'],
   ['12:00–13:30','JR Tower Stellar Place（6F 午餐＋日系服飾／MUJI）','與大丸直通，吃完午餐順逛 Center／East 200+ 間日系選物與服飾'],
   ['13:30–15:00','札幌東急百貨 → 買完回飯店放重物休息','5–6F BicCamera 電器、7F UNIQLO／GU、8F HANDS 雜貨；買完走 5 分鐘先提回飯店卸貨'],
   ['15:15–18:15','輕裝南下大通（PARCO・moyuk LOFT・三越）','兩手空空走地下街 8–10 分鐘到大通：只挑想逛的動漫潮牌（PARCO）、文具雜貨（LOFT）或精品禮盒；大丸沒買到的 ANTEPRIMA 款式可到札幌三越再比一次'],
-  ['18:30–21:30','薄野晚餐 → 狸小路夜間藥妝／COCONO 超市','吃完烤肉或湯咖哩，百貨 20:00 關門後正好接狸小路藥妝（Satudora／松本清／唐吉訶德）與超市水果']
+  ['18:30–21:30','薄野晚餐 → 狸小路夜間藥妝／COCONO 超市','吃完烤肉或湯咖哩，百貨 20:00 關門後正好接狸小路藥妝（Satudora／松本清／唐吉訶德）與超市水果；薄野站 5 號出口直結 COCONO、3 號出口／Pole Town 接狸小路']
  ],
  note:'2027 年適用先付含稅、機場離境確認退稅新制，退稅品勿在境內拆封，收據集中收妥。路線細節見「札幌市區百貨購物選擇」。'
 };
@@ -68,9 +68,9 @@ const PLAN_DAYS={
   arrivalDay,
   {title:'北海道神宮・円山午餐・索朗祭',desc:'上午參拜北海道神宮與六花亭神宮茶屋，中午順吃円山教授。咖哩，下午回大通感受 YOSAKOI 索朗祭週六高潮。',image:'sapporoLilac',transport:'地鐵／計程車＋步行',stay:'札幌｜THE GATE HOTEL 札幌 by HULIC',geo:'北海道神宮 札幌',
    stops:[
-    ['08:30–10:30','北海道神宮參拜・六花亭神宮茶屋','走地下街至大通站搭東西線到円山公園站（3 站約 5 分，步行約 12 分；3 人搭計程車約 12 分直達）；09:00 授與所與六花亭開門，買御守＋限定梅酒「神宮の梅」（500 ml，須托運）＋吃現烤判官餅'],
+    ['08:30–10:30','北海道神宮參拜・六花亭神宮茶屋','走地下街至大通站搭東西線到円山公園站（3 站約 5 分，3 號出口步行約 10–15 分；需手扶梯改走 1 號出口；3 人搭計程車約 12 分直達）；09:00 授與所與六花亭開門，買御守＋限定梅酒「神宮の梅」（500 ml，須托運）＋吃現烤判官餅'],
     ['10:35–12:30','円山午餐｜円山教授。（本店）','該店不可預約且座位少；建議 10:35 從神宮搭計程車直達店門（約 5 分、約 ¥800／車），趕 11:00 開門第一輪吃蝦高湯濃厚咖哩'],
-    ['12:45–14:00','返回大通・飯店貴賓廳小憩','搭東西線 2 站回大通；大型購物與退稅集中到 6/18，免帶未拆封免稅品跑 5 天自駕'],
+    ['12:45–14:00','返回大通・飯店貴賓廳小憩','從円山教授。步行約 7 分至東西線西18丁目站 1 號出口搭 2 站回大通；大型購物與退稅集中到 6/18，免帶未拆封免稅品跑 5 天自駕'],
     ['14:00–18:00','大通公園 YOSAKOI 索朗祭週六主場','欣賞全日最熱鬧的街舞演出，中間可隨時回飯店貴賓廳小憩'],
     ['18:30–21:00','薄野晚餐・狸小路夜逛','週六晚間人潮多，建議先預約座位並早點休息準備隔天啟程']
    ],note:'北海道神宮 6 月 06:00–17:00 開放，授與所與六花亭 09:00 營業。隔天一早退房在札幌站北口／東側取車展開 5 天環狀自駕；今晚先把過夜行李與台灣駕照＋日文譯本備妥。'},
@@ -158,6 +158,9 @@ const railEstimate={A:1200};
 function updateTransitLinks(){
  const sources=[
   ['JR 北海道：新千歲機場交通','https://www.jrhokkaido.co.jp/global/english/travel/airport.html'],
+  ['JR 北海道：時刻表查詢','https://www3.jrhokkaido.co.jp/time/e_index.html'],
+  ['JR 北海道：即時運行狀態','https://www3.jrhokkaido.co.jp/webunkou/e/index.html'],
+  ['札幌市營地鐵：官方時刻表','https://www.city.sapporo.jp/st/subway/jikoku/index.html'],
   ['北海道高速公路周遊券（HEP）','https://www.driveplaza.com/en/trip/drawari/hokkaido_expass/']
  ];
  sources.push(['日本自駕駕照譯本規定（JAF）','https://english.jaf.or.jp/driving-in-japan/drive-in-japan/switch-to-japanese-license']);
@@ -350,8 +353,10 @@ function renderControls(){
   el.setAttribute('aria-pressed',String(selected));
  }
  const plan=variations[state.plan];
- $('#planNotice').textContent=plan.notice;
- $('#modeExplainer').textContent=plan.modeExplainer;
+ const noticeEl=$('#planNotice');
+ if(noticeEl)noticeEl.textContent=plan.notice;
+ const explainerEl=$('#modeExplainer');
+ if(explainerEl)explainerEl.textContent=plan.modeExplainer;
  updateTransitLinks();
  adjustRailEstimate();
  renderMap();
@@ -404,6 +409,20 @@ function timelineMeal(title){
  if(/宵夜/.test(t))return 'latenight';
  return '';
 }
+const TIMELINE_EXITS=[
+ [0,'抵達新千歲機場',{line:'jr',code:'AP15',station:'新千歲機場站',exit:'國內線 B1',note:'國際線入境走連絡通路約 10 分直達 JR 改札',query:'New Chitose Airport JR Station'}],
+ [0,'JR 快速 Airport 前往札幌站',{line:'jr',code:'01',station:'札幌站',exit:'西改札口',note:'Chi-Ka-Ho 直走 4 分 → B1 搭電梯上 10F 大廳',query:'THE GATE HOTEL SAPPORO by HULIC'}],
+ [1,'北海道神宮參拜',{line:'tozai',code:'T06',station:'円山公園站',exit:'出口 3',note:'樓梯 · 穿公園步行 10–15 分（手扶梯改走出口 1）',query:'Maruyama-Koen Station Exit 3 Sapporo'}],
+ [1,'返回大通',{line:'tozai',code:'T07',station:'西18丁目站',exit:'出口 1',note:'從円山教授。步行約 7 分（比円山公園站出口 5 近）',query:'Nishi-18-chome Station Exit 1 Sapporo'}],
+ [7,'飯店 B1 直入地下步行空間',{line:'namboku',code:'N07',station:'大通站（往二條市場）',exit:'出口 34',note:'二條市場走出口 34 步行 5–7 分；札幌站走 B1 Chi-Ka-Ho 4 分',query:'Odori Station Exit 34 Sapporo'}],
+ [7,'薄野晚餐',{line:'namboku',code:'N08',station:'薄野站',exit:'出口 5 / 3',note:'出口 5 直結 COCONO B1 · 出口 3／Pole Town 接狸小路',query:'Susukino Station Exit 5 Sapporo'}],
+ [8,'離開札幌、前往新千歲機場',{line:'jr',code:'AP15',station:'札幌西改札 → 新千歲站',exit:'國內線 B1',note:'B1 走 Chi-Ka-Ho 進西改札；抵站先上 2F 伴手禮／3F 通路往國際線',query:'New Chitose Airport JR Station'}]
+];
+function timelineExit(dayIdx,title){
+ const t=String(title||'');
+ const hit=TIMELINE_EXITS.find(([d,prefix])=>d===dayIdx&&t.includes(prefix));
+ return hit?hit[2]:null;
+}
 function renderDays(){
  $('#shareDayUrl').hidden=true;
  $('#shareDayStatus').textContent='';
@@ -426,8 +445,10 @@ function renderDays(){
  renderDayPhoto(day.image);
  $('#dayTimeline').innerHTML=day.stops.map(([time,title,detail])=>{
   const meal=timelineMeal(title);
+  const ex=timelineExit(state.day,title);
+  const exitRow=ex?`<div class="time-exit-row"><div class="time-exit-main"><span class="station-badge is-${ex.line}">${clean(ex.code)}</span><b class="time-exit-station">${clean(ex.station)}</b><span class="transit-exit-plate">${clean(ex.exit)}</span><span class="time-exit-note">${clean(ex.note)}</span></div><a class="time-exit-nav" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(ex.query)}" target="_blank" rel="noopener noreferrer">出口導航 ↗</a></div>`:'';
   const link=meal?`<a class="time-meal-link" href="#day-discover" data-goto-meal="${meal}">看${MEAL_LINK_LABEL[meal]}選擇<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg></a>`:'';
-  return `<div class="time-step"><time>${clean(time)}</time><div><strong>${clean(title)}</strong><p>${clean(detail)}</p>${link}</div></div>`;
+  return `<div class="time-step"><time>${clean(time)}</time><div><strong>${clean(title)}</strong><p>${clean(detail)}</p>${exitRow}${link}</div></div>`;
  }).join('');
  $('#dayNotice').textContent='注意事項｜'+day.note;
  $('#prevDay').disabled=state.day===0;
@@ -518,7 +539,40 @@ function init(){
   });
  }
  // After stepping to another day, bring the new day's title and timeline into view.
- const scrollToDays=()=>$('#days').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ const scrollToDays=()=>$('#days').scrollIntoView({behavior:typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ for(const jump of $$('[data-jump-day]')){
+  jump.addEventListener('click',()=>{
+   const idx=Number(jump.dataset.jumpDay);
+   if(idx>=0&&idx<dates.length){selectDay(idx);scrollToDays();}
+  });
+ }
+ const mobTabs=$$('[data-mobility-tab]');
+ const mobPanels=$$('[data-mobility-panel]');
+ const activateMobTab=tab=>{
+  const key=tab.dataset.mobilityTab;
+  for(const t of mobTabs)t.setAttribute('aria-selected',String(t===tab));
+  for(const p of mobPanels)p.hidden=p.dataset.mobilityPanel!==key;
+ };
+ mobTabs.forEach((tab,idx)=>{
+  tab.addEventListener('click',()=>activateMobTab(tab));
+  tab.addEventListener('keydown',ev=>{
+   if(ev.key!=='ArrowRight'&&ev.key!=='ArrowLeft')return;
+   ev.preventDefault();
+   const next=mobTabs[(idx+(ev.key==='ArrowRight'?1:mobTabs.length-1))%mobTabs.length];
+   if(next){activateMobTab(next);if(typeof next.focus==='function')next.focus();}
+  });
+ });
+ const ugNodes=$$('[data-ug-focus]');
+ const exitCards=$$('.transit-exit-item[data-exit-card]');
+ const highlightExit=key=>{
+  for(const c of exitCards)c.classList.toggle('is-highlighted',c.dataset.exitCard===key);
+ };
+ for(const node of ugNodes){
+  node.addEventListener('click',()=>highlightExit(node.dataset.ugFocus));
+  node.addEventListener('keydown',ev=>{
+   if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();highlightExit(node.dataset.ugFocus);}
+  });
+ }
  $('#prevDay').onclick=()=>{if(state.day>0){selectDay(state.day-1);scrollToDays()}};
  $('#nextDay').onclick=()=>{if(state.day<dates.length-1){selectDay(state.day+1);scrollToDays()}};
  $('#copyDay').onclick=copyDay;

@@ -26,6 +26,13 @@ test('9-day itinerary runs 6/11 Fri through 6/19 Sat and calculates 8-night / 9-
   assert.equal(ctx.getDay(8).geo, '新千歳空港');
 
   const appSource = read('js/app.js');
+  assert.match(appSource, /www3\.jrhokkaido\.co\.jp\/time\/e_index\.html/);
+  assert.match(appSource, /city\.sapporo\.jp\/st\/subway\/jikoku\/index\.html/);
+  assert.match(appSource, /西改札口/);
+  assert.match(appSource, /3 號出口/);
+  assert.match(appSource, /西18丁目站 1 號出口/);
+  assert.match(appSource, /function timelineExit\(/);
+  assert.match(appSource, /class="time-exit-row"/);
   assert.match(appSource, /const people=3;/);
   assert.doesNotMatch(appSource, /Math\.ceil\(people\/2\)\*8\*firstRoom/);
   assert.match(appSource, /value\('food'\)\*9/);
@@ -47,6 +54,16 @@ test('index.html aligns default static copy, dual-route comparison, Gate Hotel, 
   assert.doesNotMatch(html, /id="planComparison"/);
   assert.doesNotMatch(html, /id="driveTableWrap"/);
   assert.doesNotMatch(html, /id="stayTimeline"/);
+  assert.doesNotMatch(html, /class="selector-bar"/);
+  assert.match(html, /class="mobility-card"/);
+  assert.equal((html.match(/class="mobility-phase /g) || []).length, 3);
+  assert.equal((html.match(/data-jump-day="/g) || []).length, 3);
+  assert.equal((html.match(/data-mobility-tab="/g) || []).length, 3);
+  assert.match(html, /class="underground-map-box"/);
+  assert.match(html, /class="underground-vertical"/);
+  assert.match(html, /class="station-badge /);
+  assert.match(html, /class="transit-exits-grid"/);
+  assert.equal((html.match(/class="transit-exit-item"/g) || []).length, 6);
   assert.match(html, /id="dd-primary-tabs"/);
   assert.match(html, /id="dd-meal-tabs"/);
   assert.match(html, /id="discover-hub"/);
