@@ -19,7 +19,7 @@ const BOOKED_FLIGHT_TIME='16:25';
 function departureDay(){
  const stops=[
   ['上午視時間安排','整理退稅行李・札幌站周邊短暫購物','6/19 不排外圍景點；先核對免稅收據並將免稅品集中裝箱（利於海關抽檢），有餘裕再於札幌站周邊補買。'],
-  ['11:45 前','退房、取行李','THE GATE HOTEL 官方退房時間為 11:00 前；請先辦理退房並將行李寄放櫃檯，約 11:45 再取行李準備出發（2026/11 新制退稅查驗建議多預留 30–60 分鐘）。'],
+  ['11:00 前','退房、帶行李出發','THE GATE HOTEL 官方退房時間為 11:00 前；退房時直接帶走全部行李，不再寄放，接著從飯店 B1 走到札幌站（2026/11 新制退稅查驗的 30–60 分鐘緩衝已算在內）。'],
   ['11:10–11:25','離開札幌、前往新千歲機場','白天 JR 快速 Airport 約每 10 分鐘 1 班（從飯店 B1 走 Chi-Ka-Ho 進札幌站西改札）；以 60 分鐘估算車程與移動，抵新千歲國內線 B1 出改札先上 2F 買伴手禮／3F 吃午餐並裝入托運箱，再走 3F 連絡通路往國際線 3F。'],
   ['13:25 前','抵達國際線航廈','約 13:25 星宇開櫃前後轉往國際線 3F；托運前務必先依海關指示完成免稅確認（抽檢須出示商品），再交付托運行李。'],
   ['起飛前','安檢、出境及登機','過安檢出境後可至國際線免稅店補 ROYCE\' 生巧克力（附保冷袋）與酒類；確認報到與登機截止時間。']
@@ -94,10 +94,10 @@ const PLAN_DAYS={
    ],note:'白鬚瀑布周邊自然步道請走主要觀景區，勿深入林道。起司工房與精靈露台是順路備選，累了可直接回飯店。明天長途南下，晚上先加滿油。'},
   {title:'富良野南下・洞爺湖萬世閣',desc:'從富良野直接南下洞爺湖溫泉，中午抵達溫泉街用餐散步，下午入住萬世閣一泊二食並看湖上煙火。',image:'toya',transport:'自駕第 3 天',stay:'洞爺湖｜洞爺湖萬世閣飯店 Lakeside Terrace',drive:'215 km · 約 3 小時 30 分（順路單停登別多約 15 km）',geo:'洞爺湖温泉 北海道',
    stops:[
-    ['09:00–10:00','HITOHANA 退房・加滿油出發','全程最長車程日；走道東道、道央道南下，中途在占冠 PA 或休息站停 15 分鐘'],
-    ['10:00–12:30','南下洞爺湖（道東道→道央道）','約 215 km、純行車約 3 小時 30 分（若 09:00 準時出發約 12:30–13:00 抵洞爺湖）；兩位駕駛可輪流開'],
-    ['12:30–15:00','洞爺湖溫泉街午餐・湖畔足湯散步','可吃「望羊蹄」老字號洋食或「仙堂庵」湖景和食；順逛わかさいも本舗'],
-    ['13:00–14:30','順路備選｜登別地獄谷','若想順路停一站，交流道旁 10 分鐘即達登別地獄谷（僅多約 15 km），停完再繼續往洞爺湖'],
+    ['08:30–09:00','HITOHANA 退房出發','全程最長車程日；油在前一晚先加滿，09:00 準時上路'],
+    ['09:00–13:00','南下洞爺湖（道東道→道央道）','約 215 km、純行車約 3 小時 30 分；中途在占冠 PA 或休息站停 15–30 分鐘，約 12:45–13:00 抵洞爺湖；兩位駕駛可輪流開'],
+    ['12:15–14:30','順路備選｜登別地獄谷','到洞爺湖之前的順路站，僅多約 15 km：約 12:15 到登別，在溫泉街吃完午餐後 13:30 離開，約 14:30 到洞爺湖；選這站就跳過下一段的洞爺湖午餐'],
+    ['13:00–15:00','洞爺湖溫泉街午餐・湖畔足湯散步','可吃「望羊蹄」老字號洋食（午餐 L.O. 14:30）或「仙堂庵」湖景和食；順逛わかさいも本舗'],
     ['15:00–16:00','抵達洞爺湖溫泉・萬世閣入住','入住 15:00 起，一泊二食；入房後可先泡湯欣賞湖景'],
     ['17:30–19:15','飯店一泊二食晚餐','入住時優先選早場用餐，從容吃完休息後準備看煙火'],
     ['20:30–21:15','洞爺湖夜間湖上煙火與泡湯','6 月適逢洞爺湖長期煙火大會（天候許可每晚約 20:45 施放），建議到戶外湖畔觀看']
@@ -237,22 +237,53 @@ async function shareDay(){
  }
 }
 
-const BUDGET_STORE='sapporo2027_budget_v6';
+const BUDGET_STORE='sapporo2027_budget_v7';
+// v6 stored every field on each visit, so old default prices stayed after index.html changed.
+const BUDGET_STORE_V6='sapporo2027_budget_v6';
+const V6_OLD_DEFAULTS={flight:['25905','24801']};
 const BUDGET_FIELDS=['flight','roomBooked','roomBooked2','roomBooked3','roomBooked4','roomBooked5','food','rail','car','activity','other'];
-function saveBudget(){try{const data={};for(const id of BUDGET_FIELDS)data[id]=$('#'+id)?.value??'';data.railEdited=$('#rail')?.dataset.manuallyEdited==='yes';localStorage.setItem(BUDGET_STORE,JSON.stringify(data));}catch(_){}}
+// Save only the fields the visitor changed; the others follow the defaults in index.html.
+function saveBudget(){
+ try{
+  const data={};
+  for(const id of BUDGET_FIELDS){
+   const field=$('#'+id);
+   if(!field||field.value===''||field.value===field.defaultValue)continue;
+   if(id==='rail'&&field.dataset.manuallyEdited!=='yes')continue;
+   data[id]=field.value;
+  }
+  localStorage.setItem(BUDGET_STORE,JSON.stringify(data));
+  localStorage.removeItem(BUDGET_STORE_V6);
+ }catch(_){}
+}
+function readBudgetStore(key){
+ try{
+  const data=JSON.parse(localStorage.getItem(key));
+  return data&&typeof data==='object'?data:null;
+ }catch(_){return null;}
+}
+// Keep the amounts typed in v6, but drop the ones that are only old defaults.
+function budgetFromV6(){
+ const old=readBudgetStore(BUDGET_STORE_V6);
+ if(!old)return null;
+ const data={};
+ for(const id of BUDGET_FIELDS){
+  const saved=String(old[id]??'');
+  if(!saved||(V6_OLD_DEFAULTS[id]||[]).includes(saved))continue;
+  if(id==='rail'&&!old.railEdited)continue;
+  data[id]=saved;
+ }
+ return data;
+}
 function restoreBudget(){
- let raw;
- try{raw=localStorage.getItem(BUDGET_STORE);}catch(_){return;}
- if(!raw)return;
- let data;
- try{data=JSON.parse(raw);}catch(_){return;}
- if(!data||typeof data!=='object')return;
+ const data=readBudgetStore(BUDGET_STORE)||budgetFromV6();
+ if(!data)return;
  for(const id of BUDGET_FIELDS){
   const field=$('#'+id);
-  if(field&&data[id]!=null&&data[id]!=='')field.value=String(data[id]).slice(0,12);
+  if(!field||data[id]==null||data[id]==='')continue;
+  field.value=String(data[id]).slice(0,12);
+  if(id==='rail')field.dataset.manuallyEdited='yes';
  }
- const rail=$('#rail');
- if(data.railEdited&&rail)rail.dataset.manuallyEdited='yes';
 }
 const hotelPhotoTimers=[];
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
