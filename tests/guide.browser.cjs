@@ -125,6 +125,9 @@ async function run() {
       assert.equal(await amount(),'NT$'+expected.toLocaleString('en-US'));
     };
     await checkTotal();
+    assert.equal(await amount(),'NT$59,838');
+    assert.match(await el('#allCost').textContent(),/NT\$179,515/);
+    assert.doesNotMatch(await el('#budget').textContent(),/餐飲|景點與溫泉體驗|預備費/);
     await el('#flight').fill('25000');
     await checkTotal();
     await page.emulateMedia({reducedMotion:'no-preference'});
@@ -141,6 +144,7 @@ async function run() {
       await click('#'+id);
       assert.equal(await page.locator('#printDocument .print-day').count(),n);
       if(n===9) assert.equal(await el('.print-budget-total strong').innerText(),await amount());
+      if(n===9) assert.doesNotMatch(await el('.print-budget').textContent(),/餐飲|景點與溫泉體驗|預備費/);
       const pdf = await page.pdf({format:'A4',printBackground:true});
       assert.ok(pdf.length>10000);
       await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));

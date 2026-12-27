@@ -60,8 +60,7 @@
     const form = one('.budget-form');
     const groups = [
       ['機票與交通', ['flight', 'rail', 'car']],
-      ['住宿費用・全房金額', ['roomBooked', 'roomBooked2', 'roomBooked5', 'roomBooked3', 'roomBooked4']],
-      ['餐飲、體驗與預備費', ['food', 'activity', 'other']]
+      ['住宿費用・全房金額', ['roomBooked', 'roomBooked2', 'roomBooked5', 'roomBooked3', 'roomBooked4']]
     ];
     for (const [label, ids] of groups) {
       const fields = document.createElement('div');

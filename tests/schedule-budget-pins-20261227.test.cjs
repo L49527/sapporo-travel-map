@@ -59,7 +59,7 @@ for(const oldFare of ['25905','24801'])test('budget: stale v6 default fare '+old
  const {ctx,fields,store}=loadApp({[V6]:JSON.stringify(old)});
  ctx.restoreBudget();
  assert.equal(fields.flight.value,'24016');
- assert.equal(fields.food.value,'1500');
+ assert.equal(fields.food,undefined); // Stored for compatibility only.
  assert.equal(fields.rail.value,'1200');
  ctx.saveBudget();
  assert.deepEqual(JSON.parse(store[V7]),{food:'1500'});

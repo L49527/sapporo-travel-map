@@ -35,9 +35,9 @@ test('9-day itinerary runs 6/11 Fri through 6/19 Sat and calculates 8-night / 9-
   assert.match(appSource, /class="time-exit-row"/);
   assert.match(appSource, /const people=3;/);
   assert.doesNotMatch(appSource, /Math\.ceil\(people\/2\)\*8\*firstRoom/);
-  assert.match(appSource, /value\('food'\)\*9/);
+  assert.match(appSource, /const total=people\*\(flight\+rail\)\+lodging\+rental;/);
   assert.match(appSource, /八晚住宿分攤/);
-  assert.match(appSource, /9 天餐飲/);
+  assert.doesNotMatch(appSource, /9 天餐飲|景點與溫泉體驗|其他預備費/);
 });
 
 test('cover-carousel wraps touch swipes safely inside photo bounds', () => {

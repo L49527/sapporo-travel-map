@@ -241,11 +241,14 @@ const BUDGET_STORE='sapporo2027_budget_v7';
 // v6 stored every field on each visit, so old default prices stayed after index.html changed.
 const BUDGET_STORE_V6='sapporo2027_budget_v6';
 const V6_OLD_DEFAULTS={flight:['25905','24801']};
-const BUDGET_FIELDS=['flight','roomBooked','roomBooked2','roomBooked3','roomBooked4','roomBooked5','food','rail','car','activity','other'];
+const BUDGET_FIELDS=['flight','roomBooked','roomBooked2','roomBooked3','roomBooked4','roomBooked5','rail','car'];
+// Retain previous personal estimates in storage only, outside the trip total.
+const archivedEstimates={};
+const excludedFields=['food','activity','other'];
 // Save only the fields the visitor changed; the others follow the defaults in index.html.
 function saveBudget(){
  try{
-  const data={};
+  const data={...archivedEstimates};
   for(const id of BUDGET_FIELDS){
    const field=$('#'+id);
    if(!field||field.value===''||field.value===field.defaultValue)continue;
@@ -267,7 +270,7 @@ function budgetFromV6(){
  const old=readBudgetStore(BUDGET_STORE_V6);
  if(!old)return null;
  const data={};
- for(const id of BUDGET_FIELDS){
+ for(const id of [...BUDGET_FIELDS,...excludedFields]){
   const saved=String(old[id]??'');
   if(!saved||(V6_OLD_DEFAULTS[id]||[]).includes(saved))continue;
   if(id==='rail'&&!old.railEdited)continue;
@@ -278,6 +281,7 @@ function budgetFromV6(){
 function restoreBudget(){
  const data=readBudgetStore(BUDGET_STORE)||budgetFromV6();
  if(!data)return;
+ for(const id of excludedFields)if(data[id]!=null)archivedEstimates[id]=data[id];
  for(const id of BUDGET_FIELDS){
   const field=$('#'+id);
   if(!field||data[id]==null||data[id]==='')continue;
@@ -519,15 +523,15 @@ function renderBudget(){
  const people=3;
  const planInfo=variations[state.plan];
  $('#budgetLabel').textContent=planInfo.label+' · '+planInfo.shortLabel;
- const flight=value('flight'), food=value('food')*9, rail=value('rail');
- const rental=value('car')*state.car, activity=value('activity'), other=value('other');
+ const flight=value('flight'), rail=value('rail');
+ const rental=value('car')*state.car;
  const lodging=lodgingCost();
  const bookedGate=value('roomBooked');
  const bookedFurano=value('roomBooked2');
  const bookedOtaru=value('roomBooked3');
  const bookedGate2=value('roomBooked4');
  const bookedToya=value('roomBooked5');
- const total=people*(flight+food+rail+activity+other)+lodging+rental;
+ const total=people*(flight+rail)+lodging+rental;
  const lodgingPerPerson=lodging/people;
 
  $('#perCost').textContent=money(total/people);
@@ -540,11 +544,8 @@ function renderBudget(){
   ['已訂飯店（Gate Hotel 6/17–19 2 晚分攤）',bookedGate2/people],
   ['已訂飯店（洞爺湖萬世閣 1 晚分攤）',bookedToya/people],
   ['八晚住宿分攤小計',lodgingPerPerson],
-  ['9 天餐飲',food],
   ['JR／巴士／地鐵',rail],
-  [`租車分攤（${state.car} 天）`,rental/people],
-  ['景點與溫泉體驗',activity],
-  ['其他預備費',other]
+  [`租車分攤（${state.car} 天）`,rental/people]
  ];
  $('#budgetParts').innerHTML=parts.map(([label,amount])=>`<div><span>${label}</span><b>${money(amount)}</b></div>`).join('');
  saveBudget();
