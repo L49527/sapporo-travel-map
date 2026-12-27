@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const STORE='sapporo2027_checklist_v1';
+const STORE='sapporo2027_prep_done_v1';
 const categories=[
 {id:'booking',icon:'✈',name:'預訂與確認',en:'Reservations',tasks:[
  ['festival','確認 6/11–12 札幌 YOSAKOI 索朗祭與洞爺湖煙火時段','核對 YOSAKOI 舞台時刻與洞爺湖夜間湖上煙火施放時間。','出發前 2～4 週'],
@@ -57,8 +57,18 @@ const categories=[
 ]}
 ];
 const $=id=>document.getElementById(id);
-// Reminder list only: nothing is ticked or stored. Clear the old tick record left by earlier versions.
-try{localStorage.removeItem(STORE);}catch(_){}
+const done=new Set();
+try{
+ const saved=JSON.parse(localStorage.getItem(STORE));
+ if(Array.isArray(saved))saved.forEach(id=>done.add(id));
+}catch(_){}
+function updateProgress(){
+ const active=categories.flatMap(tasksFor);
+ const complete=active.filter(task=>done.has(task[0])).length;
+ const percent=Math.round(100*complete/(active.length||1))+'%';
+ $('checklistCount').textContent=percent;
+ $('prepFill').style.width=percent;
+}
 const expanded=new Set(['booking']);
 let route={plan:'A',car:5};
 function applicable(task){
@@ -84,9 +94,9 @@ if(prep){
  prep.remove();
 }
 function render(){
- const root=$('checklistCategories');if(!root)return;root.replaceChildren();let total=0;
+ const root=$('checklistCategories');if(!root)return;root.replaceChildren();
  for(const cat of categories){
-  const tasks=tasksFor(cat);total+=tasks.length;
+  const tasks=tasksFor(cat);
   const card=elt('article','checklist-card');
   const toggle=elt('button','checklist-card-toggle');toggle.type='button';
   toggle.setAttribute('aria-expanded',expanded.has(cat.id)?'true':'false');toggle.setAttribute('aria-controls','prep-group-'+cat.id);
@@ -102,11 +112,18 @@ function render(){
   for(const t of tasks){
    const li=elt('li','checklist-task checklist-reminder');
    const cp=elt('span','checklist-task-copy');
-   cp.append(elt('span','checklist-task-text',t[1]));
+   const box=elt('input');box.type='checkbox';box.id='prep-task-'+t[0];box.checked=done.has(t[0]);
+   const label=elt('label','checklist-task-text',t[1]);label.htmlFor=box.id;
+   box.addEventListener('change',()=>{
+    if(box.checked)done.add(t[0]);else done.delete(t[0]);
+    updateProgress();
+    try{localStorage.setItem(STORE,JSON.stringify([...done]));}catch(_){}
+   });
+   cp.append(label);
    if(t[2])cp.append(elt('span','checklist-task-help',t[2]));
    if(t[3])cp.append(elt('span','checklist-task-meta',t[3]));
    if(t[4]){let a=elt('a','checklist-task-link','查看官方規定 ↗');a.href=t[4];a.target='_blank';a.rel='noopener noreferrer';cp.append(a);}
-   li.append(cp);list.append(li);
+   li.append(box,cp);list.append(li);
   }
   body.append(list,...(prepNotes.get(cat.id)||[]));
   if(cat.id==='return'||cat.id==='taxrefund'){
@@ -117,17 +134,16 @@ function render(){
   }
   card.append(body);root.append(card);
  }
- const countEl=$('checklistCount');if(countEl)countEl.textContent=total+' 項';
+ updateProgress();
 }
 function countdown(){
  const override=new URLSearchParams(location.search).get('today');
  const now=/^\d{4}-\d{2}-\d{2}$/.test(override||'')?new Date(override+'T12:00:00+09:00'):new Date(Date.now());
  const ymd=new Date(now.getTime()+9*3600000).toISOString().slice(0,10);
  const daysUntil=Math.round((Date.parse('2027-06-11')-Date.parse(ymd))/86400000);
- const numEl=$('checklistCountdown'),txtEl=$('checklistCountdownText');
- if(!numEl||!txtEl)return;
- numEl.textContent=daysUntil>0?String(daysUntil).padStart(3,'0'):daysUntil===0?'TODAY':'✓';
- txtEl.textContent=daysUntil>0?'天後出發':daysUntil===0?'今天出發！':'旅行日期已過';
+ const display=$('checklistCountdown');
+ if(daysUntil>0)display.replaceChildren('距出發 ',elt('strong','',daysUntil),' 天');
+ else display.textContent=daysUntil===0?'今天出發':daysUntil>=-8?'旅程中':'旅程已結束';
 }
 window.addEventListener('hokkaido:routechange',event=>{
  route=event.detail;

@@ -7,7 +7,7 @@
 
 
 <link rel="icon" type="image/svg+xml" href="./icons/icon.svg?v=20261101"><link rel="manifest" href="./manifest.webmanifest"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-title" content="HOKKAIDO"/><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=20261101"/><meta name="application-name" content="HOKKAIDO"/><link rel="stylesheet" href="./css/weather.css?v=20261226t0004"/><link rel="stylesheet" href="./css/ui-polish.css?v=20261226t2351"/>
-<link rel="stylesheet" href="./css/payment.css?v=20261226t0004"/><link rel="stylesheet" href="./css/layout-ux.css?v=20261227t2159"/><link rel="stylesheet" href="./css/coupons.css?v=20261227t2209"/><link rel="stylesheet" href="./css/guide.css?v=20261227t2233"/><link rel="stylesheet" href="./css/print.css?v=20261125"/>
+<link rel="stylesheet" href="./css/payment.css?v=20261226t0004"/><link rel="stylesheet" href="./css/layout-ux.css?v=20261227t2159"/><link rel="stylesheet" href="./css/coupons.css?v=20261227t2209"/><link rel="stylesheet" href="./css/guide.css?v=20261227t2241"/><link rel="stylesheet" href="./css/print.css?v=20261125"/>
 </head><body class="ed-hybrid"><a class="skip-link" href="#routes">略過封面直接查看行程</a>
 <button type="button" class="today-btn" id="todayBtn" hidden>今天</button>
 <button type="button" class="back-to-top" id="backToTop" aria-label="回到頁面頂部" hidden>↑</button>
@@ -536,9 +536,10 @@
 <section aria-labelledby="checklist-title" class="section checklist-section ed-section-surface" id="checklist">
 <div class="wrap">
 <div class="section-head"><div><div class="eyebrow">BEFORE YOUR HOKKAIDO JOURNEY</div><h2 id="checklist-title">行前準備清單</h2><p>訂房、入境文件、日本退稅新制、打包與檢疫重點。</p></div></div>
-<div class="checklist-top">
-<div class="checklist-countdown"><span class="checklist-kicker">DEPARTURE / 2027.06.11</span><div class="checklist-count-num" id="checklistCountdown">—</div><p id="checklistCountdownText">距離出發</p></div>
-<div class="checklist-summary"><div class="checklist-summary-head"><div><span class="checklist-kicker">REMINDERS</span><h3>行前提醒 <span id="checklistCount">0 項</span></h3></div></div><p>依主題與建議時間分類（僅供提醒）。</p></div>
+<div class="prep-status">
+<span id="checklistCountdown">距出發</span>
+<span aria-live="polite">已完成 <strong id="checklistCount">0%</strong></span>
+<div class="prep-track" aria-hidden="true"><div id="prepFill"></div></div>
 </div>
 <aside class="refund-feature" id="tax-refund-2027" aria-labelledby="refund-headline">
   <header class="refund-feature-head">
@@ -603,7 +604,7 @@
 </section>
 </main><footer class="footer"><div class="wrap footer-inner"><div><strong>HOKKAIDO / SAPPORO 2027</strong><p>自由探索・山海之間｜個人旅遊規劃網頁</p></div><p>2027.06.11 — 06.19 · 私人旅遊行程參考 · 非即時交通與房價</p><p id="offlineStatus" role="status" hidden></p></div></footer>
 <script src="./js/app.js?v=20261227t2233"></script><script src="./js/weather.js?v=20261226t2001"></script><script src="./js/page-fallbacks.js?v=20261226t0004"></script>
-<script src="./js/cover-carousel.js?v=20261226t0004"></script><script src="./js/checklist.js?v=20261227t2233"></script>
+<script src="./js/cover-carousel.js?v=20261226t0004"></script><script src="./js/checklist.js?v=20261227t2241"></script>
 
 
 

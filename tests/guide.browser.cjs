@@ -105,6 +105,14 @@ async function run() {
     }
     await click('#pay-panel-card .pay-card summary');
     await visible('#pay-panel-card .pay-meta');
+    const progress=()=>el('#checklistCount').textContent();
+    assert.equal(await progress(),'0%');
+    await click('label[for="prep-task-festival"]');
+    assert.equal(await progress(),'3%');
+    await page.reload();
+    assert.equal(await progress(),'3%');
+    await click('#prep-task-festival');
+    assert.equal(await progress(),'0%');
     await click('[aria-controls="prep-group-taxrefund"]');
     await visible('#prep-group-taxrefund .prep-article');
     await click('.ed-transit-disclosure summary');
