@@ -1,0 +1,209 @@
+/* Shared travel journal controls */
+#dept-map-card.map-failed #dept-walk-map, #discover-hub[hidden], #dept-map-card[hidden], #dd-day-coupons-btn[hidden],
+#shopPlan[hidden], #dd-shopping-tags[hidden], #day-discover [role="tabpanel"][hidden],
+#dd-panel-shopping:has(#discover-hub:not([hidden])) > .dd-collection,
+#dd-map-panel.is-map-folded :is(#mapViews,#dept-map-card,.map-filters),
+#dd-map-panel.is-walking :is(.dd-local-map,.dd-map-status,.map-filters,.dd-map-heading,.ed-map-disclaimer-disclosure),
+#dd-map-panel.map-failed :is(.dd-local-map,.map-filters),
+#dd-map-panel:is(.is-map-folded,.is-walking) #dd-map-status + button,
+#day-discover .dd-shop-card .dd-photo-unavailable,
+#discover-hub .dept-shop-item .dd-photo-unavailable { display:none !important; }
+
+.guide-tools,.map-filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0; }
+.guide-tools :is(button,a),.map-filters button,.walk-pin,#dd-map-status + button {
+  min-height:44px; display:inline-flex; align-items:center; justify-content:center;
+  font:600 14px/1.4 var(--sans); padding:9px 13px; text-decoration:none; cursor:pointer;
+  color:var(--br-forest); background:var(--br-surface); border:1px solid var(--c-line); border-radius:11px;
+}
+.guide-tools :is(button,a):hover,.map-filters button:hover,.walk-pin:hover { background:var(--c-tint); }
+#mapViews button { flex:1; }
+#mapViews [aria-pressed=true],#previewRoute,#leaveRoute { background:var(--br-forest); color:white; }
+.map-filters button { font-size:13px; border:0; background:transparent; padding:6px 9px; }
+.map-filters [aria-pressed=true] { background:var(--c-tint); color:var(--br-terracotta); }
+#dd-map-panel .dept-map-card { margin:0; border:0; box-shadow:none; }
+#dd-map-panel.is-walking #dept-walk-map { height:clamp(300px,48vh,520px); }
+#dd-map-panel.is-walking .dept-map-title h3 { font-size:17px !important; line-height:1.5; }
+#dd-map-panel .dept-map-title .dept-pill-badge { display:none; }
+#dd-map-panel,#dd-tab-food,#leaveRoute,#dd-gifts-collection,#tax-refund-2027,#cts-duty-free-guide,
+#route-map,#dd-primary-tabs,#checklistCategories,#dayStayCard { scroll-margin-top:94px; }
+
+.guide-details,.shop-info { margin:10px 0; color:var(--br-ink); }
+.guide-details { border:1px solid var(--c-line); border-radius:13px; padding:0 16px; background:var(--br-card); }
+.guide-details > summary,.shop-info > summary {
+  display:flex; gap:10px; align-items:center; justify-content:space-between; cursor:pointer;
+  min-height:48px; list-style:none; font:600 15px/1.5 var(--sans);
+}
+.guide-details > summary::-webkit-details-marker,.shop-info > summary::-webkit-details-marker { display:none; }
+.guide-details > summary::after,.shop-info > summary::after { content:'＋'; color:var(--br-terracotta); }
+.guide-details[open] > summary::after,.shop-info[open] > summary::after { content:'−'; }
+.guide-details[open] { padding-bottom:16px; }
+.shop-info > summary { font-size:14px; min-height:44px; }
+.shop-info[open] a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; }
+.review-line { display:block; color:var(--br-muted); font-size:12px; margin:14px 0; }
+
+/* The same shopping collection is reached from all dates, including an explicit D8 preview. */
+#dd-panel-shopping #discover-hub { margin:0; padding:0; border:none; background:none; }
+#discover-hub > .wrap { width:100%; margin:0; padding:0; }
+#discover-hub .dept-choice-head h3, #discover-hub .dept-route-header h3 { font-size:20px !important; line-height:1.45; }
+#discover-hub .dept-choice-grid { grid-template-columns:1fr; }
+#discover-hub .dept-shop-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:14px; }
+#discover-hub .dept-shop-item { margin:0; min-width:0; }
+#discover-hub .dept-timeline-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); }
+#discover-hub .dept-time-cell { min-width:0; }
+#shopPlan { padding:12px 14px; border-radius:12px; background:var(--c-tint); font-size:14px; margin:10px 0; }
+#shopPlan b { display:block; color:var(--br-terracotta); margin-bottom:4px; }
+#dd-panel-shopping #dd-shopping-hint { display:block; font-size:14px; color:var(--br-muted); line-height:1.65; }
+#dd-shopping-hint .dd-hint-guide-link { display:block; min-height:44px; padding-top:9px; }
+#dd-shopping-collection:has(#shopPlan:not([hidden])) #dd-shopping-hint { display:none; }
+#dd-shopping-tags .dd-shop-tag { min-height:44px; }
+#dd-shopping-list .dd-shop-foot { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-top:0; }
+#dd-shopping-list .dd-shop-actions { display:flex; flex-wrap:wrap; gap:6px; }
+#dd-shopping-list .dd-shop-actions > * { min-height:44px; width:auto; font-size:13px; }
+#dd-shopping-list .walk-pin { background:var(--c-tint); border:0; font-size:13px; }
+#dd-shopping-list details { margin:0; }
+#dd-shopping-list .dd-shop-card { min-width:0; }
+#dd-shopping-list .dd-shop-num { flex-shrink:0; }
+#dd-day-coupons-btn { color:var(--br-forest); background:var(--c-tint); box-shadow:none; font-size:13px; }
+#dd-day-coupons-btn:hover { color:white; background:var(--br-forest); }
+#payment-2027 .pay-card-grid { align-items:start; }
+#payment-2027 .pay-card { height:auto; min-height:0; }
+.pay-card .guide-details { background:transparent; border:0; border-radius:0; border-top:1px solid var(--c-line); padding:0; margin:8px 0 0; }
+#payment-2027 .pay-card .guide-details summary { font-size:14px; }
+#openCouponWalletBtn { margin-bottom:6px; }
+#payment-2027 .pay-legend { margin:0; }
+#budget .budget-form { display:block; }
+#budget .guide-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+#budget .budget-summary .guide-details { background:transparent; border-color:rgba(255,255,255,.32); color:white; }
+#budget .budget-summary summary::after { color:white; }
+#checklist .checklist-top { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-bottom:16px; }
+#checklist .checklist-countdown,#checklist .checklist-summary {
+  display:flex; align-items:center; gap:10px; padding:14px 18px; min-height:0; border-radius:14px; flex:1;
+}
+#checklist .checklist-count-num { font-size:32px !important; letter-spacing:0; margin:0; }
+#checklist .checklist-top p,#checklist .checklist-top h3 { margin:0; }
+#checklist .checklist-kicker { display:none; }
+#checklist .prep-article { background:var(--c-tint); box-shadow:none; padding:14px; margin:10px 0; border:0; border-radius:10px; }
+#checklist .prep-article h3 { font-size:16px; margin:0 0 5px; }
+#checklist .prep-article p { margin:0; font-size:14px; }
+#checklist .checklist-card-body[hidden] { display:none; }
+#checklist .checklist-categories { margin-top:20px; }
+#checklist .refund-feature { margin-top:0; }
+#dataReview .section-head { display:none; }
+#dataReview.section { padding-block:20px; }
+#dataReview .prep-grid { margin-top:10px; }
+#days .weather-panel { margin:14px 0; }
+@media screen and (max-width:767px) {
+  #budget .budget-layout { display:flex; flex-direction:column; gap:16px; }
+  #budget .budget-summary { order:-1; position:static; width:100%; padding:20px; }
+  #budget .budget-layout > div { width:100%; }
+  #budget .guide-fields { grid-template-columns:1fr; }
+  #budget .budget-field input { font-size:16px; }
+  #budget .budget-field label { font-size:15px; }
+  #budget .budget-field small { font-size:13px; }
+  #budget .budget-summary .total { font-size:34px; }
+  #checklist .checklist-top { gap:8px; }
+  #checklist .checklist-top > div { flex:1 1 130px; padding:8px; min-height:80px; }
+  #checklist .checklist-top h3 { font-size:16px; }
+  #checklist .checklist-summary p { display:none; }
+
+  #checklist .checklist-countdown p { font-size:12px; }
+  #checklist .guide-details:has(#tax-refund-2027) { padding-inline:6px; }
+  #routes .mobility-scale { display:grid; grid-template-columns:1fr 1.5fr 1fr; }
+  #routes .mobility-scale-seg { grid-column:auto; min-width:0; padding-inline:2px; font-size:13px; }
+  #routes .mobility-card .guide-details { padding-inline:8px; }
+  #dd-map-panel .dept-map-bar { display:block; padding:12px; }
+  #dd-map-panel .dept-map-controls { display:flex; align-items:center; flex-wrap:wrap; margin-top:8px; }
+
+  #day-discover .dd-photo img { min-height:0; height:100%; }
+  #day-discover #dd-drinks .dd-drink-media img { object-fit:contain; padding:6px; }
+  #day-discover .dd-shop-card .dd-photo figcaption { font-size:11px; line-height:1.45; padding:6px; }
+  #day-discover #dd-shopping-list .dd-shop-actions > * { padding-inline:9px; }
+  #dd-panel-shopping .dd-collection-heading .dd-eyebrow { display:none; }
+  #dd-panel-shopping .dd-collection-heading { margin-bottom:8px; }
+  #dd-panel-shopping .guide-tools { gap:6px; }
+  #dd-panel-shopping .guide-tools > * { padding-inline:10px; }
+  #dd-shopping-list .dd-shop-card .walk-pin { padding:0 4px; }
+  #dd-map-panel .dept-map-legend { white-space:normal; }
+  #dd-map-panel .leaflet-popup-content { max-width:calc(100vw - 150px); }
+  #dd-map-panel .leaflet-popup-content p { overflow-wrap:anywhere; }
+  #days #dd-map-panel { padding:12px; }
+  #dd-map-panel .map-filters { gap:2px; justify-content:space-between; }
+  #dd-map-panel .map-filters button { padding-inline:5px; }
+  #day-discover .dd-collection-heading { display:block; }
+  #day-discover .dd-collection-heading h4 { margin:6px 0; font-size:21px; }
+  #day-discover .dd-shop-grid,#day-discover .dd-grocery-grid,#discover-hub .dept-shop-list { display:block; }
+  #day-discover .dd-shop-card,#discover-hub .dept-shop-item {
+    display:block; margin:0; padding:16px 0; background:none; box-shadow:none;
+    border:0; border-top:1px solid var(--c-line); border-radius:0; overflow:auto;
+  }
+  #day-discover .dd-shop-card .dd-exterior-photo,#discover-hub .dept-shop-item .dd-exterior-photo {
+    float:left; width:31%; min-height:0; height:106px; margin:0 14px 10px 0; border-radius:11px;
+  }
+  #day-discover .dd-exterior-photo img { min-height:0; height:100%; width:100%; object-fit:cover; }
+  #day-discover .dd-shop-card .dd-shop-head,#discover-hub .dept-shop-top { display:block; margin:0 0 5px; }
+  #day-discover .dd-shop-title { display:block; font:700 16px/1.5 var(--sans); }
+  #day-discover .dd-shop-num { display:none; }
+  #day-discover .dd-shop-pill { display:inline-block; font-size:12px; padding:2px 6px; margin:3px 0; }
+  #dd-shopping-list .dd-shop-head { display:flex; align-items:flex-start; justify-content:space-between; }
+  #dd-shopping-list .dd-shop-foot { flex-direction:row; justify-content:flex-start; }
+  #dd-shopping-list .dd-shop-foot > span { margin-right:auto; }
+  #dd-shopping-list .walk-pin { min-height:44px; background:transparent; padding:0 6px; }
+  #dd-shopping-list .dd-shop-hours { border:none; margin:0; padding:0; }
+  #dd-shopping-list .dd-shop-card .dd-shop-foot { padding:0; }
+  #discover-hub .dept-route-header { display:none; }
+
+  #checklist .checklist-top > .checklist-countdown { flex-direction:row; justify-content:center; gap:6px; }
+
+  #checklist .checklist-top > .checklist-countdown .checklist-count-num { font-size:26px !important; }
+  #days #discover-hub #dept-walk-title { font-size:clamp(21px,6.2vw,26px) !important; }
+  #routes .trip-summary li { position:relative; padding-right:14px; }
+  #routes .trip-summary .overview-link {
+    position:absolute; inset:0; height:100%; min-height:0; border:0; padding:0; margin:0;
+    background:transparent; text-align:right; color:var(--br-muted); cursor:pointer;
+  }
+  #routes .overview-link::after { content:'›'; font-size:18px; }
+  #routes .overview-link:hover { background:rgba(37,63,53,.04); }
+
+  #payment-2027 .pay-card-grid,#payment-2027 .pay-coupon-grid { grid-template-columns:minmax(0,1fr); }
+  #payment-2027 .pay-card { padding:13px 14px 5px; gap:4px; }
+  #payment-2027 .pay-card .guide-details { border:none; margin-top:0; }
+  #payment-2027 .pay-card .pay-rate { margin-top:8px; }
+  #payment-2027 .pay-card-grid { gap:9px; }
+  #day-discover .dd-shop-hours,#day-discover .dd-shop-desc { font-size:14px; line-height:1.6; }
+  #day-discover .dd-shop-actions { clear:both; }
+  #day-discover .dd-shop-card .dd-shop-foot,#discover-hub .dept-shop-links { clear:both; }
+  #day-discover .dd-shop-card .dd-shop-foot { padding:6px 0 0; border:none; }
+  #dd-shopping-tags { display:flex; flex-wrap:nowrap; overflow-x:auto; padding:0 0 10px; gap:6px; }
+  #dd-shopping-tags .dd-shop-tag { flex-shrink:0; padding-inline:12px; }
+  #discover-hub .dept-choice-card,#discover-hub .dept-route-card { padding:0; border:none; background:transparent; }
+  #discover-hub .dept-timeline-grid { display:block; }
+  #discover-hub .dept-time-cell { display:grid; grid-template-columns:54px 1fr; column-gap:10px; padding:12px 0; border:0; border-radius:0; border-top:1px solid var(--c-line); background:transparent; }
+  #discover-hub .dept-time-cell strong { font:600 15px Georgia,serif; color:var(--br-terracotta); }
+  #discover-hub .dept-time-cell p { margin:0; font-size:14px; }
+  #discover-hub .dept-plan-tip { display:block; }
+  #discover-hub .dept-foot-actions { flex-wrap:wrap; margin-top:12px; }
+  #dd-gifts,#dd-drinks-collection .dd-pick-grid { display:block; }
+  #day-discover :is(#dd-gifts,#dd-drinks-collection) .dd-pick {
+    display:flow-root; padding:16px 0; background:none; border:none;
+    border-top:1px solid var(--c-line); border-radius:0; box-shadow:none;
+  }
+  #day-discover :is(#dd-gifts,#dd-drinks-collection) .dd-pick .dd-photo {
+    width:32%; height:130px; float:left; margin:0 13px 10px 0; border-radius:11px;
+  }
+  #day-discover :is(#dd-gifts,#dd-drinks-collection) .dd-pick-foot { clear:both; }
+  #day-discover :is(#dd-gifts,#dd-drinks-collection) .dd-pick h5 { font-size:17px; }
+}
+
+#payment-2027 .pay-card summary strong { margin-left:auto; color:var(--br-terracotta); max-width:100%; white-space:normal; }
+#payment-2027 .pay-card summary { display:flex; flex-wrap:wrap; }
+#payment-2027 .pay-card summary span { line-height:1.55; flex:1 1 120px; }
+#payment-2027 .pay-card-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); }
+
+#menuWallet { display:none; }
+@media screen and (max-width:1250px) {
+  #mainLinks { max-height:calc(100svh - 80px); overflow-y:auto; }
+  #menuWallet {
+    display:block; width:100%; background:var(--c-tint); border:0; border-radius:9px;
+    color:var(--br-forest); font:600 15px var(--sans); min-height:44px; cursor:pointer;
+  }
+}

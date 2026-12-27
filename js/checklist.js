@@ -59,7 +59,7 @@ const categories=[
 const $=id=>document.getElementById(id);
 // Reminder list only: nothing is ticked or stored. Clear the old tick record left by earlier versions.
 try{localStorage.removeItem(STORE);}catch(_){}
-const expanded=new Set(['booking','transport','taxrefund']);
+const expanded=new Set(['booking']);
 let route={plan:'A',car:5};
 function applicable(task){
  const plans=task[6];
@@ -70,6 +70,19 @@ function tasksFor(cat){return cat.tasks.filter(applicable);}
 const CAT_ICONS={booking:'M3 7a2 2 0 0 0 0 4v6h18v-6a2 2 0 0 1 0-4V5H3zM14 5v12',immigration:'M6 3h12v18H6zM9 10a3 3 0 1 0 6 0a3 3 0 1 0-6 0M9 17h6',insurance:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM12 9v6M9 12h6',transport:'M5 17v-6l2-5h10l2 5v6zM5 11h14M5 17v2M19 17v2M8 14h1M15 14h1',packing:'M4 8h16v12H4zM9 8V5h6v3M9 12v4M15 12v4',payment:'M3 7h17v12H3zM3 7l12-3v3M15 13h5',taxrefund:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',return:'M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4',custom:'M12 5v14M5 12h14'};
 function catIcon(id){const span=elt('span','checklist-card-icon');span.setAttribute('aria-hidden','true');span.innerHTML=`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="${CAT_ICONS[id]||CAT_ICONS.booking}"/></svg>`;return span}
 function elt(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+// Preserve the original links and safety notes across re-renders.
+const prepNotes=new Map();
+const prep=document.querySelector('section.prep:not(#dataReview)');
+if(prep){
+ for(const article of prep.querySelectorAll('.prep-article[data-prep]')){
+  const group=article.dataset.prep;
+  if(!prepNotes.has(group))prepNotes.set(group,[]);
+  prepNotes.get(group).push(article);
+ }
+ const safety=prep.querySelector('.prep-article:not([data-prep])');
+ if(safety)$('checklistCategories').before(safety);
+ prep.remove();
+}
 function render(){
  const root=$('checklistCategories');if(!root)return;root.replaceChildren();let total=0;
  for(const cat of categories){
@@ -80,7 +93,9 @@ function render(){
   toggle.append(catIcon(cat.id));
   const title=elt('span','checklist-card-head');title.append(elt('strong','',cat.name),elt('small','',cat.en));
   toggle.append(title,elt('span','checklist-card-count',tasks.length+' 項'),elt('span','checklist-card-arrow','›'));
-  toggle.addEventListener('click',()=>{expanded.has(cat.id)?expanded.delete(cat.id):expanded.add(cat.id);render();});
+  toggle.addEventListener('click',()=>{expanded.has(cat.id)?expanded.delete(cat.id):expanded.add(cat.id);
+   body.hidden=!expanded.has(cat.id);
+   toggle.setAttribute('aria-expanded',String(!body.hidden));});
   card.append(toggle);
   const body=elt('div','checklist-card-body');body.id='prep-group-'+cat.id;body.hidden=!expanded.has(cat.id);
   const list=elt('ul','checklist-reminders');
@@ -93,7 +108,14 @@ function render(){
    if(t[4]){let a=elt('a','checklist-task-link','查看官方規定 ↗');a.href=t[4];a.target='_blank';a.rel='noopener noreferrer';cp.append(a);}
    li.append(cp);list.append(li);
   }
-  body.append(list);card.append(body);root.append(card);
+  body.append(list,...(prepNotes.get(cat.id)||[]));
+  if(cat.id==='return'||cat.id==='taxrefund'){
+   const tax=cat.id==='taxrefund';
+   const link=elt('a','checklist-task-link',tax?'打開退稅圖解 ↓':'查看新千歲購物攻略 ↓');
+   link.href=tax?'#tax-refund-2027':'#cts-duty-free-guide';
+   body.append(link);
+  }
+  card.append(body);root.append(card);
  }
  const countEl=$('checklistCount');if(countEl)countEl.textContent=total+' 項';
 }
@@ -105,7 +127,7 @@ function countdown(){
  const numEl=$('checklistCountdown'),txtEl=$('checklistCountdownText');
  if(!numEl||!txtEl)return;
  numEl.textContent=daysUntil>0?String(daysUntil).padStart(3,'0'):daysUntil===0?'TODAY':'✓';
- txtEl.textContent=daysUntil>0?'天後出發 · DAYS TO GO':daysUntil===0?'今天出發！':'旅行日期已過';
+ txtEl.textContent=daysUntil>0?'天後出發':daysUntil===0?'今天出發！':'旅行日期已過';
 }
 window.addEventListener('hokkaido:routechange',event=>{
  route=event.detail;

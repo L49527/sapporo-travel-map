@@ -1,5 +1,5 @@
 /* UI/UX Pro Max enhancements: reading progress, scroll spy, back-to-top,
-   staggered day transitions, and smooth budget number tweening. */
+   staggered day transitions, and budget feedback. */
 (() => {
   'use strict';
 
@@ -151,71 +151,18 @@
       }
     });
 
-    // 4. Budget per-person number tweening (does not block print.js)
+    // 4. Never write animation frames into the amount read by print.js.
     const perCost = document.getElementById('perCost');
-    if (perCost && 'MutationObserver' in window) {
-      const parseNT = (text) => {
-        const m = String(text || '').match(/^NT\$([\d,]+)$/);
-        return m ? Number(m[1].replace(/,/g, '')) : null;
-      };
-      const formatNT = (n) => 'NT$' + Math.round(n).toLocaleString('en-US');
-
-      let currentAmount = parseNT(perCost.textContent);
-      let targetText = perCost.textContent;
-      let tweenFrame = 0;
-      let writing = false;
-
-      const finishTween = () => {
-        if (tweenFrame) {
-          cancelAnimationFrame(tweenFrame);
-          tweenFrame = 0;
+    if (perCost?.animate && 'MutationObserver' in window) {
+      let highlight;
+      const observer = new MutationObserver(() => {
+        highlight?.cancel();
+        if (!reducedMotion.matches) {
+          highlight = perCost.animate([{ opacity: 0.7 }, { opacity: 1 }], { duration: 240 });
         }
-        if (targetText && perCost.textContent !== targetText) {
-          writing = true;
-          perCost.textContent = targetText;
-          writing = false;
-        }
-      };
-
-      window.addEventListener('beforeprint', finishTween);
-
-      const budgetObserver = new MutationObserver(() => {
-        if (writing) return;
-        const nextText = perCost.textContent;
-        const nextAmount = parseNT(nextText);
-        targetText = nextText;
-
-        if (reducedMotion.matches || nextAmount === null || currentAmount === null || nextAmount === currentAmount) {
-          currentAmount = nextAmount;
-          return;
-        }
-
-        const from = currentAmount;
-        const to = nextAmount;
-        currentAmount = nextAmount;
-        if (tweenFrame) cancelAnimationFrame(tweenFrame);
-
-        const start = performance.now();
-        const duration = 260;
-
-        const tick = (now) => {
-          const progress = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          const value = from + (to - from) * eased;
-          writing = true;
-          perCost.textContent = progress >= 1 ? nextText : formatNT(value);
-          writing = false;
-          if (progress < 1) {
-            tweenFrame = requestAnimationFrame(tick);
-          } else {
-            tweenFrame = 0;
-          }
-        };
-
-        tweenFrame = requestAnimationFrame(tick);
       });
-
-      budgetObserver.observe(perCost, { childList: true, characterData: true, subtree: true });
+      observer.observe(perCost, { childList: true });
+      window.addEventListener('beforeprint', () => highlight?.cancel());
     }
 
     // 5. Daily numbered shopping cards + Interactive Sapporo Shopping Walking Map
@@ -703,6 +650,13 @@
         `<figcaption><span>${escapeHtml(ext.label)}</span></figcaption></figure>`;
     };
 
+    const SAPPORO_DEPT_IDS = ['daimaru', 'stellar', 'tokyu', 'parco', 'moyuk', 'mitsukoshi', 'tanukikoji', 'cocono', 'apia', 'redbrick'];
+    const extraTags = {
+      tokyu: ['百貨', '文具雜貨'], parco: ['百貨'], stellar: ['電器・服飾'], moyuk: ['文具雜貨'],
+      daimaru: ['美妝・精品', '鋼絲包', '伴手禮'], mitsukoshi: ['美妝・精品', '鋼絲包', '伴手禮']
+    };
+    const tagsFor = item => [item.tag, ...(extraTags[item.id] || [])];
+    const tiers = { must: '必逛', target: '目標買', optional: '順路' };
     const shopHintEl = document.getElementById('dd-shopping-hint');
     const shopTagsEl = document.getElementById('dd-shopping-tags');
     const shopListEl = document.getElementById('dd-shopping-list');
@@ -732,7 +686,8 @@
         }
       }
 
-      const uniqueTags = Array.from(new Set(items.map((item) => item.tag)));
+      const uniqueTags = [...new Set([...items.map(item => item.tag), ...items.flatMap(tagsFor)])];
+      document.getElementById('shopPlan').hidden = window.state?.day !== 7;
       if (activeShopTag !== 'all' && !uniqueTags.includes(activeShopTag)) {
         activeShopTag = 'all';
       }
@@ -754,9 +709,12 @@
 
       const filtered = activeShopTag === 'all'
         ? items
-        : items.filter((item) => item.tag === activeShopTag);
+        : items.filter((item) => tagsFor(item).includes(activeShopTag));
 
-      shopListEl.innerHTML = filtered.map((item, idx) => {
+      shopListEl.innerHTML = filtered.map(shopCard).join('');
+    };
+
+    function shopCard(item, idx) {
         const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.query)}`;
         const floorLink = item.floor
           ? `<a href="${escapeHtml(item.floor)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(item.name)} 樓層指南">樓層指南 ↗</a>`
@@ -770,28 +728,31 @@
         const couponBtn = couponIds.length
           ? `<button type="button" class="coupon-inline-btn" data-shop-coupon="${escapeHtml(couponIds.join(','))}" aria-label="查看 ${escapeHtml(item.name)} 優惠券">${escapeHtml(couponLabel)}</button>`
           : '';
+        const walk = SAPPORO_DEPT_IDS.includes(item.id);
+        const label = walk ? tiers[item.tier] || '順路' : item.tag;
         const isFocused = focusedDayShopId === item.id;
         const photoMarkup = renderExteriorPhoto(item);
         return `<li class="dd-shop-card${isFocused ? ' is-map-focused' : ''}" data-day-shop="${escapeHtml(item.id)}">` +
           `${photoMarkup}` +
           `<div class="dd-shop-head">` +
             `<div class="dd-shop-title"><span class="dd-shop-num">${idx + 1}</span><span>${escapeHtml(item.name)}</span></div>` +
-            `<span class="dd-shop-pill">${escapeHtml(item.tag)}</span>` +
+            `<span class="dd-shop-pill">${escapeHtml(label)}</span>` +
           `</div>` +
-          `<div class="dd-shop-hours">營業時間｜${escapeHtml(item.hours)}</div>` +
-          `<p class="dd-shop-desc">${escapeHtml(item.desc)}</p>` +
+          `<div class="dd-shop-hours">${escapeHtml(item.hours)}</div>` +
+          `<details class="shop-info"><summary>樓層與店家資訊</summary><p class="dd-shop-desc">${escapeHtml(item.desc)}</p>` +
+          `${floorLink}</details>` +
           `<div class="dd-shop-foot">` +
             `<span>${escapeHtml(item.walk)}</span>` +
+            (walk ? `<button type="button" class="walk-pin" data-walk-pin="${item.id}">步行圖 ↗</button>` : '') +
             `<div class="dd-shop-actions">` +
               `${couponBtn}` +
-              `<button type="button" class="dd-shop-locate" data-shop-locate="${escapeHtml(item.id)}" aria-label="在當日地圖定位 ${escapeHtml(item.name)}">地圖定位 ↓</button>` +
-              `${floorLink}` +
+              `<button type="button" class="dd-shop-locate" data-shop-locate="${escapeHtml(item.id)}" aria-label="在當日地圖定位 ${escapeHtml(item.name)}">當日地圖</button>` +
               `<a href="${escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer" aria-label="在 Google Maps 查看 ${escapeHtml(item.name)}">Google Maps ↗</a>` +
             `</div>` +
           `</div>` +
         `</li>`;
-      }).join('');
-    };
+    }
+
 
     if (shopTagsEl) {
       shopTagsEl.addEventListener('click', (event) => {
@@ -799,6 +760,9 @@
         if (!btn) return;
         activeShopTag = btn.dataset.shopTag || 'all';
         renderDailyShopping();
+        const active = shopTagsEl.querySelector('[aria-pressed=true]');
+        active?.focus({ preventScroll: true });
+        active?.scrollIntoView({ inline: 'nearest', block: 'nearest' });
       });
     }
 
@@ -823,7 +787,9 @@
 
     if (shopListEl) {
       shopListEl.addEventListener('click', (event) => {
-        if (event.target.closest('a')) return;
+        if (event.target.closest('a,details')) return;
+        const pin = event.target.closest('[data-walk-pin]');
+        if (pin) { focusDeptOnMap(pin.dataset.walkPin); return; }
         const couponBtn = event.target.closest('[data-shop-coupon]');
         if (couponBtn) {
           event.stopPropagation();
@@ -888,6 +854,8 @@
     });
 
     window.addEventListener('hokkaido:daychange', () => {
+      document.getElementById('discover-hub').hidden = true;
+      if (shopTagsEl) shopTagsEl.scrollLeft = 0;
       activeShopTag = 'all';
       focusedDayShopId = '';
       renderDailyShopping();
@@ -966,7 +934,7 @@
     };
     if (groceryListEl) {
       groceryListEl.addEventListener('click', (event) => {
-        if (event.target.closest('a')) return;
+        if (event.target.closest('a,details')) return;
         const el = event.target.closest('[data-grocery-locate], [data-grocery]');
         if (!el) return;
         const spot = GROCERY_CATALOG[el.dataset.groceryLocate || el.dataset.grocery];
@@ -986,7 +954,7 @@
     const deptMapCard = document.getElementById('dept-map-card');
     const deptMapStatus = document.getElementById('deptMapStatus');
     const deptMapReset = document.getElementById('deptMapReset');
-    const SAPPORO_DEPT_IDS = ['daimaru', 'stellar', 'tokyu', 'parco', 'moyuk', 'mitsukoshi', 'tanukikoji', 'cocono', 'apia', 'redbrick'];
+
     const GATE_HOTEL = { name: 'THE GATE HOTEL 札幌 by HULIC（已選定飯店起點）', lat: 43.0653, lng: 141.3518 };
 
     let deptMap = null;
@@ -1032,12 +1000,15 @@
       if (deptMapLoading) return deptMapLoading;
       if (!deptMapEl) return Promise.resolve(null);
 
+      deptMapCard.classList.remove('map-failed');
+      deptMapReset.textContent = '顯示全區';
       deptMapLoading = ensureLeafletLib().then((L) => {
         deptMap = L.map(deptMapEl, {
           scrollWheelZoom: false,
-          zoomControl: true,
+          zoomControl: false,
           attributionControl: true
         });
+        L.control.zoom({position:'bottomright'}).addTo(deptMap);
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
           attribution: '&copy; OpenStreetMap contributors',
           maxZoom: 18
@@ -1066,7 +1037,7 @@
             iconAnchor: [16, 16]
           })
         }).addTo(deptMap);
-        hotelMarker.bindPopup('<strong>★ THE GATE HOTEL 札幌 by HULIC</strong><p>6/11–6/13 已選定住宿｜B1 直結地下步行空間（Chi-Ka-Ho），往北 4 分鐘到大丸、往南 8 分鐘到大通。</p>');
+        hotelMarker.bindPopup('<strong>★ THE GATE HOTEL 札幌 by HULIC</strong><p>6/11–6/13、6/17–6/19 住宿｜B1 直結地下步行空間（Chi-Ka-Ho），往北 4 分鐘到大丸、往南 8 分鐘到大通。</p>');
 
         for (const id of SAPPORO_DEPT_IDS) {
           const item = SHOP_CATALOG[id];
@@ -1083,7 +1054,8 @@
           marker.bindPopup(
             `<strong>${escapeHtml(item.pin)}. ${escapeHtml(item.name)}</strong>` +
             `<p>${escapeHtml(item.walk)} · ${escapeHtml(item.hours)}<br>${escapeHtml(item.desc)}<br>` +
-            `<a href="${escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer">開啟 Google Maps 導航 ↗</a></p>`
+            `<a href="${escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer">開啟 Google Maps 導航 ↗</a></p>`,
+            { maxWidth: Math.min(270, Math.max(165, deptMapEl.clientWidth - 68)), maxHeight: 180 }
           );
           marker.on('click', () => {
             if (deptSection) {
@@ -1110,6 +1082,9 @@
         }
         return deptMap;
       }).catch(() => {
+        deptMapLoading = null;
+        deptMapCard.classList.add('map-failed');
+        deptMapReset.textContent = '重新載入地圖';
         if (deptMapStatus) {
           deptMapStatus.textContent = '地圖需連網載入，可先點「Google Maps ↗」。';
         }
@@ -1129,10 +1104,8 @@
       }
 
       if (scrollToMap && deptMapCard) {
-        deptMapCard.scrollIntoView({
-          behavior: reducedMotion.matches ? 'auto' : 'smooth',
-          block: 'center'
-        });
+        showWalkMap(true);
+        panel.dispatchEvent(new Event('guide:open-map'));
       }
 
       if (!deptMap) {
@@ -1157,12 +1130,58 @@
       }
     };
 
+    // Both Leaflet views share the map panel. Keep their bounds and markers independent.
+    const panel = document.getElementById('dd-map-panel');
+    const views = document.getElementById('mapViews');
+    views.after(deptMapCard);
+    deptMapCard.hidden = true;
+    function showWalkMap(walk) {
+      const wasWalking = !deptMapCard.hidden;
+      deptMapCard.hidden = !walk;
+      panel.classList.toggle('is-walking', walk);
+      views.querySelectorAll('button').forEach(btn => {
+        btn.setAttribute('aria-pressed', String((btn.dataset.view === 'walk') === walk));
+      });
+      if (walk) {
+        initDeptMap().then(map => map?.invalidateSize());
+      } else if (wasWalking) {
+        window.hokkaidoRefreshDayMap?.();
+      }
+    }
+    views.addEventListener('click', event => {
+      const btn = event.target.closest('[data-view]');
+      if (btn) showWalkMap(btn.dataset.view === 'walk');
+    });
+    panel.addEventListener('guide:day-map', () => showWalkMap(false));
+    window.addEventListener('hokkaido:daychange', () => showWalkMap(false));
+    document.getElementById('walkMapLink').onclick = () => {
+      showWalkMap(true);
+      panel.dispatchEvent(new Event('guide:open-map'));
+    };
     if (deptSection) {
+      // Use the same departure times as the D8 timeline, retaining the shopping tips.
+      const stops = getDay(7).stops;
+      deptSection.querySelectorAll('.dept-time-cell > strong').forEach((time, index) => {
+        if (stops[index]) time.textContent = stops[index][0].split('–')[0];
+      });
       for (const card of deptSection.querySelectorAll('.dept-shop-item[data-dept-spot]')) {
-        if (card.querySelector('.dd-exterior-photo')) continue;
         const spot = SHOP_CATALOG[card.dataset.deptSpot];
-        const html = renderExteriorPhoto(spot);
-        if (html) card.insertAdjacentHTML('afterbegin', html);
+        if (!spot) continue;
+        // Keep the route's editorial notes; the directory owns hours, name and links.
+        const details = document.createElement('details');
+        details.className = 'shop-info';
+        const summary = document.createElement('summary');
+        summary.textContent = '樓層與店家資訊';
+        details.append(summary, card.querySelector('p'));
+        card.querySelector('.dept-shop-top h4').textContent = spot.name;
+        card.querySelector('.dept-shop-hours').textContent = spot.hours;
+        const coupon = card.querySelector('[data-open-coupon]');
+        const ids = window.getCouponIdsForShop?.(spot.id) || [];
+        if (coupon && ids.length) coupon.dataset.openCoupon = ids.join(',');
+        const floor = card.querySelector('a[aria-label*="樓層"]');
+        if (floor && spot.floor) floor.href = spot.floor;
+        card.querySelector('.dept-shop-links').before(details);
+        card.insertAdjacentHTML('afterbegin', renderExteriorPhoto(spot));
       }
       deptSection.addEventListener('error', (event) => {
         const image = event.target;
@@ -1182,7 +1201,7 @@
         }
       }, true);
       deptSection.addEventListener('click', (event) => {
-        if (event.target.closest('a')) return;
+        if (event.target.closest('a, details, [data-open-coupon]')) return;
         const trigger = event.target.closest('[data-dept-focus], .dept-shop-item[data-dept-spot]');
         if (!trigger) return;
         const id = trigger.dataset.deptFocus || trigger.dataset.deptSpot;
@@ -1282,41 +1301,41 @@
     const ddMealCtrl = wireTablist(document.getElementById('dd-meal-tabs'));
     wireTablist(document.getElementById('pay-tabs'));
 
-    // Redirect legacy #food-guide / #dd-gifts-collection hashes into the daily specialties tab
-    const syncGiftsOrDeptFromHash = (hash, shouldScroll = false) => {
-      if (hash === '#food-guide' || hash === '#dd-gifts-collection') {
-        if (ddPrimaryCtrl) ddPrimaryCtrl.activateById('dd-tab-shopping');
-        const giftsEl = document.getElementById('dd-gifts-collection');
-        if (giftsEl) {
-          giftsEl.scrollIntoView({
-            behavior: reducedMotion.matches ? 'auto' : 'smooth',
-            block: 'start'
-          });
-        }
-      } else if (hash === '#sapporo-shopping' && shouldScroll) {
-        const shopEl = document.getElementById('sapporo-shopping');
-        if (shopEl) {
-          shopEl.scrollIntoView({
-            behavior: reducedMotion.matches ? 'auto' : 'smooth',
-            block: 'start'
-          });
-        }
-      }
-    };
-
-    for (const link of navLinks) {
-      const href = link.getAttribute('href');
-      if (href === '#sapporo-shopping') {
-        link.addEventListener('click', (event) => {
-          event.preventDefault();
-          syncGiftsOrDeptFromHash(href, true);
-        });
-      }
+    // Resolve old deep links after activating the panel that contains the destination.
+    const hub = document.getElementById('discover-hub');
+    const routeButton = document.getElementById('previewRoute');
+    function visit(hash) {
+      const route = hash === '#sapporo-shopping' || hash === '#discover-hub';
+      const gifts = hash === '#food-guide' || hash === '#dd-gifts-collection';
+      const food = hash === '#day-discover';
+      if (!route && !gifts && !food) return;
+      ddPrimaryCtrl.activateById(food ? 'dd-tab-food' : 'dd-tab-shopping');
+      hub.hidden = !route;
+      const target = route ? document.getElementById('leaveRoute') :
+        gifts ? document.getElementById('dd-gifts-collection') : document.getElementById('dd-tab-food');
+      if (gifts) target.tabIndex = -1;
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'start', behavior:reducedMotion.matches ? 'instant' : 'smooth'});
     }
-    window.addEventListener('hashchange', () => syncGiftsOrDeptFromHash(window.location.hash, false));
-    syncGiftsOrDeptFromHash(window.location.hash, false);
+    routeButton.onclick = () => visit('#sapporo-shopping');
+    document.getElementById('leaveRoute').onclick = () => {
+      hub.hidden = true;
+      routeButton.focus({preventScroll:true});
+      routeButton.scrollIntoView({block:'center'});
+    };
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.defaultPrevented || link.hasAttribute('data-goto-meal')) return;
+      const hash = link.getAttribute('href');
+      if (['#sapporo-shopping','#discover-hub','#food-guide','#dd-gifts-collection','#day-discover'].includes(hash)) {
+        event.preventDefault();
+        visit(hash);
+      }
+    });
+    window.addEventListener('hashchange', () => visit(location.hash));
+    if (location.hash) requestAnimationFrame(() => visit(location.hash));
 
-    // Sync meal sub-tab counts & reset to breakfast when day changes
+    // Sync meal counts and refresh the selected tab on date changes.
     const syncMealTabLabels = () => {
       const map = [
         ['dd-meal-tab-breakfast', '早餐', 'dd-count-breakfast'],
@@ -1341,7 +1360,7 @@
     };
     window.addEventListener('hokkaido:daychange', () => {
       window.requestAnimationFrame(() => {
-        // food-guide.js picks the meal (by the clock on today's trip day, else 早餐).
+        // food-guide.js owns the time and arrival-day defaults.
         const meal = typeof window.hokkaidoDefaultMeal === 'function' ? window.hokkaidoDefaultMeal() : 'breakfast';
         if (ddMealCtrl) ddMealCtrl.activateById('dd-meal-tab-' + meal);
         syncMealTabLabels();
@@ -1359,7 +1378,7 @@
         if (targetTabId && ddPrimaryCtrl) {
           ddPrimaryCtrl.activateById(targetTabId);
         }
-        const daysSection = document.getElementById('days');
+        const daysSection = document.getElementById('dd-primary-tabs');
         if (daysSection) {
           daysSection.scrollIntoView({
             behavior: reducedMotion.matches ? 'auto' : 'smooth',

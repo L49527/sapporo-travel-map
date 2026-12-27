@@ -31,13 +31,7 @@
 
   // Blocks folded on phones: selector, folded height (px), what the button names.
   const FOLDS = [
-    ['#discover-hub .dept-route-card', 760, '完整購物動線'],
-    ['#discover-hub .dept-choice-grid', 980, '全部百貨選擇'],
-    ['#payment-2027 .pay-card-grid', 1100, '全部信用卡優惠'],
-    ['#payment-2027 .pay-coupon-grid', 640, '全部商店優惠券'],
-    ['#tax-refund-2027', 900, '退稅與機場購物說明'],
-    ['#checklistCategories', 1000, '完整行前清單'],
-    ['#dayStayCard', 520, '住宿詳細資訊']
+    ['#pay-panel-mobile .pay-coupon-grid', 640, '全部支付情境']
   ];
 
   const folds = [];
@@ -325,7 +319,10 @@
       if (!a) return;
       event.preventDefault();
       const item = TABS.find((t) => t.key === a.dataset.bnav);
-      if (item.tab) showDiscover(item.tab);
+      if (item.tab) {
+        document.getElementById('discover-hub').hidden = true;
+        showDiscover(item.tab);
+      }
       else {
         if (item.key === 'map') openDayMap();
         scrollBelowBars(document.querySelector(item.href));
@@ -366,7 +363,7 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'dd-map-toggle';
-    button.setAttribute('aria-controls', 'fg-local-map');
+    button.setAttribute('aria-controls', 'fg-local-map dept-map-card mapViews');
     heading.after(button);
 
     let open = false;
@@ -404,11 +401,19 @@
     // Open before the click reaches food-guide.js, so it measures and scrolls to a visible map.
     document.addEventListener('click', (event) => {
       const t = event.target.closest && event.target.closest('a[href="#dd-map-panel"], [data-dd-place]');
-      if (t) openDayMap();
+      if (t) { panel.dispatchEvent(new Event('guide:day-map')); openDayMap(); }
     }, true);
+    panel.addEventListener('guide:open-map', () => {
+      openDayMap();
+      requestAnimationFrame(() => scrollBelowBars(panel));
+    });
     const focus = window.hokkaidoFocusDayMap;
     if (typeof focus === 'function') {
-      window.hokkaidoFocusDayMap = (spot) => { openDayMap(); return focus(spot); };
+      window.hokkaidoFocusDayMap = (spot) => {
+        panel.dispatchEvent(new Event('guide:day-map'));
+        openDayMap();
+        return focus(spot);
+      };
     }
   }
 
@@ -496,6 +501,27 @@
       '</ol><button type="button" class="trip-more" aria-expanded="false" aria-controls="tripDetails">展開航班、天氣與穿搭詳情</button>';
     strip.id = 'tripDetails';
     strip.before(summary);
+    // Flight dates open the timeline; overnight stops open that hotel's check-in day.
+    for (const [list, kind, target] of [
+      ['.flight-list', '.is-flight', 'dayTimeline'],
+      ['.stay-list', '.is-stay', 'dayStayCard']
+    ]) {
+      const steps = strip.querySelectorAll(kind);
+      summary.querySelectorAll(list + ' > li').forEach((row, index) => {
+        const [, month, date] = steps[index].dataset.from.split('-').map(Number);
+        const day = dates.findIndex(d => d.split(' ')[0] === month + '/' + date);
+        if (day < 0) return;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'overview-link';
+        button.setAttribute('aria-label', dayDate(day) + (target === 'dayTimeline' ? ' 查看行程' : ' 查看住宿'));
+        button.addEventListener('click', () => {
+          if (day !== dayIndex()) selectDay(day);
+          scrollBelowBars(document.getElementById(target));
+        });
+        row.append(button);
+      });
+    }
     const more = summary.querySelector('.trip-more');
     more.addEventListener('click', () => {
       const expanded = more.getAttribute('aria-expanded') !== 'true';

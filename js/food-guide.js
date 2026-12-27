@@ -95,7 +95,7 @@ function dayContext(){
  const zones=zoneMap[key]||zoneMap[String(day)]||['station'];
  const itinerary=typeof getDay==='function'?getDay(day):null;
  const label=itinerary?.title||LABELS[day];
- let detail='點選店家可在下方地圖定位。';
+ let detail='點選店家可在當日地圖定位。';
  if(day===2&&plan==='A')detail='札幌站取車後前往富田農場；下方提供中富良野、富良野午餐與晚餐候選。';
  else if(day===3&&plan==='A')detail='續住富良野 HITOHANA（不含早餐），下方提供美瑛午餐、富良野晚餐與伴手禮候選。';
  else if(day===4&&plan==='A')detail='6/15 為週二；若順路去登別，部分餐廳週二公休已自動標示。洞爺湖晚餐可優先安排溫泉飯店一泊二食。';
@@ -642,24 +642,42 @@ function draw(){
 function popupHTML(name,zone,detail){
  return '<strong>'+safe(name)+'</strong><p>'+safe(detail||zone.name)+'<br>區域示意，非精準地址。</p>';
 }
+let mapLayer='all';
+function selectMapLayer(layer){
+ mapLayer=layer;
+ for(const btn of mapPanel.querySelectorAll('[data-layer]')){
+  btn.setAttribute('aria-pressed',String(btn.dataset.layer===layer));
+  if(btn.dataset.layer==='stay')btn.hidden=!STAY_PINS[indexToday()];
+ }
+}
+mapPanel.querySelector('.map-filters').addEventListener('click',event=>{
+ const button=event.target.closest('[data-layer]');
+ if(!button)return;
+ selectMapLayer(button.dataset.layer);
+ if(customSpotMarker){customSpotMarker.remove();customSpotMarker=null;}
+ pendingFocus=null;
+ pendingCustomSpot=null;
+ refreshMap(dayContext());
+});
+selectMapLayer('all');
 function refreshMap(ctx){
  if(!localMap||!markerLayer)return;
  markerLayer.clearLayers();markers={};
  const bounds=[];
  const zoneIds=[...new Set(currentPlaces.map(x=>x.zone))].filter(z=>ZONES[z]);
- for(const id of zoneIds){
+ if(mapLayer==='all'||mapLayer==='places')for(const id of zoneIds){
   const z=ZONES[id],list=currentPlaces.filter(x=>x.zone===id);
   const marker=window.L.marker([z.lat,z.lng],{icon:window.L.divIcon({className:'dd-map-pin-wrap',html:'<span class="dd-map-pin">'+list.length+'</span>',iconSize:[32,32],iconAnchor:[16,16]})});
   marker.bindPopup('<strong>'+safe(z.name)+'一帶</strong><p>區域中心，非個別門牌。</p><ul>'+list.map(x=>'<li>'+safe(x.name)+'</li>').join('')+'</ul>');
   markerLayer.addLayer(marker);markers[id]=marker;bounds.push([z.lat,z.lng]);
  }
- for(const [name,lat,lng] of dayLandmarks(ctx)){
+ if(mapLayer==='all'||mapLayer==='landmarks')for(const [name,lat,lng] of dayLandmarks(ctx)){
   const m=window.L.marker([lat,lng],{icon:window.L.divIcon({className:'dd-map-landmark-wrap',html:'<span class="dd-map-landmark">◆</span>',iconSize:[22,22],iconAnchor:[11,11]})});
   m.bindPopup('<strong>'+safe(name)+'</strong><p>景點方位示意（非導航）。</p>');
   markerLayer.addLayer(m);bounds.push([lat,lng]);
  }
  const stayPin=STAY_PINS[ctx.day];
- if(stayPin){
+ if(stayPin&&(mapLayer==='all'||mapLayer==='stay')){
   const [name,lat,lng]=stayPin;
   const h=window.L.marker([lat,lng],{title:'今晚住宿：'+name,icon:window.L.divIcon({className:'dd-map-hotel-wrap',html:'<span class="dd-map-hotel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>',iconSize:[30,30],iconAnchor:[15,15]})});
   h.bindPopup('<strong>今晚住宿</strong><p>'+safe(name)+'</p>');
@@ -672,12 +690,15 @@ function refreshMap(ctx){
  if(pendingFocus){const match=currentPlaces.find(x=>x.id===pendingFocus.id&&x.kind===pendingFocus.kind);if(match)focusPlace(match,false);pendingFocus=null;}
 }
 function focusPlace(place,scroll){
+ pendingCustomSpot=null;
+ if(customSpotMarker){customSpotMarker.remove();customSpotMarker=null;}
+ if(mapLayer!=='all'&&mapLayer!=='places'){selectMapLayer('all');refreshMap(dayContext());}
  const z=ZONES[place.zone];
  if(!z)return;
  dayRoot.querySelectorAll('[data-dd-card]').forEach(el=>el.classList.toggle('is-selected',el.dataset.ddCard===(place.cardId||place.id)));
  if(!localMap){
   pendingFocus={id:place.id,kind:place.kind};
-  mapStatus.textContent='已選 '+place.name+'（'+z.name+'），地圖載入中。';
+  mapStatus.textContent='已選 '+place.name+'（'+z.name+'）'+(mapPanel.classList.contains('map-failed')?'，請連網後重試。':'，地圖載入中。');
  }else{
   localMap.invalidateSize();
   const latlng=[z.lat,z.lng];
@@ -712,15 +733,26 @@ function loadLeaflet(){
 async function initLocalMap(){
  try{
   await loadLeaflet();
-  localMap=window.L.map('fg-local-map',{scrollWheelZoom:false,zoomControl:true,attributionControl:true}).setView([43.06,141.35],9);
+  localMap=window.L.map('fg-local-map',{scrollWheelZoom:false,zoomControl:false,attributionControl:true}).setView([43.06,141.35],9);
+  window.L.control.zoom({position:'bottomright'}).addTo(localMap);
   window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:18}).addTo(localMap);
   markerLayer=window.L.layerGroup().addTo(localMap);
   window.L.control.scale({imperial:false}).addTo(localMap);
-  mapStatus.textContent='◆ 景點 ● 美食／選物 ▣ 住宿；點卡片定位（非導航）。';
+  mapStatus.textContent='點選地圖標記查看詳情，位置僅供參考。';
   refreshMap(dayContext());
+  if(pendingCustomSpot){
+   const spot=pendingCustomSpot;
+   pendingCustomSpot=null;
+   applyCustomSpot(spot,false);
+  }
  }catch(error){
   console.warn('[SapporoDayDiscovery] 地圖載入失敗',error);
-  mapStatus.textContent='底圖載入失敗，卡片資訊仍可使用。';
+  mapPanel.classList.add('map-failed');
+  mapStatus.textContent='底圖載入失敗，仍可查看當日行程與地址。';
+  const retry=document.createElement('button');
+  retry.type='button';retry.textContent='重新載入地圖';
+  retry.onclick=()=>{mapPanel.classList.remove('map-failed');retry.remove();initLocalMap();};
+  mapStatus.after(retry);
  }
 }
 
@@ -767,11 +799,13 @@ dayRoot.addEventListener('click',event=>{
 });
 let customSpotMarker=null,pendingCustomSpot=null,localMapStarting=false;
 function applyCustomSpot(spot,scroll){
+ pendingFocus=null;
+ if(mapLayer!=='all'){selectMapLayer('all');refreshMap(dayContext());}
  if(!spot||!Number.isFinite(spot.lat)||!Number.isFinite(spot.lng))return;
  dayRoot.querySelectorAll('[data-dd-card]').forEach(el=>el.classList.remove('is-selected'));
  if(!localMap){
   pendingCustomSpot=spot;
-  mapStatus.textContent='已選取 '+spot.name+'｜地圖載入中…';
+  mapStatus.textContent='已選取 '+spot.name+(mapPanel.classList.contains('map-failed')?'｜請連網後重試。':'｜地圖載入中…');
   if(!localMapStarting){localMapStarting=true;initLocalMap();}
  }else{
   localMap.invalidateSize();
@@ -854,6 +888,7 @@ function presetMealForToday(){
 }
 
 window.addEventListener('hokkaido:daychange',()=>{
+ selectMapLayer('all');
  presetMealForToday();
  expanded={breakfast:false,lunch:false,dinner:false,sweets:false,latenight:false,gifts:false};
  pendingFocus=null;
@@ -872,12 +907,12 @@ draw();
  if(!('IntersectionObserver' in window)){localMapStarting=true;initLocalMap();return;}
  const observer=new IntersectionObserver(entries=>{
   if(localMapStarting)return;
-  if(entries.some(e=>e.isIntersecting)){localMapStarting=true;observer.disconnect();initLocalMap().then(()=>{if(pendingCustomSpot){const s=pendingCustomSpot;pendingCustomSpot=null;applyCustomSpot(s,false);}});}
+  if(entries.some(e=>e.isIntersecting)){localMapStarting=true;observer.disconnect();initLocalMap();}
  },{rootMargin:'400px 0px'});
  observer.observe(panel);
  // Fallback: focusPlace before map loads already queues pendingFocus; also load
  // on first card interaction so clicking a place never waits for scroll.
- dayRoot.addEventListener('click',()=>{if(!localMapStarting){localMapStarting=true;observer.disconnect();initLocalMap().then(()=>{if(pendingCustomSpot){const s=pendingCustomSpot;pendingCustomSpot=null;applyCustomSpot(s,false);}});}},{once:true});
+ dayRoot.addEventListener('click',()=>{if(!localMapStarting){localMapStarting=true;observer.disconnect();initLocalMap();}},{once:true});
 })();
 function stepRotatingPhoto(fig){
  const imgs=fig.querySelectorAll('img');

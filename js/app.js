@@ -355,7 +355,7 @@ function renderStayCard(day){
   return;
  }
  host.className='stay-card';
- host.innerHTML=`<div class="stay-card-copy">${kicker}${head}${stayFacts(h,stay)}<p class="stay-card-note">${clean(stay.note)}</p>${stayLinks(h)}${backupBlock}${more}</div>${stayPhoto(h)}`;
+ host.innerHTML=`<div class="stay-card-copy">${kicker}${head}<p class="stay-card-note">入住 ${clean(h.checkIn)}　退房 ${clean(h.checkOut)}</p>${stayLinks(h)}<details class="stay-card-more"><summary>房型、早餐與房價</summary>${stayFacts(h,stay)}<p class="stay-card-note">${clean(stay.note)}</p>${backupBlock}</details>${more}</div>${stayPhoto(h)}`;
  startStayPhotos(host);
 }
 function startStayPhotos(root){
