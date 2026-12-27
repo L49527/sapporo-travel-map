@@ -535,7 +535,7 @@ function renderBudget(){
  const lodgingPerPerson=lodging/people;
 
  $('#perCost').textContent=money(total/people);
- $('#allCost').textContent=`${people} 人全團總預算　${money(total)}`;
+ $('#allCost').textContent=money(total);
  const parts=[
   ['機票',flight],
   ['已訂飯店（Gate Hotel 2 晚分攤）',bookedGate/people],

@@ -128,6 +128,13 @@ async function run() {
     assert.equal(await amount(),'NT$59,838');
     assert.match(await el('#allCost').textContent(),/NT\$179,515/);
     assert.doesNotMatch(await el('#budget').textContent(),/餐飲|景點與溫泉體驗|預備費/);
+    assert.equal(await el('#flight').isVisible(),false);
+    assert.equal(await el('#budgetParts').isVisible(),false);
+    await click('#budgetDetails summary');
+    await visible('#budgetParts');
+    await click('#budgetDetails summary');
+    await click('#budgetEdit summary');
+    await visible('#roomBooked');
     await el('#flight').fill('25000');
     await checkTotal();
     await page.emulateMedia({reducedMotion:'no-preference'});
@@ -136,6 +143,8 @@ async function run() {
     await page.waitForTimeout(550);
     await checkTotal();
     await page.emulateMedia({reducedMotion:'reduce'});
+    await click('#budgetEdit summary');
+    await click('.budget-export summary');
     const download = page.waitForEvent('download');
     await click('#downloadJson');
     assert.equal(JSON.parse(fs.readFileSync(await (await download).path(),'utf8')).days.length,9);

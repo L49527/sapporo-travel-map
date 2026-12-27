@@ -57,6 +57,16 @@
   }
 
   function budget() {
+    const tools = one('.budget-export');
+    document.addEventListener('click', event => {
+      if (tools.open && !tools.contains(event.target)) tools.open = false;
+    });
+    tools.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        tools.open = false;
+        tools.querySelector('summary').focus();
+      }
+    });
     const form = one('.budget-form');
     const groups = [
       ['機票與交通', ['flight', 'rail', 'car']],
@@ -66,10 +76,10 @@
       const fields = document.createElement('div');
       fields.className = 'guide-fields';
       for (const id of ids) fields.append(document.getElementById(id).closest('.budget-field'));
-      form.append(disclosure(label, [fields], ids.includes('flight')));
+      const heading = document.createElement('h3');
+      heading.textContent = label;
+      form.append(heading, fields);
     }
-    const parts = one('#budgetParts');
-    one('#allCost').after(disclosure('每人費用明細', [parts]));
   }
 
   function preparation() {

@@ -71,10 +71,29 @@
 #payment-2027 .pay-card .guide-details summary { font-size:14px; }
 #openCouponWalletBtn { margin-bottom:6px; }
 #payment-2027 .pay-legend { margin:0; }
+#budget .wrap { max-width:850px; }
+#budget .section-head { display:flex !important; flex-flow:row nowrap !important; text-align:left; align-items:center; justify-content:space-between; gap:8px; margin-bottom:22px; }
+#budget .section-head h2 { font-size:clamp(22px,6.5vw,34px) !important; margin-bottom:0; }
+#budget .eyebrow { font-size:11px; letter-spacing:.12em; }
+.budget-export { position:relative; flex:none; }
+.budget-export summary { list-style:none; font-size:13px; cursor:pointer; padding-block:12px; color:var(--br-forest); }
+.budget-export summary::-webkit-details-marker { display:none; }
+.budget-export summary::after { content:" ﹀"; }
+.budget-export[open] summary::after { content:" ︿"; }
+.budget-export > div { position:absolute; right:0; top:100%; z-index:5; display:grid; gap:6px; padding:10px; background:var(--br-card); border:1px solid var(--c-line); border-radius:12px; box-shadow:0 8px 22px #142e261a; }
+.budget-export .btn { white-space:nowrap; min-height:44px; font-size:14px; }
+.fare-pair { display:grid; grid-template-columns:1fr 1fr; text-align:center; color:var(--c-text-2); font-size:14px; padding:6px 0 24px; }
+.fare-pair > div + div { border-left:1px solid var(--c-line); }
+.fare-pair strong { display:block; font:500 clamp(18px,5.6vw,34px)/1.3 Georgia,serif; color:var(--br-forest); margin-top:5px; overflow-wrap:anywhere; }
+#budget .guide-details { background:transparent; padding-inline:0; margin:0; border:0; border-top:1px solid var(--c-line); border-radius:0; }
+#budget .guide-details:last-child { border-bottom:1px solid var(--c-line); }
+#budget .guide-details summary { min-height:52px; }
+#budgetLabel,#budgetDetails p { font-size:14px; margin:0 0 5px; color:var(--c-text-2); }
+#budgetParts > div { display:flex; justify-content:space-between; gap:12px; font-size:14px; padding:10px 0; }
+#budgetParts b { white-space:nowrap; font-variant-numeric:tabular-nums; }
+#budget .budget-form h3 { font-size:16px; margin:12px 0; }
 #budget .budget-form { display:block; }
 #budget .guide-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
-#budget .budget-summary .guide-details { background:transparent; border-color:rgba(255,255,255,.32); color:white; }
-#budget .budget-summary summary::after { color:white; }
 #checklist .prep-status {
   display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between;
   gap:8px; margin:0 0 22px; font-size:14px; color:var(--c-text-2);
@@ -96,14 +115,10 @@
 #dataReview .prep-grid { margin-top:10px; }
 #days .weather-panel { margin:14px 0; }
 @media screen and (max-width:767px) {
-  #budget .budget-layout { display:flex; flex-direction:column; gap:16px; }
-  #budget .budget-summary { order:-1; position:static; width:100%; padding:20px; }
-  #budget .budget-layout > div { width:100%; }
   #budget .guide-fields { grid-template-columns:1fr; }
   #budget .budget-field input { font-size:16px; }
   #budget .budget-field label { font-size:15px; }
   #budget .budget-field small { font-size:13px; }
-  #budget .budget-summary .total { font-size:34px; }
 
   #checklist .guide-details:has(#tax-refund-2027) { padding-inline:6px; }
   #routes .mobility-scale { display:grid; grid-template-columns:1fr 1.5fr 1fr; }
