@@ -26,8 +26,8 @@ test('9-day itinerary runs 6/11 Fri through 6/19 Sat and calculates 8-night / 9-
   assert.equal(ctx.getDay(8).geo, '新千歳空港');
 
   const appSource = read('js/app.js');
-  assert.match(appSource, /www3\.jrhokkaido\.co\.jp\/time\/e_index\.html/);
-  assert.match(appSource, /city\.sapporo\.jp\/st\/subway\/jikoku\/index\.html/);
+  assert.match(appSource, /www\.jrhokkaido\.co\.jp\/network\/station\/station\.html/);
+  assert.match(appSource, /city\.sapporo\.jp\/st\/s110\/113189\.html/);
   assert.match(appSource, /西改札口/);
   assert.match(appSource, /3 號出口/);
   assert.match(appSource, /西18丁目站 1 號出口/);

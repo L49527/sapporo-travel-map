@@ -243,9 +243,9 @@
         lat: 43.0682,
         lng: 141.3517,
         walk: '札幌站直結',
-        hours: '10:00–21:00（6F 餐飲至 23:00）',
+        hours: '10:00–20:00（6F 餐飲 11:00–23:00）',
         desc: '與大丸連通，超過 200 間日系男女裝（BEAMS、URBAN RESEARCH 等）、MUJI 與 6F 根室花丸。',
-        floor: 'https://www.stellarplace.net/floor',
+        floor: 'https://www.stellarplace.net/',
         query: 'JR Tower Stellar Place Sapporo'
       },
       tokyu: {
@@ -328,7 +328,7 @@
         walk: '薄野站直結',
         hours: '10:00–21:00（餐飲至 23:00）',
         desc: '薄野新地標，1F「ESPRESSO D WORKS」可外帶極上布丁，B1 超市 DAIICHI 適合晚餐後順路買北海道鮮奶、草莓與宵夜熟食。',
-        floor: 'https://cocono-susukino.jp/floor',
+        floor: 'https://cocono-susukino.jp/shop/floor',
         query: 'COCONO SUSUKINO'
       },
       apia: {
@@ -340,9 +340,9 @@
         lat: 43.0674,
         lng: 141.3508,
         walk: '地下通道必經',
-        hours: '10:00–21:00',
+        hours: '10:00–20:00（餐飲 11:00–21:30）',
         desc: '連接飯店與 JR 札幌站的地下商店街，平價服飾、雜貨與輕食齊全，經過順手逛即可。',
-        floor: 'http://www.apia.jp/floor',
+        floor: 'https://www.apiadome.com/',
         query: 'APIA Sapporo Station'
       },
       redbrick: {
@@ -369,7 +369,7 @@
         walk: 'バスセンター前站步行約 3 分',
         hours: '10:00–20:00（餐飲 11:00–22:00）',
         desc: '紅磚酒廠改建的複合商場，館內同樣有 mont-bell 門市；據 Threads 網友實訪推薦，人潮比赤れんが テラス少、尺寸與庫存通常較齊全。',
-        floor: 'https://sapporofactory.jp/floor/',
+        floor: 'https://sapporofactory.jp/shop/floor',
         query: 'サッポロファクトリー モンベル'
       },
       sakaimachi: {
@@ -586,7 +586,7 @@
         walk: '過安檢出境後',
         hours: '依國際線航班時段開放',
         desc: '出境審查後補齊 ROYCE’ 生巧克力（附保冷袋）、白色戀人、薯條三兄弟、專櫃美妝與北海道清酒／威士忌。',
-        floor: 'https://www.hokkaido-airports.com/ja/new-chitose/spend/shop/duty-free/',
+        floor: 'https://www.hokkaido-airports.com/ja/new-chitose/spend/dutyfree/',
         query: '新千歳空港 国際線 免税店'
       }
     };
@@ -817,8 +817,8 @@
       }
       dayCouponsBtn.hidden = false;
       dayCouponsBtn.textContent = ids.length === 1
-        ? '當日可用優惠券'
-        : `當日可用優惠券（${ids.length} 家）`;
+        ? '當日順路優惠券'
+        : `當日順路優惠券（${ids.length} 家）`;
     };
 
     if (shopListEl) {

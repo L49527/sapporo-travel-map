@@ -980,3 +980,130 @@
   #route-map.is-route-map-folded .map-layout { display: block !important; }
 }
 
+
+/* Mobile travel journal. Keep the full itinerary for desktop and print. */
+.quick-day, .trip-summary, .meal-more { display: none; }
+@media screen and (max-width: 767px) {
+  .topnav .logo small, body.ed-hybrid .hero-sapporo .hero-top { display: none; }
+  .topnav .logo strong { font: 700 14px Georgia, serif !important; letter-spacing: .1em; }
+  .topnav .nav-actions { display: flex; gap: 6px; align-items: center; }
+  .topnav .nav-wrap { width: 100%; gap: 4px; padding-inline: 12px; }
+  .topnav .quick-day {
+    display: block; min-height: 44px; padding: 0 12px; font: 700 14px var(--sans);
+    background: var(--c-tint); color: var(--br-forest); border: 0; border-radius: 24px;
+    white-space: nowrap;
+  }
+  .quick-day::after, .bnav-day-n::after { content: ' ▾'; }
+  .bottom-nav .bnav-day-n { display: flex; justify-content: center; align-items: center; gap: 4px; width: auto; padding-inline: 8px; }
+  .day-sheet { max-height: 90svh; }
+  .day-sheet-list { gap: 2px; }
+  .day-sheet-list button { grid-template-columns: 30px 1fr auto; gap: 6px; padding: 7px 10px; }
+  .day-sheet-list button:not([aria-current]) { background: transparent; border-color: transparent; border-bottom-color: var(--c-line); border-radius: 0; }
+  .day-sheet-text { min-width: 0; }
+  .day-sheet-n { font-family: Georgia, serif; }
+  body.ed-hybrid .hero.hero-sapporo {
+    width: 100%; margin: 0; height: clamp(232px,63vw,325px);
+    max-height: none; border: none; border-radius: 0; box-shadow: none;
+  }
+  body.ed-hybrid .hero.hero-sapporo .hero-content {
+    display: flex; flex-direction: column; justify-content: flex-end; height: 100%; padding: 22px !important;
+  }
+  body.ed-hybrid .hero.hero-sapporo .hero-shade {
+    background: linear-gradient(0deg,rgba(12,37,31,.85),transparent 78%);
+  }
+  body.ed-hybrid .hero.hero-sapporo h1 .title-kanji { font-size: 42px !important; }
+  body.ed-hybrid .hero.hero-sapporo h1 .title-romaji {
+    font: italic 22px Georgia,serif !important; letter-spacing: .01em !important;
+  }
+  body.ed-hybrid .hero.hero-sapporo .hero-dates {
+    font-size: 14px; background: transparent; padding: 0; border: 0; margin: 8px 0 0;
+  }
+  body.ed-hybrid .hero.hero-sapporo .cover-pagination { inset: 10px 12px auto auto !important; }
+  #routes .trip-summary { display: block; padding: 14px 2px 0; }
+  .trip-summary:has(.trip-more[aria-expanded=false]) + #tripDetails { display: none; }
+  #routes .trip-summary button {
+    width: 100%; min-height: 48px; padding: 13px 16px; border-radius: 11px;
+    font: 600 15px var(--sans); color: var(--br-forest); border: 1px solid var(--c-line);
+    background: var(--br-surface); margin-bottom: 10px;
+  }
+  #routes .trip-summary .trip-jump {
+    background: var(--br-forest); color: white; text-align: left; margin: 0; border: none;
+  }
+  .trip-jump span { float: right; }
+  #routes .trip-summary h2 {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 21px 0 10px; font: 600 22px 'Songti TC',serif;
+  }
+  .trip-summary h2 small { font: 600 12px var(--sans); letter-spacing: .1em; color: var(--br-terracotta); }
+  .trip-summary :is(ul,ol) { margin: 0; padding: 0; list-style: none; }
+  .trip-summary .flight-list { padding: 0 13px; border: 1px solid var(--c-line); background: white; border-radius: 13px; }
+  .trip-summary li { display: grid; align-items: center; gap: 6px; font-size: 14px; }
+  .trip-summary li + li { border-top: 1px solid var(--c-line); }
+  .flight-list li { min-height: 68px; grid-template-columns: 1.3fr 1fr .6fr 1fr; }
+  .flight-list span { font-size: 13px; font-weight: 600; }
+  .flight-list b { display: block; font: 21px Georgia,serif; }
+  .flight-list small { display: block; font: 13px/1.6 var(--sans); color: var(--br-muted); }
+  .flight-list i, .stay-list time { color: var(--br-terracotta); font: 15px Georgia,serif; }
+  .stay-list li { padding: 11px 0; grid-template-columns: 48px auto 1fr auto; }
+  .stay-list span, .stay-list em { text-align: right; color: var(--br-muted); font: 13px var(--sans); }
+  .trip-summary .stay-list { margin-bottom: 12px; }
+  #days .day-content { border: none !important; }
+  #days .day-content, #days .day-info, #days .day-discover {
+    padding-inline: 0; background: transparent; border: none; box-shadow: none;
+  }
+  #dayTimeline .time-step {
+    display: block; position: relative; padding: 16px 0 16px 19px; border-color: var(--c-line);
+  }
+  #dayTimeline .time-step::before {
+    content: ''; position: absolute; top: 23px; left: 0; width: 8px; height: 8px;
+    background: var(--br-terracotta); border-radius: 50%;
+  }
+  #dayTimeline time { display: block; font: 600 16px/1.4 Georgia,serif !important; color: var(--br-terracotta); }
+  #dayTimeline .time-step strong { display: block; margin: 4px 0; font-size: 17px; }
+  #dayTimeline .time-step p { font-size: 15px; line-height: 1.65; }
+  #dayTimeline .time-exit-row { background: transparent; padding: 0; border: 0; }
+  #dayTimeline .time-exit-nav { background: var(--c-tint); border: none; border-radius: 9px; font-size: 14px; }
+  #day-discover .dd-meal-group .dd-pick-grid { display: block; }
+  #day-discover .meal-card {
+    display: grid; grid-template-columns: 33% minmax(0,1fr); align-content: start; align-items: start;
+    gap: 4px 13px; padding: 16px 0; border: none; border-top: 1px solid var(--c-line);
+    border-radius: 0; background: transparent; box-shadow: none;
+  }
+  #day-discover .meal-card > * { grid-column: 2; margin: 0; padding: 0; min-width: 0; }
+  #day-discover .meal-card figure.dd-photo {
+    grid-column: 1; grid-row: 1 / 6; width: 100%; height: 146px; aspect-ratio: auto; border-radius: 11px;
+  }
+  #day-discover .meal-card .dd-photo-authentic-pending { grid-column: 1 / -1; padding: 10px; }
+  #day-discover .meal-card .dd-pick-kicker { color: var(--br-terracotta); font-size: 12px; }
+  #day-discover .meal-card h5 { font: 700 16px/1.45 var(--sans); }
+  #day-discover .meal-card .dd-pick-feature { font-size: 14px; }
+  #day-discover .meal-card .dd-shop-hours { display: block; border: 0; font-size: 13px; }
+  #day-discover .meal-card .dd-shop-hours a { display: inline-flex; margin-left: 6px; min-height: 28px; }
+  #day-discover .meal-card .meal-more {
+    display: block; grid-column: 1; grid-row: 6; border: 0; color: var(--br-forest);
+    min-height: 44px; font: 600 14px var(--sans); background: transparent;
+  }
+  .meal-more::after { content: ' ▾'; }
+  .meal-more[aria-expanded=true]::after { content: ' ▴'; }
+  #day-discover .meal-card .dd-pick-detail { grid-column: 1 / -1; font-size: 14px; }
+  #day-discover .meal-card .dd-pick-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; border: none; }
+  #day-discover .meal-card .dd-pick-foot > * { min-height: 44px; }
+  #day-discover .meal-card .dd-pick-foot .meal-map-link {
+    background: var(--c-tint); padding: 10px; border: none; border-radius: 9px;
+  }
+  #day-discover .meal-card:has(.meal-more[aria-expanded=false]) .dd-pick-foot { grid-column: 2; grid-row: 6; }
+  #day-discover .meal-card:has(.meal-more[aria-expanded=false]) :is(.dd-pick-en,.dd-pick-detail,.dd-pick-foot > :not(.meal-map-link)) { display: none; }
+  #day-discover .meal-card:has(.meal-more[aria-expanded=false]) figure figcaption { display: none; }
+  #day-discover .meal-card:has(.meal-more[aria-expanded=false]) .dd-shop-hours > span:nth-child(2) {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  body:not(.header-hidden) #backToTop { border-radius: 50%; }
+  body.header-hidden #backToTop:not(:focus) { visibility: hidden; }
+}
+
+@media screen and (max-width: 360px) {
+  .topnav .logo { gap: 4px; }
+  .topnav .logo svg { width: 26px; }
+  .topnav .quick-day { font-size: 13px; padding-inline: 8px; }
+  .topnav .nav-wrap { padding-inline: 8px; }
+}

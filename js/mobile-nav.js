@@ -246,8 +246,12 @@
       const part = currentPart();
       close();
       if (i !== dayIndex() && typeof selectDay === 'function') selectDay(i);
-      // Inside the day the reader keeps their place; elsewhere, go to the day's 時程.
-      if (!part) scrollBelowBars(document.getElementById('dayTimeline'));
+      // Wait for the new day's meal tabs and map to finish updating.
+      requestAnimationFrame(() => {
+        if (part === 'map') openDayMap();
+        const target = TABS.find(t => t.key === part)?.href || '#dayTimeline';
+        scrollBelowBars(document.querySelector(target));
+      });
     });
 
     return {
@@ -292,17 +296,29 @@
     const dayButton = nav.querySelector('.bnav-day');
     const links = Array.from(nav.querySelectorAll('[data-bnav]'));
     const daySheet = buildDaySheet();
+    const quick = document.createElement('button');
+    quick.type = 'button';
+    quick.className = 'quick-day';
+    quick.setAttribute('aria-haspopup', 'dialog');
+    quick.setAttribute('aria-controls', 'daySheet');
+    document.querySelector('.nav-actions')?.prepend(quick);
+    quick.addEventListener('click', () => daySheet.open(quick));
+    const jump = document.querySelector('.trip-jump');
+    jump?.addEventListener('click', () => scrollBelowBars(document.getElementById('dayTimeline')));
 
     const syncDay = () => {
       const i = dayIndex();
       const date = dayDate(i).split(' ')[0];
+      quick.textContent = 'D' + (i + 1) + '　' + dayDate(i);
+      quick.setAttribute('aria-label', quick.textContent + '，選擇日期');
+      if (jump) jump.querySelector('span').textContent = 'D' + (i + 1) + '　' + date + '　→';
       dayButton.querySelector('.bnav-day-n').textContent = 'D' + (i + 1);
       dayButton.querySelector('.bnav-day-d').textContent = date;
       dayButton.setAttribute('aria-label', `第 ${i + 1} 天 ${date}${i === todayIndex() ? '（今天）' : ''}，選擇日期`);
       dayButton.classList.toggle('is-today', i === todayIndex());
     };
     dayButton.addEventListener('click', () => daySheet.open(dayButton));
-    daySheet.sheet.addEventListener('close', () => dayButton.focus());
+    daySheet.sheet.addEventListener('close', () => daySheet.sheet.returnFocusTo?.focus({ preventScroll: true }));
 
     nav.addEventListener('click', (event) => {
       const a = event.target.closest('[data-bnav]');
@@ -452,7 +468,44 @@
     });
   }
 
+  // Derive the compact overview from the existing itinerary. The full weather
+  // and clothing cards remain in place for desktop, printing and expansion.
+  function setupOverview() {
+    const strip = document.querySelector('#routes .ed-command-strip');
+    if (!strip) return;
+    const flights = Array.from(strip.querySelectorAll('.is-flight .trip-copy'), copy => {
+      const date = copy.querySelector('small').textContent.split('·').pop().trim();
+      const number = copy.querySelector('.trip-flight-meta').firstChild.textContent.replace('星宇航空 ', '');
+      const times = Array.from(copy.querySelectorAll('strong span:not(.trip-arrow)'), span => {
+        const [city, time] = span.textContent.trim().split(/\s+/);
+        return '<span><b>' + esc(time) + '</b>' + esc(city) + '</span>';
+      });
+      return '<li><span>' + esc(date) + '<small>' + esc(number) + '</small></span>' + times.join('<i>→</i>') + '</li>';
+    });
+    const stays = Array.from(strip.querySelectorAll('.is-stay .trip-copy'), copy => {
+      const city = copy.querySelector('strong').firstChild.textContent.trim();
+      const hotel = copy.querySelector('.trip-hotel').textContent.replace(city, '').trim();
+      return '<li><time>' + esc(copy.querySelector('small').textContent.split('–')[0]) + '</time><b>' +
+        esc(city) + '</b><span>' + esc(hotel) + '</span><em>' + esc(copy.querySelector('em').textContent) + '</em></li>';
+    });
+    const summary = document.createElement('div');
+    summary.className = 'trip-summary';
+    summary.innerHTML = '<button type="button" class="trip-jump">查看行程<span></span></button>' +
+      '<h2>來回航班<small>星宇航空</small></h2><ul class="flight-list">' + flights.join('') +
+      '</ul><h2>住宿路線<small>五段住宿・八晚</small></h2><ol class="stay-list">' + stays.join('') +
+      '</ol><button type="button" class="trip-more" aria-expanded="false" aria-controls="tripDetails">展開航班、天氣與穿搭詳情</button>';
+    strip.id = 'tripDetails';
+    strip.before(summary);
+    const more = summary.querySelector('.trip-more');
+    more.addEventListener('click', () => {
+      const expanded = more.getAttribute('aria-expanded') !== 'true';
+      more.setAttribute('aria-expanded', String(expanded));
+      more.textContent = (expanded ? '收合' : '展開') + '航班、天氣與穿搭詳情';
+    });
+  }
+
   function init() {
+    setupOverview();
     setupHeaderHide();
     buildBottomNav();
     setupRouteMapFold();

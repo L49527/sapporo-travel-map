@@ -21,7 +21,7 @@ const categories=[
 ]},
 {id:'transport',icon:'▥',name:'交通與租車',en:'Transport & rental',tasks:[
  ['airport','確認新千歲機場至札幌的 JR 快速 Airport 班次','核對 6/11 抵達與 6/19 回程航班銜接。','出發前 1～2 週'],
- ['rentA','預訂租車：6/13 札幌取車 → 6/17 札幌同店還車（5 天）','札幌站北口／東側同店借還免異地費。確認 ETC 卡、HEP 高速公路周遊券、NOC 補償與 3 人行李後車廂空間。','出發前 1～3 個月','https://www.driveplaza.com/en/trip/drawari/hokkaido_expass/',null,'A'],
+ ['rentA','預訂租車：6/13 札幌取車 → 6/17 札幌同店還車（5 天）','札幌站北口／東側同店借還免異地費。確認 ETC 卡、HEP 高速公路周遊券、NOC 補償與 3 人行李後車廂空間。','出發前 1～3 個月','https://en.driveplaza.com/drawari/hokkaido_expass/',null,'A'],
  ['license','備妥有效台灣駕照正本＋指定日文譯本＋護照','在日本開車必帶上述三項文件，若多人輪流駕駛須全員備齊。','出發前 2～4 週','https://english.jaf.or.jp/driving-in-japan/drive-in-japan/switch-to-japanese-license'],
  ['routeA','核對約 730 km 路線、加油站與小樽停車場','特別確認 6/17 積丹回札幌還車前的滿油加油站與門市截止時間；確認 6/17 週四有營業的海膽店。','出發前 1～2 週',null,null,'A'],
 ]},
@@ -45,7 +45,7 @@ const categories=[
  ['taxrule','了解 2026/11 新制：購物先付款含稅價格','2027 年退稅須等離境時海關確認攜出日本後，由免稅店／受託業者退款。','出發前 1～2 週','https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html'],
  ['taxthreshold','確認符合免稅門檻及購物資格','同店同日未稅滿 ¥5,000；購物時依店家規定出示護照或 VJW 資料。','購物當天','https://www.customs.go.jp/kaigairyoko/taxrefund.htm'],
  ['taxrefundmethod','在店家完成退款方式登記','常見系統如 J-TaxRefund、PIE VAT、Global Blue；退信用卡約扣 1.5%–3% 手續費，新千歲 3F 亦可透過 Cash Japan 等櫃檯領日圓現金（免事先註冊）。','購物當天'],
- ['taxgoods','完整保存所有欲退稅商品與交易憑證','境內即食／即穿商品請在結帳時直接分單；不要在日本境內消耗欲退稅品，同筆收據缺一件整筆無法退稅。','出境前 1 天'],
+ ['taxgoods','完整保存所有欲退稅商品與交易憑證','要在日本吃掉或用掉的食品、藥妝請在結帳時直接分單；衣物、電器可先用但要帶出境，同筆收據缺一件整筆無法退稅。','出境前 1 天'],
  ['tax90days','確認購買後 90 天內完成日本海關確認','要在購買日起 90 天內離境驗證並攜商品出境。','返台前 1 天'],
  ['taxbeforecheckin','新千歲機場先做免稅海關確認，再托運行李','國際線 3F 託運前掃描 KIOSK 機台，或連專用 Wi-Fi「Customs_WiFi_For_TaxRefund」以 Visit Japan Web 辦理：綠燈直接託運，紅燈須攜同筆全部商品至海關查驗。','6/19 回程當天','https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html'],
  ['taxbuffertime','返台當日額外預留退稅查驗時間','退稅查驗若要求開箱或檢查，不可因趕時間直接跳過；避開最後一刻。','6/19 回程當天']

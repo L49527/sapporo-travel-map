@@ -1,6 +1,7 @@
 /* Hokkaido 2027 — Portable Coupon Data & Native <dialog> Manager
-   Single source of truth for the 12 verified Hokkaido shopping coupons.
-   All URLs verified HTTP 200 (LikeJapan, Donki official portal, JCB).
+   Single source of truth for the Hokkaido shopping coupons.
+   Every coupon opens the official page online; no offline barcodes are stored.
+   Expiry dates checked on 2026/12/27 against each coupon page.
    Brand-color ticket-card UI inspired by kyushu-travel-map. */
 (() => {
   'use strict';
@@ -9,14 +10,17 @@
 
   const CATEGORY_FILTERS = [
     { id: 'all', label: '全部' },
-    { id: 'today', label: '今日順路可用' },
+    { id: 'today', label: '今日順路' },
     { id: 'drugstore', label: '藥妝' },
     { id: 'dept', label: '百貨・家電・運動' }
   ];
 
+  const TRIP_END = '2027-06-19';
+
   /**
-   * 12 verified stores for Hokkaido 2027/6 trip.
+   * Stores for the Hokkaido 2027/6 trip.
    * Daikoku Drug (online-only) replaced by Cocokara Fine & Sugi Pharmacy.
+   * expires: last valid date of the current coupon; null = the page shows no date.
    * days: matches .day-nav[data-day] ("0" = 6/11 ... "8" = 6/19).
    */
   const HOKKAIDO_COUPONS = [
@@ -31,6 +35,7 @@
       textColor: '#FFFFFF',
       mode: 'link',
       image: null,
+      expires: '2027-04-30',
       discount: '免稅 + 7%',
       desc: '電器 7%・藥妝 5%・日本酒 3%',
       tip: '💡 結帳前出示手機條碼，電器與藥妝可合併結帳',
@@ -48,6 +53,7 @@
       textColor: '#FFFFFF',
       mode: 'dynamic',
       image: null,
+      expires: '2027-09-30',
       discount: '免稅 + 5%~7%',
       desc: '滿 ¥11,000 折 5%・滿 ¥33,000 折 7%',
       tip: '💡 須連網點擊顯示動態條碼，截圖無效',
@@ -65,6 +71,7 @@
       textColor: '#FFFFFF',
       mode: 'link',
       image: null,
+      expires: '2027-09-30',
       discount: '免稅 + 5%~7%',
       desc: '北海道在地藥妝・JCB 專屬優惠',
       tip: '💡 結帳前出示優惠券並刷 JCB 卡付款',
@@ -82,6 +89,7 @@
       textColor: '#FFFFFF',
       mode: 'link',
       image: null,
+      expires: '2027-12-31',
       discount: '免稅 + 3%~7%',
       desc: '滿 ¥10,000 3%・¥30,000 5%・¥50,000 7%',
       tip: '💡 結帳前出示手機條碼，未稅滿額可享折扣',
@@ -99,6 +107,7 @@
       textColor: '#1A1A1A',
       mode: 'link',
       image: null,
+      expires: '2027-03-31',
       discount: '免稅 + 3%~7%',
       desc: '滿 ¥10,000 3%・¥30,000 5%・¥50,000 7%',
       tip: '💡 結帳前出示官方頁面條碼即可',
@@ -116,6 +125,7 @@
       textColor: '#FFFFFF',
       mode: 'link',
       image: null,
+      expires: null,
       discount: '免稅 + 3%~7%',
       desc: '滿 ¥10,000 3%・¥30,000 5%・¥50,000 7%',
       tip: '💡 結帳並辦理退稅登記時出示手機條碼掃描',
@@ -133,6 +143,7 @@
       textColor: '#FFFFFF',
       mode: 'link',
       image: null,
+      expires: '2027-03-31',
       discount: '免稅 + 3%~7%',
       desc: '狸小路・PARCO 藥妝美妝適用',
       tip: '💡 結帳前出示手機條碼即可',
@@ -150,6 +161,7 @@
       textColor: '#FFFFFF',
       mode: 'link',
       image: null,
+      expires: '2027-02-28',
       discount: '免稅 + 最高 8%',
       desc: '狸小路常駐藥妝・保健食品齊全',
       tip: '💡 結帳前出示手機條碼即可',
@@ -167,6 +179,7 @@
       textColor: '#FFFFFF',
       mode: 'link',
       image: null,
+      expires: '2027-08-31',
       discount: '免稅 + 5%',
       desc: '指定專櫃滿額 95 折・札幌站直結',
       tip: '💡 結帳前出示優惠券與護照正本',
@@ -184,6 +197,7 @@
       textColor: '#FFFFFF',
       mode: 'link',
       image: null,
+      expires: '2027-12-31',
       discount: '95 折 + 免稅',
       desc: '小樽・宮の沢・月寒・光星',
       tip: '💡 出示護照正本與觀光客條碼即享 5% OFF',
@@ -216,6 +230,21 @@
     if (!id) return null;
     const key = String(id).trim();
     return HOKKAIDO_COUPONS.find((c) => c.id === key) || null;
+  }
+
+  function getCouponExpiry(coupon) {
+    if (!coupon || !coupon.expires) {
+      return { state: 'unknown', text: '官方頁未標示效期，出發前再確認' };
+    }
+    const label = coupon.expires.replace(/-/g, '/');
+    return coupon.expires < TRIP_END
+      ? { state: 'renew', text: `現行券只到 ${label}，出發前要換新券` }
+      : { state: 'ok', text: `效期至 ${label}` };
+  }
+
+  function renewHint(list) {
+    const count = list.filter((c) => getCouponExpiry(c).state === 'renew').length;
+    return count ? `其中 ${count} 間的券在旅程前到期。` : '';
   }
 
   function getCouponIdsForShop(shopId) {
@@ -291,7 +320,7 @@
       '  <div>',
       '    <p class="coupon-dlg-kicker">HOKKAIDO 2027 · COUPON WALLET</p>',
       '    <h2 class="coupon-dlg-title" id="couponDialogTitle">隨身優惠券夾</h2>',
-      '    <p class="coupon-dlg-sub" id="couponDialogSub">共 12 間北海道商店優惠，點擊卡片直接前往領券。</p>',
+      '    <p class="coupon-dlg-sub" id="couponDialogSub">北海道商店優惠，點卡片開啟官方頁（須連網）。</p>',
       '  </div>',
       '  <button type="button" class="coupon-dlg-close" id="couponDialogClose" aria-label="關閉優惠券夾">×</button>',
       '</header>',
@@ -450,6 +479,7 @@
         </div>`
       : '';
 
+    const expiry = getCouponExpiry(c);
     const cardCls = highlightedId && c.id === highlightedId ? 'coupon-card is-highlighted' : 'coupon-card';
 
     return `<article id="coupon-card-${esc(c.id)}" class="${cardCls}" data-coupon-id="${esc(c.id)}" data-category="${esc(c.category)}">
@@ -462,10 +492,11 @@
       </div>
       <div class="coupon-card-body">
         <p class="coupon-discount">${esc(c.discount)}</p>
+        <p class="coupon-until is-${expiry.state}">${esc(expiry.text)}</p>
         <p class="coupon-desc">${esc(c.desc)}</p>
         <p class="coupon-tips">${esc(c.tip)}</p>
         ${barcodeHtml}
-        <a class="coupon-btn" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">領取優惠券 ↗</a>
+        <a class="coupon-btn" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${expiry.state === 'renew' ? '查看有無新券' : '領取優惠券'} ↗</a>
       </div>
     </article>`;
   }
@@ -479,14 +510,14 @@
     const sub = dlg.querySelector('#couponDialogSub');
 
     if (scopedIds && scopedIds.length > 0) {
-      sub.textContent = `已篩選 ${list.length} 間對應商店優惠，點擊卡片直接前往領券。`;
+      sub.textContent = `已篩選 ${list.length} 間對應商店，點卡片開啟官方頁（須連網）。${renewHint(list)}`;
     } else if (activeCategory === 'today') {
       const dayIdx = getActiveDayIndex();
       sub.textContent = dayIdx !== null
-        ? `目前檢視第 ${Number(dayIdx) + 1} 天順路可用優惠，共 ${list.length} 間。`
+        ? `第 ${Number(dayIdx) + 1} 天順路商店共 ${list.length} 間，須連網開啟。${renewHint(list)}`
         : '請先於行程表選擇日期，或改看「全部」。';
     } else {
-      sub.textContent = `目前顯示 ${list.length} 間北海道商店優惠，點擊卡片直接前往領券。`;
+      sub.textContent = `目前顯示 ${list.length} 間北海道商店，點卡片開啟官方頁（須連網）。${renewHint(list)}`;
     }
 
     if (list.length === 0) {
@@ -604,6 +635,7 @@
 
   window.HOKKAIDO_COUPONS = HOKKAIDO_COUPONS;
   window.getCouponById = getCouponById;
+  window.getCouponExpiry = getCouponExpiry;
   window.getCouponIdsForShop = getCouponIdsForShop;
   window.getCouponIdsForDay = getCouponIdsForDay;
   window.openCouponDialog = openCouponDialog;
