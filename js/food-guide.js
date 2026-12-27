@@ -24,7 +24,7 @@ const ZONES={
 susukino:{name:'薄野',lat:43.0538,lng:141.3535},maruyama:{name:'円山・西 18 丁目',lat:43.0535,lng:141.3261},odori:{name:'大通公園',lat:43.0604,lng:141.3542},station:{name:'札幌站',lat:43.0687,lng:141.3508},nijo:{name:'二條市場',lat:43.0582,lng:141.3602},
 otaru:{name:'小樽站周邊',lat:43.1973,lng:141.0011},sakaimachi:{name:'小樽堺町通',lat:43.1908,lng:141.0082},yoichi:{name:'余市站周邊',lat:43.1953,lng:140.7942},
 furano:{name:'富良野站周邊',lat:43.3479,lng:142.392},tomita:{name:'中富良野・富田農場',lat:43.4170,lng:142.4257},biei:{name:'美瑛站周邊',lat:43.5910,lng:142.4620},
-noboribetsu:{name:'登別溫泉街',lat:42.4914,lng:141.1444},toyako:{name:'洞爺湖溫泉',lat:42.5653,lng:140.8220},niseko:{name:'羊蹄山・二世谷',lat:42.8048,lng:140.6874},shakotan:{name:'積丹・日司町',lat:43.3270,lng:140.4810},airport:{name:'新千歲機場',lat:42.7746,lng:141.6926},jogai:{name:'札幌場外市場',lat:43.0714,lng:141.3235}
+noboribetsu:{name:'登別溫泉街',lat:42.4914,lng:141.1444},toyako:{name:'洞爺湖溫泉',lat:42.5653,lng:140.8220},niseko:{name:'二世谷高橋牧場',lat:42.8376,lng:140.6761},shakotan:{name:'積丹・日司町',lat:43.3270,lng:140.4810},airport:{name:'新千歲機場',lat:42.7746,lng:141.6926},jogai:{name:'札幌場外市場',lat:43.0714,lng:141.3235}
 };
 const MEAL_ZONE={b1:'susukino',b2:'nijo',b3:'station',b4:'station',b5:'jogai',b6:'nijo',b7:'jogai',b8:'susukino',b9:'station',b10:'jogai',bf10:'furano',bf8:'biei',bf9:'furano',bf11:'furano',bf12:'furano',bf14:'furano',bt1:'toyako',bt3:'toyako',bt4:'toyako',bo1:'otaru',bo2:'otaru',bo3:'otaru',bo4:'otaru',l1:'nijo',l2:'station',l3:'susukino',l4:'otaru',l5:'otaru',l6:'furano',l7:'odori',d1:'susukino',d2:'susukino',d3:'station',d4:'susukino',d5:'station',d6:'nijo',d7:'odori'};
 const GIFT_ZONE={s1:'odori',s2:'station',s3:'odori',s4:'station',s5:'susukino',s6:'sakaimachi',s7:'sakaimachi',s8:'airport',s9:'airport',s10:'sakaimachi',s11:'furano',s12:'furano',s13:'station',s14:'maruyama',s15:'airport',s16:'airport',s17:'susukino',s18:'station',s19:'station',s20:'station'};
@@ -62,8 +62,8 @@ const scenicStops={
  '1A':[['北海道神宮',43.0542,141.3078],['大通公園・YOSAKOI',43.0604,141.3542],['薄野・狸小路',43.0538,141.3535]],
  '2A':[['札幌取車',43.0687,141.3508],['富田農場',43.4173,142.4255],['富良野',43.3479,142.392]],
  '3A':[['四季彩之丘',43.5281,142.4660],['白金青池',43.4935,142.6141],['白鬚瀑布',43.4746,142.6392],['森林精靈露台（備選）',43.3189,142.3578]],
- '4A':[['富良野',43.3479,142.392],['登別地獄谷（備選）',42.4911,141.1649],['洞爺湖溫泉',42.5653,140.8220]],
- '5A':[['洞爺湖',42.5653,140.8220],['有珠山纜車（備選）',42.5403,140.8588],['二世谷高橋牧場',42.8494,140.7254],['小樽運河',43.1992,141.0033]],
+ '4A':[['富良野',43.3479,142.392],['登別地獄谷（備選）',42.4975,141.1455],['洞爺湖溫泉',42.5653,140.8220]],
+ '5A':[['洞爺湖',42.5653,140.8220],['有珠山纜車（備選）',42.5403,140.8588],['二世谷高橋牧場',42.8376,140.6761],['小樽運河',43.1992,141.0033]],
  '6A':[['小樽出發',43.1992,141.0033],['神威岬',43.3281,140.3440],['札幌站還車',43.0687,141.3508]],
  '7':[['二條市場',43.0582,141.3602],['札幌站百貨',43.0687,141.3508],['大通・狸小路',43.0572,141.3535]],
  '8':[['札幌站',43.0687,141.3508],['新千歲機場',42.7746,141.6926]]

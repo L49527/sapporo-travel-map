@@ -58,6 +58,14 @@ python3 -m http.server 8000
 
 ## 修改紀錄
 
+### 2026-12-27（一）｜修正 Day 5／Day 9 時間表、機票價格、預算舊價與地圖圖釘
+- **機票（`index.html`）**：每人來回機票由 TWD 24,801 更正為 TWD 24,016，說明文字改為「每人」。
+- **Day 9（`js/app.js`）**：退房改為「11:00 前」並直接帶走行李，不再出現「11:45 取行李」晚於 11:10–11:25 搭車的矛盾。
+- **Day 5（`js/app.js`）**：南下時段改為 09:00–13:00（純行車約 3 小時 30 分＋休息）；登別地獄谷備選移到洞爺湖午餐之前，並寫明選這站就改在登別吃午餐。
+- **預算（`js/app.js`）**：儲存鍵升為 `sapporo2027_budget_v7`，只存使用者改過的欄位；由 v6 轉換時移除舊預設機票價 25,905 與 24,801，保留自行輸入的金額。
+- **地圖圖釘（`js/map.js`、`js/food-guide.js`、`js/ui-polish.js`）**：依 OpenStreetMap 修正二世谷高橋牧場（原偏約 3–4 km）與登別地獄谷（原偏約 1.6 km）座標。
+- **測試與快取**：新增 `tests/schedule-budget-pins-20261227.test.cjs`，執行 `npm run bump` 更新版本戳與 `sw.js` 快取。
+
 ### 2026-12-26（十六）｜套用 Stitch 定案混搭版（Option A 主體＋C 手機直向軸線＋B JR 方框／地鐵圓環）
 - **Option A 主體精修（`css/ui-polish.css`、`index.html`）**：中間「`D3–D7 核心 5 天自駕`」卡片改為深森林綠滿底（`--br-forest`），呼應上方去程航班卡；札幌地下連通示意圖升級為雙材質軸線（`Chi-Ka-Ho` 深森林綠實線＋`Pole Town` 赤陶紅虛線＋`飯店` 實心標籤）。
 - **Option B 指標細節（`css/ui-polish.css`）**：`station-badge.is-jr` 改為日系 JR 圓角方框（`border-radius: 6px`），地鐵 `is-tozai`／`is-namboku` 維持圓環。

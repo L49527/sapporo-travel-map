@@ -24,7 +24,7 @@ test('booked STARLUX flights drive arrival day, departure default and budget',()
  assert.match(app,/JX850/);
  assert.match(app,/JX851/);
  assert.match(app,/\['15:10–16:10','抵達新千歲機場'/);
- assert.match(html,/id="flight"[^>]*value="24801"/);
+ assert.match(html,/id="flight"[^>]*value="24016"/);
  // Journey line on the route section shows both booked flights with flight numbers.
  assert.match(html,/<span>桃園 10:05<\/span><span class="trip-arrow">→ <\/span><span>新千歲 15:10<\/span>/);
  assert.match(html,/<span>新千歲 16:25<\/span><span class="trip-arrow">→ <\/span><span>桃園 19:35<\/span>/);
